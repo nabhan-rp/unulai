@@ -3,7 +3,7 @@ import type { DatasetCategory, DatasetEntry } from '../lib/ai-pipeline';
 export interface DeepV5Spec {
   id: string;
   category: DatasetCategory;
-  lang: 'id' | 'en' | 'ja' | 'es';
+  lang: 'id' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'zh' | 'ko';
   title: string;
   sourceRef: string;
   userPrompt: string;
@@ -26,7 +26,15 @@ export function makeV5Entry(spec: DeepV5Spec): DatasetEntry {
         ? '**`main.unul`（Enki C 準拠 UNUL 実装本体）**'
         : spec.lang === 'es'
           ? '**`main.unul` (Implementación UNUL Verificada por Enki C)**'
-          : '**`main.unul` (Implementasi UNUL Terverifikasi Enki C)**';
+          : spec.lang === 'fr'
+            ? '**`main.unul` (Implémentation UNUL Vérifiée par Enki C)**'
+            : spec.lang === 'de'
+              ? '**`main.unul` (Enki-C-verifizierte UNUL-Implementierung)**'
+              : spec.lang === 'zh'
+                ? '**`main.unul`（通过 Enki C 验证的 UNUL 实现）**'
+                : spec.lang === 'ko'
+                  ? '**`main.unul` (Enki C 검증 UNUL 구현체)**'
+                  : '**`main.unul` (Implementasi UNUL Terverifikasi Enki C)**';
 
   const assistantResponse = spec.unulCode
     ? [

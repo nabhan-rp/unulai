@@ -31,6 +31,15 @@ import { DEEP_STATIC_V8_CODEGEN_ENTRIES } from './deep-static-v8-codegen';
 import { DEEP_STATIC_V8_TRANSLATION_ENTRIES } from './deep-static-v8-translation';
 import { DEEP_STATIC_V8_DEBUGGING_ENTRIES } from './deep-static-v8-debugging';
 import { DEEP_STATIC_V8_QA_ENTRIES } from './deep-static-v8-qa';
+import { DEEP_STATIC_V9_CODEGEN_PART_A } from './deep-static-v9-codegen-a';
+import { DEEP_STATIC_V9_CODEGEN_PART_B } from './deep-static-v9-codegen-b';
+import { DEEP_STATIC_V9_TRANSLATION_ENTRIES } from './deep-static-v9-translation';
+import { DEEP_STATIC_V9_DEBUGGING_ENTRIES } from './deep-static-v9-debugging';
+import { DEEP_STATIC_V9_QA_ENTRIES } from './deep-static-v9-qa';
+import { DEEP_STATIC_V10_CODEGEN_ENTRIES } from './deep-static-v10-codegen';
+import { DEEP_STATIC_V10_TRANSLATION_ENTRIES } from './deep-static-v10-translation';
+import { DEEP_STATIC_V10_DEBUGGING_ENTRIES } from './deep-static-v10-debugging';
+import { DEEP_STATIC_V10_QA_ENTRIES } from './deep-static-v10-qa';
 
 const CHUNK_SIZE = 100;
 const PUBLIC_DATASETS_DIR = path.resolve(process.cwd(), 'public', 'datasets');
@@ -45,25 +54,25 @@ const CATEGORY_META: Record<
     label: 'Generasi Kode',
     bundleFile: '01_generasi_kode.jsonl',
     expectedInstant: 48,
-    expectedStatic: 512,
+    expectedStatic: 752,
   },
   translation: {
     label: 'Translasi C/Python',
     bundleFile: '02_translasi_c_python.jsonl',
     expectedInstant: 30,
-    expectedStatic: 320,
+    expectedStatic: 470,
   },
   debugging: {
     label: 'Perbaikan Kiamat',
     bundleFile: '03_perbaikan_kiamat.jsonl',
     expectedInstant: 24,
-    expectedStatic: 256,
+    expectedStatic: 376,
   },
   qa: {
     label: 'Konsep & Arsitektur',
     bundleFile: '04_konsep_arsitektur.jsonl',
     expectedInstant: 18,
-    expectedStatic: 192,
+    expectedStatic: 282,
   },
 };
 
@@ -89,7 +98,16 @@ function serializeStaticChunkRow(entry: DatasetEntry): string {
 }
 
 function countLanguages(entries: DatasetEntry[]): Record<DatasetPromptLanguage, number> {
-  const counts: Record<DatasetPromptLanguage, number> = { id: 0, en: 0, ja: 0, es: 0 };
+  const counts: Record<DatasetPromptLanguage, number> = {
+    id: 0,
+    en: 0,
+    ja: 0,
+    es: 0,
+    fr: 0,
+    de: 0,
+    zh: 0,
+    ko: 0,
+  };
   for (const entry of entries) {
     counts[detectDatasetEntryLanguage(entry)] += 1;
   }
@@ -115,6 +133,15 @@ function main() {
     ...DEEP_STATIC_V8_TRANSLATION_ENTRIES,
     ...DEEP_STATIC_V8_DEBUGGING_ENTRIES,
     ...DEEP_STATIC_V8_QA_ENTRIES,
+    ...DEEP_STATIC_V9_CODEGEN_PART_A,
+    ...DEEP_STATIC_V9_CODEGEN_PART_B,
+    ...DEEP_STATIC_V9_TRANSLATION_ENTRIES,
+    ...DEEP_STATIC_V9_DEBUGGING_ENTRIES,
+    ...DEEP_STATIC_V9_QA_ENTRIES,
+    ...DEEP_STATIC_V10_CODEGEN_ENTRIES,
+    ...DEEP_STATIC_V10_TRANSLATION_ENTRIES,
+    ...DEEP_STATIC_V10_DEBUGGING_ENTRIES,
+    ...DEEP_STATIC_V10_QA_ENTRIES,
   ];
   const allEntries: DatasetEntry[] = [...instantEntries, ...staticEntries];
 
@@ -139,8 +166,8 @@ function main() {
   if (instantEntries.length !== 120) {
     throw new Error(`Expected 120 instant TS rows, got ${instantEntries.length}`);
   }
-  if (staticEntries.length !== 1280) {
-    throw new Error(`Expected 1280 static chunk rows, got ${staticEntries.length}`);
+  if (staticEntries.length !== 1880) {
+    throw new Error(`Expected 1880 static chunk rows, got ${staticEntries.length}`);
   }
 
   const failures: string[] = [];
@@ -256,7 +283,7 @@ function main() {
 
   // 6. Write manifest.json
   const manifest: StaticDatasetManifest = {
-    version: '2.3.0',
+    version: '2.5.0',
     generatedAt: '2026-11-26',
     chunkSize: CHUNK_SIZE,
     instantRowCount: instantEntries.length,
@@ -264,7 +291,7 @@ function main() {
     totalRowCount: allEntries.length,
     allZipPath: '/datasets/bundles/unul-dataset-all.zip',
     allZipSizeBytes: fullZipBytes.byteLength,
-    languages: ['id', 'en', 'ja', 'es'],
+    languages: ['id', 'en', 'ja', 'es', 'fr', 'de', 'zh', 'ko'],
     categories: categoriesManifest,
   };
 
@@ -275,7 +302,9 @@ function main() {
   console.log('\nStatic dataset build complete:');
   console.log(`  Manifest: public/datasets/manifest.json`);
   console.log(`  All ZIP:  public/datasets/bundles/unul-dataset-all.zip (${(fullZipBytes.byteLength / 1024).toFixed(1)} KB)`);
-  console.log(`  Static languages: ID=${staticLangTotals.id}, EN=${staticLangTotals.en}, JA=${staticLangTotals.ja}, ES=${staticLangTotals.es}`);
+  console.log(
+    `  Static languages: ID=${staticLangTotals.id}, EN=${staticLangTotals.en}, JA=${staticLangTotals.ja}, ES=${staticLangTotals.es}, FR=${staticLangTotals.fr}, DE=${staticLangTotals.de}, ZH=${staticLangTotals.zh}, KO=${staticLangTotals.ko}`
+  );
   for (const cat of categoryOrder) {
     const cm = categoriesManifest[cat];
     console.log(

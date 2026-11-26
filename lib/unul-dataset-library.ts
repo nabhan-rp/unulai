@@ -3,20 +3,30 @@ import { buildZipArchive, type ZipInputFile } from './zip-builder';
 import type { DatasetCategory, DatasetEntry } from './ai-pipeline';
 import { VAULT_CRYPTO_IMAH_DATASET_ENTRIES } from './unul-dataset-vault-pack';
 
-export type DatasetPromptLanguage = 'id' | 'en' | 'ja' | 'es';
+export type DatasetPromptLanguage = 'id' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'zh' | 'ko';
 
 export function detectDatasetEntryLanguage(
   entry: Pick<DatasetEntry, 'title' | 'userPrompt'>
 ): DatasetPromptLanguage {
   const title = entry.title.trim();
-  if (title.startsWith('[JA]') || /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9faf]/.test(entry.userPrompt)) {
+  // Prefix tags take highest precedence so [ZH] Hanzi never collides with [JA] Kanji
+  if (title.startsWith('[FR]')) return 'fr';
+  if (title.startsWith('[DE]')) return 'de';
+  if (title.startsWith('[ZH]')) return 'zh';
+  if (title.startsWith('[KO]')) return 'ko';
+  if (title.startsWith('[JA]')) return 'ja';
+  if (title.startsWith('[ES]')) return 'es';
+  if (title.startsWith('[EN]')) return 'en';
+
+  // Script-based fallback for untagged entries
+  if (/[\u3040-\u30ff]/.test(entry.userPrompt)) {
     return 'ja';
   }
-  if (title.startsWith('[ES]')) {
-    return 'es';
+  if (/[\uac00-\ud7af]/.test(entry.userPrompt)) {
+    return 'ko';
   }
-  if (title.startsWith('[EN]')) {
-    return 'en';
+  if (/[\u3400-\u4dbf\u4e00-\u9faf]/.test(entry.userPrompt)) {
+    return 'ja';
   }
   return 'id';
 }

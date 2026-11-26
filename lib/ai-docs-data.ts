@@ -1677,7 +1677,7 @@ entry:
         href: '/engine',
       },
       {
-        label: { id: 'Kembali ke Pabrik Dataset 1.400 Baris', en: 'Back to 1,400-Row Dataset Factory' },
+        label: { id: 'Kembali ke Pabrik Dataset 2.000 Baris', en: 'Back to 2,000-Row Dataset Factory' },
         href: '/datasets',
       },
       {
