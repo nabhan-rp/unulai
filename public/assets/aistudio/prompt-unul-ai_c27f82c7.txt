@@ -1,0 +1,51 @@
+Topik lanjutan bahasa UNUL mana saja yang ingin Anda perbanyak di dataset tambahan ini?
+Select all that apply
+
+Recommended Aplikasi CLI, TUI interaktif, dan mini-game terminal
+
+Database .imah, kripto .choe, dan brankas .anu lanjutan
+
+Antarmuka OTIM/SNUL, Raylib GUI, dan mutasi DOM
+
+Konkurensi utas, portal, jaringan HTTP, dan olah biner
+
+Translasi algoritma C/Python dan perbaikan Kiamat lanjutan
+
+Gaya variasi prompt apa yang paling Anda inginkan untuk contoh JSONL tambahan tersebut?
+
+
+
+
+
+1
+Recommended Campuran tugas praktis nyata dan edge-case Enki
+2
+Fokus program mini utuh siap jalan (end-to-end)
+3
+Campuran prompt dwibahasa Indonesia dan Inggris
+
+----
+
+Berapa total baris (x) yang Anda inginkan untuk dataset ChatML UNUL (saat ini 60 baris, rasio tetap 40/25/20/15%)?
+1
+Recommended 80 baris total (+20 baris baru)
+2
+100 baris total (+40 baris baru)
+3
+120 baris total (+60 baris baru)
+
+Cakupan bahasa prompt apa yang Anda inginkan untuk baris tambahan ini?
+1
+Recommended Dwibahasa Indonesia dan Inggris seimbang
+2
+Multibahasa (Indonesia, Inggris, Jepang, Spanyol)
+3
+Mayoritas Inggris dengan catatan sintaks UNUL Indonesia
+
+Gaya variasi skenario apa yang ingin Anda prioritaskan untuk Database .imah, Kripto .choe, dan Brankas .anu?
+1
+Recommended Campuran tugas praktis nyata dan edge-case Enki
+2
+Fokus program mini end-to-end (CRUD, vault, autentikasi)
+3
+Fokus keamanan enkripsi dan perbaikan error Kiamat data

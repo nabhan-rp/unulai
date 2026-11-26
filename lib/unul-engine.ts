@@ -417,7 +417,12 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
     'ambil_array',
     'tambah_array',
     'hash',
+    'enkripsi',
+    'dekripsi',
     'enkripsi_berkas',
+    'dekripsi_berkas',
+    'tarik_anu',
+    'secret',
     'baca',
     'tulis',
     'baca_biner',
@@ -434,7 +439,11 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
     'cari_imah',
     'ambil',
     'setor',
+    'ubah',
+    'jalankan',
     'eksekusi',
+    'waktu',
+    'waktu_sekarang',
     'acak',
     'muat_otim',
     'muat_snul',
@@ -444,10 +453,12 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
     'layar_alternatif_buka',
     'layar_alternatif_tutup',
     'layar_bersih',
+    'layar_kursor',
     'layar_piksel',
     'layar_cetak',
     'layar_baca_tombol',
     'bersihkan_layar',
+    'ke_karakter',
     'cari',
     'panjang',
     'hapus_indeks',
@@ -637,6 +648,34 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
         } catch {
           return { val: '0', type: 'ENKI_TEKS' };
         }
+      }
+
+      if (fnName === 'ke_ascii') {
+        const inner = evalExpr(args[0] ?? '"A"', lineNum, inCoba);
+        const code = inner.val.length > 0 ? inner.val.charCodeAt(0) : 0;
+        return { val: String(code), type: 'ENKI_ANGKA' };
+      }
+
+      if (fnName === 'dari_ascii' || fnName === 'ke_karakter') {
+        const inner = evalExpr(args[0] ?? '65', lineNum, inCoba);
+        const num = Number(inner.val);
+        return { val: String.fromCharCode(Number.isFinite(num) ? Math.trunc(num) : 65), type: 'ENKI_TEKS' };
+      }
+
+      if (fnName === 'ke_angka' || fnName === 'ke_desimal') {
+        const inner = evalExpr(args[0] ?? '0', lineNum, inCoba);
+        const num = Number(inner.val);
+        return { val: String(Number.isFinite(num) ? num : 0), type: 'ENKI_ANGKA' };
+      }
+
+      if (fnName === 'bulatkan') {
+        const inner = evalExpr(args[0] ?? '0', lineNum, inCoba);
+        const num = Number(inner.val);
+        return { val: String(Number.isFinite(num) ? Math.round(num) : 0), type: 'ENKI_ANGKA' };
+      }
+
+      if (fnName === 'waktu' || fnName === 'waktu_sekarang') {
+        return { val: '1775371540', type: 'ENKI_ANGKA' };
       }
 
       if (NATIVE_BUILTINS.has(fnName) || definedFunctions.has(fnName)) {

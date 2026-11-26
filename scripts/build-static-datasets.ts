@@ -24,6 +24,9 @@ import { DEEP_STATIC_V5_CODEGEN_ENTRIES } from './deep-static-v5-codegen';
 import { DEEP_STATIC_V5_OTHER_ENTRIES } from './deep-static-v5-other';
 import { DEEP_STATIC_V6_CODEGEN_ENTRIES } from './deep-static-v6-codegen';
 import { DEEP_STATIC_V6_OTHER_ENTRIES } from './deep-static-v6-other';
+import { DEEP_STATIC_V7_CODEGEN_ENTRIES } from './deep-static-v7-codegen';
+import { DEEP_STATIC_V7_TRANSLATION_ENTRIES } from './deep-static-v7-translation';
+import { DEEP_STATIC_V7_DEBUGGING_QA_ENTRIES } from './deep-static-v7-debugging-qa';
 
 const CHUNK_SIZE = 100;
 const PUBLIC_DATASETS_DIR = path.resolve(process.cwd(), 'public', 'datasets');
@@ -38,25 +41,25 @@ const CATEGORY_META: Record<
     label: 'Generasi Kode',
     bundleFile: '01_generasi_kode.jsonl',
     expectedInstant: 48,
-    expectedStatic: 192,
+    expectedStatic: 352,
   },
   translation: {
     label: 'Translasi C/Python',
     bundleFile: '02_translasi_c_python.jsonl',
     expectedInstant: 30,
-    expectedStatic: 120,
+    expectedStatic: 220,
   },
   debugging: {
     label: 'Perbaikan Kiamat',
     bundleFile: '03_perbaikan_kiamat.jsonl',
     expectedInstant: 24,
-    expectedStatic: 96,
+    expectedStatic: 176,
   },
   qa: {
     label: 'Konsep & Arsitektur',
     bundleFile: '04_konsep_arsitektur.jsonl',
     expectedInstant: 18,
-    expectedStatic: 72,
+    expectedStatic: 132,
   },
 };
 
@@ -101,6 +104,9 @@ function main() {
     ...DEEP_STATIC_V5_OTHER_ENTRIES,
     ...DEEP_STATIC_V6_CODEGEN_ENTRIES,
     ...DEEP_STATIC_V6_OTHER_ENTRIES,
+    ...DEEP_STATIC_V7_CODEGEN_ENTRIES,
+    ...DEEP_STATIC_V7_TRANSLATION_ENTRIES,
+    ...DEEP_STATIC_V7_DEBUGGING_QA_ENTRIES,
   ];
   const allEntries: DatasetEntry[] = [...instantEntries, ...staticEntries];
 
@@ -125,8 +131,8 @@ function main() {
   if (instantEntries.length !== 120) {
     throw new Error(`Expected 120 instant TS rows, got ${instantEntries.length}`);
   }
-  if (staticEntries.length !== 480) {
-    throw new Error(`Expected 480 static chunk rows, got ${staticEntries.length}`);
+  if (staticEntries.length !== 880) {
+    throw new Error(`Expected 880 static chunk rows, got ${staticEntries.length}`);
   }
 
   const failures: string[] = [];
@@ -242,8 +248,8 @@ function main() {
 
   // 6. Write manifest.json
   const manifest: StaticDatasetManifest = {
-    version: '2.1.0',
-    generatedAt: '2026-11-25',
+    version: '2.2.0',
+    generatedAt: '2026-11-26',
     chunkSize: CHUNK_SIZE,
     instantRowCount: instantEntries.length,
     staticRowCount: staticEntries.length,

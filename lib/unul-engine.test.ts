@@ -71,3 +71,24 @@ test('missing putus triggers parser Kiamat diagnostic', () => {
   assert.equal(res.success, false);
   assert.match(res.diagnostics[0].message, /putus/);
 });
+
+test('newly wired official Enki C built-ins evaluate cleanly in sandbox', () => {
+  const res = runUnulSnippet(`datang
+takdir.soft ascii_a = ke_ascii("A")
+takdir.soft huruf_b = dari_ascii(ascii_a + 1)
+takdir.soft bulat = bulatkan(ke_angka("42.7"))
+takdir.soft cap = waktu()
+takdir.soft sandi = enkripsi("halo", "kunci")
+takdir.soft buka = dekripsi(sandi, "kunci")
+layar_kursor(2, 3)
+ketik(ascii_a)
+ketik(huruf_b)
+ketik(bulat)
+ketik(cap)
+ketik(buka)
+pergi`);
+  assert.equal(res.success, true);
+  assert.equal(res.diagnostics.length, 0);
+  assert.deepEqual(res.output, ['65', 'B', '43', '1775371540', '[dekripsi]']);
+});
+

@@ -10,6 +10,7 @@ import {
   GitPullRequest,
   RotateCcw,
   Search,
+  Terminal,
 } from 'lucide-react';
 import { NavLink } from './NavLink';
 import {
@@ -39,6 +40,7 @@ const SUBSYSTEM_OPTIONS: Array<EngineSubsystem | 'all'> = [
   'Memori',
   'Concurrency',
   'Jaringan & FS',
+  'Keamanan',
 ];
 
 function getSeverityTextClass(severity: EngineBugSeverity): string {
@@ -81,6 +83,8 @@ export function EngineBugsLlvmView() {
   const [selectedBugId, setSelectedBugId] = useState<string>(ENKI_ENGINE_BUGS[0].id);
   const [activePhaseId, setActivePhaseId] = useState<string>(LLVM_MIGRATION_PHASES[0].id);
   const [copiedBugId, setCopiedBugId] = useState<string | null>(null);
+  const [copiedRunBugId, setCopiedRunBugId] = useState<string | null>(null);
+  const [copiedReproBugId, setCopiedReproBugId] = useState<string | null>(null);
 
   const metrics = useMemo(() => summarizeBugMetrics(ENKI_ENGINE_BUGS), []);
 
@@ -118,6 +122,32 @@ export function EngineBugsLlvmView() {
     }
   };
 
+  const handleCopyRunCommand = async (bugId: string, command: string) => {
+    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopiedRunBugId(bugId);
+      window.setTimeout(() => {
+        setCopiedRunBugId((prev) => (prev === bugId ? null : prev));
+      }, 2200);
+    } catch {
+      // Clipboard may be blocked in restricted browser contexts
+    }
+  };
+
+  const handleCopyRepro = async (bugId: string, code: string) => {
+    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedReproBugId(bugId);
+      window.setTimeout(() => {
+        setCopiedReproBugId((prev) => (prev === bugId ? null : prev));
+      }, 2200);
+    } catch {
+      // Clipboard may be blocked in restricted browser contexts
+    }
+  };
+
   const handleResetFilters = () => {
     setSeverityFilter('all');
     setSubsystemFilter('all');
@@ -143,7 +173,8 @@ export function EngineBugsLlvmView() {
                   Daftar Bug Engine C Enki &amp; Blueprint Upgrade ke LLVM
                 </h1>
                 <p className="max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                  Audit terbuka langsung dari kode sumber C{' '}
+                  Audit terbuka dan pengujian langsung (AddressSanitizer, UBSan, serta eksekusi 1.000
+                  korpus UNUL) pada kode sumber C{' '}
                   <a
                     href="https://github.com/wisatamasalalu/unul"
                     target="_blank"
@@ -151,9 +182,9 @@ export function EngineBugsLlvmView() {
                     className="font-medium text-emerald-700 underline decoration-emerald-700/30 underline-offset-4 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
                   >
                     github.com/wisatamasalalu/unul
-                  </a>{' '}
-                  agar kontributor komunitas dapat memperbaiki celah yang membuat kode UNUL sah gagal
-                  dijalankan, sekaligus merancang evolusi compiler mandiri berbasis LLVM.
+                  </a>
+                  . Setiap bug disertai bukti uji nyata, perintah terminal siap jalan, dan output error
+                  aktual agar komunitas bisa memverifikasi sendiri dan mengirim patch PR.
                 </p>
               </div>
 
@@ -163,7 +194,7 @@ export function EngineBugsLlvmView() {
                   className="inline-flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap dark:bg-emerald-600 dark:hover:bg-emerald-500"
                 >
                   <GitPullRequest className="h-4 w-4" />
-                  <span>Telusuri 8 Bug Terbuka</span>
+                  <span>Telusuri {metrics.total} Bug Terbuka</span>
                 </a>
                 <a
                   href="#roadmap-llvm"
@@ -227,7 +258,7 @@ export function EngineBugsLlvmView() {
                 {metrics.total} Bug
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Terverifikasi langsung di kode sumber C Enki Engine
+                Terverifikasi dari audit C &amp; pentest 1.000 dataset UNUL
               </p>
             </div>
             <div>
@@ -235,7 +266,7 @@ export function EngineBugsLlvmView() {
                 {metrics.kritis} Kritis
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Memicu crash, korupsi memori arena, atau logika diam-diam salah
+                Crash memori, bypass privasi/keamanan, atau logika diam-diam salah
               </p>
             </div>
             <div>
@@ -243,7 +274,7 @@ export function EngineBugsLlvmView() {
                 {metrics.tinggi} Tinggi · {metrics.sedang} Sedang
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Celah lexer, parser logika, salinan thread utas, timer &amp; I/O
+                Celah lexer, parser, ruang lingkup variabel, thread utas, timer &amp; I/O
               </p>
             </div>
             <div>
@@ -274,8 +305,9 @@ export function EngineBugsLlvmView() {
                 Bug Engine C yang Membuat Kode UNUL Sah Gagal
               </h2>
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Pilih satu laporan bug untuk melihat lokasi baris kode C, reproduksi minimal UNUL,
-                workaround sementara, usulan patch C, serta menyalin template PR siap tempel ke GitHub.
+                Pilih salah satu dari {metrics.total} laporan bug untuk melihat bukti uji empiris,
+                langkah reproduksi mandiri lengkap dengan perintah terminal, perbandingan output error
+                aktual vs seharusnya, lokasi baris C, workaround, serta template PR siap tempel ke GitHub.
               </p>
             </div>
             <a
@@ -327,7 +359,11 @@ export function EngineBugsLlvmView() {
                   className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 >
                   {SUBSYSTEM_OPTIONS.map((sub) => (
-                    <option key={sub} value={sub}>
+                    <option
+                      key={sub}
+                      value={sub}
+                      className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"
+                    >
                       {sub === 'all' ? 'Semua Subsistem' : sub}
                     </option>
                   ))}
@@ -372,7 +408,7 @@ export function EngineBugsLlvmView() {
               <div
                 role="listbox"
                 aria-label="Daftar laporan bug Enki C"
-                className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white lg:col-span-5 dark:divide-slate-800 dark:border-slate-800 dark:bg-[#11151C]"
+                className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white lg:col-span-5 lg:max-h-[1260px] lg:overflow-y-auto dark:divide-slate-800 dark:border-slate-800 dark:bg-[#11151C]"
               >
                 {filteredBugs.map((bug) => {
                   const isSelected = activeBug?.id === bug.id;
@@ -455,6 +491,12 @@ export function EngineBugsLlvmView() {
                           <ExternalLink className="h-3 w-3" />
                         </a>
                       </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        Sumber Temuan:{' '}
+                        <span className="font-medium text-slate-700 dark:text-slate-300">
+                          {activeBug.discoverySource}
+                        </span>
+                      </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -488,13 +530,111 @@ export function EngineBugsLlvmView() {
                   </div>
 
                   <div className="mt-5 space-y-6 text-sm leading-relaxed">
-                    <div>
-                      <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                        Reproduksi Kode UNUL (Sintaks Benar, Memicu Bug Engine C)
+                    {/* Empirical Proof Callout */}
+                    <div className="rounded-lg border border-amber-200/80 bg-amber-50/70 p-4 dark:border-amber-900/60 dark:bg-amber-950/25">
+                      <h4 className="text-xs font-semibold text-amber-800 dark:text-amber-300">
+                        Bukti Uji Empiris (Terverifikasi Langsung di Engine C Enki)
                       </h4>
+                      <p className="mt-1.5 text-slate-800 dark:text-slate-200">
+                        <InlineCodeText text={activeBug.verificationEvidence} />
+                      </p>
+                    </div>
+
+                    {/* UNUL Minimal Reproduction */}
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          Reproduksi Kode UNUL (Sintaks Benar, Memicu Bug Engine C)
+                        </h4>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyRepro(activeBug.id, activeBug.unulRepro)}
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                        >
+                          {copiedReproBugId === activeBug.id ? (
+                            <>
+                              <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                              <span>Kode Disalin</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" />
+                              <span>Salin Kode</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
                       <pre className="mt-2 overflow-x-auto rounded-lg border border-slate-200 bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-100 dark:border-slate-800">
                         <code>{activeBug.unulRepro}</code>
                       </pre>
+                    </div>
+
+                    {/* Community Independent Reproduction Steps & CLI Command */}
+                    <div className="space-y-3 border-t border-slate-100 pt-5 dark:border-slate-800/80">
+                      <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        Cara Uji Mandiri oleh Komunitas (Langkah &amp; Perintah Terminal)
+                      </h4>
+                      <ol className="space-y-1.5 text-slate-700 dark:text-slate-300">
+                        {activeBug.reproSteps.map((step, index) => (
+                          <li key={step} className="flex items-start gap-2.5">
+                            <span className="mt-0.5 font-mono text-xs font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+                              {index + 1}.
+                            </span>
+                            <span>
+                              <InlineCodeText text={step} />
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
+
+                      <div className="pt-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                            <Terminal className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
+                            <span>Perintah Run di Terminal (Salin &amp; Jalankan di Repo Enki)</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyRunCommand(activeBug.id, activeBug.runCommand)}
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                          >
+                            {copiedRunBugId === activeBug.id ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                                <span>Perintah Disalin</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" />
+                                <span>Salin Perintah</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <pre className="mt-2 overflow-x-auto rounded-lg border border-slate-200 bg-slate-950 p-3.5 font-mono text-xs leading-relaxed text-emerald-200 dark:border-slate-800">
+                          <code>{activeBug.runCommand}</code>
+                        </pre>
+                      </div>
+
+                      {/* Observed Crash/Error Output vs Expected Output */}
+                      <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
+                        <div>
+                          <h5 className="text-xs font-semibold text-rose-700 dark:text-rose-400">
+                            Output Error / Crash Aktual di Terminal
+                          </h5>
+                          <pre className="mt-1.5 overflow-x-auto rounded-lg border border-rose-200 bg-[#1A0E12] p-3.5 font-mono text-[11px] leading-relaxed text-rose-200 dark:border-rose-900/70">
+                            <code>{activeBug.observedOutput}</code>
+                          </pre>
+                        </div>
+                        <div>
+                          <h5 className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                            Output yang Diharapkan Setelah Patch
+                          </h5>
+                          <pre className="mt-1.5 overflow-x-auto rounded-lg border border-emerald-200 bg-[#0B1712] p-3.5 font-mono text-[11px] leading-relaxed text-emerald-200 dark:border-emerald-900/70">
+                            <code>{activeBug.expectedOutput}</code>
+                          </pre>
+                        </div>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-5 border-t border-slate-100 pt-5 sm:grid-cols-2 dark:border-slate-800/80">
@@ -748,7 +888,7 @@ export function EngineBugsLlvmView() {
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">
                 Setiap perbaikan bug Enki C langsung memperkokoh Golden Reference Suite bagi
-                migrasi LLVM sekaligus meningkatkan akurasi korpus 600 baris UNUL AI.
+                migrasi LLVM sekaligus meningkatkan akurasi korpus 1.000 baris UNUL AI.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">

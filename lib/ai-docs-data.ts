@@ -1373,8 +1373,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
       en: 'Enki C Bugs & LLVM',
     },
     description: {
-      id: 'Dokumentasi teknis khusus developer inti dan kontributor tingkat lanjut: daftar 8 bug terverifikasi pada Engine C Enki serta strategi migrasi bertahap menuju compiler AOT dan ORC JIT berbasis LLVM.',
-      en: 'Advanced engineering documentation for core contributors: 8 source-verified bugs in the Enki C engine and the staged migration blueprint toward a standalone LLVM AOT/JIT compiler.',
+      id: 'Dokumentasi teknis khusus developer inti dan kontributor tingkat lanjut: daftar 18 bug terverifikasi pada Engine C Enki (8 audit awal + 10 hasil pentest & ASan/UBSan 1.000 dataset) serta strategi migrasi bertahap menuju compiler AOT dan ORC JIT berbasis LLVM.',
+      en: 'Advanced engineering documentation for core contributors: 18 empirically verified bugs in the Enki C engine (8 static-audit + 10 ASan/UBSan & 1,000-corpus pentest findings) and the staged migration blueprint toward a standalone LLVM AOT/JIT compiler.',
     },
     readMinutes: 9,
     audience: {
@@ -1409,8 +1409,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
             en: 'The primary UNUL documentation at wisatamasalalu.kaca.blog is intentionally kept lean, fast, and approachable so beginners can learn datang...pergi, takdir variables, and everyday examples without low-level compiler internals.',
           },
           {
-            id: 'Sebaliknya, ai.wisatamasalalu.kaca.blog menjadi ruang kerja terbuka bagi kontributor inti, peneliti AI, dan pengguna tingkat lanjut untuk menelusuri bug internal Engine C Enki, memperkaya korpus pelatihan 600+ baris, sekaligus merancang evolusi backend LLVM agar UNUL memiliki compiler dan interpreter mandiri.',
-            en: 'By contrast, ai.wisatamasalalu.kaca.blog serves as the advanced engineering hub for core contributors, AI researchers, and systems programmers to audit Enki C engine bugs, curate the 600+ row training corpus, and design the LLVM backend migration.',
+            id: 'Sebaliknya, ai.wisatamasalalu.kaca.blog menjadi ruang kerja terbuka bagi kontributor inti, peneliti AI, dan pengguna tingkat lanjut untuk menelusuri bug internal Engine C Enki, memperkaya korpus pelatihan 1.000+ baris, sekaligus merancang evolusi backend LLVM agar UNUL memiliki compiler dan interpreter mandiri.',
+            en: 'By contrast, ai.wisatamasalalu.kaca.blog serves as the advanced engineering hub for core contributors, AI researchers, and systems programmers to audit Enki C engine bugs, curate the 1,000+ row training corpus, and design the LLVM backend migration.',
           },
         ],
         callout: {
@@ -1428,13 +1428,13 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
       {
         id: 'ringkasan-bug-enki-c',
         heading: {
-          id: '8 Bug Terverifikasi pada Enki Engine C (Prioritas PR Komunitas)',
-          en: '8 Source-Verified Bugs in Enki Engine C (Community PR Priorities)',
+          id: '18 Bug Terverifikasi pada Enki Engine C (Prioritas PR Komunitas)',
+          en: '18 Verified Bugs in Enki Engine C (Community PR Priorities)',
         },
         paragraphs: [
           {
-            id: 'Audit langsung terhadap berkas sumber C di github.com/wisatamasalalu/unul mengungkap 8 celah yang dapat membuat kode UNUL yang valid secara sintaks tetap salah evaluasi, gagal parse, atau crash saat dijalankan. Menutup seluruh bug ini adalah prasyarat Tahap 01 agar Enki C layak menjadi Golden Reference Oracle sebelum migrasi LLVM.',
-            en: 'Direct static inspection of the C source tree at github.com/wisatamasalalu/unul surfaced 8 concrete defects where syntactically valid UNUL code silently mis-evaluates, fails parsing, or crashes at runtime. Fixing these forms Phase 01 so Enki C can serve as a trustworthy Golden Reference Oracle for LLVM differential testing.',
+            id: 'Audit sumber C sekaligus pentest langsung menggunakan AddressSanitizer, UBSan, dan korpus 1.000 dataset UNUL pada github.com/wisatamasalalu/unul mengungkap 18 bug nyata — mencakup crash memori (heap-use-after-free, stack overflow), celah keamanan (.imah RCE & bypass .anu), hingga bug logika interpreter. Setiap bug dilengkapi bukti uji, perintah run, dan output error aktual di halaman /engine agar bisa direproduksi mandiri oleh komunitas.',
+            en: 'Combining C source auditing with live AddressSanitizer/UBSan fuzzing across 1,000 UNUL datasets on github.com/wisatamasalalu/unul surfaced 18 verified bugs — spanning memory safety crashes (heap-use-after-free, stack overflow), security flaws (.imah RCE & .anu privacy bypass), and interpreter logic defects. Every entry includes reproducible CLI run commands and exact terminal crash logs on /engine.',
           },
         ],
         table: {
@@ -1508,6 +1508,86 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
                 en: 'Empty HTTP responses lack `\\0` terminator & `baca_file()` segfaults when `ftell() == -1`.',
               },
             ],
+            [
+              { id: 'BUG-ENKI-09 · Kritis', en: 'BUG-ENKI-09 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:4110–4158', en: 'src/core_c/enki_interpreter.c:4110–4158' },
+              {
+                id: 'Heap-Use-After-Free di setiap pemanggilan `sowan` (128 crash ASan) & kebocoran AST/buffer pustaka.',
+                en: 'Heap-use-after-free on every `sowan` call (128 ASan crashes) & leaked imported AST/source buffers.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-10 · Kritis', en: 'BUG-ENKI-10 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:3018–3027, 3058–3069', en: 'src/core_c/enki_interpreter.c:3018–3027, 3058–3069' },
+              {
+                id: 'Eksekusi perintah sembarang saat membaca `.imah` (`impor()`/`cari_imah()`) & pemotongan data array.',
+                en: 'Arbitrary command execution when reading `.imah` via `impor()`/`cari_imah()` & silent array truncation.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-11 · Kritis', en: 'BUG-ENKI-11 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:853–898, 1189–1217', en: 'src/core_c/enki_interpreter.c:853–898, 1189–1217' },
+              {
+                id: 'Kebocoran total brankas `.anu` tanpa pragma `butuh .anu` melalui akses langsung & interpolasi.',
+                en: 'Complete `.anu` secret vault bypass without `butuh .anu` pragma via direct reads & string interpolation.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-12 · Kritis', en: 'BUG-ENKI-12 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:2568–2588', en: 'src/core_c/enki_interpreter.c:2568–2588' },
+              {
+                id: 'Stack buffer overflow tanpa batas pada `ganti_teks()` (`buffer_hasil[8192]`).',
+                en: 'Unbounded stack buffer overflow in `ganti_teks()` (`buffer_hasil[8192]`).',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-13 · Kritis', en: 'BUG-ENKI-13 · Critical' },
+              { id: 'src/core/enki_object.c:138–140, 172–186', en: 'src/core/enki_object.c:138–140, 172–186' },
+              {
+                id: 'Heap-Use-After-Free pada alias `ENKI_PORTAL` saat variabel salinan ditimpa.',
+                en: 'Heap-use-after-free on `ENKI_PORTAL` aliases when a copied portal variable is reassigned.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-14 · Kritis', en: 'BUG-ENKI-14 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:2941–2950', en: 'src/core_c/enki_interpreter.c:2941–2950' },
+              {
+                id: 'Integer wrap-around di `potong_biner()` menembus penjaga batas memori (`size_t` negatif).',
+                en: 'Signed-to-`size_t` integer wrap-around in `potong_biner()` bypasses bounds checks and aborts allocation.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-15 · Tinggi', en: 'BUG-ENKI-15 · High' },
+              { id: 'src/core_c/enki_interpreter.c:396–409, 4249–4269', en: 'src/core_c/enki_interpreter.c:396–409, 4249–4269' },
+              {
+                id: 'Blok `coba ... tabu ... pasrah` gagal total menangkap Kiamat dari dalam fungsi.',
+                en: '`coba ... tabu ... pasrah` completely fails to catch Kiamat errors thrown inside function calls.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-16 · Tinggi', en: 'BUG-ENKI-16 · High' },
+              { id: 'src/core_c/enki_interpreter.c:477–487, 3905–3932', en: 'src/core_c/enki_interpreter.c:477–487, 3905–3932' },
+              {
+                id: 'Bypass total imutabilitas `takdir.hard` lewat deklarasi ulang `takdir.soft`.',
+                en: 'Total immutability bypass of `takdir.hard` constants via redeclaring with `takdir.soft`.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-17 · Tinggi', en: 'BUG-ENKI-17 · High' },
+              { id: 'src/core_c/enki_interpreter.c:1773, 1786, 1837, 1875, 2073', en: 'src/core_c/enki_interpreter.c:1773, 1786, 1837, 1875, 2073' },
+              {
+                id: '5 fungsi bawaan langsung segfault (null pointer dereference) jika dipanggil tanpa argumen.',
+                en: '5 built-in functions crash immediately with null-pointer dereference when called with zero arguments.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-18 · Sedang', en: 'BUG-ENKI-18 · Medium' },
+              { id: 'src/core_c/enki_interpreter.c:2619–2630, 2703–2723, 4198–4206', en: 'src/core_c/enki_interpreter.c:2619–2630, 2703–2723, 4198–4206' },
+              {
+                id: '`jeda("20ms")` tidur 1.000× lebih lama (20 detik), scope `tambah_array()` lokal, & `strtok()` di `pecah_teks()`.',
+                en: '`jeda("20ms")` sleeps 1,000× too long (20s), `tambah_array()` ignores outer scope, & non-reentrant `strtok()` in `pecah_teks()`.',
+              },
+            ],
           ],
         },
       },
@@ -1525,8 +1605,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
         ],
         bullets: [
           {
-            id: 'Tahap 01 — Golden Oracle: Perbaiki 8 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 600+ kasus uji sebagai patokan output.',
-            en: 'Phase 01 — Golden Oracle: Patch the 8 Enki C bugs above, enable ASan/UBSan, and lock 600+ test cases as expected stdout/exit baselines.',
+            id: 'Tahap 01 — Golden Oracle: Perbaiki 18 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 1.000+ kasus uji sebagai patokan output.',
+            en: 'Phase 01 — Golden Oracle: Patch the 18 Enki C bugs above, enable ASan/UBSan, and lock 1,000+ test cases as expected stdout/exit baselines.',
           },
           {
             id: 'Tahap 02 — Frontend HIR Terpisah: Bangun Lexer UTF-8 dinamis, Pratt Parser (presedensi benar untuk bukan/dan/atau), serta Semantic Checker untuk takdir.hard dan pragma memori.',
@@ -1597,7 +1677,7 @@ entry:
         href: '/engine',
       },
       {
-        label: { id: 'Kembali ke Pabrik Dataset 600 Baris', en: 'Back to 600-Row Dataset Factory' },
+        label: { id: 'Kembali ke Pabrik Dataset 1.000 Baris', en: 'Back to 1,000-Row Dataset Factory' },
         href: '/datasets',
       },
       {
