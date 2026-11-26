@@ -158,27 +158,27 @@ test('findRelevantReferences selects exact reference or topic-matched ground tru
   assert.equal(byTopic[0]?.id, 'ref-tes-portal-utas');
 });
 
-test('hybrid static .jsonl.txt chunks + manifest.json deliver 1000 total rows (120 TS + 880 static) with 0 critical errors', () => {
+test('hybrid static .jsonl.txt chunks + manifest.json deliver 1400 total rows (120 TS + 1280 static) with 0 critical errors', () => {
   const publicDir = path.resolve(process.cwd(), 'public');
   const manifestPath = path.join(publicDir, 'datasets', 'manifest.json');
   assert.equal(fs.existsSync(manifestPath), true, 'public/datasets/manifest.json must exist');
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as StaticDatasetManifest;
   assert.equal(manifest.instantRowCount, 120);
-  assert.equal(manifest.staticRowCount, 880);
-  assert.equal(manifest.totalRowCount, 1000);
-  assert.equal(manifest.categories.code_gen.chunks.length, 4, 'code_gen static rows (352) must span 4 chunks (p001..p004)');
-  assert.equal(manifest.categories.translation.chunks.length, 3, 'translation static rows (220) must span 3 chunks (p001..p003)');
-  assert.equal(manifest.categories.debugging.chunks.length, 2, 'debugging static rows (176) must span 2 chunks (p001..p002)');
-  assert.equal(manifest.categories.qa.chunks.length, 2, 'qa static rows (132) must span 2 chunks (p001..p002)');
+  assert.equal(manifest.staticRowCount, 1280);
+  assert.equal(manifest.totalRowCount, 1400);
+  assert.equal(manifest.categories.code_gen.chunks.length, 6, 'code_gen static rows (512) must span 6 chunks (p001..p006)');
+  assert.equal(manifest.categories.translation.chunks.length, 4, 'translation static rows (320) must span 4 chunks (p001..p004)');
+  assert.equal(manifest.categories.debugging.chunks.length, 3, 'debugging static rows (256) must span 3 chunks (p001..p003)');
+  assert.equal(manifest.categories.qa.chunks.length, 2, 'qa static rows (192) must span 2 chunks (p001..p002)');
 
   const staticEntries: DatasetEntry[] = [];
   const categories: DatasetCategory[] = ['code_gen', 'translation', 'debugging', 'qa'];
   const expectedTotals: Record<DatasetCategory, number> = {
-    code_gen: 400,
-    translation: 250,
-    debugging: 200,
-    qa: 150,
+    code_gen: 560,
+    translation: 350,
+    debugging: 280,
+    qa: 210,
   };
 
   for (const cat of categories) {
@@ -210,9 +210,9 @@ test('hybrid static .jsonl.txt chunks + manifest.json deliver 1000 total rows (1
     }
   }
 
-  assert.equal(staticEntries.length, 880);
+  assert.equal(staticEntries.length, 1280);
 
-  // Verify exact 220 ID / 220 EN / 220 JA / 220 ES split across static deep rows
+  // Verify exact 320 ID / 320 EN / 320 JA / 320 ES split across static deep rows
   const staticLangs = { id: 0, en: 0, ja: 0, es: 0 };
   for (const entry of staticEntries) {
     staticLangs[detectDatasetEntryLanguage(entry)] += 1;
@@ -230,18 +230,18 @@ test('hybrid static .jsonl.txt chunks + manifest.json deliver 1000 total rows (1
       )}`
     );
   }
-  assert.deepEqual(staticLangs, { id: 220, en: 220, ja: 220, es: 220 });
+  assert.deepEqual(staticLangs, { id: 320, en: 320, ja: 320, es: 320 });
 
-  // Verify combined 1,000 rows exact 40/25/20/15% split & unique IDs
+  // Verify combined 1,400 rows exact 40/25/20/15% split & unique IDs
   const combined = [...EXPANDED_SEED_DATASET_ENTRIES, ...staticEntries];
-  assert.equal(combined.length, 1000);
-  assert.equal(new Set(combined.map((e) => e.id)).size, 1000);
+  assert.equal(combined.length, 1400);
+  assert.equal(new Set(combined.map((e) => e.id)).size, 1400);
   const stats = computeDatasetComposition(combined);
   for (const stat of stats) {
     assert.equal(stat.actualPercent, stat.targetPercent);
   }
 
-  // Verify V7 creative expansion closed all previously missing official UNUL C-engine built-ins
+  // Verify V7 creative expansion + V8 spectrum (beginner -> extreme, C patches, pentest, LLVM IR)
   const corpusBlob = combined.map((e) => `${e.userPrompt}\n${e.assistantResponse}`).join('\n');
   for (const token of [
     'eksekusi(',
@@ -259,13 +259,26 @@ test('hybrid static .jsonl.txt chunks + manifest.json deliver 1000 total rows (1
     'debug(',
     'evaluasi(',
     'layar_kursor(',
+    // V8 coverage: Enki C patches, pentest/sanitizers, LLVM IR, & beginner spectrum
+    'patch_bug09_sowan_uaf.c',
+    'atomic_fetch_add',
+    'enki_tidur_ms',
+    'evaluasi_literal_imah',
+    '-fsanitize=address,undefined',
+    'BUG-ENKI-10',
+    'BUG-ENKI-14',
+    'define i64 @unul_',
+    'LLVMVerifyModule',
+    'libunul_rt',
+    'Halo Dunia UNUL!',
+    '[Sangat Sederhana]',
   ]) {
-    assert.ok(corpusBlob.includes(token), `Corpus must cover official UNUL built-in ${token}`);
+    assert.ok(corpusBlob.includes(token), `Corpus must cover required UNUL/V8 token ${token}`);
   }
 
-  // Verify pre-built 1,000-row ZIP archive
+  // Verify pre-built 1,400-row ZIP archive
   const zipDiskPath = path.join(publicDir, manifest.allZipPath.replace(/^\/+/, ''));
-  assert.equal(fs.existsSync(zipDiskPath), true, 'Pre-built 1,000-row ZIP archive must exist');
+  assert.equal(fs.existsSync(zipDiskPath), true, 'Pre-built 1,400-row ZIP archive must exist');
   const zipBuf = fs.readFileSync(zipDiskPath);
   assert.equal(zipBuf[0], 0x50); // P
   assert.equal(zipBuf[1], 0x4b); // K
