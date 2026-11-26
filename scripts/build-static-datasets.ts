@@ -19,6 +19,7 @@ import { DEEP_STATIC_CODEGEN_ENTRIES } from './deep-static-codegen';
 import { DEEP_STATIC_OTHER_ENTRIES } from './deep-static-other';
 import { DEEP_STATIC_V2_TRIINTERFACE_ENTRIES } from './deep-static-v2-triinterface';
 import { DEEP_STATIC_V3_RAYLIB_TUI_IMAH_ENTRIES } from './deep-static-v3-raylib-tui-imah';
+import { DEEP_STATIC_V4_CLI_TUI_GUI_IMAH_ENTRIES } from './deep-static-v4-cli-tui-gui-imah';
 
 const CHUNK_SIZE = 100;
 const PUBLIC_DATASETS_DIR = path.resolve(process.cwd(), 'public', 'datasets');
@@ -33,25 +34,25 @@ const CATEGORY_META: Record<
     label: 'Generasi Kode',
     bundleFile: '01_generasi_kode.jsonl',
     expectedInstant: 48,
-    expectedStatic: 88,
+    expectedStatic: 112,
   },
   translation: {
     label: 'Translasi C/Python',
     bundleFile: '02_translasi_c_python.jsonl',
     expectedInstant: 30,
-    expectedStatic: 55,
+    expectedStatic: 70,
   },
   debugging: {
     label: 'Perbaikan Kiamat',
     bundleFile: '03_perbaikan_kiamat.jsonl',
     expectedInstant: 24,
-    expectedStatic: 44,
+    expectedStatic: 56,
   },
   qa: {
     label: 'Konsep & Arsitektur',
     bundleFile: '04_konsep_arsitektur.jsonl',
     expectedInstant: 18,
-    expectedStatic: 33,
+    expectedStatic: 42,
   },
 };
 
@@ -91,6 +92,7 @@ function main() {
     ...DEEP_STATIC_OTHER_ENTRIES,
     ...DEEP_STATIC_V2_TRIINTERFACE_ENTRIES,
     ...DEEP_STATIC_V3_RAYLIB_TUI_IMAH_ENTRIES,
+    ...DEEP_STATIC_V4_CLI_TUI_GUI_IMAH_ENTRIES,
   ];
   const allEntries: DatasetEntry[] = [...instantEntries, ...staticEntries];
 
@@ -115,8 +117,8 @@ function main() {
   if (instantEntries.length !== 120) {
     throw new Error(`Expected 120 instant TS rows, got ${instantEntries.length}`);
   }
-  if (staticEntries.length !== 220) {
-    throw new Error(`Expected 220 static chunk rows, got ${staticEntries.length}`);
+  if (staticEntries.length !== 280) {
+    throw new Error(`Expected 280 static chunk rows, got ${staticEntries.length}`);
   }
 
   const failures: string[] = [];

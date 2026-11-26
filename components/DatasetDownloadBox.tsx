@@ -97,10 +97,15 @@ function getVisiblePageNumbers(current: number, total: number): number[] {
     .sort((a, b) => a - b);
 }
 
-interface ActiveStaticChunkSlot {
+interface LoadedStaticChunk {
   path: string;
-  category: DatasetCategory;
   entries: DatasetEntry[];
+}
+
+interface ActiveStaticChunkSlot {
+  pathsKey: string;
+  category: DatasetCategory;
+  chunks: LoadedStaticChunk[];
 }
 
 interface PageRowItem {
@@ -136,12 +141,13 @@ export function DatasetDownloadBox({
   const [selectedRowId, setSelectedRowId] = useState<string>('');
   const [viewMode, setViewMode] = useState<'readable' | 'raw'>('readable');
 
-  // Strictly single-slot RAM cache for lazy-loaded .jsonl.txt chunks (auto-evicted on page/category change)
+  // Minimal RAM cache holding ONLY the 1–2 .jsonl.txt chunks overlapping the active page (auto-evicted on page/category change)
   const [activeChunkSlot, setActiveChunkSlot] = useState<ActiveStaticChunkSlot | null>(null);
   const [isLoadingChunk, setIsLoadingChunk] = useState(false);
   const [chunkError, setChunkError] = useState<string | null>(null);
+  const [chunkRetryToken, setChunkRetryToken] = useState(0);
   const [cacheEvictionNotice, setCacheEvictionNotice] = useState<string | null>(null);
-  const activeChunkPathRef = useRef<string | null>(null);
+  const activeChunkPathsKeyRef = useRef<string | null>(null);
 
   const [copiedRowId, setCopiedRowId] = useState<string | null>(null);
   const [downloadedZip, setDownloadedZip] = useState(false);
@@ -249,37 +255,47 @@ export function DatasetDownloadBox({
 
   const activeInstantCount = activeInstantForLang.length;
 
-  // Determine the single static .jsonl.txt chunk needed for the current page (or null if purely instant TS)
-  let requiredStaticChunk: {
-    chunk: StaticChunkDescriptor;
-    chunkOffsetBefore: number;
-  } | null = null;
-  if (pageEndIndex > activeInstantCount) {
+  // Determine the minimal 1–2 static .jsonl.txt chunks overlapping the current page (empty if purely instant TS)
+  const requiredStaticChunks = useMemo(() => {
+    const needed: Array<{ chunk: StaticChunkDescriptor; chunkOffsetBefore: number }> = [];
+    if (pageEndIndex <= activeInstantCount) {
+      return needed;
+    }
     const staticNeedStart = Math.max(0, pageStartIndex - activeInstantCount);
+    const staticNeedEnd = pageEndIndex - activeInstantCount;
     const chunks = activeStaticCategory?.chunks ?? [];
     let runningOffset = 0;
+
     for (const chunk of chunks) {
       const chunkCount =
         previewLang === 'all' ? chunk.rowCount : (chunk.langCounts[previewLang] ?? 0);
-      if (staticNeedStart < runningOffset + chunkCount) {
-        requiredStaticChunk = { chunk, chunkOffsetBefore: runningOffset };
-        break;
+      const chunkStart = runningOffset;
+      const chunkEnd = runningOffset + chunkCount;
+      if (chunkCount > 0 && chunkStart < staticNeedEnd && chunkEnd > staticNeedStart) {
+        needed.push({ chunk, chunkOffsetBefore: chunkStart });
       }
-      runningOffset += chunkCount;
+      runningOffset = chunkEnd;
     }
-    if (!requiredStaticChunk && chunks[0]) {
-      requiredStaticChunk = { chunk: chunks[0], chunkOffsetBefore: 0 };
-    }
-  }
 
-  const requiredChunkPath = requiredStaticChunk?.chunk.path ?? null;
-  const requiredChunkOffsetBefore = requiredStaticChunk?.chunkOffsetBefore ?? 0;
+    return needed;
+  }, [activeStaticCategory, activeInstantCount, pageStartIndex, pageEndIndex, previewLang]);
 
-  // Lazy-load ONLY the single required static chunk and immediately evict prior chunk memory!
+  const requiredPathsKey = requiredStaticChunks.map((r) => r.chunk.path).join('|');
+  const requiredChunkLeaves = requiredStaticChunks.map(
+    (r) => r.chunk.path.split('/').pop() ?? 'p001.jsonl.txt'
+  );
+  const activeChunkBadgeLabel =
+    requiredChunkLeaves.length === 0
+      ? ''
+      : requiredChunkLeaves.length === 1
+        ? requiredChunkLeaves[0]
+        : requiredChunkLeaves.map((leaf) => leaf.replace('.jsonl.txt', '')).join('+') + '.jsonl.txt';
+
+  // Lazy-load ONLY the required static chunk(s) for this page and immediately evict prior chunk memory!
   useEffect(() => {
-    if (!requiredChunkPath) {
-      if (activeChunkPathRef.current !== null) {
-        activeChunkPathRef.current = null;
+    if (!requiredPathsKey) {
+      if (activeChunkPathsKeyRef.current !== null) {
+        activeChunkPathsKeyRef.current = null;
         setActiveChunkSlot(null);
         setChunkError(null);
         setIsLoadingChunk(false);
@@ -292,37 +308,44 @@ export function DatasetDownloadBox({
       return;
     }
 
-    if (activeChunkPathRef.current === requiredChunkPath) {
+    if (activeChunkPathsKeyRef.current === requiredPathsKey) {
       return;
     }
 
-    const hadPreviousChunk = activeChunkPathRef.current !== null;
-    // Evict previous chunk from RAM BEFORE allocating the next chunk
-    activeChunkPathRef.current = null;
+    const hadPreviousChunk = activeChunkPathsKeyRef.current !== null;
+    // Evict previous chunk(s) from RAM BEFORE allocating the next page's chunk(s)
+    activeChunkPathsKeyRef.current = null;
     setActiveChunkSlot(null);
     setChunkError(null);
     setIsLoadingChunk(true);
 
+    const paths = requiredPathsKey.split('|');
     const controller = new AbortController();
-    fetchSingleStaticChunk(requiredChunkPath, controller.signal)
-      .then((loadedEntries) => {
+
+    Promise.all(paths.map((p) => fetchSingleStaticChunk(p, controller.signal)))
+      .then((loadedArrays) => {
         if (controller.signal.aborted) return;
-        activeChunkPathRef.current = requiredChunkPath;
+        activeChunkPathsKeyRef.current = requiredPathsKey;
         setActiveChunkSlot({
-          path: requiredChunkPath,
+          pathsKey: requiredPathsKey,
           category: selectedCategory,
-          entries: loadedEntries,
+          chunks: paths.map((p, idx) => ({
+            path: p,
+            entries: loadedArrays[idx] ?? [],
+          })),
         });
         setIsLoadingChunk(false);
-        const leaf = requiredChunkPath.split('/').pop() ?? 'p001.jsonl.txt';
+        const leafLabel = paths
+          .map((p) => p.split('/').pop() ?? 'p001.jsonl.txt')
+          .join(' + ');
         setCacheEvictionNotice(
           hadPreviousChunk
             ? lang === 'id'
-              ? `Chunk ${leaf} dimuat · cache chunk lama dibersihkan.`
-              : `Loaded ${leaf} · previous chunk cache evicted.`
+              ? `Chunk ${leafLabel} dimuat · cache chunk lama dibersihkan.`
+              : `Loaded ${leafLabel} · previous chunk cache evicted.`
             : lang === 'id'
-              ? `Chunk statis ${leaf} dimuat langsung (tanpa simpan cache browser).`
-              : `Static chunk ${leaf} streamed on-demand (no browser cache).`
+              ? `Chunk statis ${leafLabel} dimuat langsung (tanpa simpan cache browser).`
+              : `Static chunk ${leafLabel} streamed on-demand (no browser cache).`
         );
       })
       .catch((err) => {
@@ -336,16 +359,16 @@ export function DatasetDownloadBox({
     return () => {
       controller.abort();
     };
-  }, [requiredChunkPath, selectedCategory, lang]);
+  }, [requiredPathsKey, selectedCategory, lang, chunkRetryToken]);
 
   // Clear static chunk slot on unmount to prevent stale memory retention
   useEffect(() => {
     return () => {
-      activeChunkPathRef.current = null;
+      activeChunkPathsKeyRef.current = null;
     };
   }, []);
 
-  // Build the visible 10 / 25 / 50 / 100 row slice for the active page
+  // Build the visible 10 / 25 / 50 / 100 row slice for the active page (supports multi-chunk boundaries)
   const pageRows: PageRowItem[] = useMemo(() => {
     const items: PageRowItem[] = [];
     const instantCount = activeInstantForLang.length;
@@ -362,35 +385,41 @@ export function DatasetDownloadBox({
       }
     }
 
-    // 2. Portion from the single active lazy-loaded .jsonl.txt chunk
+    // 2. Portion from the 1–2 active lazy-loaded .jsonl.txt chunks overlapping this page
     if (
       pageEndIndex > instantCount &&
-      requiredChunkPath &&
+      requiredPathsKey &&
       activeChunkSlot &&
-      activeChunkSlot.path === requiredChunkPath
+      activeChunkSlot.pathsKey === requiredPathsKey
     ) {
-      const chunkEntriesForLang =
-        previewLang === 'all'
-          ? activeChunkSlot.entries
-          : activeChunkSlot.entries.filter((e) => detectDatasetEntryLanguage(e) === previewLang);
-
       const staticGlobalStart = Math.max(0, pageStartIndex - instantCount);
       const staticGlobalEnd = pageEndIndex - instantCount;
-      const localStart = Math.max(0, staticGlobalStart - requiredChunkOffsetBefore);
-      const localEnd = Math.min(
-        chunkEntriesForLang.length,
-        staticGlobalEnd - requiredChunkOffsetBefore
-      );
-      const chunkLeaf = requiredChunkPath.split('/').pop() ?? 'p001.jsonl.txt';
 
-      for (let localIdx = localStart; localIdx < localEnd; localIdx++) {
-        const globalPos = instantCount + requiredChunkOffsetBefore + localIdx;
-        items.push({
-          globalNumber: globalPos + 1,
-          entry: chunkEntriesForLang[localIdx],
-          storageTier: 'static',
-          chunkFileName: chunkLeaf,
-        });
+      for (const req of requiredStaticChunks) {
+        const loaded = activeChunkSlot.chunks.find((c) => c.path === req.chunk.path);
+        if (!loaded) continue;
+
+        const chunkEntriesForLang =
+          previewLang === 'all'
+            ? loaded.entries
+            : loaded.entries.filter((e) => detectDatasetEntryLanguage(e) === previewLang);
+
+        const localStart = Math.max(0, staticGlobalStart - req.chunkOffsetBefore);
+        const localEnd = Math.min(
+          chunkEntriesForLang.length,
+          staticGlobalEnd - req.chunkOffsetBefore
+        );
+        const chunkLeaf = req.chunk.path.split('/').pop() ?? 'p001.jsonl.txt';
+
+        for (let localIdx = localStart; localIdx < localEnd; localIdx++) {
+          const globalPos = instantCount + req.chunkOffsetBefore + localIdx;
+          items.push({
+            globalNumber: globalPos + 1,
+            entry: chunkEntriesForLang[localIdx],
+            storageTier: 'static',
+            chunkFileName: chunkLeaf,
+          });
+        }
       }
     }
 
@@ -399,8 +428,8 @@ export function DatasetDownloadBox({
     activeInstantForLang,
     pageStartIndex,
     pageEndIndex,
-    requiredChunkPath,
-    requiredChunkOffsetBefore,
+    requiredStaticChunks,
+    requiredPathsKey,
     activeChunkSlot,
     previewLang,
   ]);
@@ -783,8 +812,8 @@ export function DatasetDownloadBox({
                 {lang === 'id' ? 'Skema Chunk Statis:' : 'Static Chunking:'}
               </span>{' '}
               {lang === 'id'
-                ? `Baris 1–${manifest.instantRowCount} dimuat instan dari TS; baris ${manifest.instantRowCount + 1}–${manifest.totalRowCount} disimpan di /datasets/chunks/<kategori>/p001.jsonl.txt dan hanya diunduh saat halaman dibuka.`
-                : `Rows 1–${manifest.instantRowCount} load instantly from TS; rows ${manifest.instantRowCount + 1}–${manifest.totalRowCount} live in /datasets/chunks/<category>/p001.jsonl.txt and fetch only when opened.`}
+                ? `Baris 1–${manifest.instantRowCount} dimuat instan dari TS; baris ${manifest.instantRowCount + 1}–${manifest.totalRowCount} disimpan di /datasets/chunks/<kategori>/p001..p00N.jsonl.txt (100 baris/chunk) dan hanya diunduh saat halaman dibuka.`
+                : `Rows 1–${manifest.instantRowCount} load instantly from TS; rows ${manifest.instantRowCount + 1}–${manifest.totalRowCount} live in /datasets/chunks/<category>/p001..p00N.jsonl.txt (100 rows/chunk) and fetch only when opened.`}
             </p>
             <p>
               <span className="font-semibold text-slate-700 dark:text-slate-300">
@@ -1044,8 +1073,8 @@ export function DatasetDownloadBox({
                 </span>
                 <span className="hidden text-slate-500 sm:inline">·</span>
                 <span className="hidden text-emerald-400 sm:inline">
-                  {requiredChunkPath
-                    ? `Chunk ${requiredChunkPath.split('/').pop()}`
+                  {activeChunkBadgeLabel
+                    ? `Chunk ${activeChunkBadgeLabel}`
                     : lang === 'id'
                       ? 'Instan TS'
                       : 'Instant TS'}
@@ -1070,8 +1099,8 @@ export function DatasetDownloadBox({
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-400" />
                 <span>
                   {lang === 'id'
-                    ? `Memuat chunk statis ${requiredChunkPath?.split('/').pop() ?? '.jsonl.txt'}...`
-                    : `Loading static chunk ${requiredChunkPath?.split('/').pop() ?? '.jsonl.txt'}...`}
+                    ? `Memuat chunk statis ${activeChunkBadgeLabel || '.jsonl.txt'}...`
+                    : `Loading static chunk ${activeChunkBadgeLabel || '.jsonl.txt'}...`}
                 </span>
               </div>
             ) : chunkError ? (
@@ -1080,9 +1109,9 @@ export function DatasetDownloadBox({
                 <button
                   type="button"
                   onClick={() => {
-                    activeChunkPathRef.current = null;
+                    activeChunkPathsKeyRef.current = null;
                     setChunkError(null);
-                    setCurrentPage((p) => p);
+                    setChunkRetryToken((n) => n + 1);
                   }}
                   className="rounded border border-rose-800 px-2.5 py-1 text-[11px] font-medium text-rose-200 hover:bg-rose-950 whitespace-nowrap"
                 >

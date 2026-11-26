@@ -158,23 +158,24 @@ test('findRelevantReferences selects exact reference or topic-matched ground tru
   assert.equal(byTopic[0]?.id, 'ref-tes-portal-utas');
 });
 
-test('hybrid static .jsonl.txt chunks + manifest.json deliver 340 total rows (120 TS + 220 static) with 0 critical errors', () => {
+test('hybrid static .jsonl.txt chunks + manifest.json deliver 400 total rows (120 TS + 280 static) with 0 critical errors', () => {
   const publicDir = path.resolve(process.cwd(), 'public');
   const manifestPath = path.join(publicDir, 'datasets', 'manifest.json');
   assert.equal(fs.existsSync(manifestPath), true, 'public/datasets/manifest.json must exist');
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as StaticDatasetManifest;
   assert.equal(manifest.instantRowCount, 120);
-  assert.equal(manifest.staticRowCount, 220);
-  assert.equal(manifest.totalRowCount, 340);
+  assert.equal(manifest.staticRowCount, 280);
+  assert.equal(manifest.totalRowCount, 400);
+  assert.equal(manifest.categories.code_gen.chunks.length, 2, 'code_gen static rows (112) must span 2 chunks (p001 + p002)');
 
   const staticEntries: DatasetEntry[] = [];
   const categories: DatasetCategory[] = ['code_gen', 'translation', 'debugging', 'qa'];
   const expectedTotals: Record<DatasetCategory, number> = {
-    code_gen: 136,
-    translation: 85,
-    debugging: 68,
-    qa: 51,
+    code_gen: 160,
+    translation: 100,
+    debugging: 80,
+    qa: 60,
   };
 
   for (const cat of categories) {
@@ -206,9 +207,9 @@ test('hybrid static .jsonl.txt chunks + manifest.json deliver 340 total rows (12
     }
   }
 
-  assert.equal(staticEntries.length, 220);
+  assert.equal(staticEntries.length, 280);
 
-  // Verify exact 55 ID / 55 EN / 55 JA / 55 ES split across static deep rows
+  // Verify exact 70 ID / 70 EN / 70 JA / 70 ES split across static deep rows
   const staticLangs = { id: 0, en: 0, ja: 0, es: 0 };
   for (const entry of staticEntries) {
     staticLangs[detectDatasetEntryLanguage(entry)] += 1;
@@ -226,20 +227,20 @@ test('hybrid static .jsonl.txt chunks + manifest.json deliver 340 total rows (12
       )}`
     );
   }
-  assert.deepEqual(staticLangs, { id: 55, en: 55, ja: 55, es: 55 });
+  assert.deepEqual(staticLangs, { id: 70, en: 70, ja: 70, es: 70 });
 
-  // Verify combined 340 rows exact 40/25/20/15% split & unique IDs
+  // Verify combined 400 rows exact 40/25/20/15% split & unique IDs
   const combined = [...EXPANDED_SEED_DATASET_ENTRIES, ...staticEntries];
-  assert.equal(combined.length, 340);
-  assert.equal(new Set(combined.map((e) => e.id)).size, 340);
+  assert.equal(combined.length, 400);
+  assert.equal(new Set(combined.map((e) => e.id)).size, 400);
   const stats = computeDatasetComposition(combined);
   for (const stat of stats) {
     assert.equal(stat.actualPercent, stat.targetPercent);
   }
 
-  // Verify pre-built 340-row ZIP archive
+  // Verify pre-built 400-row ZIP archive
   const zipDiskPath = path.join(publicDir, manifest.allZipPath.replace(/^\/+/, ''));
-  assert.equal(fs.existsSync(zipDiskPath), true, 'Pre-built 340-row ZIP archive must exist');
+  assert.equal(fs.existsSync(zipDiskPath), true, 'Pre-built 400-row ZIP archive must exist');
   const zipBuf = fs.readFileSync(zipDiskPath);
   assert.equal(zipBuf[0], 0x50); // P
   assert.equal(zipBuf[1], 0x4b); // K
