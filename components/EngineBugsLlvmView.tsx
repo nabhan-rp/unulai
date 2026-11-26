@@ -748,7 +748,7 @@ export function EngineBugsLlvmView() {
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">
                 Setiap perbaikan bug Enki C langsung memperkokoh Golden Reference Suite bagi
-                migrasi LLVM sekaligus meningkatkan akurasi korpus 500 baris UNUL AI.
+                migrasi LLVM sekaligus meningkatkan akurasi korpus 600 baris UNUL AI.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">

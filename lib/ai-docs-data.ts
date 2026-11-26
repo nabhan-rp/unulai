@@ -1409,8 +1409,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
             en: 'The primary UNUL documentation at wisatamasalalu.kaca.blog is intentionally kept lean, fast, and approachable so beginners can learn datang...pergi, takdir variables, and everyday examples without low-level compiler internals.',
           },
           {
-            id: 'Sebaliknya, ai.wisatamasalalu.kaca.blog menjadi ruang kerja terbuka bagi kontributor inti, peneliti AI, dan pengguna tingkat lanjut untuk menelusuri bug internal Engine C Enki, memperkaya korpus pelatihan 500+ baris, sekaligus merancang evolusi backend LLVM agar UNUL memiliki compiler dan interpreter mandiri.',
-            en: 'By contrast, ai.wisatamasalalu.kaca.blog serves as the advanced engineering hub for core contributors, AI researchers, and systems programmers to audit Enki C engine bugs, curate the 500+ row training corpus, and design the LLVM backend migration.',
+            id: 'Sebaliknya, ai.wisatamasalalu.kaca.blog menjadi ruang kerja terbuka bagi kontributor inti, peneliti AI, dan pengguna tingkat lanjut untuk menelusuri bug internal Engine C Enki, memperkaya korpus pelatihan 600+ baris, sekaligus merancang evolusi backend LLVM agar UNUL memiliki compiler dan interpreter mandiri.',
+            en: 'By contrast, ai.wisatamasalalu.kaca.blog serves as the advanced engineering hub for core contributors, AI researchers, and systems programmers to audit Enki C engine bugs, curate the 600+ row training corpus, and design the LLVM backend migration.',
           },
         ],
         callout: {
@@ -1525,8 +1525,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
         ],
         bullets: [
           {
-            id: 'Tahap 01 — Golden Oracle: Perbaiki 8 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 500+ kasus uji sebagai patokan output.',
-            en: 'Phase 01 — Golden Oracle: Patch the 8 Enki C bugs above, enable ASan/UBSan, and lock 500+ test cases as expected stdout/exit baselines.',
+            id: 'Tahap 01 — Golden Oracle: Perbaiki 8 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 600+ kasus uji sebagai patokan output.',
+            en: 'Phase 01 — Golden Oracle: Patch the 8 Enki C bugs above, enable ASan/UBSan, and lock 600+ test cases as expected stdout/exit baselines.',
           },
           {
             id: 'Tahap 02 — Frontend HIR Terpisah: Bangun Lexer UTF-8 dinamis, Pratt Parser (presedensi benar untuk bukan/dan/atau), serta Semantic Checker untuk takdir.hard dan pragma memori.',
@@ -1597,7 +1597,7 @@ entry:
         href: '/engine',
       },
       {
-        label: { id: 'Kembali ke Pabrik Dataset 500 Baris', en: 'Back to 500-Row Dataset Factory' },
+        label: { id: 'Kembali ke Pabrik Dataset 600 Baris', en: 'Back to 600-Row Dataset Factory' },
         href: '/datasets',
       },
       {

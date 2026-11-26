@@ -22,6 +22,8 @@ import { DEEP_STATIC_V3_RAYLIB_TUI_IMAH_ENTRIES } from './deep-static-v3-raylib-
 import { DEEP_STATIC_V4_CLI_TUI_GUI_IMAH_ENTRIES } from './deep-static-v4-cli-tui-gui-imah';
 import { DEEP_STATIC_V5_CODEGEN_ENTRIES } from './deep-static-v5-codegen';
 import { DEEP_STATIC_V5_OTHER_ENTRIES } from './deep-static-v5-other';
+import { DEEP_STATIC_V6_CODEGEN_ENTRIES } from './deep-static-v6-codegen';
+import { DEEP_STATIC_V6_OTHER_ENTRIES } from './deep-static-v6-other';
 
 const CHUNK_SIZE = 100;
 const PUBLIC_DATASETS_DIR = path.resolve(process.cwd(), 'public', 'datasets');
@@ -36,25 +38,25 @@ const CATEGORY_META: Record<
     label: 'Generasi Kode',
     bundleFile: '01_generasi_kode.jsonl',
     expectedInstant: 48,
-    expectedStatic: 152,
+    expectedStatic: 192,
   },
   translation: {
     label: 'Translasi C/Python',
     bundleFile: '02_translasi_c_python.jsonl',
     expectedInstant: 30,
-    expectedStatic: 95,
+    expectedStatic: 120,
   },
   debugging: {
     label: 'Perbaikan Kiamat',
     bundleFile: '03_perbaikan_kiamat.jsonl',
     expectedInstant: 24,
-    expectedStatic: 76,
+    expectedStatic: 96,
   },
   qa: {
     label: 'Konsep & Arsitektur',
     bundleFile: '04_konsep_arsitektur.jsonl',
     expectedInstant: 18,
-    expectedStatic: 57,
+    expectedStatic: 72,
   },
 };
 
@@ -97,6 +99,8 @@ function main() {
     ...DEEP_STATIC_V4_CLI_TUI_GUI_IMAH_ENTRIES,
     ...DEEP_STATIC_V5_CODEGEN_ENTRIES,
     ...DEEP_STATIC_V5_OTHER_ENTRIES,
+    ...DEEP_STATIC_V6_CODEGEN_ENTRIES,
+    ...DEEP_STATIC_V6_OTHER_ENTRIES,
   ];
   const allEntries: DatasetEntry[] = [...instantEntries, ...staticEntries];
 
@@ -121,8 +125,8 @@ function main() {
   if (instantEntries.length !== 120) {
     throw new Error(`Expected 120 instant TS rows, got ${instantEntries.length}`);
   }
-  if (staticEntries.length !== 380) {
-    throw new Error(`Expected 380 static chunk rows, got ${staticEntries.length}`);
+  if (staticEntries.length !== 480) {
+    throw new Error(`Expected 480 static chunk rows, got ${staticEntries.length}`);
   }
 
   const failures: string[] = [];
@@ -238,7 +242,7 @@ function main() {
 
   // 6. Write manifest.json
   const manifest: StaticDatasetManifest = {
-    version: '2.0.0',
+    version: '2.1.0',
     generatedAt: '2026-11-25',
     chunkSize: CHUNK_SIZE,
     instantRowCount: instantEntries.length,

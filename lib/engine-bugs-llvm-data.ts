@@ -373,7 +373,7 @@ export const ENGINE_COMPARISON_ROWS: EngineComparisonRow[] = [
   {
     aspect: 'Ekosistem AI & Pengujian',
     enkiC: 'Validasi dataset dilakukan dengan menjalankan interpreter C secara serial',
-    unulLlvm: 'Differential testing: membandingkan keluaran Enki C vs LLVM IR secara otomatis pada seluruh 500+ kasus uji',
+    unulLlvm: 'Differential testing: membandingkan keluaran Enki C vs LLVM IR secara otomatis pada seluruh 600+ kasus uji',
     developerImpact: 'UNUL-Coder AI dapat membantu membuat test case dan sketsa IR yang langsung divalidasi oleh LLVM Verifier',
   },
 ];
@@ -388,7 +388,7 @@ export const LLVM_MIGRATION_PHASES: LlvmMigrationPhase[] = [
       'Sebelum membangun backend LLVM, Enki C harus dijadikan oracle referensi yang perilakunya konsisten dan bebas undefined behavior. Jika perilaku C masih penuh bug diam-diam (seperti `bukan` yang selalu false), tim migrasi tidak punya patokan kebenaran.',
     deliverables: [
       'Menutup 8 bug terverifikasi (BUG-ENKI-01 s.d. BUG-ENKI-08) dengan PR komunitas di github.com/wisatamasalalu/unul',
-      'Menyusun Golden Test Suite otomatis (input `.unul` → stdout + exit code eksak) dari contoh resmi & korpus 500 baris',
+      'Menyusun Golden Test Suite otomatis (input `.unul` → stdout + exit code eksak) dari contoh resmi & korpus 600 baris',
       'Membekukan spesifikasi formal tata bahasa UNUL (daftar token, prioritas operator, aturan 1-indexed, kontrak Kiamat)',
     ],
     unulAiRole:
@@ -490,7 +490,7 @@ entry:
     ],
     unulAiRole:
       'UNUL-Coder AI terhubung langsung ke pipeline CI/CD untuk menghasilkan benchmark performa (Enki C vs UNUL-LLVM AOT/JIT) dan mendokumentasikan catatan rilis migrasi.',
-    verificationGate: 'Seluruh 500 baris dataset UNUL AI + contoh Raylib/TUI/CLI lulus kompilasi AOT & eksekusi JIT dengan 0 regresi.',
+    verificationGate: 'Seluruh 600 baris dataset UNUL AI + contoh Raylib/TUI/CLI lulus kompilasi AOT & eksekusi JIT dengan 0 regresi.',
     sampleUnul: `^^ Build mandiri ke binary native tanpa bergantung pada interpreter C:
 ^^   $ unul bangun aplikasi_kasir.unul --target=x86_64-linux -o kasir
 datang

@@ -1,12 +1,12 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "generatedAt": "2026-11-25",
   "chunkSize": 100,
   "instantRowCount": 120,
-  "staticRowCount": 380,
-  "totalRowCount": 500,
+  "staticRowCount": 480,
+  "totalRowCount": 600,
   "allZipPath": "/datasets/bundles/unul-dataset-all.zip",
-  "allZipSizeBytes": 2152253,
+  "allZipSizeBytes": 2756567,
   "languages": [
     "id",
     "en",
@@ -18,10 +18,10 @@
       "category": "code_gen",
       "label": "Generasi Kode",
       "instantRowCount": 48,
-      "staticRowCount": 152,
-      "totalRowCount": 200,
+      "staticRowCount": 192,
+      "totalRowCount": 240,
       "bundlePath": "/datasets/bundles/01_generasi_kode.jsonl",
-      "bundleSizeBytes": 553878,
+      "bundleSizeBytes": 687104,
       "chunks": [
         {
           "id": "code_gen-p001",
@@ -42,13 +42,13 @@
           "category": "code_gen",
           "path": "/datasets/chunks/code_gen/p002.jsonl.txt",
           "startIndex": 100,
-          "rowCount": 52,
-          "sizeBytes": 187733,
+          "rowCount": 92,
+          "sizeBytes": 330488,
           "langCounts": {
-            "id": 10,
-            "en": 10,
-            "ja": 16,
-            "es": 16
+            "id": 20,
+            "en": 20,
+            "ja": 26,
+            "es": 26
           }
         }
       ]
@@ -57,23 +57,37 @@
       "category": "translation",
       "label": "Translasi C/Python",
       "instantRowCount": 30,
-      "staticRowCount": 95,
-      "totalRowCount": 125,
+      "staticRowCount": 120,
+      "totalRowCount": 150,
       "bundlePath": "/datasets/bundles/02_translasi_c_python.jsonl",
-      "bundleSizeBytes": 270860,
+      "bundleSizeBytes": 352993,
       "chunks": [
         {
           "id": "translation-p001",
           "category": "translation",
           "path": "/datasets/chunks/translation/p001.jsonl.txt",
           "startIndex": 0,
-          "rowCount": 95,
-          "sizeBytes": 253618,
+          "rowCount": 100,
+          "sizeBytes": 271738,
           "langCounts": {
-            "id": 25,
+            "id": 30,
             "en": 25,
             "ja": 23,
             "es": 22
+          }
+        },
+        {
+          "id": "translation-p002",
+          "category": "translation",
+          "path": "/datasets/chunks/translation/p002.jsonl.txt",
+          "startIndex": 100,
+          "rowCount": 20,
+          "sizeBytes": 69977,
+          "langCounts": {
+            "id": 2,
+            "en": 6,
+            "ja": 6,
+            "es": 6
           }
         }
       ]
@@ -82,23 +96,23 @@
       "category": "debugging",
       "label": "Perbaikan Kiamat",
       "instantRowCount": 24,
-      "staticRowCount": 76,
-      "totalRowCount": 100,
+      "staticRowCount": 96,
+      "totalRowCount": 120,
       "bundlePath": "/datasets/bundles/03_perbaikan_kiamat.jsonl",
-      "bundleSizeBytes": 146212,
+      "bundleSizeBytes": 211022,
       "chunks": [
         {
           "id": "debugging-p001",
           "category": "debugging",
           "path": "/datasets/chunks/debugging/p001.jsonl.txt",
           "startIndex": 0,
-          "rowCount": 76,
-          "sizeBytes": 132349,
+          "rowCount": 96,
+          "sizeBytes": 201694,
           "langCounts": {
-            "id": 19,
-            "en": 19,
-            "ja": 19,
-            "es": 19
+            "id": 24,
+            "en": 24,
+            "ja": 24,
+            "es": 24
           }
         }
       ]
@@ -107,23 +121,23 @@
       "category": "qa",
       "label": "Konsep & Arsitektur",
       "instantRowCount": 18,
-      "staticRowCount": 57,
-      "totalRowCount": 75,
+      "staticRowCount": 72,
+      "totalRowCount": 90,
       "bundlePath": "/datasets/bundles/04_konsep_arsitektur.jsonl",
-      "bundleSizeBytes": 103856,
+      "bundleSizeBytes": 125844,
       "chunks": [
         {
           "id": "qa-p001",
           "category": "qa",
           "path": "/datasets/chunks/qa/p001.jsonl.txt",
           "startIndex": 0,
-          "rowCount": 57,
-          "sizeBytes": 92844,
+          "rowCount": 72,
+          "sizeBytes": 118122,
           "langCounts": {
-            "id": 13,
-            "en": 13,
-            "ja": 15,
-            "es": 16
+            "id": 16,
+            "en": 17,
+            "ja": 19,
+            "es": 20
           }
         }
       ]

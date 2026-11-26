@@ -631,10 +631,14 @@ export function DatasetDownloadBox({
                   ? 'Pilih 1 kategori JSONL untuk diunduh terpisah'
                   : 'Select 1 JSONL category for single download'
               }
-              className="h-10 bg-transparent pl-3 pr-2 text-xs font-medium text-slate-800 focus:outline-none dark:text-slate-100"
+              className="h-10 bg-white pl-3 pr-2 text-xs font-medium text-slate-800 [color-scheme:light] focus:outline-none dark:bg-slate-900 dark:text-slate-100 dark:[color-scheme:dark]"
             >
               {categorySummaries.map((file) => (
-                <option key={file.category} value={file.category}>
+                <option
+                  key={file.category}
+                  value={file.category}
+                  className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"
+                >
                   {file.label} ({file.totalCount}) · .jsonl
                 </option>
               ))}
@@ -1053,10 +1057,10 @@ export function DatasetDownloadBox({
                     value={safeCurrentPage}
                     onChange={(e) => handlePageChange(Number(e.target.value))}
                     aria-label={lang === 'id' ? 'Lompat ke halaman' : 'Jump to page'}
-                    className="ml-1 h-7 rounded border border-slate-700 bg-slate-900 px-2 font-mono text-[11px] text-slate-200 focus:border-emerald-500 focus:outline-none"
+                    className="ml-1 h-7 rounded border border-slate-700 bg-slate-900 px-2 font-mono text-[11px] text-slate-200 [color-scheme:dark] focus:border-emerald-500 focus:outline-none"
                   >
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                      <option key={p} value={p}>
+                      <option key={p} value={p} className="bg-slate-900 text-slate-100">
                         {lang === 'id' ? `Hal ${p}/${totalPages}` : `Page ${p}/${totalPages}`}
                       </option>
                     ))}
