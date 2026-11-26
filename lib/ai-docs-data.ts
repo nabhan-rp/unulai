@@ -1,0 +1,1660 @@
+import type { DocCodeTab } from './unul-docs-data';
+
+export type AiDocsLang = 'id' | 'en';
+
+export interface BilingualText {
+  id: string;
+  en: string;
+}
+
+export interface AiDocTable {
+  headers: BilingualText[];
+  rows: BilingualText[][];
+  numericColumns?: number[];
+}
+
+export interface AiDocCallout {
+  tone: 'info' | 'warning' | 'tip';
+  title: BilingualText;
+  body: BilingualText;
+}
+
+export interface AiDocCodeTab {
+  label: BilingualText;
+  filename: string;
+  language: string;
+  code: string;
+}
+
+export interface AiDocSection {
+  id: string;
+  heading: BilingualText;
+  paragraphs: BilingualText[];
+  bullets?: BilingualText[];
+  table?: AiDocTable;
+  callout?: AiDocCallout;
+  codeTabs?: AiDocCodeTab[];
+}
+
+export interface AiDocRelatedTool {
+  label: BilingualText;
+  href: string;
+  external?: boolean;
+}
+
+export type AiDocWidgetType = 'pr-checklist' | 'benchmark' | 'mdx-export' | 'jsonl-pack';
+
+export interface AiDocGroup {
+  id: string;
+  order: string;
+  title: BilingualText;
+}
+
+export interface AiDocPage {
+  slug: string;
+  groupId: string;
+  order: string;
+  title: BilingualText;
+  shortTitle: BilingualText;
+  description: BilingualText;
+  readMinutes: number;
+  audience: BilingualText;
+  keywords: string[];
+  sections: AiDocSection[];
+  relatedTools: AiDocRelatedTool[];
+  widgets?: AiDocWidgetType[];
+}
+
+export interface PrChecklistItem {
+  id: string;
+  track: 'dataset-pr' | 'model-release';
+  title: BilingualText;
+  detail: BilingualText;
+  commandHint?: string;
+}
+
+export interface BenchmarkCase {
+  id: string;
+  category: 'syntax' | 'kiamat' | 'translation' | 'memory';
+  title: BilingualText;
+  prompt: BilingualText;
+  expectedRule: BilingualText;
+  targetPassRate: string;
+  sampleCode: string;
+}
+
+export const AI_DOC_GROUPS: AiDocGroup[] = [
+  {
+    id: 'overview',
+    order: '01',
+    title: { id: 'Pengantar & Arsitektur', en: 'Overview & Architecture' },
+  },
+  {
+    id: 'dataset',
+    order: '02',
+    title: { id: 'Dataset & Validasi Enki', en: 'Dataset & Enki Validation' },
+  },
+  {
+    id: 'training',
+    order: '03',
+    title: { id: 'Fine-Tuning QLoRA', en: 'QLoRA Fine-Tuning' },
+  },
+  {
+    id: 'deployment',
+    order: '04',
+    title: { id: 'Publikasi, GGUF & Edge', en: 'Publishing, GGUF & Edge' },
+  },
+  {
+    id: 'community',
+    order: '05',
+    title: { id: 'Komunitas & Evaluasi', en: 'Community & Evaluation' },
+  },
+];
+
+export const AI_DOC_PAGES: AiDocPage[] = [
+  {
+    slug: 'pengantar-ekosistem',
+    groupId: 'overview',
+    order: '01',
+    title: {
+      id: 'Arsitektur & Peta Jalan Open-Source UNUL AI',
+      en: 'UNUL AI Open-Source Architecture & Roadmap',
+    },
+    shortTitle: {
+      id: 'Pengantar & Peta Jalan',
+      en: 'Overview & Roadmap',
+    },
+    description: {
+      id: 'Panduan awal bagi kontributor open-source untuk memahami pemisahan repositori, syarat perangkat keras, dan alur pelatihan model UNUL-Coder dari nol.',
+      en: 'Onboarding guide for open-source contributors covering repository topology, hardware tiers, and the end-to-end UNUL-Coder training pipeline.',
+    },
+    readMinutes: 5,
+    audience: {
+      id: 'Semua Kontributor · Pemula hingga Peneliti ML',
+      en: 'All Contributors · Beginners to ML Engineers',
+    },
+    keywords: [
+      'unul',
+      'roadmap',
+      'arsitektur',
+      'architecture',
+      'open source',
+      'hardware',
+      'gpu',
+      'colab',
+      'huggingface',
+      'enki',
+    ],
+    sections: [
+      {
+        id: 'mengapa-melatih-model-khusus',
+        heading: {
+          id: 'Mengapa UNUL Membutuhkan Model AI Khusus',
+          en: 'Why UNUL Requires a Dedicated Language Model',
+        },
+        paragraphs: [
+          {
+            id: 'Bahasa pemrograman baru seperti UNUL tidak terwakili dalam korpus pra-pelatihan model fondasi publik. Tanpa penyelarasan khusus, LLM umum akan berhalusinasi dengan mencampur sintaks Python, C, atau JavaScript dan melanggar aturan ketat compiler Enki seperti blok datang...pergi, kontrak takdir.soft/hard, operator pipa |>, dan mekanisme Kiamat.',
+            en: 'New programming languages like UNUL are absent from public foundation model pretraining corpora. Without domain fine-tuning, general LLMs hallucinate Python, C, or JavaScript idioms and violate strict Enki compiler rules such as datang...pergi blocks, takdir.soft/hard contracts, |> pipe chains, and Kiamat fault handling.',
+          },
+          {
+            id: 'Proyek open-source UNUL AI memisahkan peran secara tegas: situs dokumentasi bahasa utama tetap hidup di wisatamasalalu.kaca.blog, kode compiler berada di github.com/wisatamasalalu/unul, sedangkan portal ai.wisatamasalalu.kaca.blog ini menjadi pusat kolaborasi dataset, skrip fine-tuning, evaluasi benchmark, dan distribusi bobot komunitas.',
+            en: 'The UNUL AI open-source initiative cleanly separates responsibilities: the core language docs stay live at wisatamasalalu.kaca.blog, the compiler lives at github.com/wisatamasalalu/unul, and this ai.wisatamasalalu.kaca.blog portal coordinates datasets, training recipes, benchmarks, and community weight releases.',
+          },
+        ],
+        table: {
+          headers: [
+            { id: 'Komponen Ekosistem', en: 'Ecosystem Component' },
+            { id: 'Lokasi / Platform', en: 'Location / Platform' },
+            { id: 'Peran Utama Komunitas', en: 'Primary Community Role' },
+          ],
+          rows: [
+            [
+              { id: 'Compiler Enki & Spesifikasi', en: 'Enki Compiler & Spec' },
+              { id: 'github.com/wisatamasalalu/unul', en: 'github.com/wisatamasalalu/unul' },
+              {
+                id: 'Sumber kebenaran sintaks & gerbang validasi exit_code == 0',
+                en: 'Syntax ground truth & exit_code == 0 validation gate',
+              },
+            ],
+            [
+              { id: 'Dokumentasi Bahasa Produksi', en: 'Production Language Docs' },
+              { id: 'wisatamasalalu.kaca.blog', en: 'wisatamasalalu.kaca.blog' },
+              {
+                id: 'Referensi publik & sumber korpus RAG untuk sintaks UNUL',
+                en: 'Public reference & RAG corpus source for UNUL syntax',
+              },
+            ],
+            [
+              { id: 'Repositori Model & Dataset', en: 'Model & Dataset Hub' },
+              { id: 'huggingface.co/wisatamasalalu', en: 'huggingface.co/wisatamasalalu' },
+              {
+                id: 'Hosting publik JSONL, LoRA Adapter, Safetensors & GGUF',
+                en: 'Public hosting for JSONL, LoRA Adapters, Safetensors & GGUF',
+              },
+            ],
+            [
+              { id: 'Portal Rekayasa UNUL AI', en: 'UNUL AI Engineering Hub' },
+              { id: 'ai.wisatamasalalu.kaca.blog', en: 'ai.wisatamasalalu.kaca.blog' },
+              {
+                id: 'Pabrik Dataset, Notebook Colab Pro, Docs AI & Uji Obrolan',
+                en: 'Dataset Factory, Colab Pro Notebooks, AI Docs & Chat Sandbox',
+              },
+            ],
+          ],
+        },
+      },
+      {
+        id: 'spesifikasi-perangkat-keras',
+        heading: {
+          id: 'Tingkatan Perangkat Keras untuk Kontributor',
+          en: 'Hardware Tiers for Open-Source Contributors',
+        },
+        paragraphs: [
+          {
+            id: 'Anda tidak membutuhkan klaster GPU mahal untuk ikut berkontribusi. Pengembang tanpa GPU lokal dapat berkontribusi pada dataset tervalidasi Enki atau menjalankan inferensi GGUF Q4_K_M di laptop CPU 8 GB RAM, sedangkan pelatihan QLoRA 7B berjalan nyaman di Google Colab Pro (L4 24 GB / A100 40 GB).',
+            en: 'You do not need an expensive GPU cluster to contribute. Developers without a local GPU can submit Enki-verified dataset pairs or run Q4_K_M GGUF inference on an 8 GB RAM CPU laptop, while 7B QLoRA fine-tuning runs comfortably on Google Colab Pro (L4 24 GB / A100 40 GB).',
+          },
+        ],
+        table: {
+          headers: [
+            { id: 'Lingkungan', en: 'Environment' },
+            { id: 'VRAM / RAM', en: 'VRAM / RAM' },
+            { id: 'Model Rekomendasi', en: 'Recommended Model' },
+            { id: 'Peran Optimal', en: 'Best Use Case' },
+          ],
+          numericColumns: [1],
+          rows: [
+            [
+              { id: 'Laptop Linux / macOS (CPU)', en: 'Linux / macOS Laptop (CPU)' },
+              { id: '8 – 16 GB RAM', en: '8 – 16 GB RAM' },
+              { id: 'UNUL-Coder 1.5B–7B (GGUF Q4_K_M)', en: 'UNUL-Coder 1.5B–7B (GGUF Q4_K_M)' },
+              {
+                id: 'Validasi dataset Enki, Ollama lokal, review PR',
+                en: 'Enki dataset validation, local Ollama, PR review',
+              },
+            ],
+            [
+              { id: 'GPU Lokal RTX 3060 / 4060', en: 'Local RTX 3060 / 4060 GPU' },
+              { id: '8 – 12 GB VRAM', en: '8 – 12 GB VRAM' },
+              { id: 'Qwen2.5-Coder-1.5B / 3B (4-bit)', en: 'Qwen2.5-Coder-1.5B / 3B (4-bit)' },
+              {
+                id: 'Eksperimen cepat QLoRA, pengujian hyperparameter',
+                en: 'Fast QLoRA iterations, hyperparameter sweeps',
+              },
+            ],
+            [
+              { id: 'Google Colab Pro (T4 / L4)', en: 'Google Colab Pro (T4 / L4)' },
+              { id: '16 – 24 GB VRAM', en: '16 – 24 GB VRAM' },
+              { id: 'Qwen2.5-Coder-7B-Instruct (Unsloth)', en: 'Qwen2.5-Coder-7B-Instruct (Unsloth)' },
+              {
+                id: 'Fine-tuning produksi komunitas & ekspor GGUF',
+                en: 'Community production fine-tuning & GGUF export',
+              },
+            ],
+            [
+              { id: 'Google Colab Pro (A100)', en: 'Google Colab Pro (A100)' },
+              { id: '40 GB VRAM', en: '40 GB VRAM' },
+              { id: 'Qwen2.5-Coder-7B / 14B (seq 4096)', en: 'Qwen2.5-Coder-7B / 14B (seq 4096)' },
+              {
+                id: 'Korpus >5.000 baris, konteks panjang & eval penuh',
+                en: '>5,000-row corpus, long context & full eval',
+              },
+            ],
+          ],
+        },
+      },
+      {
+        id: 'mulai-cepat-cli',
+        heading: {
+          id: 'Persiapan Ruang Kerja Lokal dalam 2 Menit',
+          en: '2-Minute Local Workspace Bootstrap',
+        },
+        paragraphs: [
+          {
+            id: 'Kloning repositori compiler UNUL terlebih dahulu agar biner atau skrip validator Enki tersedia sebelum Anda menyintesis ataupun menguji baris dataset apa pun.',
+            en: 'Clone the UNUL compiler repository first so the Enki validator binary or script is available before synthesizing or testing any dataset rows.',
+          },
+        ],
+        codeTabs: [
+          {
+            label: { id: 'Linux / WSL2', en: 'Linux / WSL2' },
+            filename: 'bootstrap-linux.sh',
+            language: 'bash',
+            code: `# 1. Kloning repositori compiler UNUL & buat direktori kerja AI
+git clone https://github.com/wisatamasalalu/unul.git
+cd unul
+
+# 2. Buat lingkungan virtual Python khusus pipeline dataset & eval
+python3 -m venv .venv-unul-ai
+source .venv-unul-ai/bin/activate
+pip install --upgrade pip datasets huggingface_hub httpx
+
+# 3. Verifikasi compiler Enki siap berjalan
+./enki --version || python3 enki.py --version`,
+          },
+          {
+            label: { id: 'Ollama Lokal', en: 'Local Ollama' },
+            filename: 'bootstrap-ollama.sh',
+            language: 'bash',
+            code: `# Pasang Ollama di Linux untuk menguji model GGUF komunitas secara offline
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Uji jalankan rilis GGUF dari Hugging Face Hub (setelah dipublikasikan)
+ollama run hf.co/wisatamasalalu/unul-coder-7b-GGUF:Q4_K_M`,
+          },
+        ],
+      },
+    ],
+    relatedTools: [
+      { label: { id: 'Buka Pabrik Dataset', en: 'Open Dataset Factory' }, href: '/datasets' },
+      { label: { id: 'Workbench Colab Pro', en: 'Colab Pro Workbench' }, href: '/training' },
+      {
+        label: { id: 'Repositori Compiler UNUL', en: 'UNUL Compiler Repo' },
+        href: 'https://github.com/wisatamasalalu/unul',
+        external: true,
+      },
+    ],
+  },
+  {
+    slug: 'dataset-compiler-loop',
+    groupId: 'dataset',
+    order: '02',
+    title: {
+      id: 'Penyusunan Dataset ChatML & Validasi Compiler Enki',
+      en: 'ChatML Dataset Engineering & Enki Compiler-in-the-Loop',
+    },
+    shortTitle: {
+      id: 'Dataset & Validasi Enki',
+      en: 'Dataset & Enki Validation',
+    },
+    description: {
+      id: 'Standar skema JSONL ChatML, rasio distribusi 40/25/20/15%, penambangan pasangan debugging Kiamat, dan skrip otomasi validasi compiler Enki.',
+      en: 'ChatML JSONL schema standards, 40/25/20/15% split ratios, Kiamat error-recovery pair mining, and automated Enki compiler validation scripts.',
+    },
+    readMinutes: 7,
+    audience: {
+      id: 'Kontributor Dataset · Data Engineer',
+      en: 'Dataset Contributors · Data Engineers',
+    },
+    keywords: [
+      'dataset',
+      'jsonl',
+      'chatml',
+      'enki',
+      'compiler',
+      'kiamat',
+      'takdir',
+      'datang',
+      'pergi',
+      'sintesis',
+      'validasi',
+    ],
+    sections: [
+      {
+        id: 'skema-chatml-resmi',
+        heading: {
+          id: 'Skema JSONL ChatML Wajib untuk UNUL-Coder',
+          en: 'Canonical ChatML JSONL Schema for UNUL-Coder',
+        },
+        paragraphs: [
+          {
+            id: 'Setiap baris dalam berkas dataset (.jsonl) harus berupa objek JSON valid dengan larik messages berformat ChatML (system, user, assistant) serta metadata sumber dan status validasi Enki. Format ini langsung kompatibel dengan tokenizer Qwen2.5-Coder, DeepSeek-Coder, dan pipeline Unsloth SFTTrainer.',
+            en: 'Every line in a dataset file (.jsonl) must be a valid JSON object containing a ChatML messages array (system, user, assistant) plus source metadata and Enki validation status. This format plugs directly into Qwen2.5-Coder, DeepSeek-Coder, and Unsloth SFTTrainer pipelines.',
+          },
+        ],
+        codeTabs: [
+          {
+            label: { id: 'Contoh Baris JSONL', en: 'Sample JSONL Row' },
+            filename: 'unul_train_sample.jsonl',
+            language: 'json',
+            code: `{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Kamu adalah UNUL-Coder, model AI ahli bahasa pemrograman UNUL (Enki Engine C)."
+    },
+    {
+      "role": "user",
+      "content": "Tulis program UNUL dengan blok datang...pergi dan pragma array dinamis untuk memproses teks lewat operator pipa |>."
+    },
+    {
+      "role": "assistant",
+      "content": "datang\\nuntuk array.dinamis\\n^^ Contoh resmi sesuai github.com/wisatamasalalu/unul\\ntakdir.soft tahapan = ko(\\"Dataset\\", \\"Training\\", \\"GGUF\\")\\ntakdir.soft pesan = \\"mesin enki siap\\"\\npesan |> huruf_besar() |> ketik()\\nketik(\\"Tahapan: \\" + tahapan)\\npergi"
+    }
+  ],
+  "metadata": {
+    "category": "code_gen",
+    "status": "verified",
+    "source_ref": "github.com/wisatamasalalu/unul/tests/c/tes_pipa.unul"
+  }
+}`,
+          },
+          {
+            label: { id: 'Contoh Kode UNUL Valid', en: 'Valid UNUL Snippet' },
+            filename: 'pipeline_aman.unul',
+            language: 'unul',
+            code: `^^ Contoh idiomatis UNUL dari github.com/wisatamasalalu/unul
+datang
+untuk array.dinamis
+sowan "matematika.unll"
+
+takdir.hard BATAS_AMAN = 100
+coba maka
+    takdir.soft hasil = BATAS_AMAN / 2
+    ketik("Hasil perhitungan aman: " + hasil)
+tabu melanggar ralat maka
+    ketik("Perisai Hukum Tabu menangkap Kiamat!")
+tebus maka
+    ketik("Sesi validasi Enki selesai.")
+pasrah
+pergi`,
+          },
+        ],
+      },
+      {
+        id: 'rasio-komposisi-dataset',
+        heading: {
+          id: 'Matriks Rasio Komposisi Dataset (Target 2.000 – 5.000 Baris)',
+          en: 'Target Dataset Composition Matrix (2,000 – 5,000 Rows)',
+        },
+        paragraphs: [
+          {
+            id: 'Berdasarkan pengujian kurasi LLM untuk bahasa baru, kualitas dan keragaman jauh lebih menentukan daripada jutaan baris bising. Gunakan proporsi 40/25/20/15% berikut agar model mahir menulis kode baru sekaligus memperbaiki kesalahannya sendiri.',
+            en: 'Empirical curation for low-resource programming languages shows that verified diversity beats noisy scale. Follow the 40/25/20/15% ratio below so the model excels at writing fresh code and self-correcting errors.',
+          },
+        ],
+        table: {
+          headers: [
+            { id: 'Kategori Dataset', en: 'Dataset Category' },
+            { id: 'Proporsi', en: 'Share' },
+            { id: 'Target 3.000 Baris', en: '3,000-Row Target' },
+            { id: 'Fokus Pembelajaran Model', en: 'Model Learning Objective' },
+          ],
+          numericColumns: [1, 2],
+          rows: [
+            [
+              { id: 'Code Generation (Sintaks Murni)', en: 'Code Generation (Native Syntax)' },
+              { id: '40%', en: '40%' },
+              { id: '1.200 baris', en: '1,200 rows' },
+              {
+                id: 'Struktur datang...pergi, takdir.soft/hard, pipa |>, modul sowan .unll',
+                en: 'datang...pergi lifecycle, takdir.soft/hard, |> pipes, sowan .unll modules',
+              },
+            ],
+            [
+              { id: 'Translasi C / Python -> UNUL', en: 'C / Python -> UNUL Translation' },
+              { id: '25%', en: '25%' },
+              { id: '750 baris', en: '750 rows' },
+              {
+                id: 'Memetakan pengetahuan algoritma pra-latih C/Python ke idiom UNUL',
+                en: 'Bridging pretrained C/Python algorithm priors into idiomatic UNUL',
+              },
+            ],
+            [
+              { id: 'Debugging & Pemulihan Kiamat', en: 'Debugging & Kiamat Recovery' },
+              { id: '20%', en: '20%' },
+              { id: '600 baris', en: '600 rows' },
+              {
+                id: 'Memperbaiki galat Enki nyata menjadi pasangan coba...tabu...pasrah',
+                en: 'Turning real Enki compiler failures into coba...tabu...pasrah fixes',
+              },
+            ],
+            [
+              { id: 'Q&A Konseptual & OTIM/SNUL', en: 'Conceptual Q&A & OTIM/SNUL' },
+              { id: '15%', en: '15%' },
+              { id: '450 baris', en: '450 rows' },
+              {
+                id: 'Menjelaskan filosofi Imah Vault, OTIM/SNUL, pragma ko()/ku()',
+                en: 'Explaining Imah Vault, OTIM/SNUL memory model, ko()/ku() pragmas',
+              },
+            ],
+          ],
+        },
+      },
+      {
+        id: 'compiler-in-the-loop',
+        heading: {
+          id: 'Pola Compiler-in-the-Loop & Penambangan Galat Kiamat',
+          en: 'Compiler-in-the-Loop Verification & Kiamat Error Mining',
+        },
+        paragraphs: [
+          {
+            id: 'Aturan emas kurasi UNUL AI: jangan pernah memasukkan kode sintetis yang gagal kompilasi sebagai contoh positif. Namun, kode yang gagal jangan langsung dibuang—simpan pesan galat stderr Enki beserta perbaikannya yang lulus kompilasi untuk dijadikan baris kategori Debugging Kiamat (20%).',
+            en: 'Golden rule of UNUL AI curation: never admit synthetically generated code that fails compilation as a positive example. Instead of discarding failures, capture Enki stderr output paired with a verified fix to populate the Kiamat Debugging category (20%).',
+          },
+        ],
+        callout: {
+          tone: 'tip',
+          title: {
+            id: 'Tips Deduplikasi Sebelum PR Dataset',
+            en: 'Deduplication Tip Before Submitting a Dataset PR',
+          },
+          body: {
+            id: 'Selalu jalankan hashing SHA-256 pada kode jawaban yang sudah dinormalisasi spasinya serta pisahkan 10% data ke split evaluasi (eval.jsonl) sebelum training agar skor Pass@1 tidak bocor (data leakage).',
+            en: 'Always hash whitespace-normalized assistant code with SHA-256 and hold out a strict 10% eval split (eval.jsonl) before training to prevent Pass@1 benchmark leakage.',
+          },
+        },
+        codeTabs: [
+          {
+            label: { id: 'Linux CLI Validator', en: 'Linux CLI Validator' },
+            filename: 'validate_enki_jsonl.py',
+            language: 'python',
+            code: `#!/usr/bin/env python3
+import hashlib, json, subprocess, sys, tempfile
+
+seen_hashes = set()
+passed, failed = 0, 0
+
+with open(sys.argv[1], "r", encoding="utf-8") as fin, \
+     open("validated_train.jsonl", "w", encoding="utf-8") as fout:
+    for line_no, raw in enumerate(fin, start=1):
+        row = json.loads(raw)
+        code = row["messages"][-1]["content"]
+        digest = hashlib.sha256(" ".join(code.split()).encode()).hexdigest()
+        if digest in seen_hashes:
+            continue
+
+        if row.get("category") == "conceptual-qa":
+            seen_hashes.add(digest)
+            fout.write(json.dumps(row, ensure_ascii=False) + "\\n")
+            passed += 1
+            continue
+
+        with tempfile.NamedTemporaryFile("w", suffix=".unul", delete=False) as tf:
+            tf.write(code)
+            tmp_path = tf.name
+
+        proc = subprocess.run(["./enki", "check", tmp_path], capture_output=True, text=True)
+        if proc.returncode == 0:
+            seen_hashes.add(digest)
+            row["enki_verified"] = True
+            fout.write(json.dumps(row, ensure_ascii=False) + "\\n")
+            passed += 1
+        else:
+            failed += 1
+            print(f"[FAIL baris {line_no}] {proc.stderr.strip()[:120]}")
+
+print(f"Selesai: {passed} lulus Enki, {failed} dialihkan ke antrean debug Kiamat.")`,
+          },
+          {
+            label: { id: 'Jalankan di Terminal', en: 'Run in Terminal' },
+            filename: 'run-validator.sh',
+            language: 'bash',
+            code: `# Validasi berkas JSONL mentah hasil sintesis atau ekspor Pabrik Dataset
+python3 validate_enki_jsonl.py raw_unul_dataset.jsonl
+
+# Cek jumlah baris unik & distribusi kategori
+wc -l validated_train.jsonl
+grep -o '"category": "[^"]*"' validated_train.jsonl | sort | uniq -c`,
+          },
+        ],
+      },
+      {
+        id: 'unduh-paket-jsonl',
+        heading: {
+          id: 'Unduh Paket Dataset JSONL Bawaan Komunitas',
+          en: 'Download Curated Community JSONL Dataset Pack',
+        },
+        paragraphs: [
+          {
+            id: 'Siapa pun dapat meninjau contoh kode satu per satu secara ringan, mengunduh 1 berkas JSONL terpisah per kategori (Generasi Kode, Translasi C/Python, Perbaikan Kiamat, Konsep & Arsitektur), atau mengunduh seluruhnya dalam 1 arsip ZIP (4 berkas kategori + 1 berkas gabungan + DATASET_CARD.md) untuk dilatih di Google Colab Pro maupun mesin lokal.',
+            en: 'Anyone in the community can inspect code examples one at a time with minimal browser load, download a single category ChatML JSONL file (Code Generation, C/Python Translation, Kiamat Debugging, or Concept & Architecture), or grab everything in 1 ZIP archive (4 category files + 1 combined file + DATASET_CARD.md) for Google Colab Pro or local training.',
+          },
+        ],
+      },
+    ],
+    widgets: ['jsonl-pack'],
+    relatedTools: [
+      {
+        label: { id: 'Sintesis & Validasi di Pabrik Dataset', en: 'Synthesize in Dataset Factory' },
+        href: '/datasets',
+      },
+      {
+        label: { id: 'Uji Cuplikan di Kiamat Lab', en: 'Test Snippets in Kiamat Lab' },
+        href: '/playground',
+      },
+    ],
+  },
+  {
+    slug: 'finetuning-qlora-unsloth',
+    groupId: 'training',
+    order: '03',
+    title: {
+      id: 'Fine-Tuning QLoRA Unsloth di Google Colab Pro & Lokal',
+      en: 'Unsloth QLoRA Fine-Tuning on Google Colab Pro & Local GPUs',
+    },
+    shortTitle: {
+      id: 'Fine-Tuning QLoRA',
+      en: 'QLoRA Fine-Tuning',
+    },
+    description: {
+      id: 'Resep lengkap pelatihan QLoRA 4-bit menggunakan Unsloth, pemilihan base model 1.5B–7B, tabel anggaran VRAM & Compute Units, serta strategi checkpoint aman sesi 24 jam.',
+      en: 'Complete 4-bit QLoRA training recipes with Unsloth, 1.5B–7B base model selection, VRAM & Compute Units budgets, and 24-hour session checkpoint safety.',
+    },
+    readMinutes: 8,
+    audience: {
+      id: 'ML Engineer · Praktisi Colab Pro & RTX Lokal',
+      en: 'ML Engineers · Colab Pro & Local RTX Practitioners',
+    },
+    keywords: [
+      'qlora',
+      'lora',
+      'unsloth',
+      'colab',
+      'colab pro',
+      'vram',
+      'a100',
+      'l4',
+      't4',
+      'qwen',
+      'deepseek',
+      'checkpoint',
+      'google drive',
+    ],
+    sections: [
+      {
+        id: 'pemilihan-model-dasar',
+        heading: {
+          id: 'Pemilihan Model Dasar & Hyperparameter QLoRA',
+          en: 'Base Model Selection & QLoRA Hyperparameters',
+        },
+        paragraphs: [
+          {
+            id: 'Untuk bahasa pemrograman baru, model khusus kode berukuran 1.5B hingga 7B jauh lebih efisien dilatih ulang dibanding model obrolan umum berukuran besar. Unsloth memangkas penggunaan VRAM hingga ~60% dan mempercepat pelatihan 2x lipat melalui kernel Triton khusus tanpa mengurangi akurasi gradien.',
+            en: 'For a new programming language, code-specialized 1.5B to 7B base models adapt far more cleanly than general chat models. Unsloth cuts VRAM overhead by up to ~60% and accelerates training 2x via custom Triton kernels with zero gradient accuracy loss.',
+          },
+        ],
+        table: {
+          headers: [
+            { id: 'Model Dasar (4-bit Unsloth)', en: 'Base Model (4-bit Unsloth)' },
+            { id: 'Estimasi VRAM', en: 'Est. VRAM' },
+            { id: 'Rank LoRA (r)', en: 'LoRA Rank (r)' },
+            { id: 'Estimasi Colab Pro (3k baris)', en: 'Colab Pro Est. (3k rows)' },
+          ],
+          numericColumns: [1, 2],
+          rows: [
+            [
+              { id: 'unsloth/Qwen2.5-Coder-1.5B-Instruct-bnb-4bit', en: 'unsloth/Qwen2.5-Coder-1.5B-Instruct-bnb-4bit' },
+              { id: '5.5 GB', en: '5.5 GB' },
+              { id: 'r = 16', en: 'r = 16' },
+              { id: '~18 mnt (T4) · ~1.2 CU', en: '~18 min (T4) · ~1.2 CU' },
+            ],
+            [
+              { id: 'unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit', en: 'unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit' },
+              { id: '7.8 GB', en: '7.8 GB' },
+              { id: 'r = 16', en: 'r = 16' },
+              { id: '~28 mnt (T4) · ~2.0 CU', en: '~28 min (T4) · ~2.0 CU' },
+            ],
+            [
+              { id: 'unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit', en: 'unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit' },
+              { id: '12.4 GB', en: '12.4 GB' },
+              { id: 'r = 32', en: 'r = 32' },
+              { id: '~42 mnt (L4) · ~4.8 CU', en: '~42 min (L4) · ~4.8 CU' },
+            ],
+            [
+              { id: 'unsloth/deepseek-coder-6.7b-instruct-bnb-4bit', en: 'unsloth/deepseek-coder-6.7b-instruct-bnb-4bit' },
+              { id: '11.9 GB', en: '11.9 GB' },
+              { id: 'r = 32', en: 'r = 32' },
+              { id: '~24 mnt (A100) · ~5.4 CU', en: '~24 min (A100) · ~5.4 CU' },
+            ],
+          ],
+        },
+      },
+      {
+        id: 'manajemen-sesi-colab',
+        heading: {
+          id: 'Strategi Penyimpanan Ephemeral Colab Pro & Checkpoint Drive',
+          en: 'Colab Pro Ephemeral Disk & Google Drive Checkpoint Safety',
+        },
+        paragraphs: [
+          {
+            id: 'Direktori /content di Google Colab Pro bersifat sementara (ephemeral) dan otomatis terhapus saat runtime terputus atau menyentuh batas sesi maksimum 24 jam. Wajib kaitkan Google Drive dan arahkan output_dir SFTTrainer ke folder Drive dengan save_steps=100 agar proses latih dapat dilanjutkan (resume_from_checkpoint=True) bila koneksi terputus.',
+            en: 'The /content filesystem on Google Colab Pro is ephemeral and wiped whenever a runtime disconnects or reaches the 24-hour cap. Always mount Google Drive and point SFTTrainer output_dir to Drive with save_steps=100 so interrupted runs resume cleanly via resume_from_checkpoint=True.',
+          },
+        ],
+        callout: {
+          tone: 'warning',
+          title: {
+            id: 'Lindungi Kuota Compute Units Colab Pro',
+            en: 'Protect Your Colab Pro Compute Units',
+          },
+          body: {
+            id: 'Tambahkan perintah google.colab.runtime.unassign() di sel terakhir setelah push_to_hub selesai. Dengan begitu, GPU L4/A100 langsung dilepas begitu training selesai tanpa menghabiskan Compute Units saat Anda tidak di depan layar.',
+            en: 'Call google.colab.runtime.unassign() in your final notebook cell right after push_to_hub finishes. This immediately releases the L4/A100 GPU so idle time never drains your Compute Units.',
+          },
+        },
+      },
+      {
+        id: 'skrip-training-cli',
+        heading: {
+          id: 'Skrip Fine-Tuning Siap Jalan (Colab Pro vs Linux GPU Lokal)',
+          en: 'Ready-to-Run Training Scripts (Colab Pro vs Local Linux GPU)',
+        },
+        paragraphs: [
+          {
+            id: 'Salin perintah berikut sesuai lingkungan Anda. Keduanya memakai arsitektur target_modules lengkap (q_proj hingga down_proj) dan pembelajaran kosine dengan warmup 5% agar sintaks UNUL terserap stabil tanpa catastrophic forgetting.',
+            en: 'Copy the recipe matching your machine. Both target full attention and MLP projections (q_proj through down_proj) with a cosine schedule and 5% warmup so UNUL syntax converges cleanly without catastrophic forgetting.',
+          },
+        ],
+        codeTabs: [
+          {
+            label: { id: 'Google Colab Pro', en: 'Google Colab Pro' },
+            filename: 'colab_pro_unsloth.py',
+            language: 'python',
+            code: `# Sel 1: Pasang Unsloth & hubungkan Google Drive untuk checkpoint aman
+# !pip install --no-deps "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
+# !pip install --no-deps trl peft accelerate bitsandbytes datasets
+
+from google.colab import drive, runtime
+drive.mount("/content/drive")
+
+from datasets import load_dataset
+from unsloth import FastLanguageModel
+from trl import SFTTrainer
+from transformers import TrainingArguments
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit",
+    max_seq_length=2048,
+    load_in_4bit=True,
+)
+
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=32,
+    lora_alpha=32,
+    lora_dropout=0,
+    target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],
+    use_gradient_checkpointing="unsloth",
+)
+
+dataset = load_dataset("json", data_files="/content/drive/MyDrive/unul-ai/validated_train.jsonl", split="train")
+
+trainer = SFTTrainer(
+    model=model,
+    tokenizer=tokenizer,
+    train_dataset=dataset,
+    max_seq_length=2048,
+    args=TrainingArguments(
+        output_dir="/content/drive/MyDrive/unul-ai/checkpoints/unul-coder-7b",
+        per_device_train_batch_size=2,
+        gradient_accumulation_steps=4,
+        num_train_epochs=3,
+        learning_rate=2e-4,
+        lr_scheduler_type="cosine",
+        warmup_ratio=0.05,
+        bf16=True,
+        logging_steps=10,
+        save_steps=100,
+        save_total_limit=3,
+        optim="adamw_8bit",
+    ),
+)
+
+trainer.train()
+model.save_pretrained("/content/drive/MyDrive/unul-ai/unul-coder-7b-lora")
+# runtime.unassign()  # Aktifkan setelah push ke Hugging Face selesai`,
+          },
+          {
+            label: { id: 'Linux RTX Lokal', en: 'Local Linux RTX' },
+            filename: 'train_local_linux.sh',
+            language: 'bash',
+            code: `# Pastikan CUDA 12.1+ & PyTorch GPU aktif
+nvidia-smi
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+pip install unsloth trl peft accelerate bitsandbytes datasets
+
+# Jalankan skrip pelatihan lokal dengan pelacakan log deterministik
+export HF_HUB_ENABLE_HF_TRANSFER=1
+export UNUL_DATASET_PATH="./data/validated_train.jsonl"
+export UNUL_OUTPUT_DIR="./outputs/unul-coder-3b-lora"
+
+python3 train_unul_qlora.py \\
+  --base_model "unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit" \\
+  --lora_r 16 \\
+  --epochs 3 \\
+  --batch_size 2 \\
+  --grad_accum 4 \\
+  --max_seq_len 2048`,
+          },
+        ],
+      },
+    ],
+    relatedTools: [
+      {
+        label: { id: 'Buat & Unduh Notebook .ipynb di Colab Training', en: 'Generate .ipynb in Colab Training' },
+        href: '/training',
+      },
+      { label: { id: 'Susun Dataset JSONL', en: 'Build JSONL Dataset' }, href: '/datasets' },
+    ],
+  },
+  {
+    slug: 'huggingface-gguf-inference',
+    groupId: 'deployment',
+    order: '04',
+    title: {
+      id: 'Publikasi Hugging Face Hub, Kuantisasi GGUF & Inference',
+      en: 'Hugging Face Hub Publishing, GGUF Quantization & Inference',
+    },
+    shortTitle: {
+      id: 'Hugging Face & GGUF',
+      en: 'Hugging Face & GGUF',
+    },
+    description: {
+      id: 'Cara menyimpan dan membagikan bobot LoRA, Safetensors FP16, dan GGUF Q4_K_M ke Hugging Face serta menjalankan inferensi via Ollama, llama.cpp, Scale-to-Zero, atau VPS.',
+      en: 'How to publish LoRA adapters, merged FP16 Safetensors, and Q4_K_M GGUF weights to Hugging Face and serve inference via Ollama, llama.cpp, Scale-to-Zero, or VPS.',
+    },
+    readMinutes: 7,
+    audience: {
+      id: 'Maintainer Model · DevOps & Pengguna Lokal',
+      en: 'Model Maintainers · DevOps & Local Users',
+    },
+    keywords: [
+      'hugging face',
+      'huggingface',
+      'gguf',
+      'safetensors',
+      'lora',
+      'ollama',
+      'llama.cpp',
+      'modal',
+      'runpod',
+      'vps',
+      'inference',
+      'kuantisasi',
+      'quantization',
+    ],
+    sections: [
+      {
+        id: 'tiga-format-artefak',
+        heading: {
+          id: 'Tiga Format Artefak Rilis di Hugging Face Hub',
+          en: 'Three Release Artifact Formats on Hugging Face Hub',
+        },
+        paragraphs: [
+          {
+            id: 'Setiap rilis model komunitas UNUL sebaiknya memublikasikan tiga artefak pelengkap agar dapat digunakan ulang oleh peneliti, penyedia cloud GPU, maupun pengguna laptop biasa. Simpan juga cadangan GGUF di Google Drive atau Cloudflare R2.',
+            en: 'Every community UNUL release should publish three complementary artifacts so researchers, cloud GPU hosts, and laptop developers can all consume the weights. Keep a secondary backup on Google Drive or Cloudflare R2.',
+          },
+        ],
+        table: {
+          headers: [
+            { id: 'Format Artefak', en: 'Artifact Format' },
+            { id: 'Ukuran Tipikal (7B)', en: 'Typical Size (7B)' },
+            { id: 'Presisi', en: 'Precision' },
+            { id: 'Target Pengguna', en: 'Target Consumer' },
+          ],
+          numericColumns: [1],
+          rows: [
+            [
+              { id: 'LoRA Adapter (.safetensors)', en: 'LoRA Adapter (.safetensors)' },
+              { id: '50 – 300 MB', en: '50 – 300 MB' },
+              { id: 'BF16 Delta', en: 'BF16 Delta' },
+              {
+                id: 'Kontributor yang ingin melanjutkan fine-tuning atau merge ulang',
+                en: 'Contributors continuing fine-tuning or re-merging adapters',
+              },
+            ],
+            [
+              { id: 'Merged Safetensors', en: 'Merged Safetensors' },
+              { id: '14 – 15 GB', en: '14 – 15 GB' },
+              { id: 'FP16 / BF16', en: 'FP16 / BF16' },
+              {
+                id: 'Server vLLM / TGI di Modal, RunPod Serverless, HF Endpoints',
+                en: 'vLLM / TGI serving on Modal, RunPod Serverless, HF Endpoints',
+              },
+            ],
+            [
+              { id: 'GGUF Quantized (Q4_K_M / Q5_K_M)', en: 'GGUF Quantized (Q4_K_M / Q5_K_M)' },
+              { id: '4.2 – 5.4 GB', en: '4.2 – 5.4 GB' },
+              { id: '4-bit / 5-bit', en: '4-bit / 5-bit' },
+              {
+                id: 'Ollama, llama.cpp, LM Studio, VPS CPU/RAM, IDE Antigravity',
+                en: 'Ollama, llama.cpp, LM Studio, CPU/RAM VPS, Antigravity IDE',
+              },
+            ],
+          ],
+        },
+      },
+      {
+        id: 'perintah-push-dan-ollama',
+        heading: {
+          id: 'Perintah Push Hugging Face, Kuantisasi GGUF & Ollama',
+          en: 'Hugging Face Push, GGUF Quantization & Ollama Commands',
+        },
+        paragraphs: [
+          {
+            id: 'Unsloth menyediakan fungsi push_to_hub_gguf() langsung dari Colab Pro. Setelah berkas GGUF berada di Hugging Face, siapa pun bisa menjalankannya secara lokal melalui Ollama atau llama.cpp server kompatibel OpenAI API.',
+            en: 'Unsloth exposes push_to_hub_gguf() directly from Colab Pro. Once the GGUF weights live on Hugging Face, anyone can serve them locally via Ollama or an OpenAI-compatible llama.cpp server.',
+          },
+        ],
+        codeTabs: [
+          {
+            label: { id: 'Colab -> Hugging Face', en: 'Colab -> Hugging Face' },
+            filename: 'push_to_hf_gguf.py',
+            language: 'python',
+            code: `import os
+from huggingface_hub import login
+
+# Gunakan secret Colab (userdata.get('HF_TOKEN')), jangan hardcode token di notebook!
+login(token=os.environ["HF_TOKEN"])
+
+REPO_ID = "wisatamasalalu/unul-coder-7b"
+
+# 1. Unggah LoRA Adapter ringan (50-300 MB)
+model.push_to_hub(REPO_ID, commit_message="feat: publish UNUL-Coder 7B LoRA adapter")
+tokenizer.push_to_hub(REPO_ID)
+
+# 2. Merge & unggah GGUF Q4_K_M + Q5_K_M untuk Ollama & llama.cpp
+model.push_to_hub_gguf(
+    f"{REPO_ID}-GGUF",
+    tokenizer,
+    quantization_method=["q4_k_m", "q5_k_m"],
+)`,
+          },
+          {
+            label: { id: 'Ollama Modelfile', en: 'Ollama Modelfile' },
+            filename: 'ollama-setup.sh',
+            language: 'bash',
+            code: `# 1. Unduh bobot GGUF Q4_K_M dari Hugging Face
+huggingface-cli download wisatamasalalu/unul-coder-7b-GGUF \\
+  unul-coder-7b-q4_k_m.gguf --local-dir ./models
+
+# 2. Buat Modelfile resmi UNUL-Coder
+cat << 'EOF' > Modelfile
+FROM ./models/unul-coder-7b-q4_k_m.gguf
+PARAMETER temperature 0.2
+PARAMETER num_ctx 4096
+SYSTEM """Kamu adalah UNUL-Coder. Selalu tulis kode UNUL valid dengan blok datang...pergi, kontrak takdir.soft/hard, dan pemulihan coba...tabu...pasrah."""
+EOF
+
+# 3. Daftarkan & uji di Ollama lokal
+ollama create unul-coder:7b -f Modelfile
+ollama run unul-coder:7b "Buat fungsi pipa |> untuk hitung rata-rata nilai"`,
+          },
+          {
+            label: { id: 'Linux llama.cpp Server', en: 'Linux llama.cpp Server' },
+            filename: 'run-llama-server.sh',
+            language: 'bash',
+            code: `# Jalankan server OpenAI-compatible ringan di VPS Linux CPU/GPU
+llama-server \\
+  --model ./models/unul-coder-7b-q4_k_m.gguf \\
+  --host 127.0.0.1 \\
+  --port 8080 \\
+  --ctx-size 4096 \\
+  --threads $(nproc) \\
+  --api-key "$UNUL_INFERENCE_KEY"
+
+# Uji endpoint kompatibel OpenAI
+curl http://127.0.0.1:8080/v1/chat/completions \\
+  -H "Authorization: Bearer $UNUL_INFERENCE_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"unul-coder-7b","messages":[{"role":"user","content":"Jelaskan takdir.hard"}]}'`,
+          },
+        ],
+      },
+      {
+        id: 'perbandingan-hosting-inference',
+        heading: {
+          id: 'Matriks Opsi Hosting Inference & Kepatuhan ToS Colab',
+          en: 'Inference Hosting Matrix & Colab ToS Compliance',
+        },
+        paragraphs: [
+          {
+            id: 'Google Colab Pro dirancang untuk pelatihan batch dan eksperimen interaktif, BUKAN untuk menjamu REST API publik 24/7 lewat tunnel (berisiko melanggar Ketentuan Layanan). Untuk beban produksi hemat biaya, gunakan Scale-to-Zero Serverless GPU atau pola Colab Semi On-Trigger untuk batch antrean offline.',
+            en: 'Google Colab Pro is built for batch training and interactive notebooks, NOT for hosting 24/7 public REST APIs over tunnels (which risks ToS enforcement). For cost-efficient production serving, use Scale-to-Zero Serverless GPUs or a Colab Semi On-Trigger offline queue worker.',
+          },
+        ],
+        table: {
+          headers: [
+            { id: 'Opsi Inference', en: 'Inference Option' },
+            { id: 'Biaya Saat Idle', en: 'Idle Cost' },
+            { id: 'Latensi Awal', en: 'Cold Start' },
+            { id: 'Rekomendasi Penggunaan', en: 'Recommended Scenario' },
+          ],
+          rows: [
+            [
+              { id: 'Ollama / llama.cpp Lokal', en: 'Local Ollama / llama.cpp' },
+              { id: '$0 / bln', en: '$0 / mo' },
+              { id: '< 2 dtk', en: '< 2s' },
+              {
+                id: 'Pengembangan harian, IDE Antigravity, evaluasi offline',
+                en: 'Daily coding, Antigravity IDE, offline evaluation',
+              },
+            ],
+            [
+              { id: 'Modal / RunPod Serverless', en: 'Modal / RunPod Serverless' },
+              { id: '$0 (Scale-to-Zero)', en: '$0 (Scale-to-Zero)' },
+              { id: '4 – 12 dtk', en: '4 – 12s' },
+              {
+                id: 'Endpoint publik ai.wisatamasalalu.kaca.blog & migrasi docs',
+                en: 'Public ai.wisatamasalalu.kaca.blog endpoint & docs assistant',
+              },
+            ],
+            [
+              { id: 'VPS CPU 8–16 GB RAM', en: 'CPU VPS 8–16 GB RAM' },
+              { id: 'Flat VPS', en: 'Flat VPS' },
+              { id: '0 dtk (Always-On)', en: '0s (Always-On)' },
+              {
+                id: 'Model 1.5B–3B GGUF untuk trafik stabil & n8n webhook',
+                en: '1.5B–3B GGUF for steady traffic & n8n webhooks',
+              },
+            ],
+            [
+              { id: 'Colab Pro Semi On-Trigger', en: 'Colab Pro Semi On-Trigger' },
+              { id: 'CU saat aktif saja', en: 'CU while active only' },
+              { id: 'Manual / Polling', en: 'Manual / Polling' },
+              {
+                id: 'Batch sintesis dataset malam hari + auto runtime.unassign()',
+                en: 'Overnight batch dataset synthesis + auto runtime.unassign()',
+              },
+            ],
+          ],
+        },
+      },
+    ],
+    relatedTools: [
+      { label: { id: 'Salin Modelfile & HF Card', en: 'Copy Modelfile & HF Card' }, href: '/training' },
+      { label: { id: 'Konfigurasi Endpoint Inference', en: 'Configure Inference Stack' }, href: '/stack' },
+    ],
+  },
+  {
+    slug: 'workers-rag-n8n',
+    groupId: 'deployment',
+    order: '05',
+    title: {
+      id: 'Arsitektur Cloudflare Workers, RAG & Otomasi Agen n8n',
+      en: 'Cloudflare Workers Architecture, RAG & Long-Running n8n Agents',
+    },
+    shortTitle: {
+      id: 'Workers, RAG & n8n',
+      en: 'Workers, RAG & n8n',
+    },
+    description: {
+      id: 'Menggabungkan Cloudflare Workers + Vectorize RAG untuk konteks sintaks real-time bersama n8n sebagai orkestrator program jangka panjang berbasis UNUL AI.',
+      en: 'Combining Cloudflare Workers + Vectorize RAG for real-time syntax grounding with n8n as an orchestrator for long-running UNUL AI programs.',
+    },
+    readMinutes: 6,
+    audience: {
+      id: 'Full-Stack Engineer · Otomasi & Edge',
+      en: 'Full-Stack Engineers · Automation & Edge',
+    },
+    keywords: [
+      'cloudflare',
+      'workers',
+      'wrangler',
+      'rag',
+      'vectorize',
+      'd1',
+      'r2',
+      'n8n',
+      'agent',
+      'agen',
+      'otomasi',
+      'webhook',
+    ],
+    sections: [
+      {
+        id: 'rag-edge-cloudflare',
+        heading: {
+          id: 'Mengapa Fine-Tuning Tetap Dipadukan dengan RAG di Cloudflare',
+          en: 'Why Fine-Tuning Still Pairs with Cloudflare Edge RAG',
+        },
+        paragraphs: [
+          {
+            id: 'Fine-tuning QLoRA mengajarkan struktur gramatika, pola pipa |>, dan gaya pemrograman UNUL ke dalam bobot model. Sementara itu, RAG (Retrieval-Augmented Generation) menggunakan Cloudflare Vectorize + R2 menyuntikkan pembaruan pustaka standar .unll atau spesifikasi Enki terbaru secara instan tanpa harus melatih ulang model setiap minggu.',
+            en: 'QLoRA fine-tuning embeds UNUL grammar, |> pipe fluency, and idiomatic style directly into model weights. Meanwhile, RAG via Cloudflare Vectorize + R2 injects fresh .unll standard library updates and recent Enki spec changes immediately without weekly retraining.',
+          },
+        ],
+        bullets: [
+          {
+            id: 'Cloudflare Workers: menyajikan front-end ai.wisatamasalalu.kaca.blog sekaligus proxy aman /api/infer dengan rate-limit per IP.',
+            en: 'Cloudflare Workers: serves the ai.wisatamasalalu.kaca.blog frontend and a rate-limited /api/infer proxy.',
+          },
+          {
+            id: 'Cloudflare Vectorize + R2: menyimpan potongan dokumentasi wisatamasalalu.kaca.blog dan arsip korpus JSONL komunitas.',
+            en: 'Cloudflare Vectorize + R2: indexes wisatamasalalu.kaca.blog documentation chunks and community JSONL archives.',
+          },
+          {
+            id: 'Cloudflare D1: mencatat telemetri umpan balik pengguna (kode lulus vs gagal Enki) untuk siklus pelatihan generasi berikutnya.',
+            en: 'Cloudflare D1: records anonymous compile pass/fail telemetry to feed the next fine-tuning cycle.',
+          },
+        ],
+        codeTabs: [
+          {
+            label: { id: 'Cloudflare Wrangler CLI', en: 'Cloudflare Wrangler CLI' },
+            filename: 'deploy-workers-rag.sh',
+            language: 'bash',
+            code: `# 1. Buat penyimpanan D1, R2, dan indeks Vectorize untuk RAG UNUL
+npx wrangler d1 create unul-ai-feedback
+npx wrangler r2 bucket create unul-ai-datasets
+npx wrangler vectorize create unul-docs-index --dimensions=768 --metric=cosine
+
+# 2. Simpan kredensial backend inference sebagai secret terenkripsi (bukan di git!)
+npx wrangler secret put UNUL_INFERENCE_ENDPOINT
+npx wrangler secret put UNUL_INFERENCE_API_KEY
+
+# 3. Deploy edge router ke domain ai.wisatamasalalu.kaca.blog
+npx wrangler deploy`,
+          },
+          {
+            label: { id: 'Indeksasi RAG Docs', en: 'RAG Docs Indexing' },
+            filename: 'index_unul_docs.ts',
+            language: 'typescript',
+            code: `// Contoh skrip sinkronisasi chunk MDX dari wisatamasalalu.kaca.blog ke Vectorize
+interface DocChunk {
+  id: string;
+  slug: string;
+  section: string;
+  text: string;
+}
+
+export async function indexChunk(env: { AI: unknown; UNUL_VEC: unknown }, chunk: DocChunk) {
+  // 1. Hitung embedding via Workers AI (@cf/baai/bge-base-en-v1.5)
+  // 2. Upsert vektor bersama metadata { slug, section, source: "wisatamasalalu.kaca.blog" }
+  // 3. Saat prompt masuk di /api/infer, ambil top-3 chunk lalu sisipkan ke system prompt
+  return { indexed: chunk.id, slug: chunk.slug };
+}`,
+          },
+        ],
+      },
+      {
+        id: 'otomasi-agen-n8n',
+        heading: {
+          id: 'Orkestrasi Program Jangka Panjang UNUL + AI di n8n',
+          en: 'Orchestrating Long-Running UNUL + AI Programs in n8n',
+        },
+        paragraphs: [
+          {
+            id: 'Tujuan jangka panjang ekosistem ini bukan sekadar chatbot, melainkan bahasa pemrograman yang dapat menggerakkan program konvensional sekaligus agen otonom jangka panjang. Di n8n, alur kerja terjadwal atau berbasis webhook dapat memanggil UNUL-Coder untuk menyintesis skrip .unul, memverifikasinya dengan compiler Enki, memperbaiki galat Kiamat secara otomatis (hingga 3 percobaan), lalu mengeksekusi atau membuka Pull Request GitHub.',
+            en: 'The long-term vision goes beyond a chatbot: enabling UNUL to power both deterministic programs and autonomous long-running AI agents. Inside n8n, scheduled or webhook workflows invoke UNUL-Coder to synthesize .unul programs, verify them with Enki, self-repair Kiamat errors (up to 3 retries), and execute or open a GitHub Pull Request.',
+          },
+        ],
+        table: {
+          headers: [
+            { id: 'Pola Workflow n8n', en: 'n8n Workflow Pattern' },
+            { id: 'Pemicu (Trigger)', en: 'Trigger' },
+            { id: 'Loop Validasi', en: 'Verification Loop' },
+            { id: 'Keluaran Akhir', en: 'Final Output' },
+          ],
+          rows: [
+            [
+              { id: 'Autonomous UNUL Code Agent', en: 'Autonomous UNUL Code Agent' },
+              { id: 'Webhook / GitHub Issue', en: 'Webhook / GitHub Issue' },
+              { id: 'Enki Check -> Auto-Repair Kiamat (maks 3x)', en: 'Enki Check -> Kiamat Auto-Repair (max 3x)' },
+              { id: 'Branch & Pull Request kode .unul teruji', en: 'Tested .unul branch & Pull Request' },
+            ],
+            [
+              { id: 'Continuous Dataset Harvester', en: 'Continuous Dataset Harvester' },
+              { id: 'Cron Harian 02:00 UTC', en: 'Daily Cron 02:00 UTC' },
+              { id: 'Filter lulus Enki + deduplikasi SHA-256', en: 'Enki pass filter + SHA-256 dedup' },
+              { id: 'Commit batch JSONL ke HF Dataset Repo', en: 'Commit JSONL batch to HF Dataset Repo' },
+            ],
+            [
+              { id: 'Docs Drift & RAG Sync', en: 'Docs Drift & RAG Sync' },
+              { id: 'Push wisatamasalalu/unul', en: 'Push to wisatamasalalu/unul' },
+              { id: 'Jalankan suite eval_benchmark.json', en: 'Run eval_benchmark.json suite' },
+              { id: 'Re-indeks Vectorize & notifikasi rilis', en: 'Re-index Vectorize & release alert' },
+            ],
+          ],
+        },
+      },
+    ],
+    relatedTools: [
+      { label: { id: 'Unduh Template Workers & n8n JSON', en: 'Download Workers & n8n JSON' }, href: '/stack' },
+      { label: { id: 'Diskusi Arsitektur di Obrolan AI', en: 'Discuss Architecture in AI Chat' }, href: '/chat' },
+    ],
+  },
+  {
+    slug: 'kontributor-pr-benchmark',
+    groupId: 'community',
+    order: '06',
+    title: {
+      id: 'Panduan Kontributor Open-Source, Format PR & Benchmark Evaluasi',
+      en: 'Open-Source Contributor Guide, PR Standards & Evaluation Benchmarks',
+    },
+    shortTitle: {
+      id: 'Kontributor, PR & Benchmark',
+      en: 'Contributors, PR & Benchmarks',
+    },
+    description: {
+      id: 'Checklist interaktif kesiapan Pull Request dataset GitHub dan rilis model Hugging Face, aturan lisensi terbuka, serta rubrik benchmark UNUL-Coder.',
+      en: 'Interactive readiness checklist for GitHub dataset PRs and Hugging Face model releases, open-source licensing rules, and UNUL-Coder benchmark rubrics.',
+    },
+    readMinutes: 6,
+    audience: {
+      id: 'Kontributor Open-Source · Reviewer & Maintainer',
+      en: 'Open-Source Contributors · Reviewers & Maintainers',
+    },
+    keywords: [
+      'pr',
+      'pull request',
+      'kontributor',
+      'contributor',
+      'open source',
+      'lisensi',
+      'license',
+      'apache',
+      'mit',
+      'benchmark',
+      'evaluasi',
+      'pass@1',
+      'checklist',
+      'model card',
+    ],
+    sections: [
+      {
+        id: 'aturan-kontribusi-dan-lisensi',
+        heading: {
+          id: 'Aturan Kontribusi, Konvensi Branch & Lisensi Terbuka',
+          en: 'Contribution Rules, Branch Conventions & Open Licensing',
+        },
+        paragraphs: [
+          {
+            id: 'Semua kontribusi komunitas UNUL AI bersifat terbuka dan transparan. Kontribusi kode skrip, notebook, serta benchmark menggunakan lisensi MIT / Apache-2.0, sedangkan korpus dataset ChatML dan bobot model wajib menyertakan atribusi model dasar (mis. Qwen2.5-Coder Apache-2.0) secara eksplisit pada Model Card.',
+            en: 'All UNUL AI community contributions are open and auditable. Tooling scripts, notebooks, and benchmark harnesses follow MIT / Apache-2.0 licensing, while ChatML dataset slices and model weights must explicitly declare base model attribution (e.g., Qwen2.5-Coder Apache-2.0) in the Model Card.',
+          },
+        ],
+        bullets: [
+          {
+            id: 'Penamaan branch GitHub: dataset/<topik-singkat> untuk tambahan JSONL, eval/<nama-suite> untuk kasus uji baru, atau docs/<topik> untuk perbaikan panduan.',
+            en: 'GitHub branch naming: dataset/<short-topic> for JSONL additions, eval/<suite-name> for new test cases, or docs/<topic> for guide updates.',
+          },
+          {
+            id: 'Dilarang menyertakan kunci API, token Hugging Face (hf_...), atau data pribadi pengguna dalam berkas JSONL maupun riwayat commit.',
+            en: 'Never commit API keys, Hugging Face tokens (hf_...), or private user data inside JSONL files or commit history.',
+          },
+          {
+            id: 'Setiap PR dataset minimal memuat 10 baris tervalidasi Enki atau 5 pasangan pemulihan galat Kiamat yang belum ada duplikatnya.',
+            en: 'Each dataset PR should include at least 10 Enki-verified rows or 5 unique Kiamat error-recovery pairs with zero duplicates.',
+          },
+        ],
+        codeTabs: [
+          {
+            label: { id: 'Alur GitHub PR CLI', en: 'GitHub PR CLI Flow' },
+            filename: 'submit-dataset-pr.sh',
+            language: 'bash',
+            code: `# 1. Fork & buat branch kontribusi dataset baru
+git checkout -b dataset/otim-pipeline-examples
+
+# 2. Validasi seluruh baris JSONL memakai compiler Enki sebelum commit
+python3 scripts/validate_enki_jsonl.py datasets/community/otim_pipeline.jsonl
+
+# 3. Pastikan tidak ada rahasia / token yang terbawa
+git diff --cached | grep -iE "(hf_|AIza|sk-|SECRET)" && echo "STOP: Rahasia terdeteksi!" || echo "Aman"
+
+# 4. Commit dengan konvensi Conventional Commits & dorong ke fork Anda
+git add datasets/community/otim_pipeline.jsonl
+git commit -m "feat(dataset): tambah 25 pasangan ChatML pipa |> dan OTIM tervalidasi Enki"
+git push origin dataset/otim-pipeline-examples`,
+          },
+          {
+            label: { id: 'Hugging Face PR CLI', en: 'Hugging Face PR CLI' },
+            filename: 'submit-hf-pr.sh',
+            language: 'bash',
+            code: `# Unggah eksperimen bobot atau evaluasi melalui Pull Request Hugging Face Hub
+huggingface-cli upload wisatamasalalu/unul-coder-7b \\
+  ./outputs/eval_report.json evals/community_r32_eval.json \\
+  --create-pr \\
+  --commit-message "eval: hasil benchmark UNUL-Coder 7B r=32 (Pass@1 84%)"`,
+          },
+        ],
+      },
+      {
+        id: 'checklist-pr-interaktif',
+        heading: {
+          id: 'Checklist Kesiapan PR & Generator Template Markdown',
+          en: 'Interactive PR Readiness Checklist & Markdown Template Generator',
+        },
+        paragraphs: [
+          {
+            id: 'Centang setiap verifikasi di bawah sebelum membuka Pull Request ke GitHub atau Hugging Face. Progres Anda tersimpan otomatis di peramban dan dapat langsung disalin sebagai deskripsi PR Markdown lengkap.',
+            en: 'Check off each verification item below before opening a Pull Request on GitHub or Hugging Face. Progress saves automatically in your browser and compiles into a ready-to-paste Markdown PR template.',
+          },
+        ],
+      },
+      {
+        id: 'rubrik-benchmark-evaluasi',
+        heading: {
+          id: 'Rubrik Benchmark Evaluasi Resmi UNUL-Coder',
+          en: 'Official UNUL-Coder Evaluation Benchmark Rubric',
+        },
+        paragraphs: [
+          {
+            id: 'Model komunitas baru dianggap siap naik ke kanal rilis produksi apabila lolos ambang batas minimum pada empat suite benchmark deterministik berikut. Unduh eval_benchmark.json untuk menguji model lokal Ollama maupun checkpoint Colab Anda secara otomatis.',
+            en: 'A community model candidate qualifies for the production release channel once it clears the minimum thresholds across these four deterministic benchmark suites. Download eval_benchmark.json to evaluate your local Ollama build or Colab checkpoint automatically.',
+          },
+        ],
+      },
+    ],
+    relatedTools: [
+      { label: { id: 'Ekspor Paket Docs MDX / ZIP', en: 'Export MDX / ZIP Docs Pack' }, href: '/ai-docs/ekspor-mdx-repositori' },
+      { label: { id: 'Validasi Baris di Pabrik Dataset', en: 'Validate Rows in Dataset Factory' }, href: '/datasets' },
+    ],
+    widgets: ['pr-checklist', 'benchmark'],
+  },
+  {
+    slug: 'ekspor-mdx-repositori',
+    groupId: 'community',
+    order: '07',
+    title: {
+      id: 'Ekspor Paket Dokumentasi Markdown/MDX Siap Repositori',
+      en: 'Export Repository-Ready Markdown/MDX Documentation Bundle',
+    },
+    shortTitle: {
+      id: 'Ekspor MDX / ZIP',
+      en: 'Export MDX / ZIP',
+    },
+    description: {
+      id: 'Pratinjau langsung dan unduh seluruh panduan pelatihan UNUL AI dalam format MDX ber-frontmatter lengkap bersama CONTRIBUTING.md, MODEL_CARD_TEMPLATE.md, dan eval_benchmark.json.',
+      en: 'Live-preview and download the entire UNUL AI training documentation as frontmatter-ready MDX files bundled with CONTRIBUTING.md, MODEL_CARD_TEMPLATE.md, and eval_benchmark.json.',
+    },
+    readMinutes: 3,
+    audience: {
+      id: 'Maintainer Repositori · Komunitas GitHub & Mintlify',
+      en: 'Repository Maintainers · GitHub & Mintlify Community',
+    },
+    keywords: [
+      'export',
+      'ekspor',
+      'mdx',
+      'markdown',
+      'zip',
+      'contributing',
+      'model card',
+      'mintlify',
+      'github',
+      'repositori',
+    ],
+    sections: [
+      {
+        id: 'struktur-paket-ekspor',
+        heading: {
+          id: 'Isi Paket Arsip Siap Commit ke GitHub & Hugging Face',
+          en: 'Archive Contents Ready to Commit to GitHub & Hugging Face',
+        },
+        paragraphs: [
+          {
+            id: 'Seluruh arsip ZIP dirakit langsung di peramban Anda secara deterministik (tanpa peladen eksternal). Pilih bahasa Indonesia, Inggris, atau paket dwibahasa lengkap, tinjau tiap berkas di bawah, lalu ekstrak langsung ke folder docs/ repositori open-source Anda.',
+            en: 'The entire ZIP archive is assembled deterministically in your browser with zero external server dependency. Pick Indonesian, English, or the full bilingual bundle, inspect every generated file below, and extract directly into your open-source repository docs/ directory.',
+          },
+        ],
+      },
+    ],
+    relatedTools: [
+      {
+        label: { id: 'Kembali ke Pengantar Ekosistem', en: 'Back to Ecosystem Overview' },
+        href: '/ai-docs/pengantar-ekosistem',
+      },
+      {
+        label: { id: 'Dokumentasi UNUL (kaca.blog)', en: 'UNUL Docs (kaca.blog)' },
+        href: 'https://wisatamasalalu.kaca.blog',
+        external: true,
+      },
+      {
+        label: { id: 'Source Code Compiler UNUL', en: 'UNUL Compiler Source Code' },
+        href: 'https://github.com/wisatamasalalu/unul',
+        external: true,
+      },
+    ],
+    widgets: ['mdx-export'],
+  },
+];
+
+export const AI_PR_CHECKLIST_ITEMS: PrChecklistItem[] = [
+  {
+    id: 'ds-chatml-schema',
+    track: 'dataset-pr',
+    title: {
+      id: 'Format ChatML JSONL valid di setiap baris',
+      en: 'Valid ChatML JSONL schema on every row',
+    },
+    detail: {
+      id: 'Setiap baris memiliki larik messages (system, user, assistant) dan lolos parsing JSON standar UTF-8.',
+      en: 'Every line contains a messages array (system, user, assistant) and parses cleanly as UTF-8 JSON.',
+    },
+    commandHint: 'python3 -m json.tool < file.jsonl',
+  },
+  {
+    id: 'ds-enki-pass',
+    track: 'dataset-pr',
+    title: {
+      id: '100% contoh kode positif lulus compiler Enki (exit_code == 0)',
+      en: '100% of positive code samples pass Enki compiler (exit_code == 0)',
+    },
+    detail: {
+      id: 'Tidak ada blok datang...pergi yang terpotong, kontrak takdir salah, atau halusinasi sintaks Python/JS.',
+      en: 'No unclosed datang...pergi blocks, invalid takdir contracts, or leaked Python/JS syntax.',
+    },
+    commandHint: 'python3 validate_enki_jsonl.py raw.jsonl',
+  },
+  {
+    id: 'ds-dedup-leakage',
+    track: 'dataset-pr',
+    title: {
+      id: 'Bebas duplikasi & terpisah dari split eval_benchmark.json',
+      en: 'Deduplicated & isolated from eval_benchmark.json',
+    },
+    detail: {
+      id: 'Hash SHA-256 kode jawaban sudah diperiksa agar tidak duplikat ataupun membocorkan soal benchmark.',
+      en: 'SHA-256 hashes of normalized assistant answers verified with zero benchmark contamination.',
+    },
+  },
+  {
+    id: 'ds-no-secrets',
+    track: 'dataset-pr',
+    title: {
+      id: 'Bebas token API, rahasia, dan data pribadi (PII)',
+      en: 'Zero API keys, tokens, or personal data (PII)',
+    },
+    detail: {
+      id: 'Tidak ada kunci hf_, GEMINI_API_KEY, email pribadi, atau URL internal privat dalam prompt maupun jawaban.',
+      en: 'No hf_ tokens, GEMINI_API_KEY values, personal emails, or private internal URLs in prompts or outputs.',
+    },
+  },
+  {
+    id: 'ds-category-tag',
+    track: 'dataset-pr',
+    title: {
+      id: 'Label kategori & keseimbangan rasio 40/25/20/15% tercatat',
+      en: 'Category tags & 40/25/20/15% ratio impact documented',
+    },
+    detail: {
+      id: 'Setiap baris menandai kategori (code-generation, translation, kiamat-debug, conceptual-qa).',
+      en: 'Each row specifies its category (code-generation, translation, kiamat-debug, conceptual-qa).',
+    },
+  },
+  {
+    id: 'hf-model-card',
+    track: 'model-release',
+    title: {
+      id: 'Model Card README.md mencantumkan base model, dataset, & lisensi',
+      en: 'Model Card README.md declares base model, dataset, & license',
+    },
+    detail: {
+      id: 'Metadata YAML Hugging Face lengkap (base_model, license: apache-2.0, tags: unul, code, qlora).',
+      en: 'Complete Hugging Face YAML frontmatter (base_model, license: apache-2.0, tags: unul, code, qlora).',
+    },
+  },
+  {
+    id: 'hf-tri-artifact',
+    track: 'model-release',
+    title: {
+      id: 'Artefak LoRA Adapter dan GGUF Q4_K_M tersedia & teruji',
+      en: 'LoRA Adapter and GGUF Q4_K_M artifacts uploaded & verified',
+    },
+    detail: {
+      id: 'Bobot GGUF sudah diuji jalankan di Ollama atau llama.cpp lokal tanpa galat tokenizer ChatML.',
+      en: 'GGUF weights verified locally in Ollama or llama.cpp with intact ChatML stop tokens.',
+    },
+    commandHint: 'ollama run unul-coder:7b "datang..."',
+  },
+  {
+    id: 'hf-eval-report',
+    track: 'model-release',
+    title: {
+      id: 'Laporan skor eval_benchmark.json dilampirkan',
+      en: 'eval_benchmark.json score report attached',
+    },
+    detail: {
+      id: 'Mencantumkan Pass@1 Sintaks Enki, Pemulihan Kiamat, Akurasi Translasi, dan Ketepatan OTIM/SNUL.',
+      en: 'Includes Enki Syntax Pass@1, Kiamat Recovery, Translation Accuracy, and OTIM/SNUL Fidelity scores.',
+    },
+  },
+  {
+    id: 'hf-hyperparams',
+    track: 'model-release',
+    title: {
+      id: 'Konfigurasi reproduksi (rank LoRA, lr, epoch, GPU, versi Unsloth) tercatat',
+      en: 'Reproducibility config (LoRA rank, lr, epochs, GPU, Unsloth version) logged',
+    },
+    detail: {
+      id: 'Memungkinkan kontributor lain mereplikasi pelatihan secara identik di Colab Pro atau GPU lokal.',
+      en: 'Allows any contributor to replicate the exact run on Colab Pro or local GPUs.',
+    },
+  },
+];
+
+export const AI_BENCHMARK_SUITES: BenchmarkCase[] = [
+  {
+    id: 'eval-syntax-01',
+    category: 'syntax',
+    title: {
+      id: 'Struktur Siklus datang...pergi & Pipa |>',
+      en: 'datang...pergi Lifecycle & |> Pipe Chain',
+    },
+    prompt: {
+      id: 'Tulis program UNUL lengkap memakai blok datang...pergi yang menyaring daftar skor >= 75 lalu mencetaknya memakai operator pipa |>.',
+      en: 'Write a complete UNUL program using datang...pergi that filters scores >= 75 and prints them using the |> pipe operator.',
+    },
+    expectedRule: {
+      id: 'Wajib ada pasangan datang & pergi, deklarasi takdir.soft, rantai |>, dan exit_code == 0 di Enki.',
+      en: 'Must include balanced datang/pergi, takdir.soft declaration, |> chain, and exit_code == 0 in Enki.',
+    },
+    targetPassRate: '>= 85% Pass@1',
+    sampleCode: `datang
+  takdir.soft skor = [60, 78, 92, 70, 88]
+  skor |> saring(n => n >= 75) |> cetak
+pergi`,
+  },
+  {
+    id: 'eval-kiamat-01',
+    category: 'kiamat',
+    title: {
+      id: 'Pemulihan Galat Kiamat dengan coba...tabu...pasrah',
+      en: 'Kiamat Fault Recovery via coba...tabu...pasrah',
+    },
+    prompt: {
+      id: 'Perbaiki kode UNUL yang mencoba mengubah variabel takdir.hard dan bungkus pembacaan berkas dengan coba...tabu...pasrah agar tidak memicu Kiamat fatal.',
+      en: 'Fix UNUL code attempting to mutate a takdir.hard binding and wrap file reads in coba...tabu...pasrah to prevent a fatal Kiamat halt.',
+    },
+    expectedRule: {
+      id: 'Ubah mutasi ke takdir.soft atau konstanta baru, lengkapi blok coba, tabu, dan pasrah.',
+      en: 'Replace illegal takdir.hard mutation with takdir.soft and provide full coba, tabu, and pasrah blocks.',
+    },
+    targetPassRate: '>= 80% Recovery',
+    sampleCode: `datang
+  takdir.hard kuota = 10
+  coba
+    takdir.soft terpakai = 4 |> tambah(2)
+    terpakai |> cetak
+  tabu galat
+    galat |> lapor_kiamat
+  pasrah
+    "Pembersihan selesai" |> cetak
+pergi`,
+  },
+  {
+    id: 'eval-translation-01',
+    category: 'translation',
+    title: {
+      id: 'Translasi Fungsi Python/C ke Idiom UNUL + sowan .unll',
+      en: 'Python/C Function Translation to Idiomatic UNUL + sowan .unll',
+    },
+    prompt: {
+      id: 'Terjemahkan fungsi Python penghitung faktorial iteratif ke bahasa UNUL idiomatis dengan impor modul sowan "std/math.unll".',
+      en: 'Translate an iterative Python factorial function into idiomatic UNUL importing sowan "std/math.unll".',
+    },
+    expectedRule: {
+      id: 'Nol kata kunci Python (def, import, print), memakai sowan .unll dan blok datang...pergi valid.',
+      en: 'Zero leaked Python keywords (def, import, print), valid sowan .unll import and datang...pergi block.',
+    },
+    targetPassRate: '>= 80% Exact Syntax',
+    sampleCode: `datang
+  sowan "std/math.unll"
+  takdir.hard n = 5
+  takdir.soft hasil = 1
+  n |> faktorial |> cetak
+pergi`,
+  },
+  {
+    id: 'eval-memory-01',
+    category: 'memory',
+    title: {
+      id: 'Kontrak Memori OTIM/SNUL & Pragma ko()/ku()',
+      en: 'OTIM/SNUL Memory Contract & ko()/ku() Pragmas',
+    },
+    prompt: {
+      id: 'Tulis cuplikan UNUL yang mengaktifkan pragma ko(memori: "otim") dan ku(audit: "ketat") untuk menjaga kepemilikan buffer Imah Vault.',
+      en: 'Write a UNUL snippet activating ko(memori: "otim") and ku(audit: "ketat") pragmas to enforce Imah Vault buffer ownership.',
+    },
+    expectedRule: {
+      id: 'Menyertakan pragma ko() & ku() dengan argumen valid serta komentar dokumentasi ^^ (bukan // atau #).',
+      en: 'Includes valid ko() & ku() pragmas and uses ^^ comment syntax (never // or #).',
+    },
+    targetPassRate: '>= 78% Fidelity',
+    sampleCode: `^^ Aktivasi mode memori OTIM pada Imah Vault
+datang
+  ko(memori: "otim")
+  ku(audit: "ketat")
+  takdir.hard kapasitas = 4096
+  kapasitas |> alokasi_imah |> cetak
+pergi`,
+  },
+];
+
+export function getAiDocBySlug(slug: string): AiDocPage | undefined {
+  return AI_DOC_PAGES.find((page) => page.slug === slug);
+}
+
+export function getAiDocNeighbors(slug: string): {
+  prev: AiDocPage | null;
+  next: AiDocPage | null;
+} {
+  const index = AI_DOC_PAGES.findIndex((page) => page.slug === slug);
+  if (index === -1) return { prev: null, next: null };
+  return {
+    prev: index > 0 ? AI_DOC_PAGES[index - 1] : null,
+    next: index < AI_DOC_PAGES.length - 1 ? AI_DOC_PAGES[index + 1] : null,
+  };
+}
+
+export function toDocCodeTabs(tabs: AiDocCodeTab[], lang: AiDocsLang): DocCodeTab[] {
+  return tabs.map((tab) => ({
+    label: tab.label[lang],
+    filename: tab.filename,
+    language: tab.language,
+    code: tab.code,
+  }));
+}
+
+export interface AiDocsSearchHit {
+  page: AiDocPage;
+  matchedSectionId?: string;
+  matchedSectionHeading?: string;
+  score: number;
+}
+
+export function searchAiDocs(query: string, lang: AiDocsLang): AiDocsSearchHit[] {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    return AI_DOC_PAGES.map((page) => ({ page, score: 1 }));
+  }
+
+  const tokens = q.split(/\s+/).filter(Boolean);
+  const hits: AiDocsSearchHit[] = [];
+
+  for (const page of AI_DOC_PAGES) {
+    let score = 0;
+    let matchedSectionId: string | undefined;
+    let matchedSectionHeading: string | undefined;
+
+    const titleText = `${page.title.id} ${page.title.en} ${page.shortTitle.id} ${page.shortTitle.en}`.toLowerCase();
+    const descText = `${page.description.id} ${page.description.en}`.toLowerCase();
+    const kwText = page.keywords.join(' ').toLowerCase();
+
+    for (const token of tokens) {
+      if (titleText.includes(token)) score += 6;
+      if (kwText.includes(token)) score += 4;
+      if (descText.includes(token)) score += 3;
+
+      for (const section of page.sections) {
+        const headingBoth = `${section.heading.id} ${section.heading.en}`.toLowerCase();
+        const bodyBoth = section.paragraphs
+          .map((p) => `${p.id} ${p.en}`)
+          .join(' ')
+          .toLowerCase();
+        if (headingBoth.includes(token)) {
+          score += 5;
+          if (!matchedSectionId) {
+            matchedSectionId = section.id;
+            matchedSectionHeading = section.heading[lang];
+          }
+        } else if (bodyBoth.includes(token)) {
+          score += 2;
+          if (!matchedSectionId) {
+            matchedSectionId = section.id;
+            matchedSectionHeading = section.heading[lang];
+          }
+        }
+      }
+    }
+
+    if (score > 0) {
+      hits.push({ page, matchedSectionId, matchedSectionHeading, score });
+    }
+  }
+
+  return hits.sort((a, b) => b.score - a.score);
+}

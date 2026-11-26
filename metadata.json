@@ -1,0 +1,8 @@
+{
+  "name": "Continue Development UNUL — Dokumentasi Bahasa \u0026 Enki Engine | Becaue of Bug or Error Cant Add in Antigravity",
+  "description": "Portal dokumentasi resmi, referensi API, dan sandbox interaktif untuk bahasa pemrograman UNUL (wisatamasalalu/unul) berbasis C Enki Engine, OTIM/SNUL UI, dan database Imah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
