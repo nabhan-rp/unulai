@@ -14,6 +14,7 @@ import { UnulAiChatView } from './UnulAiChatView';
 import { DatasetFactoryView } from './DatasetFactoryView';
 import { ColabTrainingView } from './ColabTrainingView';
 import { InfraStackView } from './InfraStackView';
+import { EngineBugsLlvmView } from './EngineBugsLlvmView';
 import { DocsShell } from './DocsShell';
 import { PlaygroundView } from './PlaygroundView';
 import { AssetStudioClient } from './AssetStudioClient';
@@ -43,6 +44,8 @@ export function PortalShell({ initialPath }: PortalShellProps) {
       document.title = 'Colab Pro Fine-Tuning — UNUL AI';
     } else if (route.view === 'stack') {
       document.title = 'Infrastruktur Workers, Inference & n8n — UNUL AI';
+    } else if (route.view === 'engine') {
+      document.title = 'Bug Engine C & Peta Jalan LLVM — UNUL AI';
     } else if (route.view === 'playground') {
       document.title = 'Kiamat Lab & Sandbox — UNUL AI';
     } else if (route.view === 'studio') {
@@ -75,6 +78,7 @@ export function PortalShell({ initialPath }: PortalShellProps) {
         {route.view === 'datasets' && <DatasetFactoryView />}
         {route.view === 'training' && <ColabTrainingView />}
         {route.view === 'stack' && <InfraStackView />}
+        {route.view === 'engine' && <EngineBugsLlvmView />}
         {route.view === 'docs' && activeDoc && <DocsShell page={activeDoc} />}
         {route.view === 'playground' && <PlaygroundView />}
         {route.view === 'studio' && (

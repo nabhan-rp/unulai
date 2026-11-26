@@ -130,6 +130,7 @@ export type PortalRoute =
   | { view: 'datasets' }
   | { view: 'training' }
   | { view: 'stack' }
+  | { view: 'engine' }
   | { view: 'docs'; slug: string }
   | { view: 'playground' }
   | { view: 'studio' };
@@ -159,6 +160,9 @@ export function parsePortalRoute(logicalPath: string): PortalRoute {
   }
   if (clean === '/stack') {
     return { view: 'stack' };
+  }
+  if (clean === '/engine') {
+    return { view: 'engine' };
   }
   if (clean === '/playground') {
     return { view: 'playground' };

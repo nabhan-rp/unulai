@@ -6,8 +6,8 @@ import { NavLink } from './NavLink';
 
 const NAV_ITEMS = [
   { label: 'Docs AI', href: '/ai-docs', matchPrefix: '/ai-docs' },
-  { label: 'Obrolan AI', href: '/chat', matchPrefix: '/chat' },
   { label: 'Dataset', href: '/datasets', matchPrefix: '/datasets' },
+  { label: 'Bug & LLVM', href: '/engine', matchPrefix: '/engine' },
   { label: 'Colab Training', href: '/training', matchPrefix: '/training' },
   { label: 'Infrastruktur', href: '/stack', matchPrefix: '/stack' },
 ];

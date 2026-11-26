@@ -1360,6 +1360,253 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
     ],
     widgets: ['mdx-export'],
   },
+  {
+    slug: 'engine-c-ke-llvm',
+    groupId: 'community',
+    order: '08',
+    title: {
+      id: 'Audit Bug Enki C & Blueprint Upgrade ke Compiler LLVM',
+      en: 'Enki C Bug Audit & C-to-LLVM Standalone Compiler Blueprint',
+    },
+    shortTitle: {
+      id: 'Bug Enki C & LLVM',
+      en: 'Enki C Bugs & LLVM',
+    },
+    description: {
+      id: 'Dokumentasi teknis khusus developer inti dan kontributor tingkat lanjut: daftar 8 bug terverifikasi pada Engine C Enki serta strategi migrasi bertahap menuju compiler AOT dan ORC JIT berbasis LLVM.',
+      en: 'Advanced engineering documentation for core contributors: 8 source-verified bugs in the Enki C engine and the staged migration blueprint toward a standalone LLVM AOT/JIT compiler.',
+    },
+    readMinutes: 9,
+    audience: {
+      id: 'Developer Inti · Compiler Engineer · Kontributor C/LLVM',
+      en: 'Core Developers · Compiler Engineers · C/LLVM Contributors',
+    },
+    keywords: [
+      'llvm',
+      'enki',
+      'bug',
+      'bugs',
+      'compiler',
+      'aot',
+      'jit',
+      'lexer',
+      'parser',
+      'memory',
+      'arena',
+      'libunul_rt',
+      'engine c',
+    ],
+    sections: [
+      {
+        id: 'pemisahan-portal-pemula-vs-devs',
+        heading: {
+          id: 'Mengapa Dokumentasi Engine & LLVM Ditempatkan di ai.wisatamasalalu.kaca.blog',
+          en: 'Why Engine Internals & LLVM Docs Live on ai.wisatamasalalu.kaca.blog',
+        },
+        paragraphs: [
+          {
+            id: 'Dokumentasi utama UNUL di wisatamasalalu.kaca.blog sengaja dijaga tetap ramping, ringan, dan sederhana agar pengguna baru serta pelajar dapat langsung memahami sintaks datang...pergi, variabel takdir, dan contoh aplikasi tanpa terbebani jargon compiler tingkat rendah.',
+            en: 'The primary UNUL documentation at wisatamasalalu.kaca.blog is intentionally kept lean, fast, and approachable so beginners can learn datang...pergi, takdir variables, and everyday examples without low-level compiler internals.',
+          },
+          {
+            id: 'Sebaliknya, ai.wisatamasalalu.kaca.blog menjadi ruang kerja terbuka bagi kontributor inti, peneliti AI, dan pengguna tingkat lanjut untuk menelusuri bug internal Engine C Enki, memperkaya korpus pelatihan 500+ baris, sekaligus merancang evolusi backend LLVM agar UNUL memiliki compiler dan interpreter mandiri.',
+            en: 'By contrast, ai.wisatamasalalu.kaca.blog serves as the advanced engineering hub for core contributors, AI researchers, and systems programmers to audit Enki C engine bugs, curate the 500+ row training corpus, and design the LLVM backend migration.',
+          },
+        ],
+        callout: {
+          tone: 'info',
+          title: {
+            id: 'Pembagian Audiens Ekosistem UNUL',
+            en: 'UNUL Ecosystem Audience Split',
+          },
+          body: {
+            id: 'wisatamasalalu.kaca.blog = Dokumentasi bahasa & tutorial pemula yang ringan. ai.wisatamasalalu.kaca.blog = Portal AI, pelacak bug Enki C (/engine), dan cetak biru compiler LLVM.',
+            en: 'wisatamasalalu.kaca.blog = Lightweight language docs & beginner tutorials. ai.wisatamasalalu.kaca.blog = AI hub, Enki C bug tracker (/engine), and LLVM compiler blueprint.',
+          },
+        },
+      },
+      {
+        id: 'ringkasan-bug-enki-c',
+        heading: {
+          id: '8 Bug Terverifikasi pada Enki Engine C (Prioritas PR Komunitas)',
+          en: '8 Source-Verified Bugs in Enki Engine C (Community PR Priorities)',
+        },
+        paragraphs: [
+          {
+            id: 'Audit langsung terhadap berkas sumber C di github.com/wisatamasalalu/unul mengungkap 8 celah yang dapat membuat kode UNUL yang valid secara sintaks tetap salah evaluasi, gagal parse, atau crash saat dijalankan. Menutup seluruh bug ini adalah prasyarat Tahap 01 agar Enki C layak menjadi Golden Reference Oracle sebelum migrasi LLVM.',
+            en: 'Direct static inspection of the C source tree at github.com/wisatamasalalu/unul surfaced 8 concrete defects where syntactically valid UNUL code silently mis-evaluates, fails parsing, or crashes at runtime. Fixing these forms Phase 01 so Enki C can serve as a trustworthy Golden Reference Oracle for LLVM differential testing.',
+          },
+        ],
+        table: {
+          headers: [
+            { id: 'ID & Prioritas', en: 'ID & Severity' },
+            { id: 'Lokasi Kode C', en: 'C Source Location' },
+            { id: 'Dampak ke Kode UNUL Valid', en: 'Impact on Valid UNUL Code' },
+          ],
+          rows: [
+            [
+              { id: 'BUG-ENKI-01 · Kritis', en: 'BUG-ENKI-01 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:1038–1054', en: 'src/core_c/enki_interpreter.c:1038–1054' },
+              {
+                id: 'AST_OPERASI_BUKAN tidak ditangani; `jika bukan x == 2` & kondisi tunggal selalu false.',
+                en: 'AST_OPERASI_BUKAN unhandled; `jika bukan x == 2` & bare boolean conditions always return false.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-02 · Tinggi', en: 'BUG-ENKI-02 · High' },
+              { id: 'src/core_c/enki_lexer.c:87, 164–198', en: 'src/core_c/enki_lexer.c:87, 164–198' },
+              {
+                id: 'Operator `//` (floor) & `:` ada di parser/interpreter tetapi tidak ditokenisasi lexer.',
+                en: '`//` floor division & `:` exist in parser/interpreter but lexer never emits them as operators.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-03 · Tinggi', en: 'BUG-ENKI-03 · High' },
+              { id: 'src/core_c/enki_parser.c:565–615', en: 'src/core_c/enki_parser.c:565–615' },
+              {
+                id: '`dan bukan` gagal parse; `dan` & `atau` dievaluasi datar kiri-ke-kanan tanpa prioritas.',
+                en: '`dan bukan` fails parsing; `dan` and `atau` share flat left-to-right precedence.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-04 · Kritis', en: 'BUG-ENKI-04 · Critical' },
+              { id: 'src/core/enki_memory.c:9–80', en: 'src/core/enki_memory.c:9–80' },
+              {
+                id: 'Arena 5 MB global tanpa mutex/alignment & risiko `free()` invalid saat ganti mode.',
+                en: 'Global 5 MB arena lacks mutex/alignment and risks invalid `free()` when switching memory mode.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-05 · Kritis', en: 'BUG-ENKI-05 · Critical' },
+              { id: 'src/core_c/enki_lexer.c:97–140 & scheduler.c', en: 'src/core_c/enki_lexer.c:97–140 & scheduler.c' },
+              {
+                id: 'Stack buffer overflow untuk string literal > 4096 byte & `strcpy` 256 byte tanpa batas.',
+                en: 'Stack buffer overflow on string literals > 4096 bytes & unbounded `strcpy` into 256-byte buffers.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-06 · Tinggi', en: 'BUG-ENKI-06 · High' },
+              { id: 'src/core_c/enki_interpreter.c:3822–3852', en: 'src/core_c/enki_interpreter.c:3822–3852' },
+              {
+                id: '`salin_ram_untuk_utas()` lupa menyalin `anak_anak` (nested dimensi) & scope induk.',
+                en: '`salin_ram_untuk_utas()` drops nested `anak_anak` dimensions and parent lexical scopes.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-07 · Sedang', en: 'BUG-ENKI-07 · Medium' },
+              { id: 'src/core_c/enki_scheduler.c:49–76', en: 'src/core_c/enki_scheduler.c:49–76' },
+              {
+                id: '`usleep(jeda_ms * 1000)` overflow 32-bit pada jadwal > ~71 menit.',
+                en: '32-bit `usleep(jeda_ms * 1000)` overflows on schedules longer than ~71 minutes.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-08 · Sedang', en: 'BUG-ENKI-08 · Medium' },
+              { id: 'enki_network.c:33–51 & enki_file_system.c:38–53', en: 'enki_network.c:33–51 & enki_file_system.c:38–53' },
+              {
+                id: 'Body HTTP kosong tanpa `\\0` & `baca_file()` segfault saat `ftell() == -1`.',
+                en: 'Empty HTTP responses lack `\\0` terminator & `baca_file()` segfaults when `ftell() == -1`.',
+              },
+            ],
+          ],
+        },
+      },
+      {
+        id: 'arsitektur-migrasi-c-ke-llvm',
+        heading: {
+          id: 'Strategi Upgrade Engine C ke LLVM (AOT + ORC JIT + libunul_rt)',
+          en: 'C Engine to LLVM Upgrade Strategy (AOT + ORC JIT + libunul_rt)',
+        },
+        paragraphs: [
+          {
+            id: 'Kesalahan paling umum saat migrasi bahasa ke LLVM adalah mencoba menulis ulang seluruh pustaka standar (database, jaringan, GUI) dalam LLVM IR mentah. Pendekatan yang jauh lebih bersih dan realistis adalah arsitektur hibrida: Frontend UNUL (Lexer + Pratt Parser + HIR) hanya mengompilasi alur kontrol, fungsi, aritmetika, dan tipe dasar ke LLVM IR, sementara fitur ekosistem UNUL (`.imah`, `.choe`, `.anu`, `buka_portal`, HTTP, dan Raylib/OTIM/SNUL) dibungkus menjadi pustaka runtime tipis `libunul_rt.a` dengan C ABI stabil.',
+            en: 'The most common pitfall when adopting LLVM is rewriting the entire standard library in raw LLVM IR. A pragmatic architecture compiles core control flow, functions, arithmetic, and value operations into LLVM IR via LLVM-C or Rust inkwell, while keeping `.imah`, `.choe`, `.anu`, `buka_portal`, HTTP, and Raylib/OTIM/SNUL inside a thin C-ABI runtime library `libunul_rt.a`.',
+          },
+        ],
+        bullets: [
+          {
+            id: 'Tahap 01 — Golden Oracle: Perbaiki 8 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 500+ kasus uji sebagai patokan output.',
+            en: 'Phase 01 — Golden Oracle: Patch the 8 Enki C bugs above, enable ASan/UBSan, and lock 500+ test cases as expected stdout/exit baselines.',
+          },
+          {
+            id: 'Tahap 02 — Frontend HIR Terpisah: Bangun Lexer UTF-8 dinamis, Pratt Parser (presedensi benar untuk bukan/dan/atau), serta Semantic Checker untuk takdir.hard dan pragma memori.',
+            en: 'Phase 02 — Decoupled HIR Frontend: Build a dynamic UTF-8 lexer, Pratt parser with proper precedence, and semantic checks for takdir.hard and memory pragmas.',
+          },
+          {
+            id: 'Tahap 03 — Codegen LLVM IR + Verifier: Turunkan HIR ke modul LLVM IR melalui LLVM C-API atau Inkwell, lalu wajib jalankan `LLVMVerifyModule()` sebelum optimisasi `-O2`.',
+            en: 'Phase 03 — LLVM IR Codegen + Verifier: Lower HIR into LLVM IR via LLVM-C or Inkwell and enforce `LLVMVerifyModule()` prior to `-O2` optimization passes.',
+          },
+          {
+            id: 'Tahap 04 — AOT Binary & ORC JIT Mandiri: Sediakan `unul app.unul` berbasis LLVM ORC JIT dan `unul bangun app.unul` yang menautkan object file dengan `libunul_rt.a` melalui LLD.',
+            en: 'Phase 04 — Standalone AOT & ORC JIT: Ship `unul app.unul` powered by LLVM ORC JIT alongside `unul bangun app.unul` linking native binaries with `libunul_rt.a` via LLD.',
+          },
+        ],
+        codeTabs: [
+          {
+            label: { id: 'Contoh UNUL', en: 'UNUL Source' },
+            filename: 'hitung.unul',
+            language: 'unul',
+            code: `datang
+  ciptakan fungsi luas_persegi(sisi) maka
+    pulang sisi * sisi
+  putus
+
+  takdir.hard HASIL = 9 |> luas_persegi()
+  ketik(HASIL)
+pergi`,
+          },
+          {
+            label: { id: 'Hasil LLVM IR', en: 'Lowered LLVM IR' },
+            filename: 'hitung.ll',
+            language: 'llvm',
+            code: `; Modul LLVM IR hasil kompilasi frontend UNUL + runtime libunul_rt
+declare void @unul_rt_ketik_f64(double)
+
+define double @luas_persegi(double %sisi) {
+entry:
+  %mul = fmul double %sisi, %sisi
+  ret double %mul
+}
+
+define i32 @main() {
+entry:
+  %hasil = call double @luas_persegi(double 9.0)
+  call void @unul_rt_ketik_f64(double %hasil)
+  ret i32 0
+}`,
+          },
+        ],
+      },
+      {
+        id: 'peran-unul-coder-ai-untuk-llvm',
+        heading: {
+          id: 'Apakah UNUL-Coder AI Bisa Membantu Migrasi ke LLVM?',
+          en: 'How UNUL-Coder AI Assists the LLVM Migration Safely',
+        },
+        paragraphs: [
+          {
+            id: 'Model UNUL-Coder yang dilatih khusus sintaks UNUL sangat membantu sebagai asisten pembuat test case regresi, fuzzer skrip UNUL, serta penerjemah pola semantik UNUL menjadi spesifikasi pengujian differential testing (membandingkan hasil Enki C vs LLVM). Namun karena LLVM IR jauh lebih ketat daripada C (aturan SSA, tipe eksplisit, ABI), model AI tetap tidak boleh dipercaya tanpa gerbang verifikasi otomatis `LLVMVerifyModule()` dan eksekusi Golden Test Suite.',
+            en: 'A domain-tuned UNUL-Coder excels at generating regression suites, complex UNUL fuzz tests, and differential testing corpora (Enki C vs LLVM output parity). Because LLVM IR enforces strict SSA, explicit typing, and target ABI invariants, AI-assisted compiler code must always pass `LLVMVerifyModule()`, sanitizer checks, and the Golden Test Suite.',
+          },
+        ],
+      },
+    ],
+    relatedTools: [
+      {
+        label: { id: 'Buka Pelacak Bug Enki C & Roadmap LLVM', en: 'Open Enki C Bug Tracker & LLVM Roadmap' },
+        href: '/engine',
+      },
+      {
+        label: { id: 'Kembali ke Pabrik Dataset 500 Baris', en: 'Back to 500-Row Dataset Factory' },
+        href: '/datasets',
+      },
+      {
+        label: { id: 'Repositori Kode Sumber C UNUL', en: 'UNUL C Source Repository' },
+        href: 'https://github.com/wisatamasalalu/unul',
+        external: true,
+      },
+    ],
+  },
 ];
 
 export const AI_PR_CHECKLIST_ITEMS: PrChecklistItem[] = [

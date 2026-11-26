@@ -50,6 +50,9 @@ export function SiteFooter() {
           <NavLink href="/ai-docs" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap">
             Docs Training AI
           </NavLink>
+          <NavLink href="/engine" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap">
+            Bug Enki &amp; LLVM
+          </NavLink>
           <NavLink href="/playground" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap">
             Kiamat Lab
           </NavLink>

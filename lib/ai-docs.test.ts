@@ -19,7 +19,7 @@ import { formatGeminiApiError, isTransientUnavailableError } from './gemini';
 
 test('AI_DOC_PAGES covers all 5 groups and complete bilingual ID/EN fields', () => {
   assert.equal(AI_DOC_GROUPS.length, 5);
-  assert.equal(AI_DOC_PAGES.length, 7);
+  assert.equal(AI_DOC_PAGES.length, 8);
 
   for (const page of AI_DOC_PAGES) {
     assert.ok(page.title.id.length > 5);
@@ -31,6 +31,7 @@ test('AI_DOC_PAGES covers all 5 groups and complete bilingual ID/EN fields', () 
   }
 
   assert.ok(getAiDocBySlug('dataset-compiler-loop'));
+  assert.ok(getAiDocBySlug('engine-c-ke-llvm'));
   const neighbors = getAiDocNeighbors('finetuning-qlora-unsloth');
   assert.equal(neighbors.prev?.slug, 'dataset-compiler-loop');
   assert.equal(neighbors.next?.slug, 'huggingface-gguf-inference');
@@ -44,6 +45,10 @@ test('searchAiDocs matches Indonesian, English, and universal technical keywords
   const kiamatHits = searchAiDocs('kiamat enki', 'en');
   assert.ok(kiamatHits.length >= 1);
   assert.ok(kiamatHits.some((h) => h.page.slug === 'dataset-compiler-loop'));
+
+  const llvmHits = searchAiDocs('llvm libunul_rt', 'id');
+  assert.ok(llvmHits.length >= 1);
+  assert.equal(llvmHits[0].page.slug, 'engine-c-ke-llvm');
 
   const n8nHits = searchAiDocs('vectorize n8n', 'id');
   assert.ok(n8nHits.length >= 1);

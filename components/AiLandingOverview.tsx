@@ -328,20 +328,20 @@ export function AiLandingOverview() {
         </div>
       </section>
 
-      {/* Section 4: Ecosystem Bridge to wisatamasalalu.kaca.blog */}
+      {/* Section 4: Ecosystem Bridge to wisatamasalalu.kaca.blog & C-to-LLVM Engineering */}
       <section>
         <div className="mx-auto max-w-[1440px] px-6 py-16 lg:px-10 lg:py-20">
           <div className="grid grid-cols-1 gap-8 rounded-xl border border-slate-200 bg-white p-8 lg:grid-cols-12 lg:items-center dark:border-slate-800 dark:bg-[#11151C]">
             <div className="space-y-3 lg:col-span-8">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Pemisahan Domain Produksi
+                Pemisahan Domain Ekosistem
                 <span aria-hidden="true" className="mx-2 text-slate-300 dark:text-slate-700">
                   ·
                 </span>
-                Strategi Migrasi Tanpa Gangguan
+                Pemula vs Developer Tingkat Lanjut
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
-                Dokumentasi Tetap Live, Asisten Akan Beralih ke UNUL-Coder
+                Docs Utama Tetap Ringan untuk Pemula, Portal Ini Khusus Devs &amp; Evolusi Engine
               </h2>
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Situs dokumentasi resmi di{' '}
@@ -353,28 +353,30 @@ export function AiLandingOverview() {
                 >
                   wisatamasalalu.kaca.blog
                 </a>{' '}
-                tetap berjalan independen dengan asisten Gemini saat ini. Setelah pelatihan QLoRA di
-                Colab Pro selesai dan bobot diterbitkan ke Hugging Face, Anda cukup mengarahkan
-                endpoint asisten web dokumentasi ke{' '}
+                sengaja dijaga tetap ramping dan sederhana agar pemula cepat menguasai UNUL.
+                Sebaliknya, <strong className="font-semibold text-slate-900 dark:text-white">ai.wisatamasalalu.kaca.blog</strong>{' '}
+                menampung area kontributor lanjutan: pelacak 8 bug terverifikasi Engine C Enki,
+                blueprint upgrade menuju compiler mandiri LLVM, pelatihan UNUL-Coder, serta endpoint{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-900 dark:bg-slate-800 dark:text-slate-100">
-                  https://ai.wisatamasalalu.kaca.blog/api/infer
+                  /api/infer
                 </code>
                 .
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
               <NavLink
-                href="/ai-docs"
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+                href="/engine"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
-                <Database className="h-4 w-4" />
-                <span>Baca Docs Training AI</span>
+                <span>Bug Enki C &amp; LLVM</span>
+                <ArrowRight className="h-4 w-4" />
               </NavLink>
               <NavLink
-                href="/datasets"
+                href="/ai-docs/engine-c-ke-llvm"
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
               >
-                <span>Pabrik Dataset</span>
+                <Database className="h-4 w-4" />
+                <span>Docs C ke LLVM</span>
               </NavLink>
             </div>
           </div>
