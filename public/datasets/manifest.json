@@ -3,10 +3,10 @@
   "generatedAt": "2026-11-25",
   "chunkSize": 100,
   "instantRowCount": 120,
-  "staticRowCount": 280,
-  "totalRowCount": 400,
+  "staticRowCount": 380,
+  "totalRowCount": 500,
   "allZipPath": "/datasets/bundles/unul-dataset-all.zip",
-  "allZipSizeBytes": 1627342,
+  "allZipSizeBytes": 2152253,
   "languages": [
     "id",
     "en",
@@ -18,10 +18,10 @@
       "category": "code_gen",
       "label": "Generasi Kode",
       "instantRowCount": 48,
-      "staticRowCount": 112,
-      "totalRowCount": 160,
+      "staticRowCount": 152,
+      "totalRowCount": 200,
       "bundlePath": "/datasets/bundles/01_generasi_kode.jsonl",
-      "bundleSizeBytes": 419034,
+      "bundleSizeBytes": 553878,
       "chunks": [
         {
           "id": "code_gen-p001",
@@ -42,13 +42,13 @@
           "category": "code_gen",
           "path": "/datasets/chunks/code_gen/p002.jsonl.txt",
           "startIndex": 100,
-          "rowCount": 12,
-          "sizeBytes": 43697,
+          "rowCount": 52,
+          "sizeBytes": 187733,
           "langCounts": {
-            "id": 0,
-            "en": 0,
-            "ja": 6,
-            "es": 6
+            "id": 10,
+            "en": 10,
+            "ja": 16,
+            "es": 16
           }
         }
       ]
@@ -57,23 +57,23 @@
       "category": "translation",
       "label": "Translasi C/Python",
       "instantRowCount": 30,
-      "staticRowCount": 70,
-      "totalRowCount": 100,
+      "staticRowCount": 95,
+      "totalRowCount": 125,
       "bundlePath": "/datasets/bundles/02_translasi_c_python.jsonl",
-      "bundleSizeBytes": 195257,
+      "bundleSizeBytes": 270860,
       "chunks": [
         {
           "id": "translation-p001",
           "category": "translation",
           "path": "/datasets/chunks/translation/p001.jsonl.txt",
           "startIndex": 0,
-          "rowCount": 70,
-          "sizeBytes": 172159,
+          "rowCount": 95,
+          "sizeBytes": 253618,
           "langCounts": {
-            "id": 19,
-            "en": 19,
-            "ja": 17,
-            "es": 15
+            "id": 25,
+            "en": 25,
+            "ja": 23,
+            "es": 22
           }
         }
       ]
@@ -82,23 +82,23 @@
       "category": "debugging",
       "label": "Perbaikan Kiamat",
       "instantRowCount": 24,
-      "staticRowCount": 56,
-      "totalRowCount": 80,
+      "staticRowCount": 76,
+      "totalRowCount": 100,
       "bundlePath": "/datasets/bundles/03_perbaikan_kiamat.jsonl",
-      "bundleSizeBytes": 115315,
+      "bundleSizeBytes": 146212,
       "chunks": [
         {
           "id": "debugging-p001",
           "category": "debugging",
           "path": "/datasets/chunks/debugging/p001.jsonl.txt",
           "startIndex": 0,
-          "rowCount": 56,
-          "sizeBytes": 96856,
+          "rowCount": 76,
+          "sizeBytes": 132349,
           "langCounts": {
-            "id": 14,
-            "en": 14,
-            "ja": 14,
-            "es": 14
+            "id": 19,
+            "en": 19,
+            "ja": 19,
+            "es": 19
           }
         }
       ]
@@ -107,23 +107,23 @@
       "category": "qa",
       "label": "Konsep & Arsitektur",
       "instantRowCount": 18,
-      "staticRowCount": 42,
-      "totalRowCount": 60,
+      "staticRowCount": 57,
+      "totalRowCount": 75,
       "bundlePath": "/datasets/bundles/04_konsep_arsitektur.jsonl",
-      "bundleSizeBytes": 82745,
+      "bundleSizeBytes": 103856,
       "chunks": [
         {
           "id": "qa-p001",
           "category": "qa",
           "path": "/datasets/chunks/qa/p001.jsonl.txt",
           "startIndex": 0,
-          "rowCount": 42,
-          "sizeBytes": 68440,
+          "rowCount": 57,
+          "sizeBytes": 92844,
           "langCounts": {
-            "id": 9,
-            "en": 9,
-            "ja": 11,
-            "es": 13
+            "id": 13,
+            "en": 13,
+            "ja": 15,
+            "es": 16
           }
         }
       ]
