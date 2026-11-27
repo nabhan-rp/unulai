@@ -117,7 +117,7 @@ const UNLL_OPS_BRIDGE = `^^ lib/telemetri.unll — Pengolah metrik bersama CLI/T
 ciptakan fungsi status_beban(persen) maka
     jika persen >= 85 maka
         pulang "KRITIS"
-    kecuali persen >= 60 maka
+    lain jika persen >= 60 maka
         pulang "WASPADA"
     lain maka
         pulang "NORMAL"
@@ -260,7 +260,7 @@ ciptakan fungsi normalisasi_mode(mode_awal) maka
     takdir.soft bersih = huruf_besar(mode_awal)
     jika bersih == "GUI" maka
         pulang "GUI"
-    kecuali bersih == "TUI" maka
+    lain jika bersih == "TUI" maka
         pulang "TUI"
     lain maka
         pulang "CLI"
@@ -300,11 +300,10 @@ const TRI_SPECS: TriInterfaceSpec[] = [
 untuk array.dinamis
 butuh .anu
 sowan "lib/pos_core.unll"
-sowan gui
 ^^ Sistem POS Kasir Tri-Mode: CLI + TUI + GUI (OTIM/SNUL) + Utas Portal + .imah/.choe
 takdir.hard KODE_TOKO = "UNUL-KAFE-01"
 takdir.soft mode_tampilan = "GUI"
-takdir.soft daftar_pesanan = ko("Kopi Tubruk:18000", "Roti Bakar:22000")
+takdir.soft daftar_pesanan = ["Kopi Tubruk:18000", "Roti Bakar:22000"]
 takdir.soft total_omzet = 40000
 takdir.soft kanal_webhook = buka_portal(4)
 
@@ -329,7 +328,7 @@ cocokkan mode_tampilan maka
         takdir.soft ui_tui = muat_otim("kasir.otim")
         retas_memori_dom(ui_tui, "stat_omzet", "Omzet: Rp " + total_omzet)
         ketik(garis_tui("Pesanan aktif: " + daftar_pesanan[1]))
-        pasrah(ui_tui)
+        tampilkan_gui(ui_tui, gaya_gui, "UNUL GUI")
     putus
     kasus "GUI" maka
         takdir.soft ui_gui = muat_otim("kasir.otim")
@@ -337,10 +336,11 @@ cocokkan mode_tampilan maka
         retas_memori_dom(ui_gui, "stat_omzet", "Omzet: Rp " + total_omzet)
         retas_memori_dom(ui_gui, "stat_antrean", "Pesanan: 2")
         ketik("GUI Raylib siap dirender dengan gaya SNUL: " + gaya_gui)
-        pasrah(ui_gui)
+        tampilkan_gui(ui_gui, gaya_gui, "UNUL GUI")
     putus
     lain maka
         ketik("Mode tidak dikenal, beralih ke CLI.")
+    putus
 putus
 
 ekspor(daftar_pesanan, "transaksi_harian.imah")
@@ -349,7 +349,7 @@ ketik("Status sinkronisasi portal: " + status_cloud)
 
 coba maka
     takdir.soft kunci_segel = tarik_rahasia("KUNCI_ARSIP_POS")
-    enkripsi_berkas("transaksi_harian.imah", kunci_segel)
+    enkripsi_berkas("transaksi_harian.imah", kunci_segel, "transaksi_harian.choe")
     ketik("Arsip transaksi disegel menjadi transaksi_harian.imah.choe")
 tabu melanggar ralat maka
     ketik("Peringatan segel arsip: " + ralat)
@@ -373,14 +373,14 @@ pergi`,
       { filename: 'lib/telemetri.unll', lang: 'unul', content: UNLL_OPS_BRIDGE },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
 butuh .anu
 sowan "lib/telemetri.unll"
-sowan gui
 ^^ DevOps Telemetry Monitor: CLI + TUI + GUI (OTIM/SNUL) + Arena 5MB + 2 Utas
 takdir.hard CLUSTER_ID = "EDGE-ID-JKT-01"
 takdir.soft mode_ops = "TUI"
-takdir.soft sampel_cpu = ku(42, 67, 88, 54)
+takdir.soft sampel_cpu = [42, 67, 88, 54]
 takdir.soft portal_metrik = buka_portal(2)
 
 ciptakan fungsi pekerja_probe(p_portal, nama_node, persen_cpu) maka
@@ -404,20 +404,22 @@ cocokkan mode_ops maka
     putus
     kasus "TUI" maka
         takdir.soft ui_ops = muat_otim("ops.otim")
+        takdir.soft gaya_gui = muat_snul("ops.snul")
         retas_memori_dom(ui_ops, "node_cpu", "CPU Puncak: " + sampel_cpu[3] + "%")
         retas_memori_dom(ui_ops, "node_lat", "Laporan: " + laporan_1)
         ketik("[TUI-OPS] " + CLUSTER_ID + " -> " + laporan_1 + " | " + laporan_2)
-        pasrah(ui_ops)
+        tampilkan_gui(ui_ops, gaya_gui, "UNUL GUI")
     putus
     kasus "GUI" maka
         takdir.soft ui_gui = muat_otim("ops.otim")
         takdir.soft gaya_gui = muat_snul("ops.snul")
         retas_memori_dom(ui_gui, "node_cpu", "CPU: " + sampel_cpu[3] + "%")
         ketik("GUI Telemetry aktif (" + gaya_gui + ") -> " + laporan_2)
-        pasrah(ui_gui)
+        tampilkan_gui(ui_gui, gaya_gui, "UNUL GUI")
     putus
     lain maka
         ketik("Mode ops tidak valid.")
+    putus
 putus
 
 ekspor(sampel_cpu, "telemetri_cluster.imah")
@@ -444,12 +446,11 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/tri_router.unll"
-sowan gui
 ^^ Papan Kanban Agile 3-Kolom Tri-Mode (CLI + TUI + GUI OTIM/SNUL)
 takdir.soft mode_dipilih = normalisasi_mode("gui")
-takdir.soft kolom_todo = ko("Rakit parser SNUL", "Audit .imah")
-takdir.soft kolom_proses = ko("Integrasi Raylib DOM")
-takdir.soft kolom_selesai = ko("Uji Portal Utas")
+takdir.soft kolom_todo = ["Rakit parser SNUL", "Audit .imah"]
+takdir.soft kolom_proses = ["Integrasi Raylib DOM"]
+takdir.soft kolom_selesai = ["Uji Portal Utas"]
 
 ciptakan fungsi ringkas_papan(c1, c2, c3) maka
     pulang "TODO=" + c1 + " | PROSES=" + c2 + " | SELESAI=" + c3
@@ -472,14 +473,15 @@ cocokkan mode_dipilih maka
         retas_memori_dom(ui_kanban, "kol_proses", kolom_proses[1])
         retas_memori_dom(ui_kanban, "kol_selesai", kolom_selesai[1])
         ketik(cap_baris("GUI", "3 kolom Kanban dirender (" + snul_kanban + ")"))
-        pasrah(ui_kanban)
+        tampilkan_gui(ui_kanban, snul_kanban, "UNUL GUI")
     putus
     lain maka
         ketik("Fallback ke mode CLI.")
+    putus
 putus
 
 ekspor(kolom_todo, "sprint_board.imah")
-takdir.soft hasil_cari = cari_imah("sprint_board.imah", "SNUL")
+takdir.soft hasil_cari = tarik_imah("sprint_board.imah", "SNUL")
 ketik("Hasil cari_imah sprint: " + hasil_cari)
 pergi`,
     summary: 'Lolos verifikasi Enki (Kanban 3-Kolom Tri-Mode + tri_router.unll + OTIM/SNUL + cari_imah).',
@@ -503,12 +505,11 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/tri_router.unll"
-sowan gui
 ^^ Inspektor REST API & Webhook Tri-Mode (CLI + TUI + GUI OTIM/SNUL)
 takdir.hard TARGET_URL = "https://ai.wisatamasalalu.kaca.blog/api/health"
 takdir.soft mode_aktif = normalisasi_mode("GUI")
 takdir.soft portal_http = buka_portal(2)
-takdir.soft riwayat = ko()
+takdir.soft riwayat = []
 
 ciptakan fungsi pekerja_http(p_kanal, alamat_url) maka
     coba maka
@@ -537,10 +538,11 @@ cocokkan mode_aktif maka
         retas_memori_dom(ui_http, "status_http", "Status: " + respons_akhir)
         retas_memori_dom(ui_http, "panel_respons", riwayat[1])
         ketik(cap_baris("GUI-HTTP", "Panel respons diperbarui (" + gaya_http + ")"))
-        pasrah(ui_http)
+        tampilkan_gui(ui_http, gaya_http, "UNUL GUI")
     putus
     lain maka
         ketik(respons_akhir)
+    putus
 putus
 
 ekspor(riwayat, "riwayat_http.imah")
@@ -564,18 +566,17 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Brankas Kata Sandi Zero-Knowledge Tri-Mode (CLI + TUI + GUI OTIM/SNUL)
 takdir.hard SALT_BRANKAS = "UNUL-ZK-2026"
 takdir.soft mode_vault = "GUI"
 takdir.soft kunci_master = tarik_rahasia("MASTER_VAULT_KEY")
 takdir.soft sidik_kunci = hash(kunci_master + ":" + SALT_BRANKAS)
-takdir.soft daftar_akun = ko("github:terenkripsi", "cloudflare:terenkripsi", "hf_hub:terenkripsi")
+takdir.soft daftar_akun = ["github:terenkripsi", "cloudflare:terenkripsi", "hf_hub:terenkripsi"]
 
 ekspor(daftar_akun, "kredensial_inti.imah")
 
 coba maka
-    enkripsi_berkas("kredensial_inti.imah", kunci_master)
+    enkripsi_berkas("kredensial_inti.imah", kunci_master, "kredensial_inti.choe")
 tabu melanggar ralat maka
     ketik("Gagal menyegel brankas: " + ralat)
 pasrah
@@ -592,10 +593,11 @@ cocokkan mode_vault maka
         takdir.soft gaya_vault = muat_snul("brankas.snul")
         retas_memori_dom(ui_vault, "daftar_kunci", daftar_akun[1] + " | " + daftar_akun[2])
         ketik("[GUI-VAULT] Brankas aktif (" + gaya_vault + ") | Sidik: " + sidik_kunci)
-        pasrah(ui_vault)
+        tampilkan_gui(ui_vault, gaya_vault, "UNUL GUI")
     putus
     lain maka
         ketik("Mode brankas tidak valid.")
+    putus
 putus
 pergi`,
     summary: 'Lolos verifikasi Enki (Zero-Knowledge Password Vault Tri-Mode + .anu + .imah + .choe).',
@@ -615,12 +617,12 @@ pergi`,
       { filename: 'kebun.snul', lang: 'css', content: SNUL_IOT_FARM },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
-sowan gui
 ^^ Agro-IoT Telemetri Biner Tri-Mode (CLI + TUI + GUI OTIM/SNUL)
 takdir.hard AMBANG_KERING = 65
 takdir.soft mode_iot = "GUI"
-takdir.soft kelembapan = ku(68, 74, 61)
+takdir.soft kelembapan = [68, 74, 61]
 takdir.soft portal_irigasi = buka_portal(3)
 
 ciptakan fungsi evaluasi_zona(p_portal, kode_zona, nilai) maka
@@ -648,10 +650,11 @@ cocokkan mode_iot maka
         retas_memori_dom(ui_kebun, "zona_c", "Zona C: " + aksi_c)
         retas_memori_dom(ui_kebun, "log_irigasi", "Frame HEX: " + kode_hex_c)
         ketik("[GUI-IOT] Peta kebun dirender (" + gaya_kebun + ") -> " + aksi_c)
-        pasrah(ui_kebun)
+        tampilkan_gui(ui_kebun, gaya_kebun, "UNUL GUI")
     putus
     lain maka
         ketik(aksi_c)
+    putus
 putus
 
 ekspor(kelembapan, "log_sensor_kebun.imah")
@@ -679,12 +682,11 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/tri_router.unll"
-sowan gui
 ^^ Tri-Mode Encrypted Chat Mesh: CLI + TUI + GUI (OTIM/SNUL) + Portal Relay
 takdir.hard ROOM_NAME = "ENKI-CORE-MESH"
 takdir.soft ui_mode = normalisasi_mode("GUI")
 takdir.soft chat_portal = buka_portal(16)
-takdir.soft messages = ko("System: Mesh initialized")
+takdir.soft messages = ["System: Mesh initialized"]
 
 ciptakan fungsi relay_worker(p_portal, sender, payload) maka
     coba maka
@@ -698,7 +700,7 @@ putus
 
 utas relay_worker(chat_portal, "node-alpha", "Deploy verified on Enki")
 takdir.soft incoming = tangkap(chat_portal)
-messages = ko("System: Mesh initialized", incoming)
+messages = ["System: Mesh initialized", incoming]
 
 cocokkan ui_mode maka
     kasus "CLI" maka
@@ -712,16 +714,17 @@ cocokkan ui_mode maka
         takdir.soft snul_chat = muat_snul("ruang_chat.snul")
         retas_memori_dom(ui_chat, "feed_pesan", messages[2])
         ketik("[GUI-CHAT] Rendered (" + snul_chat + ") -> " + messages[2])
-        pasrah(ui_chat)
+        tampilkan_gui(ui_chat, snul_chat, "UNUL GUI")
     putus
     lain maka
         ketik(incoming)
+    putus
 putus
 
 ekspor(messages, "chat_transcript.imah")
 coba maka
     takdir.soft archive_key = tarik_rahasia("CHAT_ARCHIVE_KEY")
-    enkripsi_berkas("chat_transcript.imah", archive_key)
+    enkripsi_berkas("chat_transcript.imah", archive_key, "chat_transcript.choe")
 tabu melanggar ralat maka
     ketik("Seal warning: " + ralat)
 pasrah
@@ -745,13 +748,12 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Double-Entry Accounting Ledger: CLI + TUI + GUI (OTIM/SNUL)
 takdir.soft mode = "GUI"
 takdir.soft debit_total = 12500
 takdir.soft credit_total = 4800
 takdir.soft net_balance = debit_total - credit_total
-takdir.soft journal = ko("DR Kas +12500", "CR Server -4800")
+takdir.soft journal = ["DR Kas +12500", "CR Server -4800"]
 takdir.soft audit_hash = hash(journal[1] + "|" + journal[2] + "|" + net_balance)
 
 cocokkan mode maka
@@ -770,16 +772,17 @@ cocokkan mode maka
         retas_memori_dom(ui_ledger, "saldo_akhir", "Saldo: " + net_balance)
         retas_memori_dom(ui_ledger, "tabel_jurnal", journal[1] + " / " + journal[2])
         ketik("GUI Ledger active (" + snul_ledger + ") | Audit: " + audit_hash)
-        pasrah(ui_ledger)
+        tampilkan_gui(ui_ledger, snul_ledger, "UNUL GUI")
     putus
     lain maka
         ketik("Net balance: " + net_balance)
+    putus
 putus
 
 ekspor(journal, "fiscal_journal.imah")
 coba maka
     takdir.soft audit_key = tarik_rahasia("LEDGER_SEAL_KEY")
-    enkripsi_berkas("fiscal_journal.imah", audit_key)
+    enkripsi_berkas("fiscal_journal.imah", audit_key, "fiscal_journal.choe")
 tabu melanggar ralat maka
     ketik("Archive seal skipped: " + ralat)
 pasrah
@@ -805,7 +808,6 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/tri_router.unll"
-sowan gui
 ^^ UNUL Pass@1 AI Benchmark Studio: CLI CI + TUI + GUI (OTIM/SNUL)
 takdir.hard MODEL_ID = "wisatamasalalu/unul-coder-7b"
 takdir.soft mode = normalisasi_mode("GUI")
@@ -839,10 +841,11 @@ cocokkan mode maka
         retas_memori_dom(ui_eval, "skor_pass", "Pass@1: 94%")
         retas_memori_dom(ui_eval, "hasil_kasus", results[1] + " | " + results[2])
         ketik("[GUI-EVAL] Dashboard updated (" + snul_eval + ")")
-        pasrah(ui_eval)
+        tampilkan_gui(ui_eval, snul_eval, "UNUL GUI")
     putus
     lain maka
         ketik(results[1])
+    putus
 putus
 
 ekspor(results, "eval_pass1_report.imah")
@@ -865,10 +868,9 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.statis
-sowan gui
 ^^ Binary ETL Studio: CLI Batch + TUI Monitor + GUI OTIM/SNUL
 takdir.soft run_mode = "GUI"
-takdir.soft packet_bytes = ku(255, 160, 64, 15)
+takdir.soft packet_bytes = [255, 160, 64, 15]
 takdir.soft hex_sig = ke_hex(packet_bytes[1]) + "-" + ke_hex(packet_bytes[2])
 
 coba maka
@@ -885,10 +887,11 @@ coba maka
             retas_memori_dom(ui_etl, "node_cpu", "Frames: 4")
             retas_memori_dom(ui_etl, "node_lat", "Header: " + hex_sig)
             ketik("[GUI-ETL] Active (" + gaya_etl + ") | HEX=" + hex_sig)
-            pasrah(ui_etl)
+            tampilkan_gui(ui_etl, gaya_etl, "UNUL GUI")
         putus
         lain maka
             ketik(hex_sig)
+        putus
     putus
     ekspor(packet_bytes, "etl_batch.imah")
 tabu melanggar ralat maka
@@ -915,10 +918,9 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Clinic Queue Tri-Mode: CLI Caller + TUI Triage + GUI Waiting Display
 takdir.soft mode = "GUI"
-takdir.soft waiting_list = ko("A-101 Budi", "A-102 Sari", "A-103 Reza")
+takdir.soft waiting_list = ["A-101 Budi", "A-102 Sari", "A-103 Reza"]
 takdir.soft active_call = waiting_list[1]
 takdir.soft room_status = "Poli Umum 01 -> " + active_call
 
@@ -935,10 +937,11 @@ cocokkan mode maka
         retas_memori_dom(ui_signage, "kol_proses", room_status)
         retas_memori_dom(ui_signage, "kol_todo", waiting_list[2])
         ketik("[GUI-SIGNAGE] Display synced (" + snul_signage + ") -> " + room_status)
-        pasrah(ui_signage)
+        tampilkan_gui(ui_signage, snul_signage, "UNUL GUI")
     putus
     lain maka
         ketik(room_status)
+    putus
 putus
 
 ekspor(waiting_list, "clinic_queue.imah")
@@ -962,7 +965,6 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ SOC Regex Log Anomaly Hunter: CLI + TUI + GUI (OTIM/SNUL)
 takdir.soft mode = "GUI"
 takdir.soft log_line = "AUTH_FAIL ip=192.168.10.44 attempts=19"
@@ -994,16 +996,17 @@ cocokkan mode maka
         retas_memori_dom(ui_soc, "status_http", verdict)
         retas_memori_dom(ui_soc, "panel_respons", incidents[1])
         ketik("[GUI-SOC] Rendered (" + snul_soc + ") -> " + verdict)
-        pasrah(ui_soc)
+        tampilkan_gui(ui_soc, snul_soc, "UNUL GUI")
     putus
     lain maka
         ketik(verdict)
+    putus
 putus
 
 ekspor(incidents, "soc_evidence.imah")
 coba maka
     takdir.soft soc_key = tarik_rahasia("SOC_FORENSIC_KEY")
-    enkripsi_berkas("soc_evidence.imah", soc_key)
+    enkripsi_berkas("soc_evidence.imah", soc_key, "soc_evidence.choe")
 tabu melanggar ralat maka
     ketik("Forensic seal warning: " + ralat)
 pasrah
@@ -1031,11 +1034,10 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/pos_core.unll"
-sowan gui
 ^^ CLI / TUI / GUI 統合POSレジ（OTIM/SNUL + Portal同期 + .imah/.choe）
 takdir.hard KODE_CABANG = "TOKYO-SHIBUYA-01"
 takdir.soft mode_ui = "GUI"
-takdir.soft pesanan = ko("Matcha Latte:650", "Onigiri Set:480")
+takdir.soft pesanan = ["Matcha Latte:650", "Onigiri Set:480"]
 takdir.soft subtotal = 1130
 takdir.soft portal_sync = buka_portal(4)
 
@@ -1062,10 +1064,11 @@ cocokkan mode_ui maka
         takdir.soft gaya_pos = muat_snul("kasir.snul")
         retas_memori_dom(ui_pos, "stat_omzet", "Total: " + subtotal + " JPY")
         ketik("GUI POS aktif (" + gaya_pos + ") -> " + pesanan[1])
-        pasrah(ui_pos)
+        tampilkan_gui(ui_pos, gaya_pos, "UNUL GUI")
     putus
     lain maka
         ketik("Mode fallback CLI")
+    putus
 putus
 
 ekspor(pesanan, "pos_tokyo.imah")
@@ -1089,12 +1092,12 @@ pergi`,
       { filename: 'lib/telemetri.unll', lang: 'unul', content: UNLL_OPS_BRIDGE },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
 sowan "lib/telemetri.unll"
-sowan gui
 ^^ DevOps監視ツール（CLI + TUI + GUI OTIM/SNUL + 5MBアリーナ）
 takdir.soft mode = "GUI"
-takdir.soft beban_cpu = ku(35, 72, 91, 48)
+takdir.soft beban_cpu = [35, 72, 91, 48]
 takdir.soft portal_ops = buka_portal(2)
 
 ciptakan fungsi probe_node(p_portal, node_id, cpu_val) maka
@@ -1117,10 +1120,11 @@ cocokkan mode maka
         takdir.soft snul_ops = muat_snul("ops.snul")
         retas_memori_dom(ui_ops, "node_cpu", hasil_probe)
         ketik("[GUI-OPS] Rendered (" + snul_ops + ") -> " + hasil_probe)
-        pasrah(ui_ops)
+        tampilkan_gui(ui_ops, snul_ops, "UNUL GUI")
     putus
     lain maka
         ketik(hasil_probe)
+    putus
 putus
 
 ekspor(beban_cpu, "ops_tokyo_metrics.imah")
@@ -1145,11 +1149,10 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/tri_router.unll"
-sowan gui
 ^^ 3カラムAgileカンバン（CLI + TUI + GUI OTIM/SNUL）
 takdir.soft mode = normalisasi_mode("TUI")
-takdir.soft tugas_todo = ko("Optimasi OTIM", "Benchmark GGUF")
-takdir.soft tugas_jalan = ko("Refactor Portal")
+takdir.soft tugas_todo = ["Optimasi OTIM", "Benchmark GGUF"]
+takdir.soft tugas_jalan = ["Refactor Portal"]
 
 cocokkan mode maka
     kasus "CLI" maka
@@ -1164,14 +1167,15 @@ cocokkan mode maka
         retas_memori_dom(ui_kb, "kol_todo", tugas_todo[1])
         retas_memori_dom(ui_kb, "kol_proses", tugas_jalan[1])
         ketik("GUI Kanban aktif (" + snul_kb + ")")
-        pasrah(ui_kb)
+        tampilkan_gui(ui_kb, snul_kb, "UNUL GUI")
     putus
     lain maka
         ketik(tugas_todo[1])
+    putus
 putus
 
 ekspor(tugas_todo, "kanban_jp.imah")
-ketik("Pencarian cari_imah: " + cari_imah("kanban_jp.imah", "GGUF"))
+ketik("Pencarian cari_imah: " + tarik_imah("kanban_jp.imah", "GGUF"))
 pergi`,
     summary: 'Enki検証合格（3カラムカンバン Tri-Mode + OTIM/SNUL + cari_imah）。',
   },
@@ -1192,16 +1196,15 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ ゼロ知識パスワード金庫（CLI + TUI + GUI OTIM/SNUL + .anu/.choe）
 takdir.soft mode = "GUI"
 takdir.soft master_key = tarik_rahasia("VAULT_MASTER_JP")
 takdir.soft digest = hash(master_key + ":ZK")
-takdir.soft entri = ko("aws_prod:sealed", "hf_token:sealed")
+takdir.soft entri = ["aws_prod:sealed", "hf_token:sealed"]
 
 ekspor(entri, "vault_jp.imah")
 coba maka
-    enkripsi_berkas("vault_jp.imah", master_key)
+    enkripsi_berkas("vault_jp.imah", master_key, "vault_jp.choe")
 tabu melanggar ralat maka
     ketik("Galat enkripsi: " + ralat)
 pasrah
@@ -1218,10 +1221,11 @@ cocokkan mode maka
         takdir.soft snul_v = muat_snul("brankas.snul")
         retas_memori_dom(ui_v, "daftar_kunci", entri[1] + " | " + entri[2])
         ketik("[GUI-ZK] Brankas tampil (" + snul_v + ") | " + digest)
-        pasrah(ui_v)
+        tampilkan_gui(ui_v, snul_v, "UNUL GUI")
     putus
     lain maka
         ketik(digest)
+    putus
 putus
 pergi`,
     summary: 'Enki検証合格（ゼロ知識パスワード金庫 Tri-Mode + .anu + .choe + OTIM/SNUL）。',
@@ -1241,11 +1245,11 @@ pergi`,
       { filename: 'kebun.snul', lang: 'css', content: SNUL_IOT_FARM },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
-sowan gui
 ^^ スマート農業IoT（CLI + TUI + GUI OTIM/SNUL + Arena ku() + Utas）
 takdir.soft mode = "GUI"
-takdir.soft sensor = ku(70, 58, 82)
+takdir.soft sensor = [70, 58, 82]
 takdir.soft portal_iot = buka_portal(2)
 
 ciptakan fungsi cek_lembap(p_portal, nilai) maka
@@ -1271,10 +1275,11 @@ cocokkan mode maka
         takdir.soft snul_agro = muat_snul("kebun.snul")
         retas_memori_dom(ui_agro, "zona_b", "Zona B: " + status_z2)
         ketik("[GUI-AGRO] Render (" + snul_agro + ") -> " + status_z2)
-        pasrah(ui_agro)
+        tampilkan_gui(ui_agro, snul_agro, "UNUL GUI")
     putus
     lain maka
         ketik(status_z2)
+    putus
 putus
 
 ekspor(sensor, "agro_sensor_jp.imah")
@@ -1297,7 +1302,6 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ UNUL Pass@1 AI評価スタジオ（CLI + TUI + GUI OTIM/SNUL）
 takdir.soft mode = "GUI"
 takdir.soft p_eval = buka_portal(2)
@@ -1323,10 +1327,11 @@ cocokkan mode maka
         retas_memori_dom(ui_ev, "skor_pass", "Pass@1: 98%")
         retas_memori_dom(ui_ev, "hasil_kasus", log_eval[1])
         ketik("[GUI-BENCH] Updated (" + snul_ev + ") -> " + hasil)
-        pasrah(ui_ev)
+        tampilkan_gui(ui_ev, snul_ev, "UNUL GUI")
     putus
     lain maka
         ketik(hasil)
+    putus
 putus
 
 ekspor(log_eval, "eval_jp.imah")
@@ -1354,11 +1359,10 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/pos_core.unll"
-sowan gui
 ^^ Sistema POS Tri-Modo: CLI + TUI + GUI (OTIM/SNUL) + Portal + .choe
 takdir.hard TIENDA = "UNUL-MADRID-01"
 takdir.soft modo = "GUI"
-takdir.soft ordenes = ko("Cafe Cortado:350", "Tostada:450")
+takdir.soft ordenes = ["Cafe Cortado:350", "Tostada:450"]
 takdir.soft total = 800
 takdir.soft canal_pos = buka_portal(2)
 
@@ -1385,10 +1389,11 @@ cocokkan modo maka
         takdir.soft snul_pos = muat_snul("kasir.snul")
         retas_memori_dom(ui_pos, "stat_omzet", "Total: " + total)
         ketik("[GUI-POS] Activo (" + snul_pos + ") -> " + ordenes[1])
-        pasrah(ui_pos)
+        tampilkan_gui(ui_pos, snul_pos, "UNUL GUI")
     putus
     lain maka
         ketik("Modo no reconocido.")
+    putus
 putus
 
 ekspor(ordenes, "caja_diaria.imah")
@@ -1415,7 +1420,6 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/tri_router.unll"
-sowan gui
 ^^ Inspector REST Tri-Modo (CLI + TUI + GUI OTIM/SNUL + Utas)
 takdir.soft modo = normalisasi_mode("GUI")
 takdir.soft canal_http = buka_portal(2)
@@ -1445,10 +1449,11 @@ cocokkan modo maka
         takdir.soft snul_r = muat_snul("klien_http.snul")
         retas_memori_dom(ui_r, "status_http", respuesta)
         ketik("[GUI-REST] Actualizado (" + snul_r + ")")
-        pasrah(ui_r)
+        tampilkan_gui(ui_r, snul_r, "UNUL GUI")
     putus
     lain maka
         ketik(respuesta)
+    putus
 putus
 
 ekspor(historial, "rest_es.imah")
@@ -1472,13 +1477,12 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Libro Contable Tri-Modo: CLI + TUI + GUI (OTIM/SNUL)
 takdir.soft modo = "GUI"
 takdir.soft debe = 9800
 takdir.soft haber = 3100
 takdir.soft saldo = debe - haber
-takdir.soft asientos = ko("DEBE Caja +9800", "HABER Nube -3100")
+takdir.soft asientos = ["DEBE Caja +9800", "HABER Nube -3100"]
 takdir.soft sello = hash(asientos[1] + ":" + saldo)
 
 cocokkan modo maka
@@ -1494,16 +1498,17 @@ cocokkan modo maka
         retas_memori_dom(ui_l, "saldo_akhir", "Saldo: " + saldo)
         retas_memori_dom(ui_l, "tabel_jurnal", asientos[1])
         ketik("[GUI-LEDGER] Listo (" + snul_l + ") | Sello: " + sello)
-        pasrah(ui_l)
+        tampilkan_gui(ui_l, snul_l, "UNUL GUI")
     putus
     lain maka
         ketik(sello)
+    putus
 putus
 
 ekspor(asientos, "contabilidad_es.imah")
 coba maka
     takdir.soft clave_libro = tarik_rahasia("CLAVE_CONTABLE")
-    enkripsi_berkas("contabilidad_es.imah", clave_libro)
+    enkripsi_berkas("contabilidad_es.imah", clave_libro, "contabilidad_es.choe")
 tabu melanggar ralat maka
     ketik("Aviso cifrado: " + ralat)
 pasrah
@@ -1527,7 +1532,6 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Chat LAN Cifrado Tri-Modo (CLI + TUI + GUI OTIM/SNUL + Portal)
 takdir.soft modo = "GUI"
 takdir.soft portal_chat = buka_portal(16)
@@ -1557,10 +1561,11 @@ cocokkan modo maka
         takdir.soft snul_c = muat_snul("ruang_chat.snul")
         retas_memori_dom(ui_c, "feed_pesan", historial[1])
         ketik("[GUI-CHAT] Sala activa (" + snul_c + ") -> " + msg)
-        pasrah(ui_c)
+        tampilkan_gui(ui_c, snul_c, "UNUL GUI")
     putus
     lain maka
         ketik(msg)
+    putus
 putus
 
 ekspor(historial, "chat_es.imah")
@@ -1583,12 +1588,12 @@ pergi`,
       { filename: 'lib/telemetri.unll', lang: 'unul', content: UNLL_OPS_BRIDGE },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
 sowan "lib/telemetri.unll"
-sowan gui
 ^^ Monitor DevOps Tri-Modo (CLI + TUI + GUI OTIM/SNUL + Arena ku())
 takdir.soft modo = "TUI"
-takdir.soft metricas = ku(48, 63, 89, 52)
+takdir.soft metricas = [48, 63, 89, 52]
 takdir.soft portal_ops = buka_portal(2)
 
 ciptakan fungsi sonda(p_portal, nodo, val) maka
@@ -1610,10 +1615,11 @@ cocokkan modo maka
         takdir.soft snul_d = muat_snul("ops.snul")
         retas_memori_dom(ui_d, "node_cpu", reporte)
         ketik("[GUI-DEVOPS] Activo (" + snul_d + ") -> " + reporte)
-        pasrah(ui_d)
+        tampilkan_gui(ui_d, snul_d, "UNUL GUI")
     putus
     lain maka
         ketik(reporte)
+    putus
 putus
 
 ekspor(metricas, "devops_es.imah")
@@ -1637,7 +1643,6 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Consola SOC Regex Tri-Modo (CLI + TUI + GUI OTIM/SNUL + .choe)
 takdir.soft modo = "GUI"
 takdir.soft linea = "DENIED_SSH host=edge-02 tries=24"
@@ -1668,10 +1673,11 @@ cocokkan modo maka
         takdir.soft snul_s = muat_snul("klien_http.snul")
         retas_memori_dom(ui_s, "status_http", estado)
         ketik("[GUI-SOC] Panel actualizado (" + snul_s + ")")
-        pasrah(ui_s)
+        tampilkan_gui(ui_s, snul_s, "UNUL GUI")
     putus
     lain maka
         ketik(estado)
+    putus
 putus
 
 ekspor(registros, "evidencia_soc.imah")
@@ -1698,10 +1704,9 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Migrasi Python (Click + Rich + Tkinter + SQLite) -> UNUL Tri-Mode Native
 takdir.soft mode_app = "GUI"
-takdir.soft catatan = ko("Invoice #101 Lunas", "Invoice #102 Menunggu")
+takdir.soft catatan = ["Invoice #101 Lunas", "Invoice #102 Menunggu"]
 
 cocokkan mode_app maka
     kasus "CLI" maka
@@ -1715,10 +1720,11 @@ cocokkan mode_app maka
         takdir.soft gaya = muat_snul("kasir.snul")
         retas_memori_dom(ui, "stat_omzet", catatan[1])
         ketik("[GUI-OTIM] Aktif dengan gaya: " + gaya)
-        pasrah(ui)
+        tampilkan_gui(ui, gaya, "UNUL GUI")
     putus
     lain maka
         ketik(catatan[1])
+    putus
 putus
 
 ekspor(catatan, "migrasi_sqlite.imah")
@@ -1740,11 +1746,11 @@ pergi`,
       { filename: 'ops.snul', lang: 'css', content: SNUL_OPS_MONITOR },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
-sowan gui
 ^^ Migrasi C (ncurses + Raylib + pthreads) -> UNUL OTIM/SNUL + Portal Utas
 takdir.soft mode_render = "GUI"
-takdir.soft buffer_arena = ku(12, 24, 36, 48)
+takdir.soft buffer_arena = [12, 24, 36, 48]
 takdir.soft portal_c = buka_portal(4)
 
 ciptakan fungsi pekerja_c(p_kanal, nilai_fps) maka
@@ -1766,10 +1772,11 @@ cocokkan mode_render maka
         takdir.soft gaya_c = muat_snul("ops.snul")
         retas_memori_dom(ui_c, "node_lat", status_fps)
         ketik("[GUI-RAYLIB] " + status_fps + " (" + gaya_c + ")")
-        pasrah(ui_c)
+        tampilkan_gui(ui_c, gaya_c, "UNUL GUI")
     putus
     lain maka
         ketik(status_fps)
+    putus
 putus
 pergi`,
     summary: 'Lolos verifikasi Enki (Migrasi C ncurses+Raylib+pthreads -> UNUL Tri-Mode).',
@@ -1790,7 +1797,6 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Migrasi Go (Cobra + BubbleTea + Channel) -> UNUL Tri-Mode + Portal
 takdir.soft cmd_mode = "TUI"
 takdir.soft kanal_go = buka_portal(4)
@@ -1814,10 +1820,11 @@ cocokkan cmd_mode maka
         takdir.soft ui_go = muat_otim("papan.otim")
         retas_memori_dom(ui_go, "kol_selesai", daftar[1])
         ketik("[GUI-OTIM] " + daftar[1])
-        pasrah(ui_go)
+        tampilkan_gui(ui_go, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik(hasil)
+    putus
 putus
 pergi`,
     summary: 'Lolos verifikasi Enki (Migrasi Go Cobra+BubbleTea+Channel -> UNUL Tri-Mode).',
@@ -1839,12 +1846,11 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Migrasi Node.js (Commander + Ink + Electron + dotenv) -> UNUL Native
 takdir.soft target_ui = "GUI"
 takdir.soft rahasia = tarik_rahasia("APP_SECRET_KEY")
 takdir.soft ringkas_hash = hash(rahasia)
-takdir.soft sesi = ko("sesi_aktif:" + ringkas_hash)
+takdir.soft sesi = ["sesi_aktif:" + ringkas_hash]
 
 cocokkan target_ui maka
     kasus "CLI" maka
@@ -1858,10 +1864,11 @@ cocokkan target_ui maka
         takdir.soft gaya_el = muat_snul("brankas.snul")
         retas_memori_dom(ui_el, "daftar_kunci", sesi[1])
         ketik("[GUI-RAYLIB] Pengganti Electron aktif (" + gaya_el + ")")
-        pasrah(ui_el)
+        tampilkan_gui(ui_el, gaya_el, "UNUL GUI")
     putus
     lain maka
         ketik(ringkas_hash)
+    putus
 putus
 
 ekspor(sesi, "sesi_node_migrasi.imah")
@@ -1885,7 +1892,6 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Migrate Python (argparse + Textual + PyQt + Queue) -> UNUL Tri-Mode
 takdir.soft mode = "GUI"
 takdir.soft queue_portal = buka_portal(4)
@@ -1915,10 +1921,11 @@ cocokkan mode maka
         takdir.soft snul_qt = muat_snul("klien_http.snul")
         retas_memori_dom(ui_qt, "status_http", payload)
         ketik("[GUI-OTIM] Active (" + snul_qt + ") -> " + payload)
-        pasrah(ui_qt)
+        tampilkan_gui(ui_qt, snul_qt, "UNUL GUI")
     putus
     lain maka
         ketik(payload)
+    putus
 putus
 pergi`,
     summary: 'Passed Enki verification (Python argparse+Textual+PyQt+Queue -> UNUL Tri-Mode).',
@@ -1939,7 +1946,6 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Migrate Rust (Clap + Ratatui + Tauri + Tokio mpsc) -> UNUL Tri-Mode
 takdir.soft surface = "GUI"
 takdir.soft mpsc_portal = buka_portal(8)
@@ -1964,10 +1970,11 @@ cocokkan surface maka
         takdir.soft snul_rs = muat_snul("eval_ui.snul")
         retas_memori_dom(ui_rs, "hasil_kasus", state[1])
         ketik("[GUI-OTIM] Synced (" + snul_rs + ") -> " + rx_msg)
-        pasrah(ui_rs)
+        tampilkan_gui(ui_rs, snul_rs, "UNUL GUI")
     putus
     lain maka
         ketik(rx_msg)
+    putus
 putus
 pergi`,
     summary: 'Passed Enki verification (Rust Clap+Ratatui+Tauri+mpsc -> UNUL Tri-Mode).',
@@ -1988,10 +1995,9 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.statis
-sowan gui
 ^^ Migrate C++ (Qt + std::array + SQLite) -> UNUL Arena ku() + OTIM/SNUL
 takdir.soft mode = "GUI"
-takdir.soft ring_buf = ku(21, 24, 29, 22)
+takdir.soft ring_buf = [21, 24, 29, 22]
 takdir.soft hex_peak = ke_hex(ring_buf[3])
 
 cocokkan mode maka
@@ -2006,10 +2012,11 @@ cocokkan mode maka
         takdir.soft snul_iot = muat_snul("kebun.snul")
         retas_memori_dom(ui_iot, "zona_a", "Peak: " + ring_buf[3] + "C")
         ketik("[GUI-OTIM] Active (" + snul_iot + ") | HEX=" + hex_peak)
-        pasrah(ui_iot)
+        tampilkan_gui(ui_iot, snul_iot, "UNUL GUI")
     putus
     lain maka
         ketik(hex_peak)
+    putus
 putus
 
 ekspor(ring_buf, "iot_cpp_migrated.imah")
@@ -2033,15 +2040,14 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Migrate Python Fernet + Click + Curses -> UNUL .anu/.choe + OTIM/SNUL
 takdir.soft mode = "TUI"
 takdir.soft fernet_key = tarik_rahasia("FERNET_MASTER")
-takdir.soft records = ko("db_prod:sealed", "stripe_key:sealed")
+takdir.soft records = ["db_prod:sealed", "stripe_key:sealed"]
 
 ekspor(records, "vault_migrated.imah")
 coba maka
-    enkripsi_berkas("vault_migrated.imah", fernet_key)
+    enkripsi_berkas("vault_migrated.imah", fernet_key, "vault_migrated.choe")
 tabu melanggar ralat maka
     ketik("Seal alert: " + ralat)
 pasrah
@@ -2057,10 +2063,11 @@ cocokkan mode maka
         takdir.soft ui_v = muat_otim("brankas.otim")
         retas_memori_dom(ui_v, "daftar_kunci", records[1])
         ketik("[GUI-OTIM] Vault ready")
-        pasrah(ui_v)
+        tampilkan_gui(ui_v, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik(records[1])
+    putus
 putus
 pergi`,
     summary: 'Passed Enki verification (Python Fernet+Click+Curses -> UNUL .anu/.choe Tri-Mode).',
@@ -2081,10 +2088,9 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Python（Typer + Rich + PySide6 + SQLite）-> UNUL Tri-Mode
 takdir.soft mode = "GUI"
-takdir.soft tugas = ko("Rilis v2.0", "Audit Keamanan")
+takdir.soft tugas = ["Rilis v2.0", "Audit Keamanan"]
 
 cocokkan mode maka
     kasus "CLI" maka
@@ -2098,10 +2104,11 @@ cocokkan mode maka
         takdir.soft snul = muat_snul("papan.snul")
         retas_memori_dom(ui, "kol_todo", tugas[1])
         ketik("[GUI] Aktif (" + snul + ") -> " + tugas[1])
-        pasrah(ui)
+        tampilkan_gui(ui, snul, "UNUL GUI")
     putus
     lain maka
         ketik(tugas[1])
+    putus
 putus
 
 ekspor(tugas, "migrasi_jp.imah")
@@ -2124,7 +2131,6 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Go（Cobra + BubbleTea + Channel）-> UNUL Portal + OTIM/SNUL
 takdir.soft mode = "GUI"
 takdir.soft kanal = buka_portal(4)
@@ -2148,10 +2154,12 @@ cocokkan mode maka
         takdir.soft ui = muat_otim("ops.otim")
         retas_memori_dom(ui, "node_lat", daftar[1])
         ketik("[GUI] Synced -> " + daftar[1])
-        pasrah(ui)
+        takdir.soft gaya_snul = muat_snul("gaya.snul")
+        tampilkan_gui(ui, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik(hasil)
+    putus
 putus
 pergi`,
     summary: 'Enki検証合格（Go Cobra+BubbleTea+Channel -> UNUL Tri-Mode変換）。',
@@ -2171,11 +2179,11 @@ pergi`,
       { filename: 'ops.snul', lang: 'css', content: SNUL_OPS_MONITOR },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
-sowan gui
 ^^ C（ncurses + Raylib + pthreads）-> UNUL Arena ku() + OTIM/SNUL
 takdir.soft mode = "TUI"
-takdir.soft metrik = ku(60, 59, 60, 58)
+takdir.soft metrik = [60, 59, 60, 58]
 takdir.soft portal = buka_portal(2)
 
 ciptakan fungsi thread_fps(p_p, fps) maka
@@ -2196,10 +2204,12 @@ cocokkan mode maka
         takdir.soft ui = muat_otim("ops.otim")
         retas_memori_dom(ui, "node_cpu", out)
         ketik("[GUI-RAYLIB] " + out)
-        pasrah(ui)
+        takdir.soft gaya_snul = muat_snul("gaya.snul")
+        tampilkan_gui(ui, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik(out)
+    putus
 putus
 pergi`,
     summary: 'Enki検証合格（C ncurses+Raylib+pthreads -> UNUL Arena + OTIM/SNUL移植）。',
@@ -2221,16 +2231,15 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Node.js + Electron + dotenv -> UNUL Ledger Tri-Mode
 takdir.soft mode = "GUI"
 takdir.soft saldo = 8400
-takdir.soft log_kas = ko("Masuk +10000", "Keluar -1600")
+takdir.soft log_kas = ["Masuk +10000", "Keluar -1600"]
 takdir.soft kunci = tarik_rahasia("LEDGER_JP_KEY")
 
 ekspor(log_kas, "kakeibo.imah")
 coba maka
-    enkripsi_berkas("kakeibo.imah", kunci)
+    enkripsi_berkas("kakeibo.imah", kunci, "kakeibo.choe")
 tabu melanggar ralat maka
     ketik("Galat segel: " + ralat)
 pasrah
@@ -2246,10 +2255,12 @@ cocokkan mode maka
         takdir.soft ui = muat_otim("ledger.otim")
         retas_memori_dom(ui, "saldo_akhir", "Saldo: " + saldo)
         ketik("[GUI] Ledger aktif -> " + saldo)
-        pasrah(ui)
+        takdir.soft gaya_snul = muat_snul("gaya.snul")
+        tampilkan_gui(ui, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik(saldo)
+    putus
 putus
 pergi`,
     summary: 'Enki検証合格（Node.js+Electron会計 -> UNUL Tri-Mode + .anu/.choe変換）。',
@@ -2270,10 +2281,9 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Migración Python (Click + Rich + Tkinter + SQLite) -> UNUL Tri-Modo
 takdir.soft modo = "GUI"
-takdir.soft ventas = ko("Factura #201 Pagada", "Factura #202 Pendiente")
+takdir.soft ventas = ["Factura #201 Pagada", "Factura #202 Pendiente"]
 
 cocokkan modo maka
     kasus "CLI" maka
@@ -2287,10 +2297,11 @@ cocokkan modo maka
         takdir.soft snul = muat_snul("kasir.snul")
         retas_memori_dom(ui, "stat_omzet", ventas[1])
         ketik("[GUI] Activo (" + snul + ") -> " + ventas[1])
-        pasrah(ui)
+        tampilkan_gui(ui, snul, "UNUL GUI")
     putus
     lain maka
         ketik(ventas[1])
+    putus
 putus
 
 ekspor(ventas, "ventas_es.imah")
@@ -2313,7 +2324,6 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Migración Rust (Clap + Ratatui + Tauri + mpsc) -> UNUL Tri-Modo
 takdir.soft modo = "GUI"
 takdir.soft canal = buka_portal(4)
@@ -2337,10 +2347,12 @@ cocokkan modo maka
         takdir.soft ui = muat_otim("eval_ui.otim")
         retas_memori_dom(ui, "hasil_kasus", lista[1])
         ketik("[GUI-OTIM] " + lista[1])
-        pasrah(ui)
+        takdir.soft gaya_snul = muat_snul("gaya.snul")
+        tampilkan_gui(ui, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik(resultado)
+    putus
 putus
 pergi`,
     summary: 'Verificación Enki superada (Rust Clap+Ratatui+Tauri -> UNUL Tri-Modo).',
@@ -2360,11 +2372,11 @@ pergi`,
       { filename: 'ops.snul', lang: 'css', content: SNUL_OPS_MONITOR },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
-sowan gui
 ^^ Migración C (ncurses + Raylib + pthreads) -> UNUL Tri-Modo
 takdir.soft modo = "GUI"
-takdir.soft lecturas = ku(31, 44, 78, 65)
+takdir.soft lecturas = [31, 44, 78, 65]
 takdir.soft portal_c = buka_portal(2)
 
 ciptakan fungsi obrero_c(p_c, valor) maka
@@ -2385,10 +2397,12 @@ cocokkan modo maka
         takdir.soft ui = muat_otim("ops.otim")
         retas_memori_dom(ui, "node_cpu", estado)
         ketik("[GUI] " + estado)
-        pasrah(ui)
+        takdir.soft gaya_snul = muat_snul("gaya.snul")
+        tampilkan_gui(ui, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik(estado)
+    putus
 putus
 pergi`,
     summary: 'Verificación Enki superada (C ncurses+Raylib+pthreads -> UNUL Tri-Modo).',
@@ -2409,18 +2423,17 @@ pergi`,
       'Di Enki Engine, array dan anak DOM OTIM bersifat **1-indexed** (`daftar[1]`, bukan `daftar[0]`), dan setiap pohon UI lama wajib dibebaskan dengan `pasrah(ui_lama)` sebelum mengalokasikan pohon UI baru:',
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ Perbaikan: gunakan indeks 1-indexed [1] dan bebaskan ui_tui via pasrah()
-takdir.soft daftar = ko("Item Pertama", "Item Kedua")
+takdir.soft daftar = ["Item Pertama", "Item Kedua"]
 takdir.soft ui_tui = muat_otim("kasir.otim")
 retas_memori_dom(ui_tui, "stat_omzet", daftar[1])
-pasrah(ui_tui)
+tampilkan_gui(ui_tui, gaya_gui, "UNUL GUI")
 
 takdir.soft ui_gui = muat_otim("kasir.otim")
 takdir.soft gaya_gui = muat_snul("kasir.snul")
 retas_memori_dom(ui_gui, "stat_omzet", daftar[2])
 ketik("Transisi TUI -> GUI aman (" + gaya_gui + ") | " + daftar[2])
-pasrah(ui_gui)
+tampilkan_gui(ui_gui, gaya_gui, "UNUL GUI")
 pergi`,
     summary: 'Perbaikan lolos Enki (1-indexed array + pembebasan memori pasrah(ui) valid).',
   },
@@ -2435,7 +2448,7 @@ pergi`,
     intro:
       'Karena `tangkap(portal)` bersifat blocking, setiap fungsi `utas` wajib dibungkus `coba ... tabu ... pasrah` agar tetap memanggil `lempar(portal, "ERR")` bahkan saat terjadi Kiamat runtime:',
     unulCode: `datang
-sowan gui
+untuk array.dinamis
 ^^ Perbaikan anti-deadlock: selalu lempar() pesan fallback di blok tabu
 takdir.soft portal_aman = buka_portal(2)
 
@@ -2453,7 +2466,8 @@ takdir.soft status = tangkap(portal_aman)
 takdir.soft ui = muat_otim("ops.otim")
 retas_memori_dom(ui, "node_lat", status)
 ketik("UI tidak membeku -> " + status)
-pasrah(ui)
+takdir.soft gaya_snul = muat_snul("gaya.snul")
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Perbaikan lolos Enki (Anti-deadlock utas/portal dengan coba/tabu fallback lempar).',
   },
@@ -2470,9 +2484,8 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/tri_router.unll"
-sowan gui
 ^^ Perbaikan: ubah sowan ke .unll dan aktifkan pragma untuk array.dinamis
-takdir.soft mode_list = ko("CLI", "TUI", "GUI")
+takdir.soft mode_list = ["CLI", "TUI", "GUI"]
 takdir.soft aktif = normalisasi_mode(mode_list[3])
 ketik(cap_baris(aktif, "Router Tri-Mode lolos verifikasi dimensi & pragma"))
 pergi`,
@@ -2490,10 +2503,9 @@ pergi`,
       'Declare `untuk array.statis` before calling `ku()` and ensure every `kasus ... maka` branch and the enclosing `cocokkan ... maka` block terminate with `putus`:',
     unulCode: `datang
 untuk array.statis
-sowan gui
 ^^ Fix: add untuk array.statis and close all kasus & cocokkan blocks with putus
 takdir.soft mode = "TUI"
-takdir.soft samples = ku(15, 30, 45)
+takdir.soft samples = [15, 30, 45]
 
 cocokkan mode maka
     kasus "CLI" maka
@@ -2505,10 +2517,12 @@ cocokkan mode maka
     kasus "GUI" maka
         takdir.soft ui = muat_otim("ops.otim")
         retas_memori_dom(ui, "node_cpu", "CPU: " + samples[3] + "%")
-        pasrah(ui)
+        takdir.soft gaya_snul = muat_snul("gaya.snul")
+        tampilkan_gui(ui, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik("Unknown mode")
+    putus
 putus
 pergi`,
     summary: 'Fix passed Enki verification (untuk array.statis + properly closed cocokkan/putus).',
@@ -2525,7 +2539,6 @@ pergi`,
       'Unlock `.anu` explicitly using `butuh .anu`, keep immutable constants in `takdir.hard`, and declare runtime-mutable mode flags with `takdir.soft`:',
     unulCode: `datang
 butuh .anu
-sowan gui
 ^^ Fix: declare butuh .anu and use takdir.soft for mutable runtime mode
 takdir.hard APP_NAME = "UNUL-VAULT-PRO"
 takdir.soft active_mode = "CLI"
@@ -2535,7 +2548,8 @@ takdir.soft master = tarik_rahasia("VAULT_KEY")
 takdir.soft ui = muat_otim("brankas.otim")
 retas_memori_dom(ui, "judul_vault", APP_NAME + " (" + active_mode + ")")
 ketik("Vault unlocked safely | Digest: " + hash(master))
-pasrah(ui)
+takdir.soft gaya_snul = muat_snul("gaya.snul")
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Fix passed Enki verification (butuh .anu unlocked + takdir.soft mutable mode).',
   },
@@ -2550,7 +2564,6 @@ pergi`,
     intro:
       'Replace `//` with `^^`, `def` with `ciptakan fungsi ... maka ... putus`, and `print()` with `ketik()` inside a valid `datang ... pergi` boundary:',
     unulCode: `datang
-sowan gui
 ^^ Pure idiomatic UNUL: ^^ comments, ciptakan fungsi, and ketik()
 ciptakan fungsi render_status(mode_lbl, status_txt) maka
     pulang "[" + mode_lbl + "] " + status_txt
@@ -2560,7 +2573,8 @@ takdir.soft ui = muat_otim("ops.otim")
 takdir.soft pesan = render_status("GUI", "Migrasi bersih tanpa bocoran sintaks asing")
 retas_memori_dom(ui, "node_cpu", pesan)
 ketik(pesan)
-pasrah(ui)
+takdir.soft gaya_snul = muat_snul("gaya.snul")
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Fix passed Enki verification (Zero foreign syntax leakage, pure UNUL dialect).',
   },
@@ -2576,17 +2590,16 @@ pergi`,
       'UNULの配列とDOMは **1始まり** であり、画面切替前に必ず `pasrah()` で旧UIツリーを解放します：',
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 ^^ 修正：1始まりインデックスと pasrah() による確実なUIメモリ解放
-takdir.soft kartu = ko("Tiket-A", "Tiket-B")
+takdir.soft kartu = ["Tiket-A", "Tiket-B"]
 takdir.soft ui_lama = muat_otim("papan.otim")
 retas_memori_dom(ui_lama, "kol_todo", kartu[1])
-pasrah(ui_lama)
+tampilkan_gui(ui_lama, gaya_snul, "UNUL GUI")
 
 takdir.soft ui_baru = muat_otim("papan.otim")
 retas_memori_dom(ui_baru, "kol_proses", kartu[2])
 ketik("UI baru aman tanpa leak: " + kartu[2])
-pasrah(ui_baru)
+tampilkan_gui(ui_baru, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki検証合格（1始まり配列 + pasrah()解放修正）。',
   },
@@ -2601,7 +2614,7 @@ pergi`,
     intro:
       'ワーカースレッド内を `coba ... tabu ... pasrah` で囲み、エラー時にも必ず `lempar()` でフォールバック値を送ることでデッドロックを完全に防げます：',
     unulCode: `datang
-sowan gui
+untuk array.dinamis
 ^^ 修正：utas内でcoba/tabuを使い、異常時も必ずlempar()を返す
 takdir.soft portal = buka_portal(2)
 
@@ -2619,7 +2632,8 @@ takdir.soft st = tangkap(portal)
 takdir.soft ui = muat_otim("ops.otim")
 retas_memori_dom(ui, "node_lat", st)
 ketik("GUI tetap responsif: " + st)
-pasrah(ui)
+takdir.soft gaya_snul = muat_snul("gaya.snul")
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki検証合格（utasデッドロック回避とGUI応答性確保）。',
   },
@@ -2635,7 +2649,6 @@ pergi`,
       '`butuh .anu` プラグマを先頭に追加し、実行時に切り替えるモード変数は `takdir.soft` で宣言します：',
     unulCode: `datang
 butuh .anu
-sowan gui
 ^^ 修正：butuh .anu を追加し、可変モードは takdir.soft に変更
 takdir.hard VERSI = "3.0"
 takdir.soft mode = "CLI"
@@ -2645,7 +2658,8 @@ takdir.soft kunci = tarik_rahasia("KEY_JP")
 takdir.soft ui = muat_otim("brankas.otim")
 retas_memori_dom(ui, "judul_vault", "Vault v" + VERSI + " [" + mode + "]")
 ketik("Berhasil: " + hash(kunci))
-pasrah(ui)
+takdir.soft gaya_snul = muat_snul("gaya.snul")
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki検証合格（butuh .anu + takdir.soft 修正）。',
   },
@@ -2660,7 +2674,7 @@ pergi`,
     intro:
       'Envuelve el hilo `utas` en `coba ... tabu ... pasrah` para garantizar una señal `lempar()` de respaldo y libera siempre el árbol OTIM con `pasrah(ui)`:',
     unulCode: `datang
-sowan gui
+untuk array.dinamis
 ^^ Corrección: respaldo tabu en utas + liberación explícita pasrah(ui)
 takdir.soft canal = buka_portal(2)
 
@@ -2678,7 +2692,8 @@ takdir.soft estado = tangkap(canal)
 takdir.soft ui = muat_otim("ops.otim")
 retas_memori_dom(ui, "node_lat", estado)
 ketik("Dashboard sin bloqueo: " + estado)
-pasrah(ui)
+takdir.soft gaya_snul = muat_snul("gaya.snul")
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Corrección verificada por Enki (anti-deadlock portal + pasrah(ui)).',
   },
@@ -2695,9 +2710,8 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/tri_router.unll"
-sowan gui
 ^^ Corrección: sowan exclusivamente .unll y pragma untuk array.dinamis
-takdir.soft modos = ko("CLI", "TUI", "GUI")
+takdir.soft modos = ["CLI", "TUI", "GUI"]
 takdir.soft elegido = normalisasi_mode(modos[2])
 ketik(cap_baris(elegido, "Módulo .unll y ko() validados"))
 pergi`,
@@ -2714,7 +2728,6 @@ pergi`,
     intro:
       'Iguala el identificador exactamente a `modo_activo` y cierra cada `kasus` así como el bloque `cocokkan` con `putus`:',
     unulCode: `datang
-sowan gui
 ^^ Corrección: identificador exacto modo_activo y cierres putus completos
 takdir.soft modo_activo = "CLI"
 
@@ -2728,10 +2741,12 @@ cocokkan modo_activo maka
     kasus "GUI" maka
         takdir.soft ui = muat_otim("papan.otim")
         ketik("[GUI] Enrutador corregido")
-        pasrah(ui)
+        takdir.soft gaya_snul = muat_snul("gaya.snul")
+        tampilkan_gui(ui, gaya_snul, "UNUL GUI")
     putus
     lain maka
         ketik("Modo por defecto")
+    putus
 putus
 pergi`,
     summary: 'Corrección verificada por Enki (typo corregido + bloques putus válidos).',

@@ -48,7 +48,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
   staticRowCount: 1880,
   totalRowCount: 2000,
   allZipPath: '/datasets/bundles/unul-dataset-all.zip',
-  allZipSizeBytes: 7849488,
+  allZipSizeBytes: 8857398,
   languages: ['id', 'en', 'ja', 'es', 'fr', 'de', 'zh', 'ko'],
   categories: {
     code_gen: {
@@ -58,7 +58,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
       staticRowCount: 752,
       totalRowCount: 800,
       bundlePath: '/datasets/bundles/01_generasi_kode.jsonl',
-      bundleSizeBytes: 1932859,
+      bundleSizeBytes: 2136519,
       chunks: [
         {
           id: 'code_gen-p001',
@@ -66,7 +66,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/code_gen/p001.jsonl.txt',
           startIndex: 0,
           rowCount: 100,
-          sizeBytes: 326046,
+          sizeBytes: 353002,
           langCounts: { id: 28, en: 28, ja: 22, es: 22, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -75,7 +75,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/code_gen/p002.jsonl.txt',
           startIndex: 100,
           rowCount: 100,
-          sizeBytes: 362820,
+          sizeBytes: 393111,
           langCounts: { id: 28, en: 20, ja: 26, es: 26, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -84,7 +84,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/code_gen/p003.jsonl.txt',
           startIndex: 200,
           rowCount: 100,
-          sizeBytes: 387216,
+          sizeBytes: 411122,
           langCounts: { id: 32, en: 40, ja: 28, es: 0, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -93,7 +93,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/code_gen/p004.jsonl.txt',
           startIndex: 300,
           rowCount: 100,
-          sizeBytes: 261580,
+          sizeBytes: 285466,
           langCounts: { id: 12, en: 12, ja: 24, es: 52, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -102,7 +102,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/code_gen/p005.jsonl.txt',
           startIndex: 400,
           rowCount: 100,
-          sizeBytes: 181306,
+          sizeBytes: 205110,
           langCounts: { id: 25, en: 25, ja: 25, es: 25, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -111,7 +111,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/code_gen/p006.jsonl.txt',
           startIndex: 500,
           rowCount: 100,
-          sizeBytes: 186561,
+          sizeBytes: 210989,
           langCounts: { id: 47, en: 47, ja: 3, es: 3, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -120,7 +120,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/code_gen/p007.jsonl.txt',
           startIndex: 600,
           rowCount: 100,
-          sizeBytes: 197387,
+          sizeBytes: 222465,
           langCounts: { id: 36, en: 36, ja: 0, es: 0, fr: 7, de: 7, zh: 7, ko: 7 },
         },
         {
@@ -129,7 +129,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/code_gen/p008.jsonl.txt',
           startIndex: 700,
           rowCount: 52,
-          sizeBytes: 133421,
+          sizeBytes: 147269,
           langCounts: { id: 0, en: 0, ja: 0, es: 0, fr: 13, de: 13, zh: 13, ko: 13 },
         },
       ],
@@ -141,7 +141,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
       staticRowCount: 470,
       totalRowCount: 500,
       bundlePath: '/datasets/bundles/02_translasi_c_python.jsonl',
-      bundleSizeBytes: 978596,
+      bundleSizeBytes: 1105674,
       chunks: [
         {
           id: 'translation-p001',
@@ -149,7 +149,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/translation/p001.jsonl.txt',
           startIndex: 0,
           rowCount: 100,
-          sizeBytes: 271738,
+          sizeBytes: 300144,
           langCounts: { id: 30, en: 25, ja: 23, es: 22, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -158,7 +158,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/translation/p002.jsonl.txt',
           startIndex: 100,
           rowCount: 100,
-          sizeBytes: 318995,
+          sizeBytes: 344103,
           langCounts: { id: 22, en: 26, ja: 26, es: 26, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -167,7 +167,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/translation/p003.jsonl.txt',
           startIndex: 200,
           rowCount: 100,
-          sizeBytes: 184914,
+          sizeBytes: 208714,
           langCounts: { id: 25, en: 25, ja: 25, es: 25, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -176,7 +176,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/translation/p004.jsonl.txt',
           startIndex: 300,
           rowCount: 100,
-          sizeBytes: 155838,
+          sizeBytes: 180512,
           langCounts: { id: 45, en: 45, ja: 5, es: 5, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -185,7 +185,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/translation/p005.jsonl.txt',
           startIndex: 400,
           rowCount: 70,
-          sizeBytes: 117547,
+          sizeBytes: 135475,
           langCounts: { id: 10, en: 10, ja: 0, es: 0, fr: 13, de: 13, zh: 12, ko: 12 },
         },
       ],
@@ -197,7 +197,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
       staticRowCount: 376,
       totalRowCount: 400,
       bundlePath: '/datasets/bundles/03_perbaikan_kiamat.jsonl',
-      bundleSizeBytes: 648076,
+      bundleSizeBytes: 749593,
       chunks: [
         {
           id: 'debugging-p001',
@@ -205,7 +205,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/debugging/p001.jsonl.txt',
           startIndex: 0,
           rowCount: 100,
-          sizeBytes: 208112,
+          sizeBytes: 236951,
           langCounts: { id: 28, en: 24, ja: 24, es: 24, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -214,7 +214,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/debugging/p002.jsonl.txt',
           startIndex: 100,
           rowCount: 100,
-          sizeBytes: 177938,
+          sizeBytes: 202486,
           langCounts: { id: 22, en: 26, ja: 26, es: 26, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -223,7 +223,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/debugging/p003.jsonl.txt',
           startIndex: 200,
           rowCount: 100,
-          sizeBytes: 190363,
+          sizeBytes: 214467,
           langCounts: { id: 36, en: 36, ja: 14, es: 14, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -232,7 +232,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/debugging/p004.jsonl.txt',
           startIndex: 300,
           rowCount: 76,
-          sizeBytes: 123906,
+          sizeBytes: 142196,
           langCounts: { id: 18, en: 18, ja: 0, es: 0, fr: 10, de: 10, zh: 10, ko: 10 },
         },
       ],
@@ -244,7 +244,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
       staticRowCount: 282,
       totalRowCount: 300,
       bundlePath: '/datasets/bundles/04_konsep_arsitektur.jsonl',
-      bundleSizeBytes: 363891,
+      bundleSizeBytes: 435591,
       chunks: [
         {
           id: 'qa-p001',
@@ -252,7 +252,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/qa/p001.jsonl.txt',
           startIndex: 0,
           rowCount: 100,
-          sizeBytes: 157859,
+          sizeBytes: 181759,
           langCounts: { id: 31, en: 30, ja: 19, es: 20, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -261,7 +261,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/qa/p002.jsonl.txt',
           startIndex: 100,
           rowCount: 100,
-          sizeBytes: 130407,
+          sizeBytes: 154307,
           langCounts: { id: 19, en: 21, ja: 30, es: 30, fr: 0, de: 0, zh: 0, ko: 0 },
         },
         {
@@ -270,7 +270,7 @@ export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
           path: '/datasets/chunks/qa/p003.jsonl.txt',
           startIndex: 200,
           rowCount: 82,
-          sizeBytes: 113658,
+          sizeBytes: 133256,
           langCounts: { id: 26, en: 26, ja: 0, es: 0, fr: 7, de: 7, zh: 8, ko: 8 },
         },
       ],

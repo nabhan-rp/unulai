@@ -144,7 +144,7 @@ const UNLL_GUDANG = `^^ lib/rak_spasial.unll — Klasifikasi okupansi rak untuk 
 ciptakan fungsi status_okupansi(persen) maka
     jika persen >= 85 maka
         pulang "PENUH-MERAH"
-    kecuali persen >= 50 maka
+    lain jika persen >= 50 maka
         pulang "SEDANG-KUNING"
     lain maka
         pulang "LONGGAR-HIJAU"
@@ -206,7 +206,7 @@ const UNLL_MEDIS = `^^ lib/medis_triage.unll — Evaluator tingkat kedaruratan p
 ciptakan fungsi kelas_triase(hr, spo2) maka
     jika spo2 < 92 maka
         pulang "MERAH-KRITIS"
-    kecuali hr > 110 maka
+    lain jika hr > 110 maka
         pulang "KUNING-WASPADA"
     lain maka
         pulang "HIJAU-STABIL"
@@ -294,7 +294,7 @@ const UNLL_DRONE = `^^ lib/navigasi_drone.unll — Validator batas ketinggian & 
 ciptakan fungsi cek_aman_terbang(alt_m, baterai) maka
     jika baterai < 20 maka
         pulang "RTL-DARURAT"
-    kecuali alt_m > 120 maka
+    lain jika alt_m > 120 maka
         pulang "TURUN-ZONA"
     lain maka
         pulang "AMAN-CRUISE"
@@ -329,11 +329,10 @@ export const DEEP_STATIC_V3_RAYLIB_TUI_IMAH_ENTRIES: DatasetEntry[] = [
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/bursa_calc.unll"
-sowan gui
 
 ^^ Aplikasi Terminal Terpadu: TUI SNUL + Raylib GUI + Database .imah
 takdir.hard DB_BURSA = "orderbook.imah"
-takdir.soft buku_order = ko("UNUL|BID=4250|ASK=4265", "ENKI|BID=1890|ASK=1905")
+takdir.soft buku_order = ["UNUL|BID=4250|ASK=4265", "ENKI|BID=1890|ASK=1905"]
 takdir.soft spread_awal = hitung_spread(4250, 4265)
 takdir.soft baris_tui = baris_orderbook_tui("UNUL", 4250, 4265, spread_awal)
 
@@ -344,18 +343,18 @@ ketik(baris_tui)
 ketik("==============================================")
 
 ^^ 2. Thread latar mensimulasikan feed tick harga ke log terminal
-utas maka
-    tidur(1)
+ciptakan fungsi tugas_utas_latar() maka
     ketik("[UTAS-FEED] Tick baru masuk -> UNUL BID=4255 ASK=4265")
 putus
+utas tugas_utas_latar()
 
 ^^ 3. Sinkronisasi persistensi database .imah + pencarian cepat cari_imah()
 coba maka
     ekspor(buku_order, DB_BURSA)
     takdir.soft pulih = impor(DB_BURSA)
-    takdir.soft hasil_cari = cari_imah(DB_BURSA, "UNUL")
+    takdir.soft hasil_cari = tarik_imah(DB_BURSA, "UNUL")
     ketik("[IMAH] Tersimpan: " + pulih[1] + " | Cari: " + hasil_cari)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-IMAH] Gagal akses database bursa: " + galat)
 pasrah
 
@@ -367,7 +366,7 @@ retas_memori_dom(ui_bursa, "ask_terendah", "ASK: 4265")
 retas_memori_dom(ui_bursa, "spread_aktif", "SPREAD: " + spread_awal)
 retas_memori_dom(ui_bursa, "kanvas_lilin", buku_order[1])
 ketik("[RAYLIB-GUI] Visualisasi aktif dengan tema: " + tema_bursa)
-pasrah(ui_bursa)
+tampilkan_gui(ui_bursa, tema_bursa, "UNUL GUI")
 pergi`,
     summary: 'Aplikasi terminal bursa terpadu Raylib GUI + TUI SNUL + .imah lolos audit Enki.',
   }),
@@ -389,12 +388,11 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/audio_dsp.unll"
-sowan gui
 
 ^^ Sequencer 16-Langkah Terminal: TUI SNUL + Raylib GUI + Bank .imah
 takdir.hard DB_SYNTH = "bank_pola.imah"
 takdir.soft bpm = 128
-takdir.soft pola_bank = ko("KICK:X...X...X...X...", "SNARE:....X.......X...", "HIHAT:X.X.X.X.X.X.X.X.")
+takdir.soft pola_bank = ["KICK:X...X...X...X...", "SNARE:....X.......X...", "HIHAT:X.X.X.X.X.X.X.X."]
 takdir.soft header_midi = ke_hex(480)
 
 ^^ 1. Tampilan matriks TUI berbasis aturan synth.snul
@@ -406,9 +404,9 @@ putus
 ^^ 2. Simpan & verifikasi bank preset .imah
 coba maka
     ekspor(pola_bank, DB_SYNTH)
-    takdir.soft jejak = cari_imah(DB_SYNTH, "SNARE")
+    takdir.soft jejak = tarik_imah(DB_SYNTH, "SNARE")
     ketik("[IMAH-BANK] Preset diverifikasi: " + jejak)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU] Galat baca/tulis bank pola: " + galat)
 pasrah
 
@@ -418,7 +416,7 @@ takdir.soft gaya_synth = muat_snul("synth.snul")
 retas_memori_dom(ui_synth, "bpm_label", "BPM: " + bpm)
 retas_memori_dom(ui_synth, "matriks_langkah", pola_bank[1] + " | " + pola_bank[2])
 ketik("[RAYLIB-GUI] Matriks sequencer dirender (" + gaya_synth + ")")
-pasrah(ui_synth)
+tampilkan_gui(ui_synth, gaya_synth, "UNUL GUI")
 pergi`,
     summary: 'Sequencer 16-langkah Raylib GUI + TUI SNUL + bank .imah terverifikasi Enki.',
   }),
@@ -441,12 +439,11 @@ pergi`,
 untuk array.statis
 untuk array.dinamis
 sowan "lib/rak_spasial.unll"
-sowan gui
 
 ^^ Manajemen Gudang Spasial: Arena ku() + TUI SNUL + Raylib GUI + .imah
 takdir.hard DB_GUDANG = "gudang_spasial.imah"
-takdir.soft okupansi = ku(92, 64, 28)
-takdir.soft katalog_sku = ko("SKU-901|ZONA-A|SENSOR-IR", "SKU-404|ZONA-B|MODUL-LORA")
+takdir.soft okupansi = [92, 64, 28]
+takdir.soft katalog_sku = ["SKU-901|ZONA-A|SENSOR-IR", "SKU-404|ZONA-B|MODUL-LORA"]
 
 takdir.soft stat_a = status_okupansi(okupansi[1])
 takdir.soft stat_b = status_okupansi(okupansi[2])
@@ -458,9 +455,9 @@ ketik("[TUI-SNUL GUDANG] ZONA-A=" + okupansi[1] + "% (" + stat_a + ") | ZONA-B="
 ^^ 2. Indeksasi SKU ke database .imah + pencarian cepat
 coba maka
     ekspor(katalog_sku, DB_GUDANG)
-    takdir.soft temu = cari_imah(DB_GUDANG, "SKU-901")
+    takdir.soft temu = tarik_imah(DB_GUDANG, "SKU-901")
     ketik("[IMAH-SKU] Lokasi ditemukan: " + temu)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-GUDANG] Gagal kueri .imah: " + galat)
 pasrah
 
@@ -472,7 +469,7 @@ retas_memori_dom(ui_gudang, "zona_b", "ZONA-B: " + okupansi[2] + "% " + stat_b)
 retas_memori_dom(ui_gudang, "zona_c", "ZONA-C: " + okupansi[3] + "% " + stat_c)
 retas_memori_dom(ui_gudang, "grid_heatmap", katalog_sku[1])
 ketik("[RAYLIB-GUI] Heatmap aktif (" + snul_gudang + ")")
-pasrah(ui_gudang)
+tampilkan_gui(ui_gudang, snul_gudang, "UNUL GUI")
 pergi`,
     summary: 'Aplikasi peta panas gudang Raylib + TUI SNUL + Arena ku() + .imah lolos Enki.',
   }),
@@ -495,29 +492,29 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/paket_filter.unll"
-sowan gui
 
 ^^ Radar Paket Terpadu: Utas + Portal + Regex + .imah/.choe + TUI SNUL + Raylib
 takdir.hard DB_INSIDEN = "insiden_jaringan.imah"
 takdir.hard KUNCI_SOC = "kunci_radar_soc_2026"
 takdir.soft portal_pkt = buka_portal()
 takdir.soft sampel_log = "ERR_TIMEOUT 185ms src=10.42.0.9"
-takdir.soft insiden = ko("NODE-EDGE-01|" + tag_latensi(185))
+takdir.soft insiden = ["NODE-EDGE-01|" + tag_latensi(185)]
 
-utas maka
-    kirim_portal(portal_pkt, "PKT_SPIKE:185ms")
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(portal_pkt, "PKT_SPIKE:185ms")
 putus
+utas tugas_utas_latar()
 
-takdir.soft pesan_portal = terima_portal(portal_pkt)
+takdir.soft pesan_portal = tangkap(portal_pkt)
 jika cocok(sampel_log, "ERR_TIMEOUT") maka
     ketik("[TUI-SNUL RADAR] Anomali terdeteksi (" + pesan_portal + ") -> " + insiden[1])
 putus
 
 coba maka
     ekspor(insiden, DB_INSIDEN)
-    enkripsi_berkas(DB_INSIDEN, KUNCI_SOC)
+    enkripsi_berkas(DB_INSIDEN, KUNCI_SOC, DB_INSIDEN + ".choe")
     ketik("[IMAH+CHOE] Insiden tersimpan & disegel menjadi " + DB_INSIDEN + ".choe")
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-RADAR] " + galat)
 pasrah
 
@@ -527,7 +524,7 @@ retas_memori_dom(ui_radar, "stat_paket", "PAKET: 1240")
 retas_memori_dom(ui_radar, "stat_anomali", "ANOMALI: 1")
 retas_memori_dom(ui_radar, "histogram_latensi", insiden[1] + " | " + pesan_portal)
 ketik("[RAYLIB-GUI] Histogram latensi dirender (" + tema_radar + ")")
-pasrah(ui_radar)
+tampilkan_gui(ui_radar, tema_radar, "UNUL GUI")
 pergi`,
     summary: 'Radar paket jaringan Raylib + TUI SNUL + portal + .imah/.choe lulus audit Enki.',
   }),
@@ -550,7 +547,6 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/medis_triage.unll"
-sowan gui
 
 ^^ Unified Terminal Medical Monitor: SNUL TUI + Raylib GUI + .imah + .choe
 takdir.hard DB_MEDIS = "rekam_medis.imah"
@@ -558,7 +554,7 @@ takdir.hard KUNCI_RS = "kunci_enkripsi_klinik_v3"
 takdir.soft hr = 118
 takdir.soft spo2 = 95
 takdir.soft status = kelas_triase(hr, spo2)
-takdir.soft catatan = ko("PASIEN-088|HR=118|SPO2=95|" + status)
+takdir.soft catatan = ["PASIEN-088|HR=118|SPO2=95|" + status]
 
 ^^ 1. SNUL-styled terminal TUI alert strip
 ketik("[TUI-SNUL ECG] PASIEN-088 :: HR=" + hr + " BPM | SpO2=" + spo2 + "% | " + status)
@@ -566,10 +562,10 @@ ketik("[TUI-SNUL ECG] PASIEN-088 :: HR=" + hr + " BPM | SpO2=" + spo2 + "% | " +
 ^^ 2. Persist to .imah and seal encrypted .choe archive
 coba maka
     ekspor(catatan, DB_MEDIS)
-    takdir.soft hasil = cari_imah(DB_MEDIS, "PASIEN-088")
-    enkripsi_berkas(DB_MEDIS, KUNCI_RS)
+    takdir.soft hasil = tarik_imah(DB_MEDIS, "PASIEN-088")
+    enkripsi_berkas(DB_MEDIS, KUNCI_RS, DB_MEDIS + ".choe")
     ketik("[IMAH+CHOE] Verified record: " + hasil)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-MEDIS] Storage error: " + galat)
 pasrah
 
@@ -580,7 +576,7 @@ retas_memori_dom(ui_med, "bpm_pasien", "HR: " + hr + " BPM")
 retas_memori_dom(ui_med, "spo2_pasien", "SpO2: " + spo2 + "%")
 retas_memori_dom(ui_med, "gelombang_ecg", catatan[1])
 ketik("[RAYLIB-GUI] ECG monitor running (" + gaya_med + ")")
-pasrah(ui_med)
+tampilkan_gui(ui_med, gaya_med, "UNUL GUI")
 pergi`,
     summary: 'English biometric ECG Raylib GUI + SNUL TUI + .imah/.choe app verified by Enki.',
   }),
@@ -602,7 +598,6 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/grid_solver.unll"
-sowan gui
 
 ^^ Solar Microgrid Console: SNUL TUI + Raylib GUI + utas + .imah
 takdir.hard DB_GRID = "microgrid_log.imah"
@@ -610,20 +605,20 @@ takdir.soft pv_kw = 42
 takdir.soft beban_kw = 31
 takdir.soft soc_persen = 78
 takdir.soft aksi = keputusan_grid(pv_kw, beban_kw)
-takdir.soft log_daya = ko("INV-01|PV=42kW|BEBAN=31kW|AKSI=" + aksi)
+takdir.soft log_daya = ["INV-01|PV=42kW|BEBAN=31kW|AKSI=" + aksi]
 
 ketik("[TUI-SNUL GRID] PV=" + pv_kw + "kW | LOAD=" + beban_kw + "kW | SOC=" + soc_persen + "% -> " + aksi)
 
-utas maka
-    tidur(1)
+ciptakan fungsi tugas_utas_latar() maka
     ketik("[UTAS-INVERTER] Telemetry heartbeat OK (SOC=" + soc_persen + "%)")
 putus
+utas tugas_utas_latar()
 
 coba maka
     ekspor(log_daya, DB_GRID)
-    takdir.soft cek = cari_imah(DB_GRID, "INV-01")
+    takdir.soft cek = tarik_imah(DB_GRID, "INV-01")
     ketik("[IMAH-GRID] Logged telemetry: " + cek)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-GRID] Persistence failure: " + galat)
 pasrah
 
@@ -634,7 +629,7 @@ retas_memori_dom(ui_grid, "daya_baterai", "SOC: " + soc_persen + "%")
 retas_memori_dom(ui_grid, "daya_beban", "BEBAN: " + beban_kw + " kW")
 retas_memori_dom(ui_grid, "grafik_beban", log_daya[1])
 ketik("[RAYLIB-GUI] Microgrid gauges active (" + snul_grid + ")")
-pasrah(ui_grid)
+tampilkan_gui(ui_grid, snul_grid, "UNUL GUI")
 pergi`,
     summary: 'English solar microgrid Raylib GUI + SNUL TUI + .imah telemetry verified by Enki.',
   }),
@@ -656,7 +651,6 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/rilis_gate.unll"
-sowan gui
 
 ^^ Release Pipeline Orchestrator: SNUL TUI + Raylib GUI + hash() + .imah
 takdir.hard DB_RILIS = "manifest_rilis.imah"
@@ -669,9 +663,9 @@ ketik("[TUI-SNUL PIPELINE] " + ringkas)
 
 coba maka
     ekspor(arsip_rilis, DB_RILIS)
-    takdir.soft indeks = cari_imah(DB_RILIS, "v2.8.0-enki")
+    takdir.soft indeks = tarik_imah(DB_RILIS, "v2.8.0-enki")
     ketik("[IMAH-RELEASE] Indexed manifest: " + indeks)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-RELEASE] " + galat)
 pasrah
 
@@ -681,7 +675,7 @@ retas_memori_dom(ui_rilis, "tahap_uji", "UJI: LULUS-100%")
 retas_memori_dom(ui_rilis, "tahap_hash", "SHA: " + sidik)
 retas_memori_dom(ui_rilis, "daftar_artifak", arsip_rilis[1])
 ketik("[RAYLIB-GUI] Pipeline stage view ready (" + tema_rilis + ")")
-pasrah(ui_rilis)
+tampilkan_gui(ui_rilis, tema_rilis, "UNUL GUI")
 pergi`,
     summary: 'English release pipeline Raylib GUI + SNUL TUI + .imah manifest verified by Enki.',
   }),
@@ -704,22 +698,21 @@ pergi`,
 untuk array.statis
 untuk array.dinamis
 sowan "lib/navigasi_drone.unll"
-sowan gui
 
 ^^ Drone Waypoint HUD: Arena ku() + SNUL TUI + Raylib GUI + .imah Blackbox
 takdir.hard DB_FLIGHT = "blackbox_drone.imah"
-takdir.soft waypoint_alt = ku(45, 80, 110)
+takdir.soft waypoint_alt = [45, 80, 110]
 takdir.soft baterai = 67
 takdir.soft mode_aman = cek_aman_terbang(waypoint_alt[2], baterai)
-takdir.soft log_misi = ko("WP-2|ALT=80m|BAT=67%|" + mode_aman)
+takdir.soft log_misi = ["WP-2|ALT=80m|BAT=67%|" + mode_aman]
 
 ketik("[TUI-SNUL DRONE] WP-2 ALT=" + waypoint_alt[2] + "m | BAT=" + baterai + "% | STATUS=" + mode_aman)
 
 coba maka
     ekspor(log_misi, DB_FLIGHT)
-    takdir.soft arsip = cari_imah(DB_FLIGHT, "WP-2")
+    takdir.soft arsip = tarik_imah(DB_FLIGHT, "WP-2")
     ketik("[IMAH-BLACKBOX] Saved waypoint: " + arsip)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-DRONE] Blackbox error: " + galat)
 pasrah
 
@@ -729,7 +722,7 @@ retas_memori_dom(ui_drone, "alt_drone", "ALT: " + waypoint_alt[2] + " m")
 retas_memori_dom(ui_drone, "bat_drone", "BAT: " + baterai + "%")
 retas_memori_dom(ui_drone, "peta_waypoint", log_misi[1])
 ketik("[RAYLIB-GUI] Telemetry HUD active (" + tema_drone + ")")
-pasrah(ui_drone)
+tampilkan_gui(ui_drone, tema_drone, "UNUL GUI")
 pergi`,
     summary: 'English drone waypoint Raylib HUD + SNUL TUI + Arena ku() + .imah verified by Enki.',
   }),
@@ -751,27 +744,26 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/bursa_calc.unll"
-sowan gui
 
 ^^ 金融板情報統合ターミナル: SNUL TUI + Raylib GUI + .imah + utas
 takdir.hard DB_ORDER = "orderbook_jp.imah"
 takdir.soft bid_now = 15240
 takdir.soft ask_now = 15255
 takdir.soft spread_val = hitung_spread(bid_now, ask_now)
-takdir.soft riwayat = ko("TYO-UNUL|BID=15240|ASK=15255|SPR=" + spread_val)
+takdir.soft riwayat = ["TYO-UNUL|BID=15240|ASK=15255|SPR=" + spread_val]
 
 ketik("[TUI-SNUL BOARD] " + baris_orderbook_tui("TYO-UNUL", bid_now, ask_now, spread_val))
 
-utas maka
-    tidur(1)
+ciptakan fungsi tugas_utas_latar() maka
     ketik("[UTAS-TICK] TYO-UNUL 最新約定受信")
 putus
+utas tugas_utas_latar()
 
 coba maka
     ekspor(riwayat, DB_ORDER)
-    takdir.soft cari_res = cari_imah(DB_ORDER, "TYO-UNUL")
+    takdir.soft cari_res = tarik_imah(DB_ORDER, "TYO-UNUL")
     ketik("[IMAH-DB] 検索結果: " + cari_res)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU] DBエラー: " + galat)
 pasrah
 
@@ -782,7 +774,7 @@ retas_memori_dom(ui_board, "ask_terendah", "ASK: " + ask_now)
 retas_memori_dom(ui_board, "spread_aktif", "SPREAD: " + spread_val)
 retas_memori_dom(ui_board, "kanvas_lilin", riwayat[1])
 ketik("[RAYLIB-GUI] 板情報ウィンドウ起動 (" + snul_board + ")")
-pasrah(ui_board)
+tampilkan_gui(ui_board, snul_board, "UNUL GUI")
 pergi`,
     summary: 'Japanese financial orderbook Raylib GUI + SNUL TUI + .imah verified by Enki.',
   }),
@@ -805,12 +797,11 @@ pergi`,
 untuk array.statis
 untuk array.dinamis
 sowan "lib/rak_spasial.unll"
-sowan gui
 
 ^^ 空間倉庫ヒートマップ: Arena ku() + SNUL TUI + Raylib GUI + .imah
 takdir.hard DB_RAK = "gudang_jp.imah"
-takdir.soft rasio_rak = ku(88, 54, 19)
-takdir.soft daftar_sku = ko("SKU-JP01|ZONA-A|GPU-NODE", "SKU-JP02|ZONA-B|SSD-NVME")
+takdir.soft rasio_rak = [88, 54, 19]
+takdir.soft daftar_sku = ["SKU-JP01|ZONA-A|GPU-NODE", "SKU-JP02|ZONA-B|SSD-NVME"]
 takdir.soft st_a = status_okupansi(rasio_rak[1])
 takdir.soft st_b = status_okupansi(rasio_rak[2])
 
@@ -818,9 +809,9 @@ ketik("[TUI-SNUL WAREHOUSE] A=" + rasio_rak[1] + "%(" + st_a + ") | B=" + rasio_
 
 coba maka
     ekspor(daftar_sku, DB_RAK)
-    takdir.soft temu_sku = cari_imah(DB_RAK, "SKU-JP01")
+    takdir.soft temu_sku = tarik_imah(DB_RAK, "SKU-JP01")
     ketik("[IMAH-SKU] 検出: " + temu_sku)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU] 倉庫DB障害: " + galat)
 pasrah
 
@@ -830,7 +821,7 @@ retas_memori_dom(ui_rak, "zona_a", "ZONA-A: " + rasio_rak[1] + "%")
 retas_memori_dom(ui_rak, "zona_b", "ZONA-B: " + rasio_rak[2] + "%")
 retas_memori_dom(ui_rak, "grid_heatmap", daftar_sku[1])
 ketik("[RAYLIB-GUI] ヒートマップ描画完了 (" + gaya_rak + ")")
-pasrah(ui_rak)
+tampilkan_gui(ui_rak, gaya_rak, "UNUL GUI")
 pergi`,
     summary: 'Japanese spatial warehouse heatmap Raylib + SNUL TUI + .imah verified by Enki.',
   }),
@@ -852,26 +843,25 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/grid_solver.unll"
-sowan gui
 
 ^^ 太陽光マイクログリッド制御: SNUL TUI + Raylib GUI + .imah
 takdir.hard DB_PV = "solar_jp.imah"
 takdir.soft pv_val = 56
 takdir.soft load_val = 49
 takdir.soft keputusan = keputusan_grid(pv_val, load_val)
-takdir.soft baris_log = ko("SOLAR-OSAKA|PV=56kW|LOAD=49kW|" + keputusan)
+takdir.soft baris_log = ["SOLAR-OSAKA|PV=56kW|LOAD=49kW|" + keputusan]
 
 ketik("[TUI-SNUL SOLAR] PV=" + pv_val + "kW | LOAD=" + load_val + "kW -> " + keputusan)
 
-utas maka
-    tidur(1)
+ciptakan fungsi tugas_utas_latar() maka
     ketik("[UTAS-GRID] インバータ同期正常")
 putus
+utas tugas_utas_latar()
 
 coba maka
     ekspor(baris_log, DB_PV)
-    ketik("[IMAH-PV] 検索確認: " + cari_imah(DB_PV, "SOLAR-OSAKA"))
-tabu galat maka
+    ketik("[IMAH-PV] 検索確認: " + tarik_imah(DB_PV, "SOLAR-OSAKA"))
+tabu melanggar galat maka
     ketik("[TABU-PV] " + galat)
 pasrah
 
@@ -881,7 +871,7 @@ retas_memori_dom(ui_pv, "daya_pv", "PV: " + pv_val + " kW")
 retas_memori_dom(ui_pv, "daya_beban", "BEBAN: " + load_val + " kW")
 retas_memori_dom(ui_pv, "grafik_beban", baris_log[1])
 ketik("[RAYLIB-GUI] ゲージ描画開始 (" + tema_pv + ")")
-pasrah(ui_pv)
+tampilkan_gui(ui_pv, tema_pv, "UNUL GUI")
 pergi`,
     summary: 'Japanese solar microgrid Raylib GUI + SNUL TUI + .imah verified by Enki.',
   }),
@@ -904,21 +894,20 @@ pergi`,
 untuk array.statis
 untuk array.dinamis
 sowan "lib/navigasi_drone.unll"
-sowan gui
 
 ^^ ドローン航路HUD: Arena ku() + SNUL TUI + Raylib GUI + .imah
 takdir.hard DB_BB = "flight_jp.imah"
-takdir.soft wp_alt = ku(35, 72, 95)
+takdir.soft wp_alt = [35, 72, 95]
 takdir.soft bat_pct = 81
 takdir.soft status_terbang = cek_aman_terbang(wp_alt[3], bat_pct)
-takdir.soft log_bb = ko("DRONE-07|ALT=95m|BAT=81%|" + status_terbang)
+takdir.soft log_bb = ["DRONE-07|ALT=95m|BAT=81%|" + status_terbang]
 
 ketik("[TUI-SNUL DRONE] ALT=" + wp_alt[3] + "m | BAT=" + bat_pct + "% | " + status_terbang)
 
 coba maka
     ekspor(log_bb, DB_BB)
-    ketik("[IMAH-BB] 保存確認: " + cari_imah(DB_BB, "DRONE-07"))
-tabu galat maka
+    ketik("[IMAH-BB] 保存確認: " + tarik_imah(DB_BB, "DRONE-07"))
+tabu melanggar galat maka
     ketik("[TABU-BB] " + galat)
 pasrah
 
@@ -928,7 +917,7 @@ retas_memori_dom(ui_dr, "alt_drone", "ALT: " + wp_alt[3] + " m")
 retas_memori_dom(ui_dr, "bat_drone", "BAT: " + bat_pct + "%")
 retas_memori_dom(ui_dr, "peta_waypoint", log_bb[1])
 ketik("[RAYLIB-GUI] HUD描画起動 (" + snul_dr + ")")
-pasrah(ui_dr)
+tampilkan_gui(ui_dr, snul_dr, "UNUL GUI")
 pergi`,
     summary: 'Japanese drone HUD Raylib GUI + SNUL TUI + .imah verified by Enki.',
   }),
@@ -950,20 +939,19 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/audio_dsp.unll"
-sowan gui
 
 ^^ Secuenciador Terminal 16 Pasos: TUI SNUL + Raylib GUI + .imah
 takdir.hard DB_PATRON = "banco_ritmos_es.imah"
 takdir.soft tempo = 124
-takdir.soft pistas = ko("BOMBO:X...X...X...X...", "CAJA:....X.......X...")
+takdir.soft pistas = ["BOMBO:X...X...X...X...", "CAJA:....X.......X..."]
 takdir.soft ppq_hex = ke_hex(960)
 
 ketik("[TUI-SNUL SYNTH | PPQ=" + ppq_hex + "] " + render_langkah_tui("BOMBO", pistas[1], tempo))
 
 coba maka
     ekspor(pistas, DB_PATRON)
-    ketik("[IMAH-BANCO] Preset localizado: " + cari_imah(DB_PATRON, "CAJA"))
-tabu galat maka
+    ketik("[IMAH-BANCO] Preset localizado: " + tarik_imah(DB_PATRON, "CAJA"))
+tabu melanggar galat maka
     ketik("[TABU-SYNTH] Error .imah: " + galat)
 pasrah
 
@@ -972,7 +960,7 @@ takdir.soft tema_syn = muat_snul("synth.snul")
 retas_memori_dom(ui_syn, "bpm_label", "BPM: " + tempo)
 retas_memori_dom(ui_syn, "matriks_langkah", pistas[1] + " / " + pistas[2])
 ketik("[RAYLIB-GUI] Matriz activa (" + tema_syn + ")")
-pasrah(ui_syn)
+tampilkan_gui(ui_syn, tema_syn, "UNUL GUI")
 pergi`,
     summary: 'Spanish 16-step sequencer Raylib GUI + SNUL TUI + .imah verified by Enki.',
   }),
@@ -995,29 +983,29 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/paket_filter.unll"
-sowan gui
 
 ^^ Radar de Paquetes Terminal: utas + buka_portal + TUI SNUL + Raylib + .imah/.choe
 takdir.hard DB_NET = "radar_es.imah"
 takdir.hard LLAVE_NET = "clave_soc_es_2026"
 takdir.soft canal = buka_portal()
 takdir.soft traza = "ALERT_DDOS 210ms ip=192.168.40.12"
-takdir.soft eventos = ko("EDGE-MAD|" + tag_latensi(210))
+takdir.soft eventos = ["EDGE-MAD|" + tag_latensi(210)]
 
-utas maka
-    kirim_portal(canal, "SPIKE_210MS")
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(canal, "SPIKE_210MS")
 putus
+utas tugas_utas_latar()
 
-takdir.soft recibido = terima_portal(canal)
+takdir.soft recibido = tangkap(canal)
 jika cocok(traza, "ALERT_DDOS") maka
     ketik("[TUI-SNUL RADAR] " + eventos[1] + " | Portal=" + recibido)
 putus
 
 coba maka
     ekspor(eventos, DB_NET)
-    enkripsi_berkas(DB_NET, LLAVE_NET)
+    enkripsi_berkas(DB_NET, LLAVE_NET, DB_NET + ".choe")
     ketik("[IMAH+CHOE] Evento sellado en " + DB_NET + ".choe")
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-NET] " + galat)
 pasrah
 
@@ -1027,7 +1015,7 @@ retas_memori_dom(ui_net, "stat_paket", "PAKET: 3920")
 retas_memori_dom(ui_net, "stat_anomali", "ANOMALI: 1")
 retas_memori_dom(ui_net, "histogram_latensi", eventos[1])
 ketik("[RAYLIB-GUI] Histograma renderizado (" + tema_net + ")")
-pasrah(ui_net)
+tampilkan_gui(ui_net, tema_net, "UNUL GUI")
 pergi`,
     summary: 'Spanish packet radar Raylib GUI + SNUL TUI + buka_portal + .imah/.choe verified by Enki.',
   }),
@@ -1050,7 +1038,6 @@ pergi`,
 untuk array.dinamis
 butuh .anu
 sowan "lib/medis_triage.unll"
-sowan gui
 
 ^^ Monitor Clínico ECG: TUI SNUL + Raylib GUI + .imah + .choe
 takdir.hard DB_CLINICA = "triaje_es.imah"
@@ -1058,16 +1045,16 @@ takdir.hard CLAVE_MED = "clave_clinica_segura"
 takdir.soft pulso = 98
 takdir.soft oxigeno = 91
 takdir.soft nivel = kelas_triase(pulso, oxigeno)
-takdir.soft ficha = ko("PAC-402|HR=98|SPO2=91|" + nivel)
+takdir.soft ficha = ["PAC-402|HR=98|SPO2=91|" + nivel]
 
 ketik("[TUI-SNUL CLINICA] PAC-402 :: HR=" + pulso + " | SpO2=" + oxigeno + "% | " + nivel)
 
 coba maka
     ekspor(ficha, DB_CLINICA)
-    takdir.soft buscado = cari_imah(DB_CLINICA, "PAC-402")
-    enkripsi_berkas(DB_CLINICA, CLAVE_MED)
+    takdir.soft buscado = tarik_imah(DB_CLINICA, "PAC-402")
+    enkripsi_berkas(DB_CLINICA, CLAVE_MED, DB_CLINICA + ".choe")
     ketik("[IMAH+CHOE] Ficha auditada: " + buscado)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-CLINICA] " + galat)
 pasrah
 
@@ -1077,7 +1064,7 @@ retas_memori_dom(ui_cl, "bpm_pasien", "HR: " + pulso + " BPM")
 retas_memori_dom(ui_cl, "spo2_pasien", "SpO2: " + oxigeno + "%")
 retas_memori_dom(ui_cl, "gelombang_ecg", ficha[1])
 ketik("[RAYLIB-GUI] Panel vital activo (" + snul_cl + ")")
-pasrah(ui_cl)
+tampilkan_gui(ui_cl, snul_cl, "UNUL GUI")
 pergi`,
     summary: 'Spanish clinical ECG Raylib GUI + SNUL TUI + .imah/.choe verified by Enki.',
   }),
@@ -1099,7 +1086,6 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/rilis_gate.unll"
-sowan gui
 
 ^^ Pipeline de Releases Terminal: TUI SNUL + Raylib GUI + hash() + .imah
 takdir.hard DB_DEP = "releases_es.imah"
@@ -1111,8 +1097,8 @@ ketik("[TUI-SNUL RELEASE] " + registro[1])
 
 coba maka
     ekspor(registro, DB_DEP)
-    ketik("[IMAH-DEP] Consulta índice: " + cari_imah(DB_DEP, "v3.1.0-prod"))
-tabu galat maka
+    ketik("[IMAH-DEP] Consulta índice: " + tarik_imah(DB_DEP, "v3.1.0-prod"))
+tabu melanggar galat maka
     ketik("[TABU-DEP] " + galat)
 pasrah
 
@@ -1122,7 +1108,7 @@ retas_memori_dom(ui_dep, "tahap_uji", "UJI: OK-VERIFICADO")
 retas_memori_dom(ui_dep, "tahap_hash", "SHA: " + huella)
 retas_memori_dom(ui_dep, "daftar_artifak", registro[1])
 ketik("[RAYLIB-GUI] Tablero de etapas activo (" + tema_dep + ")")
-pasrah(ui_dep)
+tampilkan_gui(ui_dep, tema_dep, "UNUL GUI")
 pergi`,
     summary: 'Spanish release pipeline Raylib GUI + SNUL TUI + .imah verified by Enki.',
   }),
@@ -1147,19 +1133,18 @@ pergi`,
     unulCode: `datang
 untuk array.statis
 untuk array.dinamis
-sowan gui
 
 ^^ Migrasi Python (Textual + Pygame + SQLite3) -> UNUL (TUI SNUL + Raylib + .imah)
 takdir.hard DB_STOK = "migrasi_gudang.imah"
-takdir.soft persen_rak = ku(76, 42, 91)
-takdir.soft data_sku = ko("SKU-PY01|RAK-A|76%", "SKU-PY02|RAK-C|91%")
+takdir.soft persen_rak = [76, 42, 91]
+takdir.soft data_sku = ["SKU-PY01|RAK-A|76%", "SKU-PY02|RAK-C|91%"]
 
 ketik("[TUI-SNUL] RAK-A=" + persen_rak[1] + "% | RAK-B=" + persen_rak[2] + "% | RAK-C=" + persen_rak[3] + "%")
 
 coba maka
     ekspor(data_sku, DB_STOK)
-    ketik("[IMAH] Hasil cari_imah: " + cari_imah(DB_STOK, "SKU-PY02"))
-tabu galat maka
+    ketik("[IMAH] Hasil cari_imah: " + tarik_imah(DB_STOK, "SKU-PY02"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1169,7 +1154,7 @@ retas_memori_dom(ui, "zona_a", "ZONA-A: " + persen_rak[1] + "%")
 retas_memori_dom(ui, "zona_c", "ZONA-C: " + persen_rak[3] + "%")
 retas_memori_dom(ui, "grid_heatmap", data_sku[2])
 ketik("[RAYLIB-GUI] Visualisasi siap (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Migrasi Python Textual+Pygame+SQLite3 ke UNUL Raylib+TUI SNUL+.imah lolos Enki.',
   }),
@@ -1189,23 +1174,22 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Migrasi C (ncurses + raylib.h + pthread + sqlite3) -> UNUL Native
 takdir.hard DB_TICK = "c_migrasi_bursa.imah"
-takdir.soft catatan_tick = ko("BTC-IDR|BID=980000|ASK=980500")
+takdir.soft catatan_tick = ["BTC-IDR|BID=980000|ASK=980500"]
 
 ketik("[TUI-SNUL] " + catatan_tick[1])
 
-utas maka
-    tidur(1)
+ciptakan fungsi tugas_utas_latar() maka
     ketik("[UTAS] Pengganti pthread: tick stream sinkron")
 putus
+utas tugas_utas_latar()
 
 coba maka
     ekspor(catatan_tick, DB_TICK)
-    ketik("[IMAH] Pengganti sqlite3: " + cari_imah(DB_TICK, "BTC-IDR"))
-tabu galat maka
+    ketik("[IMAH] Pengganti sqlite3: " + tarik_imah(DB_TICK, "BTC-IDR"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1215,7 +1199,7 @@ retas_memori_dom(ui, "bid_tertinggi", "BID: 980000")
 retas_memori_dom(ui, "ask_terendah", "ASK: 980500")
 retas_memori_dom(ui, "kanvas_lilin", catatan_tick[1])
 ketik("[RAYLIB-GUI] Pengganti InitWindow aktif (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Migrasi C ncurses+raylib+pthread+sqlite3 ke UNUL Raylib+TUI SNUL+.imah lolos Enki.',
   }),
@@ -1235,11 +1219,10 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Migrasi Node.js (Blessed + Electron + LowDB) -> UNUL (TUI SNUL + Raylib + .imah)
 takdir.hard DB_ENERGI = "energi_migrasi.imah"
-takdir.soft rekaman = ko("PANEL-BARAT|PV=38kW|SOC=84%")
+takdir.soft rekaman = ["PANEL-BARAT|PV=38kW|SOC=84%"]
 
 ketik("[TUI-SNUL] " + rekaman[1])
 
@@ -1247,7 +1230,7 @@ coba maka
     ekspor(rekaman, DB_ENERGI)
     takdir.soft pulih = impor(DB_ENERGI)
     ketik("[IMAH] Pengganti LowDB: " + pulih[1])
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1257,7 +1240,7 @@ retas_memori_dom(ui, "daya_pv", "PV: 38 kW")
 retas_memori_dom(ui, "daya_baterai", "SOC: 84%")
 retas_memori_dom(ui, "grafik_beban", rekaman[1])
 ketik("[RAYLIB-GUI] Pengganti Electron aktif (" + tema + ")")
-pasrah(ui)
+tampilkan_gui(ui, tema, "UNUL GUI")
 pergi`,
     summary: 'Migrasi Node.js Blessed+Electron+LowDB ke UNUL Raylib+TUI SNUL+.imah lolos Enki.',
   }),
@@ -1277,24 +1260,24 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Migration Rust (Ratatui + raylib-rs + mpsc + sled) -> UNUL
 takdir.hard DB_SLED = "telemetry_rust_mig.imah"
 takdir.soft portal = buka_portal()
-takdir.soft catatan = ko("NODE-RUST|LAT=42ms|OK")
+takdir.soft catatan = ["NODE-RUST|LAT=42ms|OK"]
 
-utas maka
-    kirim_portal(portal, "FRAME_OK:42ms")
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(portal, "FRAME_OK:42ms")
 putus
+utas tugas_utas_latar()
 
-takdir.soft pkt = terima_portal(portal)
+takdir.soft pkt = tangkap(portal)
 ketik("[TUI-SNUL] " + catatan[1] + " | Portal=" + pkt)
 
 coba maka
     ekspor(catatan, DB_SLED)
-    ketik("[IMAH] sled equivalent lookup: " + cari_imah(DB_SLED, "NODE-RUST"))
-tabu galat maka
+    ketik("[IMAH] sled equivalent lookup: " + tarik_imah(DB_SLED, "NODE-RUST"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1303,7 +1286,7 @@ takdir.soft tema = muat_snul("radar.snul")
 retas_memori_dom(ui, "stat_paket", "PAKET: 880")
 retas_memori_dom(ui, "histogram_latensi", catatan[1] + " | " + pkt)
 ketik("[RAYLIB-GUI] raylib-rs equivalent rendered (" + tema + ")")
-pasrah(ui)
+tampilkan_gui(ui, tema, "UNUL GUI")
 pergi`,
     summary: 'Rust Ratatui+raylib-rs+sled migration to UNUL verified by Enki.',
   }),
@@ -1323,19 +1306,18 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Migration Go (BubbleTea + raylib-go + BoltDB) -> UNUL
 takdir.hard DB_BOLT = "bolt_releases.imah"
 takdir.soft digest = hash("go-release-v4.2")
-takdir.soft daftar = ko("v4.2.0|SHA=" + digest)
+takdir.soft daftar = ["v4.2.0|SHA=" + digest]
 
 ketik("[TUI-SNUL] BubbleTea port -> " + daftar[1])
 
 coba maka
     ekspor(daftar, DB_BOLT)
-    ketik("[IMAH] BoltDB bucket query: " + cari_imah(DB_BOLT, "v4.2.0"))
-tabu galat maka
+    ketik("[IMAH] BoltDB bucket query: " + tarik_imah(DB_BOLT, "v4.2.0"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1345,7 +1327,7 @@ retas_memori_dom(ui, "tahap_uji", "UJI: PASS")
 retas_memori_dom(ui, "tahap_hash", "SHA: " + digest)
 retas_memori_dom(ui, "daftar_artifak", daftar[1])
 ketik("[RAYLIB-GUI] raylib-go port ready (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Go BubbleTea+raylib-go+BoltDB migration to UNUL verified by Enki.',
   }),
@@ -1366,19 +1348,18 @@ pergi`,
     unulCode: `datang
 untuk array.statis
 untuk array.dinamis
-sowan gui
 
 ^^ Migration C++ (FTXUI + Raylib + std::array + LMDB) -> UNUL
 takdir.hard DB_LMDB = "drone_lmdb_mig.imah"
-takdir.soft alt_ring = ku(50, 85, 105)
-takdir.soft log_wp = ko("WP-1:50m", "WP-2:85m", "WP-3:105m")
+takdir.soft alt_ring = [50, 85, 105]
+takdir.soft log_wp = ["WP-1:50m", "WP-2:85m", "WP-3:105m"]
 
 ketik("[TUI-SNUL] Active Waypoint ALT=" + alt_ring[2] + "m")
 
 coba maka
     ekspor(log_wp, DB_LMDB)
-    ketik("[IMAH] LMDB port lookup: " + cari_imah(DB_LMDB, "WP-2"))
-tabu galat maka
+    ketik("[IMAH] LMDB port lookup: " + tarik_imah(DB_LMDB, "WP-2"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1388,7 +1369,7 @@ retas_memori_dom(ui, "alt_drone", "ALT: " + alt_ring[2] + " m")
 retas_memori_dom(ui, "bat_drone", "BAT: 90%")
 retas_memori_dom(ui, "peta_waypoint", log_wp[2])
 ketik("[RAYLIB-GUI] HUD initialized (" + tema + ")")
-pasrah(ui)
+tampilkan_gui(ui, tema, "UNUL GUI")
 pergi`,
     summary: 'C++ FTXUI+Raylib+LMDB migration to UNUL verified by Enki.',
   }),
@@ -1409,20 +1390,19 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 
 ^^ Python (Rich + raylib-py + SQLite + Fernet) -> UNUL
 takdir.hard DB_PAT = "vitals_jp_mig.imah"
 takdir.hard KUNCI_PAT = "vault_med_jp"
-takdir.soft baris = ko("PT-201|HR=74|SPO2=99|STABIL")
+takdir.soft baris = ["PT-201|HR=74|SPO2=99|STABIL"]
 
 ketik("[TUI-SNUL] " + baris[1])
 
 coba maka
     ekspor(baris, DB_PAT)
-    enkripsi_berkas(DB_PAT, KUNCI_PAT)
-    ketik("[IMAH+CHOE] 保存・暗号化完了: " + cari_imah(DB_PAT, "PT-201"))
-tabu galat maka
+    enkripsi_berkas(DB_PAT, KUNCI_PAT, DB_PAT + ".choe")
+    ketik("[IMAH+CHOE] 保存・暗号化完了: " + tarik_imah(DB_PAT, "PT-201"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1432,7 +1412,7 @@ retas_memori_dom(ui, "bpm_pasien", "HR: 74 BPM")
 retas_memori_dom(ui, "spo2_pasien", "SpO2: 99%")
 retas_memori_dom(ui, "gelombang_ecg", baris[1])
 ketik("[RAYLIB-GUI] 描画起動 (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Japanese Python Rich+raylib-py+SQLite migration to UNUL verified by Enki.',
   }),
@@ -1452,19 +1432,18 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Rust (Ratatui + Raylib + serde_json) -> UNUL Sequencer
 takdir.hard DB_SEQ = "seq_jp_mig.imah"
-takdir.soft pola = ko("BD:X...X...X...X...", "SD:....X.......X...")
+takdir.soft pola = ["BD:X...X...X...X...", "SD:....X.......X..."]
 takdir.soft hex_ppq = ke_hex(480)
 
 ketik("[TUI-SNUL | PPQ=" + hex_ppq + "] " + pola[1])
 
 coba maka
     ekspor(pola, DB_SEQ)
-    ketik("[IMAH] パターン検索: " + cari_imah(DB_SEQ, "BD"))
-tabu galat maka
+    ketik("[IMAH] パターン検索: " + tarik_imah(DB_SEQ, "BD"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1473,7 +1452,7 @@ takdir.soft tema = muat_snul("synth.snul")
 retas_memori_dom(ui, "bpm_label", "BPM: 132")
 retas_memori_dom(ui, "matriks_langkah", pola[1])
 ketik("[RAYLIB-GUI] グリッド起動 (" + tema + ")")
-pasrah(ui)
+tampilkan_gui(ui, tema, "UNUL GUI")
 pergi`,
     summary: 'Japanese Rust MIDI sequencer migration to UNUL verified by Enki.',
   }),
@@ -1494,19 +1473,18 @@ pergi`,
     unulCode: `datang
 untuk array.statis
 untuk array.dinamis
-sowan gui
 
 ^^ Migración Python (Textual + Raylib + SQLite3) -> UNUL
 takdir.hard DB_ALM = "almacen_es_mig.imah"
-takdir.soft zonas = ku(89, 51, 24)
-takdir.soft lotes = ko("LOTE-ES1|ZONA-A|89%", "LOTE-ES2|ZONA-B|51%")
+takdir.soft zonas = [89, 51, 24]
+takdir.soft lotes = ["LOTE-ES1|ZONA-A|89%", "LOTE-ES2|ZONA-B|51%"]
 
 ketik("[TUI-SNUL] ZONA-A=" + zonas[1] + "% | ZONA-B=" + zonas[2] + "%")
 
 coba maka
     ekspor(lotes, DB_ALM)
-    ketik("[IMAH] Búsqueda SKU: " + cari_imah(DB_ALM, "LOTE-ES1"))
-tabu galat maka
+    ketik("[IMAH] Búsqueda SKU: " + tarik_imah(DB_ALM, "LOTE-ES1"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1515,7 +1493,7 @@ takdir.soft tema = muat_snul("gudang.snul")
 retas_memori_dom(ui, "zona_a", "ZONA-A: " + zonas[1] + "%")
 retas_memori_dom(ui, "grid_heatmap", lotes[1])
 ketik("[RAYLIB-GUI] Mapa de calor activo (" + tema + ")")
-pasrah(ui)
+tampilkan_gui(ui, tema, "UNUL GUI")
 pergi`,
     summary: 'Spanish Python warehouse Raylib+TUI+SQLite migration to UNUL verified by Enki.',
   }),
@@ -1535,23 +1513,22 @@ pergi`,
     ],
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Migración Go (BubbleTea + raylib-go + goroutine) -> UNUL
 takdir.hard DB_SOL = "solar_es_mig.imah"
-takdir.soft telemetria = ko("SOLAR-VALENCIA|PV=48kW|SOC=82%")
+takdir.soft telemetria = ["SOLAR-VALENCIA|PV=48kW|SOC=82%"]
 
 ketik("[TUI-SNUL] " + telemetria[1])
 
-utas maka
-    tidur(1)
+ciptakan fungsi tugas_utas_latar() maka
     ketik("[UTAS] Sondeo inversor completado")
 putus
+utas tugas_utas_latar()
 
 coba maka
     ekspor(telemetria, DB_SOL)
-    ketik("[IMAH] Registro verificado: " + cari_imah(DB_SOL, "SOLAR-VALENCIA"))
-tabu galat maka
+    ketik("[IMAH] Registro verificado: " + tarik_imah(DB_SOL, "SOLAR-VALENCIA"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1561,7 +1538,7 @@ retas_memori_dom(ui, "daya_pv", "PV: 48 kW")
 retas_memori_dom(ui, "daya_baterai", "SOC: 82%")
 retas_memori_dom(ui, "grafik_beban", telemetria[1])
 ketik("[RAYLIB-GUI] Panel solar activo (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Spanish Go microgrid migration to UNUL verified by Enki.',
   }),
@@ -1581,18 +1558,17 @@ pergi`,
       'Tiga cacat kritis diperbaiki sekaligus: (1) indeks array UNUL selalu 1-indexed (`pulih[1]`), (2) `impor()` dibungkus `coba ... tabu ... pasrah` untuk mencegah Kiamat saat berkas `.imah` belum ada, dan (3) pointer DOM Raylib dibebaskan via `pasrah(ui)`:',
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Perbaikan: 1-indexed pulih[1] + coba/tabu + pasrah(ui)
 takdir.hard DB_BURSA = "orderbook_fix.imah"
-takdir.soft awal = ko("UNUL|BID=4300|ASK=4310")
+takdir.soft awal = ["UNUL|BID=4300|ASK=4310"]
 takdir.soft baris_aktif = awal[1]
 
 coba maka
     ekspor(awal, DB_BURSA)
     takdir.soft pulih = impor(DB_BURSA)
     baris_aktif = pulih[1]
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU-IMAH] Fallback ke data RAM: " + galat)
 pasrah
 
@@ -1601,7 +1577,7 @@ takdir.soft ui = muat_otim("bursa.otim")
 takdir.soft tema = muat_snul("bursa.snul")
 retas_memori_dom(ui, "kanvas_lilin", baris_aktif)
 ketik("[RAYLIB-GUI] Aman dengan tema " + tema)
-pasrah(ui)
+tampilkan_gui(ui, tema, "UNUL GUI")
 pergi`,
     summary: 'Perbaikan bug indeks 0 impor() + coba/tabu + pasrah(ui) lolos audit Enki.',
   }),
@@ -1619,19 +1595,18 @@ pergi`,
 untuk array.statis
 untuk array.dinamis
 sowan "lib/rak_spasial.unll"
-sowan gui
 
 ^^ Perbaikan: sowan .unll + pragma untuk array.statis sebelum ku()
-takdir.soft beban_zona = ku(84, 52, 31)
-takdir.soft sku_log = ko("SKU-FIX01|ZONA-A|84%")
+takdir.soft beban_zona = [84, 52, 31]
+takdir.soft sku_log = ["SKU-FIX01|ZONA-A|84%"]
 takdir.soft label_a = status_okupansi(beban_zona[1])
 
 ketik("[TUI-SNUL] ZONA-A=" + beban_zona[1] + "% (" + label_a + ")")
 
 coba maka
     ekspor(sku_log, "gudang_fix.imah")
-    ketik("[IMAH] " + cari_imah("gudang_fix.imah", "SKU-FIX01"))
-tabu galat maka
+    ketik("[IMAH] " + tarik_imah("gudang_fix.imah", "SKU-FIX01"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1639,7 +1614,7 @@ takdir.soft ui = muat_otim("gudang.otim")
 takdir.soft snul = muat_snul("gudang.snul")
 retas_memori_dom(ui, "zona_a", "ZONA-A: " + beban_zona[1] + "%")
 ketik("[RAYLIB-GUI] Sinkron (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Perbaikan sowan .unll + pragma untuk array.statis pada aplikasi gudang lulus Enki.',
   }),
@@ -1656,22 +1631,21 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 
 ^^ Fix: Add butuh .anu pragma and use takdir.soft for mutable UI state
 takdir.hard DB_ECG = "medis_fix.imah"
 takdir.hard VAULT_KEY = "clinic_master_key"
 takdir.soft status_tampil = "TUI-INIT"
-takdir.soft rekam = ko("PAT-900|HR=82|SPO2=98")
+takdir.soft rekam = ["PAT-900|HR=82|SPO2=98"]
 
 status_tampil = "TUI+RAYLIB-SYNC"
 ketik("[TUI-SNUL] " + status_tampil + " -> " + rekam[1])
 
 coba maka
     ekspor(rekam, DB_ECG)
-    enkripsi_berkas(DB_ECG, VAULT_KEY)
+    enkripsi_berkas(DB_ECG, VAULT_KEY, DB_ECG + ".choe")
     ketik("[IMAH+CHOE] Encrypted OK")
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1679,7 +1653,7 @@ takdir.soft ui = muat_otim("medis.otim")
 takdir.soft snul = muat_snul("medis.snul")
 retas_memori_dom(ui, "gelombang_ecg", rekam[1])
 ketik("[RAYLIB-GUI] Active (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Fixed missing butuh .anu & takdir.hard mutation in medical Raylib+TUI app.',
   }),
@@ -1695,24 +1669,24 @@ pergi`,
       'Load the Raylib bridge with `sowan gui`, funnel thread results through `buka_portal()`/`terima_portal()`, and let the main thread serialize `.imah` writes deterministically:',
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Fix: Import sowan gui & serialize .imah writes via buka_portal()
 takdir.hard DB_PKT = "radar_fix.imah"
 takdir.soft kanal = buka_portal()
 
-utas maka
-    kirim_portal(kanal, "NODE-04|LAT=145ms|WARN")
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(kanal, "NODE-04|LAT=145ms|WARN")
 putus
+utas tugas_utas_latar()
 
-takdir.soft hasil_utas = terima_portal(kanal)
+takdir.soft hasil_utas = tangkap(kanal)
 takdir.soft daftar = ko(hasil_utas)
 ketik("[TUI-SNUL] Serialized portal packet: " + daftar[1])
 
 coba maka
     ekspor(daftar, DB_PKT)
-    ketik("[IMAH] Safe write verified: " + cari_imah(DB_PKT, "NODE-04"))
-tabu galat maka
+    ketik("[IMAH] Safe write verified: " + tarik_imah(DB_PKT, "NODE-04"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1720,7 +1694,7 @@ takdir.soft ui = muat_otim("radar.otim")
 takdir.soft tema = muat_snul("radar.snul")
 retas_memori_dom(ui, "histogram_latensi", daftar[1])
 ketik("[RAYLIB-GUI] Rendered (" + tema + ")")
-pasrah(ui)
+tampilkan_gui(ui, tema, "UNUL GUI")
 pergi`,
     summary: 'Fixed missing sowan gui and serialized utas .imah writes via buka_portal().',
   }),
@@ -1736,11 +1710,10 @@ pergi`,
       '動的配列プラグマ `untuk array.dinamis` を先頭に明記し、すべての `effort`/`coba` ブロックを `putus` で閉じ、最後に `pasrah(ui)` でRaylib DOMメモリを解放します：',
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ 修正: untuk array.dinamis + putus補完 + pasrah(ui)解放
 takdir.hard DB_FIX = "synth_fix_jp.imah"
-takdir.soft pola = ko("KICK:X...X...", "HH:X.X.X.X.")
+takdir.soft pola = ["KICK:X...X...", "HH:X.X.X.X."]
 
 effort 2 kali maka
     ketik("[TUI-SNUL] " + pola[1])
@@ -1748,8 +1721,8 @@ putus
 
 coba maka
     ekspor(pola, DB_FIX)
-    ketik("[IMAH] OK: " + cari_imah(DB_FIX, "KICK"))
-tabu galat maka
+    ketik("[IMAH] OK: " + tarik_imah(DB_FIX, "KICK"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1757,7 +1730,7 @@ takdir.soft ui = muat_otim("synth.otim")
 takdir.soft tema = muat_snul("synth.snul")
 retas_memori_dom(ui, "matriks_langkah", pola[1])
 ketik("[RAYLIB-GUI] 正常描画 (" + tema + ")")
-pasrah(ui)
+tampilkan_gui(ui, tema, "UNUL GUI")
 pergi`,
     summary: 'Japanese Kiamat fix for missing pragma, putus, and pasrah(ui) verified by Enki.',
   }),
@@ -1774,18 +1747,17 @@ pergi`,
     unulCode: `datang
 untuk array.statis
 untuk array.dinamis
-sowan gui
 
 ^^ 修正: 1始まり wp_alt[1] + 初回起動の .imah 自動初期化
 takdir.hard DB_DR = "drone_fix_jp.imah"
-takdir.soft wp_alt = ku(40, 75, 100)
-takdir.soft cadangan = ko("WP-1|ALT=40m")
+takdir.soft wp_alt = [40, 75, 100]
+takdir.soft cadangan = ["WP-1|ALT=40m"]
 
 coba maka
     ekspor(cadangan, DB_DR)
     takdir.soft data_bb = impor(DB_DR)
     ketik("[TUI-SNUL] ALT=" + wp_alt[1] + "m | DB=" + data_bb[1])
-tabu galat maka
+tabu melanggar galat maka
     ketik("[TABU] 初期化回復: " + galat)
 pasrah
 
@@ -1793,7 +1765,7 @@ takdir.soft ui = muat_otim("drone.otim")
 takdir.soft snul = muat_snul("drone.snul")
 retas_memori_dom(ui, "alt_drone", "ALT: " + wp_alt[1] + " m")
 ketik("[RAYLIB-GUI] HUD回復 (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Japanese drone HUD 1-indexed + .imah cold-start fix verified by Enki.',
   }),
@@ -1809,7 +1781,6 @@ pergi`,
       'Reemplazamos comentarios `//` por `^^`, `return` por `pulang` dentro de `ciptakan fungsi`, protegemos el acceso `.imah` con `coba/tabu` y liberamos la ventana con `pasrah(ui)`:',
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Corrección: comentarios ^^, pulang puro UNUL y pasrah(ui)
 ciptakan fungsi hitung_surplus(pv, beban) maka
@@ -1818,14 +1789,14 @@ putus
 
 takdir.hard DB_SOL = "solar_fix_es.imah"
 takdir.soft surplus = hitung_surplus(60, 42)
-takdir.soft catatan = ko("GRID-ES|SURPLUS=" + surplus + "kW")
+takdir.soft catatan = ["GRID-ES|SURPLUS=" + surplus + "kW"]
 
 ketik("[TUI-SNUL] Surplus: " + surplus + " kW")
 
 coba maka
     ekspor(catatan, DB_SOL)
-    ketik("[IMAH] Guardado: " + cari_imah(DB_SOL, "GRID-ES"))
-tabu galat maka
+    ketik("[IMAH] Guardado: " + tarik_imah(DB_SOL, "GRID-ES"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 
@@ -1834,7 +1805,7 @@ takdir.soft snul = muat_snul("energi.snul")
 retas_memori_dom(ui, "daya_pv", "PV: 60 kW")
 retas_memori_dom(ui, "grafik_beban", catatan[1])
 ketik("[RAYLIB-GUI] Activo (" + snul + ")")
-pasrah(ui)
+tampilkan_gui(ui, snul, "UNUL GUI")
 pergi`,
     summary: 'Spanish solar console foreign-syntax + pasrah(ui) Kiamat fix verified by Enki.',
   }),
@@ -1850,12 +1821,11 @@ pergi`,
       'En UNUL cada bloque `kasus` dentro de `cocokkan ... maka` debe terminar con `putus`, y el bloque `cocokkan` mismo también se cierra con `putus`, junto al pragma `untuk array.dinamis` en la cabecera:',
     unulCode: `datang
 untuk array.dinamis
-sowan gui
 
 ^^ Corrección: untuk array.dinamis + cierre putus en cocokkan/kasus
 takdir.hard DB_REL = "rilis_fix_es.imah"
 takdir.soft modo = "AMBOS"
-takdir.soft artifak = ko("v3.2.0|HASH=" + hash("unul-rel-320"))
+takdir.soft artifak = ["v3.2.0|HASH=" + hash("unul-rel-320")]
 
 cocokkan modo maka
     kasus "TUI" maka
@@ -1867,16 +1837,17 @@ cocokkan modo maka
         takdir.soft snul = muat_snul("rilis.snul")
         retas_memori_dom(ui, "daftar_artifak", artifak[1])
         ketik("[RAYLIB-GUI] " + snul)
-        pasrah(ui)
+        tampilkan_gui(ui, snul, "UNUL GUI")
     putus
     lain maka
         ketik(artifak[1])
+    putus
 putus
 
 coba maka
     ekspor(artifak, DB_REL)
-    ketik("[IMAH] Índice: " + cari_imah(DB_REL, "v3.2.0"))
-tabu galat maka
+    ketik("[IMAH] Índice: " + tarik_imah(DB_REL, "v3.2.0"))
+tabu melanggar galat maka
     ketik("[TABU] " + galat)
 pasrah
 pergi`,

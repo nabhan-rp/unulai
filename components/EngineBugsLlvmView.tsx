@@ -258,7 +258,7 @@ export function EngineBugsLlvmView() {
                 {metrics.total} Bug
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Terverifikasi dari audit C &amp; pentest 1.000 dataset UNUL
+                Terverifikasi dari audit C &amp; pentest 2.000 dataset UNUL
               </p>
             </div>
             <div>

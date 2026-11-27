@@ -223,32 +223,32 @@ pergi`,
     key: 'dbg_08_missing_maka_kecuali',
     codeTag: 'PARSER-MAKA-08',
     title: {
-      id: 'Perbaikan Kiamat Parser Cabang kecuali & lain Tanpa Kata Kunci maka',
-      en: 'Fixing Parser Kiamat on kecuali and lain Branches Missing maka',
-      ja: 'maka欠落によるkecuali・lain分岐のパーサーKiamat修正',
-      es: 'Corrección de Kiamat de Parser por Falta de maka en kecuali y lain',
+      id: 'Perbaikan Kiamat Parser Cabang lain jika & lain Tanpa Kata Kunci maka',
+      en: 'Fixing Parser Kiamat on lain jika and lain Branches Missing maka',
+      ja: 'maka欠落によるlain jika・lain分岐のパーサーKiamat修正',
+      es: 'Corrección de Kiamat de Parser por Falta de maka en lain jika y lain',
     },
     brokenCode: `datang
 takdir.soft skor = 78
 jika skor >= 90 maka
     ketik("A")
-kecuali skor >= 75
+lain jika skor >= 75
     ketik("B")
 lain
     ketik("C")
 putus
 pergi`,
     diagnosis: {
-      id: 'Di `enki_parser.c`, setiap pembuka cabang `jika`, `kecuali`, maupun `lain` WAJIB diikuti `maka`, dan seluruh struktur ditutup satu `putus`.',
-      en: 'In `enki_parser.c`, `jika`, `kecuali`, and `lain` must each be followed by `maka`, closing the entire chain with `putus`.',
-      ja: '`enki_parser.c` では `jika`・`kecuali`・`lain` すべてに `maka` が必須で、最後を `putus` で閉じます。',
-      es: 'En `enki_parser.c`, `jika`, `kecuali` y `lain` requieren obligatoriamente `maka`, cerrando la cadena completa con `putus`.',
+      id: 'Di `enki_parser.c`, cabang `else-if` resmi adalah `lain jika <kondisi> maka` (bukan `kecuali`), dan setiap cabang `jika`, `lain jika`, maupun `lain` WAJIB diikuti `maka`, lalu ditutup satu `putus`.',
+      en: 'In `enki_parser.c`, the real `else-if` branch is `lain jika <cond> maka`, and `jika`, `lain jika`, and `lain` must each be followed by `maka`, closing the entire chain with `putus`.',
+      ja: '`enki_parser.c` では `else-if` は `lain jika <条件> maka` であり、`jika`・`lain jika`・`lain` すべてに `maka` が必須で、最後を `putus` で閉じます。',
+      es: 'En `enki_parser.c`, la rama `else-if` real es `lain jika <cond> maka`, y `jika`, `lain jika` y `lain` requieren obligatoriamente `maka`, cerrando la cadena completa con `putus`.',
     },
     fixedCode: `datang
 takdir.soft skor = 78
 jika skor >= 90 maka
     ketik("Nilai A")
-kecuali skor >= 75 maka
+lain jika skor >= 75 maka
     ketik("Nilai B")
 lain maka
     ketik("Nilai C")
@@ -273,10 +273,10 @@ cocokkan perintah maka
         ketik("Lain")
 pergi`,
     diagnosis: {
-      id: 'Setiap blok `kasus ... maka` wajib ditutup `putus`, dan blok induk `cocokkan ... maka` juga wajib ditutup `putus` sebelum `pergi`.',
-      en: 'Each `kasus ... maka` arm requires its own `putus`, and the outer `cocokkan ... maka` block also requires a closing `putus`.',
-      ja: '各 `kasus ... maka` 節と外側の `cocokkan ... maka` ブロックの両方に `putus` が必要です。',
-      es: 'Cada rama `kasus ... maka` necesita su propio `putus`, igual que el bloque externo `cocokkan ... maka`.',
+      id: 'Setiap cabang `kasus ... maka` maupun `lain maka` di dalam `cocokkan` wajib ditutup `putus`, lalu blok induk `cocokkan ... maka` ditutup `putus` kedua sebelum `pergi`.',
+      en: 'Each `kasus ... maka` and `lain maka` arm inside `cocokkan` requires its own `putus`, and the outer `cocokkan ... maka` block requires a second closing `putus`.',
+      ja: '`cocokkan` 内の各 `kasus ... maka` および `lain maka` 節と、外側の `cocokkan ... maka` ブロックの両方に `putus` が必要です。',
+      es: 'Cada rama `kasus ... maka` y `lain maka` dentro de `cocokkan` necesita su propio `putus`, seguido del `putus` de cierre del bloque externo.',
     },
     fixedCode: `datang
 takdir.soft perintah = "mulai"
@@ -286,6 +286,7 @@ cocokkan perintah maka
     putus
     lain maka
         ketik("[INFO] Perintah cadangan")
+    putus
 putus
 pergi`,
   },
@@ -595,10 +596,10 @@ pergi`,
     key: 'dbg_20_http_put_unshielded',
     codeTag: 'NET-PUT-20',
     title: {
-      id: 'Perbaikan Panggilan HTTP PUT ubah() & eksekusi() Tanpa Penanganan Kiamat',
-      en: 'Guarding Unshielded HTTP PUT ubah() and OS eksekusi() Calls',
-      ja: '未保護のHTTP PUT ubah()・OS eksekusi()呼び出しの保護修正',
-      es: 'Protección de Llamadas HTTP PUT ubah() y OS eksekusi() Sin Escudo',
+      id: 'Perbaikan Panggilan HTTP setor() & eksekusi() Tanpa Penanganan Kiamat',
+      en: 'Guarding Unshielded HTTP setor() and OS eksekusi() Calls',
+      ja: '未保護のHTTP setor()・OS eksekusi()呼び出しの保護修正',
+      es: 'Protección de Llamadas HTTP setor() y OS eksekusi() Sin Escudo',
     },
     brokenCode: `datang
 takdir.soft host = eksekusi("hostname")
@@ -606,23 +607,21 @@ takdir.soft res = ubah("https://api.internal.unul/v1/node", host)
 ketik(res)
 pergi`,
     diagnosis: {
-      id: 'Operasi jaringan `ubah()` (HTTP PUT) dan subproses OS `eksekusi()` dapat gagal saat jaringan terputus. Bungkus di dalam `coba/tabu/tebus/pasrah` dan simpan catatan kegagalan ke `.imah` agar siap pemulihan.',
-      en: 'Network HTTP PUT (`ubah()`) and OS commands (`eksekusi()`) can fail offline. Wrap them in `coba/tabu/tebus/pasrah` and log fallback telemetry to `.imah`.',
-      ja: 'HTTP PUT（`ubah()`）やOS実行（`eksekusi()`）はオフライン時に失敗します。`coba/tabu/tebus/pasrah` で保護し `.imah` へフォールバック記録します。',
-      es: 'Las llamadas `ubah()` (HTTP PUT) y `eksekusi()` pueden fallar sin red. Envuélvelas en `coba/tabu/tebus/pasrah` y guarda el respaldo en `.imah`.',
+      id: 'Di Enki C, `ubah(obj, kunci, nilai)` hanya untuk memutasi objek — bukan HTTP PUT! Pengiriman payload HTTP wajib memakai `setor(url, body)` dan dibungkus bersama `eksekusi()` di dalam `coba maka ... tabu melanggar e maka ... pasrah` dengan fallback `.imah`.',
+      en: 'In Enki C, `ubah(obj, key, val)` mutates objects rather than sending HTTP PUT. Use `setor(url, body)` for HTTP payloads and wrap both `setor()` and `eksekusi()` inside `coba maka ... tabu melanggar e maka ... pasrah` with `.imah` fallback logging.',
+      ja: 'Enki C では `ubah(obj, key, val)` はオブジェクト更新専用であり HTTP 送信ではありません。HTTP 送信には `setor(url, body)` を使用し、`eksekusi()` と共に `coba maka ... tabu melanggar e maka ... pasrah` で保護します。',
+      es: 'En Enki C, `ubah(obj, clave, valor)` muta objetos y no envía HTTP PUT. Usa `setor(url, body)` para enviar carga útil HTTP y envuelve `setor()` y `eksekusi()` en `coba maka ... tabu melanggar e maka ... pasrah` con respaldo `.imah`.',
     },
     fixedCode: `datang
 takdir.soft host = ""
 takdir.soft res = ""
-coba
+coba maka
     host = eksekusi("hostname")
-    res = ubah("https://api.internal.unul/v1/node", "{\\"host\\":\\"" + host + "\\"}")
-    tanam_imah("node_sync.imah", "put.status", "OK")
-tabu
-    tanam_imah("node_sync.imah", "put.status", "OFFLINE-DLQ")
-    ketik("[TABU] HTTP PUT tertunda; masuk antrean .imah.")
-tebus
-    ketik("[TEBUS] Siklus OS + HTTP PUT selesai aman.")
+    res = setor("https://api.internal.unul/v1/node", "{\\"host\\":\\"" + host + "\\"}")
+    tanam_imah("node_sync.imah", "sync.status", "OK")
+tabu melanggar e maka
+    tanam_imah("node_sync.imah", "sync.status", "OFFLINE-DLQ")
+    ketik("[TABU] HTTP setor tertunda (" + e + "); masuk antrean .imah.")
 pasrah
 ketik("[NET-OK] Host=" + host + " | Res=" + res)
 pergi`,

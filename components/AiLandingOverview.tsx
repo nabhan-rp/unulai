@@ -355,7 +355,7 @@ export function AiLandingOverview() {
                 </a>{' '}
                 sengaja dijaga tetap ramping dan sederhana agar pemula cepat menguasai UNUL.
                 Sebaliknya, <strong className="font-semibold text-slate-900 dark:text-white">ai.wisatamasalalu.kaca.blog</strong>{' '}
-                menampung area kontributor lanjutan: pelacak 18 bug terverifikasi Engine C Enki,
+                menampung area kontributor lanjutan: pelacak 24 bug terverifikasi Engine C Enki,
                 blueprint upgrade menuju compiler mandiri LLVM, pelatihan UNUL-Coder, serta endpoint{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-900 dark:bg-slate-800 dark:text-slate-100">
                   /api/infer

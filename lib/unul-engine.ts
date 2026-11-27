@@ -110,10 +110,11 @@ pergi`,
     id: 'array-tertidur',
     title: 'Salah: Sihir Array Tertidur',
     category: 'broken',
-    summary: 'Memanggil ko() tanpa mengaktifkan pragma "untuk array.dinamis".',
+    summary: 'Memanggil ko(objek) tanpa mengaktifkan pragma "untuk array.dinamis".',
     code: `datang
 ^^ Lupa menambahkan: untuk array.dinamis
-takdir.soft daftar = ko("Batu", "Kertas", "Gunting")
+takdir.soft pilihan = { "a": "Batu", "b": "Kertas", "c": "Gunting" }
+takdir.soft daftar = ko(pilihan)
 ketik(daftar)
 pergi`,
   },
@@ -148,7 +149,7 @@ burung_y = burung_y + kecepatan_y
 pipa_x = pipa_x - 3
 skor = skor + 10
 
-takdir.soft papan = ko("X", "O", "-")
+takdir.soft papan = ["X", "O", "-"]
 ketik("Posisi burung Y = " + burung_y)
 ketik("Posisi pipa X   = " + pipa_x)
 ketik("Skor saat ini   = " + skor)
@@ -323,13 +324,35 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
       if (!/\bputus\s*$/.test(line)) {
         openBlocks.push({ keyword: 'kasus', line: lineNum });
       }
+    } else if (/^utas\s+maka\b/.test(line)) {
+      pushError(
+        lineNum,
+        1,
+        "Sihir utas cacat!",
+        "Sihir 'utas' di Enki C hanya menerima pemanggilan fungsi (contoh: 'utas pekerja()'), bukan blok 'utas maka ... putus'."
+      );
+      return { success: false, output, diagnostics, variables, pragmas, shieldedByTabu };
     } else if (/^kecuali\b/.test(line)) {
       if (!/\bmaka\b/.test(line)) {
         pushError(
           lineNum,
           1,
           "Pelanggaran Tata Bahasa Blok 'kecuali'!",
-          "Kata 'kecuali' sebagai cabang kondisi lanjutan WAJIB diikuti oleh kata 'maka'."
+          "Kata 'kecuali' (unless) WAJIB diikuti oleh kata 'maka' dan ditutup 'putus'."
+        );
+        return { success: false, output, diagnostics, variables, pragmas, shieldedByTabu };
+      }
+      // Di Enki C (enki_parser.c:838), 'kecuali' adalah blok unless mandiri, bukan else-if (gunakan 'lain jika').
+      if (!/\bputus\s*$/.test(line)) {
+        openBlocks.push({ keyword: 'kecuali', line: lineNum });
+      }
+    } else if (/^lain\s+jika\b/.test(line)) {
+      if (!/\bmaka\b/.test(line)) {
+        pushError(
+          lineNum,
+          1,
+          "Struktur percabangan kehilangan gerbang 'maka'!",
+          "Cabang 'lain jika' WAJIB diikuti kata kunci 'maka'."
         );
         return { success: false, output, diagnostics, variables, pragmas, shieldedByTabu };
       }
@@ -342,6 +365,11 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
           "Kata 'lain' sebagai pembuka blok perintah WAJIB diikuti oleh kata 'maka'."
         );
         return { success: false, output, diagnostics, variables, pragmas, shieldedByTabu };
+      }
+      // Di Enki C (enki_parser.c:677), blok 'lain maka' di dalam 'cocokkan' wajib ditutup 'putus' sendiri sebelum 'putus' penutup cocokkan.
+      const topBlock = openBlocks[openBlocks.length - 1];
+      if (topBlock && topBlock.keyword === 'cocokkan' && !/\bputus\s*$/.test(line)) {
+        openBlocks.push({ keyword: 'lain', line: lineNum });
       }
     } else if (line === 'putus') {
       if (openBlocks.length > 0) {
@@ -360,6 +388,15 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
           1,
           "Kata kunci Hukum Tabu ditemukan berdiri sendiri!",
           "Gunakan 'tabu' atau 'tebus' hanya di dalam blok 'coba ... pasrah'."
+        );
+        return { success: false, output, diagnostics, variables, pragmas, shieldedByTabu };
+      }
+      if (/^tabu\s+(?!melanggar\b|maka\b)[a-zA-Z_]/.test(line)) {
+        pushError(
+          lineNum,
+          1,
+          "Sintaksis 'tabu' tanpa kata kunci 'melanggar'!",
+          "Untuk menangkap variabel galat di Enki C, gunakan format 'tabu melanggar <nama_var> maka'."
         );
         return { success: false, output, diagnostics, variables, pragmas, shieldedByTabu };
       }
@@ -457,16 +494,15 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
     'layar_piksel',
     'layar_cetak',
     'layar_baca_tombol',
-    'bersihkan_layar',
     'ke_karakter',
+    'ke_biner',
+    'ke_hex',
     'cari',
     'panjang',
-    'hapus_indeks',
     'buka_portal',
     'lempar',
     'tangkap',
     'jeda',
-    'pasrah',
     'debug',
   ]);
   const definedFunctions = new Set<string>();

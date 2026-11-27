@@ -60,7 +60,7 @@ siklus selama aktif == 1 maka
         aktif = 0
     putus
 putus
-pasrah(ui)
+tampilkan_gui(ui, gaya, "UNUL GUI")
 pergi`,
 
   goChannelToPortal: `datang
@@ -69,7 +69,6 @@ untuk array.dinamis
 takdir.soft kanal = buka_portal(1)
 
 ciptakan fungsi pekerja_go() maka
-    jeda(250)
     takdir.soft pesan = {}
     pesan.status = "OK"
     pesan.kode = 200
@@ -137,7 +136,7 @@ takdir.soft gaya = muat_snul("gaya.snul")
 ui.anak_anak[1].anak_anak[1].isi = "JUDUL DIPERBARUI VIA DOM UNUL"
 takdir.soft respon = tampilkan_tui(ui, gaya)
 ketik("Aksi tombol: " + respon.aksi)
-pasrah(ui)
+tampilkan_gui(ui, gaya, "UNUL GUI")
 pergi`,
 
   cBinarySliceToUnul: `datang
@@ -167,7 +166,7 @@ siklus selama aktif == 1 maka
         lain jika res_g.aksi == "TUTUP_PAKSA" maka
             aktif = 0
         putus
-        pasrah(ui_g)
+        tampilkan_gui(ui_g, gaya, "UNUL GUI")
     lain maka
         takdir.soft ui_d = muat_otim("dasbor.otim")
         takdir.soft res_d = tampilkan_tui(ui_d, gaya)
@@ -176,7 +175,7 @@ siklus selama aktif == 1 maka
         lain jika res_d.aksi == "TUTUP_PAKSA" maka
             aktif = 0
         putus
-        pasrah(ui_d)
+        tampilkan_gui(ui_d, gaya, "UNUL GUI")
     putus
 putus
 pergi`,
@@ -218,7 +217,7 @@ takdir.soft gaya = muat_snul("gaya.snul")
 ui.anak_anak[1].anak_anak[1].isi = "JUDUL AMAN 1-INDEXED"
 takdir.soft res = tampilkan_tui(ui, gaya)
 ketik("Aksi: " + res.aksi)
-pasrah(ui)
+tampilkan_gui(ui, gaya, "UNUL GUI")
 pergi`,
 
   fixGuiMissingPutus: `datang
@@ -233,7 +232,7 @@ siklus selama hidup == 1 maka
         hidup = 0
     putus
 putus
-pasrah(ui)
+tampilkan_gui(ui, gaya, "UNUL GUI")
 pergi`,
 
   fixPortalMissingArrayPragma: `datang
@@ -241,7 +240,7 @@ untuk array.dinamis
 ^^ Perbaikan: Aktifkan pragma memori dan siapkan kapasitas portal sesuai jumlah utas
 takdir.soft portal = buka_portal(1)
 ciptakan fungsi pekerja() maka
-    takdir.soft paket = ko("ok", "200")
+    takdir.soft paket = ["ok", "200"]
     lempar(portal, paket)
 putus
 utas pekerja()
@@ -267,13 +266,12 @@ pergi`,
   fixOtimBoundsAndAnu: `datang
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Perbaikan: Pastikan berkas .otim memakai #!datang ... pergi!# dan brankas dibuka dengan butuh .anu
 takdir.soft ui = muat_otim("dashboard.otim")
 takdir.soft gaya = muat_snul("gaya.snul")
 takdir.hard KUNCI = tarik_rahasia("KUNCI_MUTLAK")
 ketik("UI OTIM & KUNCI siap dipakai: " + panjang(KUNCI))
-pasrah(ui)
+tampilkan_gui(ui, gaya, "UNUL GUI")
 pergi`,
 };
 

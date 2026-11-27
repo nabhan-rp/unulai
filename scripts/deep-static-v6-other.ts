@@ -66,7 +66,7 @@ export const DEEP_STATIC_V6_OTHER_ENTRIES: DatasetEntry[] = [
 untuk array.dinamis
 sowan "lib/tambak_udang.unll"
 
-takdir.soft kolam = ko("Kolam-A1", "Kolam-A2")
+takdir.soft kolam = ["Kolam-A1", "Kolam-A2"]
 takdir.soft pakan = estimasi_pakan_harian(1600, 3)
 takdir.soft status = status_oksigen(3, 4)
 ketik("[CLI-TAMBAK] " + kolam[1] + " | Pakan=" + pakan + "kg | " + status)
@@ -75,16 +75,16 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#2DD4BF")
 
 coba maka
-    ekspor("tambak_udang.imah", { "pond": kolam[1], "feed": pakan, "status": status })
-tabu galat maka
+    ekspor({ "pond": kolam[1], "feed": pakan, "status": status }, "tambak_udang.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("tambak.otim", "tambak.snul")
+takdir.soft ui = muat_otim("tambak.otim")
+takdir.soft gaya_snul = muat_snul("tambak.snul")
 retas_memori_dom(ui, 1, kolam[1] + " -> " + status)
 retas_memori_dom(ui, 2, "PAKAN: " + pakan + " kg")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Translasi Python Tambak Udang ke UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -108,7 +108,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/tarif_parkir.unll"
 
-takdir.soft daftar_plat = ko("B-2026-UNL", "F-7710-KCA")
+takdir.soft daftar_plat = ["B-2026-UNL", "F-7710-KCA"]
 takdir.soft tarif = hitung_tarif_parkir(3, 5000, 3000)
 takdir.soft sisa = sisa_slot_parkir(120, 84)
 ketik("[CLI-PARKIR] Plat=" + daftar_plat[1] + " Tarif=" + tarif + " Sisa=" + sisa)
@@ -117,16 +117,16 @@ layar_bersih()
 layar_piksel(1, 1, "garis_h", "#60A5FA")
 
 coba maka
-    ekspor("parkir_lpr.imah", { "plat": daftar_plat[1], "tarif": tarif, "sisa": sisa })
-tabu galat maka
+    ekspor({ "plat": daftar_plat[1], "tarif": tarif, "sisa": sisa }, "parkir_lpr.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("parkir.otim", "parkir.snul")
+takdir.soft ui = muat_otim("parkir.otim")
+takdir.soft gaya_snul = muat_snul("parkir.snul")
 retas_memori_dom(ui, 1, "SISA SLOT: " + sisa + "/120")
 retas_memori_dom(ui, 2, daftar_plat[1] + " | Rp " + tarif)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Translasi C Parkir LPR ke UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -150,32 +150,32 @@ pergi`,
 untuk array.dinamis
 sowan "lib/drone_medis.unll"
 
-takdir.soft misi = ko("VAKSIN-PAPUA-01", "PLASMA-MALUKU-02")
+takdir.soft misi = ["VAKSIN-PAPUA-01", "PLASMA-MALUKU-02"]
 takdir.soft sisa_bat = estimasi_sisa_baterai(91, 10, 2)
 takdir.soft p = buka_portal()
 
-utas maka
-    kirim_portal(p, status_terbang(sisa_bat, 12))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, status_terbang(sisa_bat, 12))
 putus
+utas tugas_utas_latar()
 
-takdir.soft status = terima_portal(p)
-tutup_portal(p)
+takdir.soft status = tangkap(p)
 ketik("[CLI-DRONE] Misi=" + misi[1] + " | Status=" + status)
 
 layar_bersih()
 layar_piksel(3, 2, "penuh", "#38BDF8")
 
 coba maka
-    ekspor("drone_medis.imah", { "misi": misi[1], "baterai": sisa_bat, "status": status })
-tabu galat maka
+    ekspor({ "misi": misi[1], "baterai": sisa_bat, "status": status }, "drone_medis.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("drone.otim", "drone.snul")
+takdir.soft ui = muat_otim("drone.otim")
+takdir.soft gaya_snul = muat_snul("drone.snul")
 retas_memori_dom(ui, 1, misi[1] + " | BAT: " + sisa_bat + "%")
 retas_memori_dom(ui, 2, "PORTAL: " + status)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Translasi Go Drone Medis ke UNUL utas/portal + .imah.',
   }),
@@ -199,7 +199,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/panggung_dmx.unll"
 
-takdir.soft adegan = ko("CUE-01-INTRO", "CUE-02-DRAMA")
+takdir.soft adegan = ["CUE-01-INTRO", "CUE-02-DRAMA"]
 takdir.soft dmx = 275 |> clamp_dmx()
 takdir.soft watt = hitung_watt_rig(12, dmx)
 ketik("[CLI-DMX] " + adegan[1] + " | DMX=" + dmx + " | Watt=" + watt)
@@ -208,16 +208,16 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#E879F9")
 
 coba maka
-    ekspor("panggung_dmx.imah", { "adegan": adegan[1], "dmx": dmx, "watt": watt })
-tabu galat maka
+    ekspor({ "adegan": adegan[1], "dmx": dmx, "watt": watt }, "panggung_dmx.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("dmx.otim", "dmx.snul")
+takdir.soft ui = muat_otim("dmx.otim")
+takdir.soft gaya_snul = muat_snul("dmx.snul")
 retas_memori_dom(ui, 1, "ADEGAN: " + adegan[1])
 retas_memori_dom(ui, 2, "DMX=" + dmx + " | DAYA=" + watt + "W")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Translasi C DMX512 ke UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -241,7 +241,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/roasting_kopi.unll"
 
-takdir.soft batch = ko("Kerinci-Honey-07", "Papandayan-Washed-08")
+takdir.soft batch = ["Kerinci-Honey-07", "Papandayan-Washed-08"]
 takdir.soft ror = hitung_ror(204, 196)
 takdir.soft profil = klasifikasi_sangrai(204)
 ketik("[CLI-KOPI] " + batch[1] + " | RoR=" + ror + " | Profil=" + profil)
@@ -250,16 +250,16 @@ layar_bersih()
 layar_piksel(3, 2, "garis_h", "#F59E0B")
 
 coba maka
-    ekspor("roasting_kopi.imah", { "batch": batch[1], "ror": ror, "profil": profil })
-tabu galat maka
+    ekspor({ "batch": batch[1], "ror": ror, "profil": profil }, "roasting_kopi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("kopi.otim", "kopi.snul")
+takdir.soft ui = muat_otim("kopi.otim")
+takdir.soft gaya_snul = muat_snul("kopi.snul")
 retas_memori_dom(ui, 1, batch[1] + " | RoR=" + ror)
 retas_memori_dom(ui, 2, "PROFIL: " + profil)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Translasi Python Roasting Kopi ke UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -283,7 +283,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/bank_darah.unll"
 
-takdir.soft kantong = ko("O-Neg-Batch11", "A-Neg-Batch09")
+takdir.soft kantong = ["O-Neg-Batch11", "A-Neg-Batch09"]
 takdir.soft status = status_cadangan_darah(11, 12)
 takdir.soft sisa_hari = sisa_masa_simpan(35, 15)
 ketik("[CLI-DARAH] " + kantong[1] + " | " + status + " | Sisa=" + sisa_hari)
@@ -292,16 +292,16 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#FB7185")
 
 coba maka
-    ekspor("bank_darah.imah", { "kantong": kantong[1], "status": status, "sisa_hari": sisa_hari })
-tabu galat maka
+    ekspor({ "kantong": kantong[1], "status": status, "sisa_hari": sisa_hari }, "bank_darah.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("darah.otim", "darah.snul")
+takdir.soft ui = muat_otim("darah.otim")
+takdir.soft gaya_snul = muat_snul("darah.snul")
 retas_memori_dom(ui, 1, kantong[1] + " | " + status)
 retas_memori_dom(ui, 2, "SISA SIMPAN: " + sisa_hari + " HARI")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Translasi Rust Bank Darah ke UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -325,7 +325,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/bendungan_hidro.unll"
 
-takdir.soft pintu = ko("Spillway-1", "Spillway-2")
+takdir.soft pintu = ["Spillway-1", "Spillway-2"]
 takdir.soft delta = neraca_debit(540, 310)
 takdir.soft siaga = status_siaga_waduk(9900, 9850)
 ketik("[CLI-HIDRO] " + pintu[1] + " | Delta=" + delta + " | " + siaga)
@@ -334,16 +334,16 @@ layar_bersih()
 layar_piksel(1, 2, "garis_h", "#38BDF8")
 
 coba maka
-    ekspor("bendungan_hidro.imah", { "pintu": pintu[1], "delta": delta, "siaga": siaga })
-tabu galat maka
+    ekspor({ "pintu": pintu[1], "delta": delta, "siaga": siaga }, "bendungan_hidro.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("bendungan.otim", "bendungan.snul")
+takdir.soft ui = muat_otim("bendungan.otim")
+takdir.soft gaya_snul = muat_snul("bendungan.snul")
 retas_memori_dom(ui, 1, "DELTA DEBIT: +" + delta + " m3/s")
 retas_memori_dom(ui, 2, pintu[1] + " | " + siaga)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Translasi C Telemetry Bendungan ke UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -368,7 +368,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/ipal_limbah.unll"
 
-takdir.soft units = ko("Clarifier-A", "Clarifier-B")
+takdir.soft units = ["Clarifier-A", "Clarifier-B"]
 takdir.soft dose = hitung_dosis_koagulan(850, 40)
 takdir.soft status = cek_baku_mutu(115, 100)
 ketik("[CLI-IPAL] " + units[1] + " | Alum=" + dose + "kg | " + status)
@@ -377,16 +377,16 @@ layar_bersih()
 layar_piksel(2, 2, "penuh", "#4ADE80")
 
 coba maka
-    ekspor("ipal_limbah.imah", { "unit": units[1], "dose": dose, "status": status })
-tabu galat maka
+    ekspor({ "unit": units[1], "dose": dose, "status": status }, "ipal_limbah.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ipal.otim", "ipal.snul")
+takdir.soft ui = muat_otim("ipal.otim")
+takdir.soft gaya_snul = muat_snul("ipal.snul")
 retas_memori_dom(ui, 1, "ALUM DOSE: " + dose + " kg")
 retas_memori_dom(ui, 2, units[1] + " | " + status)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Python IPAL Dosing translated to UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -410,7 +410,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/geotermal_pltp.unll"
 
-takdir.soft wells = ko("WELL-01:17bar", "WELL-02:14bar")
+takdir.soft wells = ["WELL-01:17bar", "WELL-02:14bar"]
 takdir.soft mw = estimasi_mw_turbin(340, 2)
 takdir.soft valve = status_tekanan_sumur(17, 16)
 ketik("[CLI-GEO] " + wells[1] + " | MW=" + mw + " | " + valve)
@@ -419,16 +419,16 @@ layar_bersih()
 layar_piksel(3, 1, "penuh", "#FB923C")
 
 coba maka
-    ekspor("geotermal_pltp.imah", { "well": wells[1], "mw": mw, "valve": valve })
-tabu galat maka
+    ekspor({ "well": wells[1], "mw": mw, "valve": valve }, "geotermal_pltp.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("geotermal.otim", "geotermal.snul")
+takdir.soft ui = muat_otim("geotermal.otim")
+takdir.soft gaya_snul = muat_snul("geotermal.snul")
 retas_memori_dom(ui, 1, wells[1] + " | " + valve)
 retas_memori_dom(ui, 2, "OUTPUT: " + mw + " MW")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — C Geothermal Monitor translated to UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -452,7 +452,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/silo_gabah.unll"
 
-takdir.soft silos = ko("SILO-01", "SILO-02")
+takdir.soft silos = ["SILO-01", "SILO-02"]
 takdir.soft state = status_kadar_air(152, 140)
 takdir.soft dry_kg = bobot_kering_est(10000, 8)
 ketik("[CLI-SILO] " + silos[1] + " | " + state + " | " + dry_kg + "kg")
@@ -461,16 +461,16 @@ layar_bersih()
 layar_piksel(1, 2, "garis_h", "#A3E635")
 
 coba maka
-    ekspor("silo_gabah.imah", { "silo": silos[1], "state": state, "dry_kg": dry_kg })
-tabu galat maka
+    ekspor({ "silo": silos[1], "state": state, "dry_kg": dry_kg }, "silo_gabah.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("silo.otim", "silo.snul")
+takdir.soft ui = muat_otim("silo.otim")
+takdir.soft gaya_snul = muat_snul("silo.snul")
 retas_memori_dom(ui, 1, silos[1] + " | " + state)
 retas_memori_dom(ui, 2, "DRY WEIGHT: " + dry_kg + " kg")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Python Grain Silo translated to UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -494,7 +494,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/tambak_udang.unll"
 
-takdir.soft ponds = ko("Pond-Alpha", "Pond-Beta")
+takdir.soft ponds = ["Pond-Alpha", "Pond-Beta"]
 takdir.soft mode = status_oksigen(5, 4)
 takdir.soft feed = estimasi_pakan_harian(2000, 3)
 ketik("[CLI-AQUA] " + ponds[1] + " | " + mode + " | Feed=" + feed + "kg")
@@ -503,16 +503,16 @@ layar_bersih()
 layar_piksel(2, 1, "garis_h", "#2DD4BF")
 
 coba maka
-    ekspor("tambak_udang.imah", { "pond": ponds[1], "mode": mode, "feed": feed })
-tabu galat maka
+    ekspor({ "pond": ponds[1], "mode": mode, "feed": feed }, "tambak_udang.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("tambak.otim", "tambak.snul")
+takdir.soft ui = muat_otim("tambak.otim")
+takdir.soft gaya_snul = muat_snul("tambak.snul")
 retas_memori_dom(ui, 1, ponds[1] + " | " + mode)
 retas_memori_dom(ui, 2, "DAILY FEED: " + feed + " kg")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Rust Aquaculture translated to UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -536,7 +536,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/tarif_parkir.unll"
 
-takdir.soft plates = ko("EV-9001-UK", "EV-4410-DE")
+takdir.soft plates = ["EV-9001-UK", "EV-4410-DE"]
 takdir.soft fee = hitung_tarif_parkir(6, 5000, 2500)
 takdir.soft free_slots = sisa_slot_parkir(160, 110)
 ketik("[CLI-LPR] " + plates[1] + " | Fee=" + fee + " | Free=" + free_slots)
@@ -545,16 +545,16 @@ layar_bersih()
 layar_piksel(1, 1, "garis_h", "#60A5FA")
 
 coba maka
-    ekspor("parkir_lpr.imah", { "plate": plates[1], "fee": fee, "free": free_slots })
-tabu galat maka
+    ekspor({ "plate": plates[1], "fee": fee, "free": free_slots }, "parkir_lpr.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("parkir.otim", "parkir.snul")
+takdir.soft ui = muat_otim("parkir.otim")
+takdir.soft gaya_snul = muat_snul("parkir.snul")
 retas_memori_dom(ui, 1, "FREE BAYS: " + free_slots + "/160")
 retas_memori_dom(ui, 2, plates[1] + " | FEE: " + fee)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Go LPR Parking translated to UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -578,7 +578,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/drone_medis.unll"
 
-takdir.soft jobs = ko("MED-PACK-09", "MED-PACK-10")
+takdir.soft jobs = ["MED-PACK-09", "MED-PACK-10"]
 takdir.soft bat = estimasi_sisa_baterai(96, 12, 3)
 takdir.soft status = status_terbang(bat, 18)
 ketik("[CLI-DRONE] " + jobs[1] + " | Bat=" + bat + "% | " + status)
@@ -587,16 +587,16 @@ layar_bersih()
 layar_piksel(4, 2, "penuh", "#38BDF8")
 
 coba maka
-    ekspor("drone_medis.imah", { "job": jobs[1], "bat": bat, "status": status })
-tabu galat maka
+    ekspor({ "job": jobs[1], "bat": bat, "status": status }, "drone_medis.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("drone.otim", "drone.snul")
+takdir.soft ui = muat_otim("drone.otim")
+takdir.soft gaya_snul = muat_snul("drone.snul")
 retas_memori_dom(ui, 1, jobs[1] + " | BAT: " + bat + "%")
 retas_memori_dom(ui, 2, "DISPATCH: " + status)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Python Drone Dispatch translated to UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -621,7 +621,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/panggung_dmx.unll"
 
-takdir.soft cues = ko("CUE-A1", "CUE-B2")
+takdir.soft cues = ["CUE-A1", "CUE-B2"]
 takdir.soft val = 260 |> clamp_dmx()
 takdir.soft watts = hitung_watt_rig(16, val)
 ketik("[CLI-DMX] " + cues[1] + " | DMX=" + val + " | W=" + watts)
@@ -630,16 +630,16 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#E879F9")
 
 coba maka
-    ekspor("panggung_dmx.imah", { "cue": cues[1], "dmx": val, "watts": watts })
-tabu galat maka
+    ekspor({ "cue": cues[1], "dmx": val, "watts": watts }, "panggung_dmx.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("dmx.otim", "dmx.snul")
+takdir.soft ui = muat_otim("dmx.otim")
+takdir.soft gaya_snul = muat_snul("dmx.snul")
 retas_memori_dom(ui, 1, "CUE: " + cues[1])
 retas_memori_dom(ui, 2, "DMX=" + val + " | " + watts + " W")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — Python DMX512 を UNUL CLI/TUI/GUI/.imah へ翻訳。',
   }),
@@ -663,7 +663,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/roasting_kopi.unll"
 
-takdir.soft lots = ko("Mandheling-JP01", "Geisha-JP02")
+takdir.soft lots = ["Mandheling-JP01", "Geisha-JP02"]
 takdir.soft ror = hitung_ror(210, 203)
 takdir.soft tier = klasifikasi_sangrai(210)
 ketik("[CLI-ROAST] " + lots[1] + " | RoR=" + ror + " | " + tier)
@@ -672,16 +672,16 @@ layar_bersih()
 layar_piksel(3, 2, "garis_h", "#F59E0B")
 
 coba maka
-    ekspor("roasting_kopi.imah", { "lot": lots[1], "ror": ror, "tier": tier })
-tabu galat maka
+    ekspor({ "lot": lots[1], "ror": ror, "tier": tier }, "roasting_kopi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("kopi.otim", "kopi.snul")
+takdir.soft ui = muat_otim("kopi.otim")
+takdir.soft gaya_snul = muat_snul("kopi.snul")
 retas_memori_dom(ui, 1, lots[1] + " | RoR: " + ror)
 retas_memori_dom(ui, 2, "ROAST: " + tier)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — C 珈琲焙煎を UNUL CLI/TUI/GUI/.imah へ翻訳。',
   }),
@@ -705,7 +705,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/bank_darah.unll"
 
-takdir.soft bags = ko("O-Neg-JP06", "B-Pos-JP19")
+takdir.soft bags = ["O-Neg-JP06", "B-Pos-JP19"]
 takdir.soft status = status_cadangan_darah(6, 10)
 takdir.soft days = sisa_masa_simpan(35, 12)
 ketik("[CLI-BLOOD] " + bags[1] + " | " + status + " | Days=" + days)
@@ -714,16 +714,16 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#FB7185")
 
 coba maka
-    ekspor("bank_darah.imah", { "bag": bags[1], "status": status, "days": days })
-tabu galat maka
+    ekspor({ "bag": bags[1], "status": status, "days": days }, "bank_darah.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("darah.otim", "darah.snul")
+takdir.soft ui = muat_otim("darah.otim")
+takdir.soft gaya_snul = muat_snul("darah.snul")
 retas_memori_dom(ui, 1, bags[1] + " | " + status)
 retas_memori_dom(ui, 2, "REMAINING: " + days + " DAYS")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — Python 血液銀行を UNUL CLI/TUI/GUI/.imah へ翻訳。',
   }),
@@ -747,7 +747,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/bendungan_hidro.unll"
 
-takdir.soft gates = ko("Gate-JP1", "Gate-JP2")
+takdir.soft gates = ["Gate-JP1", "Gate-JP2"]
 takdir.soft delta = neraca_debit(500, 360)
 takdir.soft alert = status_siaga_waduk(9820, 9850)
 ketik("[CLI-DAM] " + gates[1] + " | Delta=" + delta + " | " + alert)
@@ -756,16 +756,16 @@ layar_bersih()
 layar_piksel(1, 2, "garis_h", "#38BDF8")
 
 coba maka
-    ekspor("bendungan_hidro.imah", { "gate": gates[1], "delta": delta, "alert": alert })
-tabu galat maka
+    ekspor({ "gate": gates[1], "delta": delta, "alert": alert }, "bendungan_hidro.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("bendungan.otim", "bendungan.snul")
+takdir.soft ui = muat_otim("bendungan.otim")
+takdir.soft gaya_snul = muat_snul("bendungan.snul")
 retas_memori_dom(ui, 1, "NET INFLOW: +" + delta + " m3/s")
 retas_memori_dom(ui, 2, gates[1] + " | " + alert)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — Go ダム監視を UNUL CLI/TUI/GUI/.imah へ翻訳。',
   }),
@@ -789,7 +789,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/ipal_limbah.unll"
 
-takdir.soft tanks = ko("Tank-JP1", "Tank-JP2")
+takdir.soft tanks = ["Tank-JP1", "Tank-JP2"]
 takdir.soft kg = hitung_dosis_koagulan(700, 35)
 takdir.soft ok = cek_baku_mutu(85, 100)
 ketik("[CLI-IPAL] " + tanks[1] + " | Kg=" + kg + " | " + ok)
@@ -798,16 +798,16 @@ layar_bersih()
 layar_piksel(2, 2, "penuh", "#4ADE80")
 
 coba maka
-    ekspor("ipal_limbah.imah", { "tank": tanks[1], "kg": kg, "ok": ok })
-tabu galat maka
+    ekspor({ "tank": tanks[1], "kg": kg, "ok": ok }, "ipal_limbah.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ipal.otim", "ipal.snul")
+takdir.soft ui = muat_otim("ipal.otim")
+takdir.soft gaya_snul = muat_snul("ipal.snul")
 retas_memori_dom(ui, 1, "ALUM: " + kg + " kg")
 retas_memori_dom(ui, 2, tanks[1] + " | " + ok)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — C IPAL 排水処理を UNUL CLI/TUI/GUI/.imah へ翻訳。',
   }),
@@ -831,7 +831,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/geotermal_pltp.unll"
 
-takdir.soft wells = ko("WELL-KYU-01", "WELL-KYU-02")
+takdir.soft wells = ["WELL-KYU-01", "WELL-KYU-02"]
 takdir.soft mw = estimasi_mw_turbin(290, 2)
 takdir.soft valve = status_tekanan_sumur(15, 16)
 ketik("[CLI-GEO] " + wells[1] + " | MW=" + mw + " | " + valve)
@@ -840,16 +840,16 @@ layar_bersih()
 layar_piksel(3, 1, "penuh", "#FB923C")
 
 coba maka
-    ekspor("geotermal_pltp.imah", { "well": wells[1], "mw": mw, "valve": valve })
-tabu galat maka
+    ekspor({ "well": wells[1], "mw": mw, "valve": valve }, "geotermal_pltp.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("geotermal.otim", "geotermal.snul")
+takdir.soft ui = muat_otim("geotermal.otim")
+takdir.soft gaya_snul = muat_snul("geotermal.snul")
 retas_memori_dom(ui, 1, wells[1] + " | " + valve)
 retas_memori_dom(ui, 2, "OUTPUT: " + mw + " MW")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — Rust 地熱タービンを UNUL CLI/TUI/GUI/.imah へ翻訳。',
   }),
@@ -874,7 +874,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/silo_gabah.unll"
 
-takdir.soft silos = ko("SILO-ES01", "SILO-ES02")
+takdir.soft silos = ["SILO-ES01", "SILO-ES02"]
 takdir.soft state = status_kadar_air(156, 140)
 takdir.soft dry_kg = bobot_kering_est(12500, 8)
 ketik("[CLI-SILO] " + silos[1] + " | " + state + " | " + dry_kg + "kg")
@@ -883,16 +883,16 @@ layar_bersih()
 layar_piksel(1, 2, "garis_h", "#A3E635")
 
 coba maka
-    ekspor("silo_gabah.imah", { "silo": silos[1], "state": state, "dry_kg": dry_kg })
-tabu galat maka
+    ekspor({ "silo": silos[1], "state": state, "dry_kg": dry_kg }, "silo_gabah.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("silo.otim", "silo.snul")
+takdir.soft ui = muat_otim("silo.otim")
+takdir.soft gaya_snul = muat_snul("silo.snul")
 retas_memori_dom(ui, 1, silos[1] + " | " + state)
 retas_memori_dom(ui, 2, "PESO SECO: " + dry_kg + " kg")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Python Silo traducido a UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -916,7 +916,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/tambak_udang.unll"
 
-takdir.soft estanques = ko("Estanque-ES1", "Estanque-ES2")
+takdir.soft estanques = ["Estanque-ES1", "Estanque-ES2"]
 takdir.soft st = status_oksigen(3, 4)
 takdir.soft feed = estimasi_pakan_harian(1900, 3)
 ketik("[CLI-ACUA] " + estanques[1] + " | " + st + " | " + feed + "kg")
@@ -925,16 +925,16 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#2DD4BF")
 
 coba maka
-    ekspor("tambak_udang.imah", { "estanque": estanques[1], "st": st, "feed": feed })
-tabu galat maka
+    ekspor({ "estanque": estanques[1], "st": st, "feed": feed }, "tambak_udang.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("tambak.otim", "tambak.snul")
+takdir.soft ui = muat_otim("tambak.otim")
+takdir.soft gaya_snul = muat_snul("tambak.snul")
 retas_memori_dom(ui, 1, estanques[1] + " | " + st)
 retas_memori_dom(ui, 2, "ALIMENTO: " + feed + " kg")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — C Acuicultura traducido a UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -958,7 +958,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/tarif_parkir.unll"
 
-takdir.soft placas = ko("MX-912-ABC", "AR-442-XYZ")
+takdir.soft placas = ["MX-912-ABC", "AR-442-XYZ"]
 takdir.soft fee = hitung_tarif_parkir(5, 4500, 2000)
 takdir.soft libres = sisa_slot_parkir(140, 95)
 ketik("[CLI-LPR] " + placas[1] + " | Tarifa=" + fee + " | Libres=" + libres)
@@ -967,16 +967,16 @@ layar_bersih()
 layar_piksel(1, 1, "garis_h", "#60A5FA")
 
 coba maka
-    ekspor("parkir_lpr.imah", { "placa": placas[1], "fee": fee, "libres": libres })
-tabu galat maka
+    ekspor({ "placa": placas[1], "fee": fee, "libres": libres }, "parkir_lpr.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("parkir.otim", "parkir.snul")
+takdir.soft ui = muat_otim("parkir.otim")
+takdir.soft gaya_snul = muat_snul("parkir.snul")
 retas_memori_dom(ui, 1, "LIBRES: " + libres + "/140")
 retas_memori_dom(ui, 2, placas[1] + " | TARIFA: " + fee)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Python LPR traducido a UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -1000,7 +1000,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/drone_medis.unll"
 
-takdir.soft rutas = ko("ANDES-MED-01", "SELVA-MED-02")
+takdir.soft rutas = ["ANDES-MED-01", "SELVA-MED-02"]
 takdir.soft bat = estimasi_sisa_baterai(92, 13, 2)
 takdir.soft perm = status_terbang(bat, 14)
 ketik("[CLI-DRONE] " + rutas[1] + " | Bat=" + bat + "% | " + perm)
@@ -1009,16 +1009,16 @@ layar_bersih()
 layar_piksel(3, 2, "penuh", "#38BDF8")
 
 coba maka
-    ekspor("drone_medis.imah", { "ruta": rutas[1], "bat": bat, "perm": perm })
-tabu galat maka
+    ekspor({ "ruta": rutas[1], "bat": bat, "perm": perm }, "drone_medis.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("drone.otim", "drone.snul")
+takdir.soft ui = muat_otim("drone.otim")
+takdir.soft gaya_snul = muat_snul("drone.snul")
 retas_memori_dom(ui, 1, rutas[1] + " | BAT: " + bat + "%")
 retas_memori_dom(ui, 2, "ESTADO: " + perm)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Go Drones Médicos traducido a UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -1042,7 +1042,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/panggung_dmx.unll"
 
-takdir.soft cues = ko("CUE-ES1", "CUE-ES2")
+takdir.soft cues = ["CUE-ES1", "CUE-ES2"]
 takdir.soft lvl = 280 |> clamp_dmx()
 takdir.soft watts = hitung_watt_rig(14, lvl)
 ketik("[CLI-DMX] " + cues[1] + " | DMX=" + lvl + " | W=" + watts)
@@ -1051,16 +1051,16 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#E879F9")
 
 coba maka
-    ekspor("panggung_dmx.imah", { "cue": cues[1], "dmx": lvl, "watts": watts })
-tabu galat maka
+    ekspor({ "cue": cues[1], "dmx": lvl, "watts": watts }, "panggung_dmx.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("dmx.otim", "dmx.snul")
+takdir.soft ui = muat_otim("dmx.otim")
+takdir.soft gaya_snul = muat_snul("dmx.snul")
 retas_memori_dom(ui, 1, "ESCENA: " + cues[1])
 retas_memori_dom(ui, 2, "DMX=" + lvl + " | " + watts + " W")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Rust DMX512 traducido a UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -1084,7 +1084,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/roasting_kopi.unll"
 
-takdir.soft lotes = ko("Cauca-ES01", "Oaxaca-ES02")
+takdir.soft lotes = ["Cauca-ES01", "Oaxaca-ES02"]
 takdir.soft ror = hitung_ror(216, 209)
 takdir.soft profile = klasifikasi_sangrai(216)
 ketik("[CLI-CAFE] " + lotes[1] + " | RoR=" + ror + " | " + profile)
@@ -1093,16 +1093,16 @@ layar_bersih()
 layar_piksel(3, 2, "garis_h", "#F59E0B")
 
 coba maka
-    ekspor("roasting_kopi.imah", { "lote": lotes[1], "ror": ror, "profile": profile })
-tabu galat maka
+    ekspor({ "lote": lotes[1], "ror": ror, "profile": profile }, "roasting_kopi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("kopi.otim", "kopi.snul")
+takdir.soft ui = muat_otim("kopi.otim")
+takdir.soft gaya_snul = muat_snul("kopi.snul")
 retas_memori_dom(ui, 1, lotes[1] + " | RoR: " + ror)
 retas_memori_dom(ui, 2, "PERFIL: " + profile)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Python Café traducido a UNUL CLI/TUI/GUI/.imah.',
   }),
@@ -1119,7 +1119,7 @@ pergi`,
     title: 'Perbaikan Kiamat: Sihir Array Tertidur & Indeks 0 pada Aplikasi Tambak Udang CLI/TUI/GUI/.imah',
     sourceRef: 'github.com/wisatamasalalu/unul',
     userPrompt:
-      'Kode UNUL tambak udang berikut memicu Kiamat Sihir Array Tertidur dan mengakses indeks 0 yang tidak sah di Enki. Perbaiki sekaligus pastikan TUI SNUL, Raylib GUI, dan tambak_udang.imah berjalan aman:\n```unul\ndatang\nsowan "lib/tambak_udang.unll"\ntakdir.soft kolam = ko("Kolam-A1", "Kolam-A2")\nketik(kolam[0])\ntakdir.soft ui = rakit_ui("tambak.otim", "tambak.snul")\nretas_memori_dom(ui, 0, kolam[0])\npergi\n```',
+      'Kode UNUL tambak udang berikut memicu Kiamat Sihir Array Tertidur dan mengakses indeks 0 yang tidak sah di Enki. Perbaiki sekaligus pastikan TUI SNUL, Raylib GUI, dan tambak_udang.imah berjalan aman:\n```unul\ndatang\nsowan "lib/tambak_udang.unll"\ntakdir.soft kolam = ko("Kolam-A1", "Kolam-A2")\nketik(kolam[0])\ntakdir.soft ui = muat_otim("tambak.otim")\ntakdir.soft gaya_snul = muat_snul("tambak.snul")\nretas_memori_dom(ui, 0, kolam[0])\npergi\n```',
     intro:
       'Tiga masalah diperbaiki: (1) tambahkan pragma `untuk array.dinamis` tepat setelah `datang` agar `ko()` aktif, (2) ubah indeks `kolam[0]` dan `retas_memori_dom(ui, 0, ...)` menjadi 1-indexed (`1`), dan (3) tambahkan `coba/tabu/pasrah` untuk `tambak_udang.imah` serta `jalan_ui(ui)` + `pasrah(ui)`.',
     extraFiles: [
@@ -1131,7 +1131,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/tambak_udang.unll"
 
-takdir.soft kolam = ko("Kolam-A1", "Kolam-A2")
+takdir.soft kolam = ["Kolam-A1", "Kolam-A2"]
 takdir.soft status = status_oksigen(5, 4)
 ketik("[FIX-TAMBAK] " + kolam[1] + " | " + status)
 
@@ -1139,15 +1139,15 @@ layar_bersih()
 layar_piksel(2, 1, "garis_h", "#2DD4BF")
 
 coba maka
-    ekspor("tambak_udang.imah", { "kolam": kolam[1], "status": status })
-tabu galat maka
+    ekspor({ "kolam": kolam[1], "status": status }, "tambak_udang.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("tambak.otim", "tambak.snul")
+takdir.soft ui = muat_otim("tambak.otim")
+takdir.soft gaya_snul = muat_snul("tambak.snul")
 retas_memori_dom(ui, 1, kolam[1] + " | " + status)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Perbaikan Sihir Array Tertidur & 1-indexed DOM Tambak Udang.',
   }),
@@ -1181,16 +1181,16 @@ layar_bersih()
 layar_piksel(1, 1, "garis_h", "#60A5FA")
 
 coba maka
-    ekspor("parkir_lpr.imah", { "kapasitas": kapasitas, "sisa": sisa, "tarif": biaya })
-tabu galat maka
+    ekspor({ "kapasitas": kapasitas, "sisa": sisa, "tarif": biaya }, "parkir_lpr.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("parkir.otim", "parkir.snul")
+takdir.soft ui = muat_otim("parkir.otim")
+takdir.soft gaya_snul = muat_snul("parkir.snul")
 retas_memori_dom(ui, 1, "SISA SLOT: " + sisa + "/" + kapasitas)
 retas_memori_dom(ui, 2, "TARIF 2 JAM: Rp " + biaya)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Perbaikan sowan .unll & takdir.soft Parkir LPR.',
   }),
@@ -1226,16 +1226,16 @@ layar_bersih()
 layar_piksel(3, 2, "penuh", "#38BDF8")
 
 coba maka
-    ekspor("drone_medis.imah", { "angin": angin, "sisa_bat": sisa_bat, "izin": izin })
-tabu galat maka
+    ekspor({ "angin": angin, "sisa_bat": sisa_bat, "izin": izin }, "drone_medis.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("drone.otim", "drone.snul")
+takdir.soft ui = muat_otim("drone.otim")
+takdir.soft gaya_snul = muat_snul("drone.snul")
 retas_memori_dom(ui, 1, "ANGIN: " + angin + " kt | BAT: " + sisa_bat + "%")
 retas_memori_dom(ui, 2, "STATUS: " + izin)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Workaround BUG-ENKI-01 pada Drone Medis CLI/TUI/GUI/.imah.',
   }),
@@ -1272,8 +1272,8 @@ tabu melanggar ralat maka
 pasrah
 
 coba maka
-    ekspor("panggung_dmx.imah", { "lampu_aktif": lampu_aktif, "dmx": dmx, "rata_watt": rata_watt })
-tabu galat_io maka
+    ekspor({ "lampu_aktif": lampu_aktif, "dmx": dmx, "rata_watt": rata_watt }, "panggung_dmx.imah")
+tabu melanggar galat_io maka
     ketik("[IMAH] Galat: " + galat_io)
 pasrah
 
@@ -1281,11 +1281,11 @@ ketik("[FIX-DMX] Rata-rata aman: " + rata_watt + "W (DMX=" + dmx + ")")
 layar_bersih()
 layar_piksel(2, 1, "penuh", "#E879F9")
 
-takdir.soft ui = rakit_ui("dmx.otim", "dmx.snul")
+takdir.soft ui = muat_otim("dmx.otim")
+takdir.soft gaya_snul = muat_snul("dmx.snul")
 retas_memori_dom(ui, 1, "DMX AKTIF: " + dmx)
 retas_memori_dom(ui, 2, "RATA DAYA AMAN: " + rata_watt + " W")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Perbaikan Hukum Enlil DMX512 CLI/TUI/GUI/.imah.',
   }),
@@ -1297,7 +1297,7 @@ pergi`,
     title: 'Perbaikan Kiamat: Blok jika/putus Tidak Tertutup & Memori UI Bocor di Kilang Roasting Kopi',
     sourceRef: 'github.com/wisatamasalalu/unul',
     userPrompt:
-      'Kode UNUL mesin roasting kopi berikut gagal parse karena blok `jika` lupa ditutup `putus` dan `rakit_ui()` tidak dilepas dengan `pasrah(ui)`. Perbaiki secara utuh termasuk penyimpanan roasting_kopi.imah:\n```unul\ndatang\ntakdir.soft suhu = 206\njika suhu > 200 maka\n    ketik("First crack tercapai")\ntakdir.soft ui = rakit_ui("kopi.otim", "kopi.snul")\njalan_ui(ui)\npergi\n```',
+      'Kode UNUL mesin roasting kopi berikut gagal parse karena blok `jika` lupa ditutup `putus` dan `rakit_ui()` tidak dilepas dengan `pasrah(ui)`. Perbaiki secara utuh termasuk penyimpanan roasting_kopi.imah:\n```unul\ndatang\ntakdir.soft suhu = 206\njika suhu > 200 maka\n    ketik("First crack tercapai")\ntakdir.soft ui = muat_otim("kopi.otim")\ntakdir.soft gaya_snul = muat_snul("kopi.snul")\npergi\n```',
     intro:
       'Setiap blok `jika ... maka` wajib ditutup `putus`, dan setiap sesi `rakit_ui()` harus diakhiri `pasrah(ui)` untuk membebaskan memori DOM Raylib setelah `jalan_ui(ui)` selesai.',
     extraFiles: [
@@ -1319,16 +1319,16 @@ layar_bersih()
 layar_piksel(3, 2, "garis_h", "#F59E0B")
 
 coba maka
-    ekspor("roasting_kopi.imah", { "suhu": suhu, "profil": profil })
-tabu galat maka
+    ekspor({ "suhu": suhu, "profil": profil }, "roasting_kopi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("kopi.otim", "kopi.snul")
+takdir.soft ui = muat_otim("kopi.otim")
+takdir.soft gaya_snul = muat_snul("kopi.snul")
 retas_memori_dom(ui, 1, "SUHU BIJI: " + suhu + "C")
 retas_memori_dom(ui, 2, "PROFIL: " + profil)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Perbaikan putus & pasrah(ui) Roasting Kopi.',
   }),
@@ -1341,7 +1341,7 @@ pergi`,
     title: 'Fix Kiamat Error: Missing butuh .anu Vault Pragma in Blood Bank .choe + .imah App',
     sourceRef: 'github.com/wisatamasalalu/unul',
     userPrompt:
-      'This UNUL blood-bank script fails when calling `rahasia("BLOOD_VAULT_KEY")` because the vault pragma is missing and `.imah` export is unshielded. Fix it cleanly with SNUL TUI, Raylib/OTIM GUI, and bank_darah.imah:\n```unul\ndatang\ntakdir.hard KEY = rahasia("BLOOD_VAULT_KEY")\nekspor("bank_darah.imah", { "ok": 1 })\npergi\n```',
+      'This UNUL blood-bank script fails when calling `rahasia("BLOOD_VAULT_KEY")` because the vault pragma is missing and `.imah` export is unshielded. Fix it cleanly with SNUL TUI, Raylib/OTIM GUI, and bank_darah.imah:\n```unul\ndatang\ntakdir.hard KEY = tarik_rahasia("BLOOD_VAULT_KEY")\nekspor("bank_darah.imah", { "ok": 1 })\npergi\n```',
     intro:
       'Declaring `butuh .anu` immediately under `datang` enables `rahasia()`, and wrapping `ekspor()` + `enkripsi_berkas()` inside `coba/tabu/pasrah` protects against I/O Kiamat halts.',
     extraFiles: [
@@ -1354,7 +1354,7 @@ untuk array.dinamis
 butuh .anu
 sowan "lib/bank_darah.unll"
 
-takdir.hard KEY = rahasia("BLOOD_VAULT_KEY")
+takdir.hard KEY = tarik_rahasia("BLOOD_VAULT_KEY")
 takdir.soft status = status_cadangan_darah(14, 10)
 ketik("[FIX-BLOOD] Status=" + status)
 
@@ -1362,17 +1362,17 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#FB7185")
 
 coba maka
-    ekspor("bank_darah.imah", { "status": status, "ok": 1 })
-    enkripsi_berkas("bank_darah.imah", KEY)
-tabu galat maka
+    ekspor({ "status": status, "ok": 1 }, "bank_darah.imah")
+    enkripsi_berkas("bank_darah.imah", KEY, "bank_darah.choe")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("darah.otim", "darah.snul")
+takdir.soft ui = muat_otim("darah.otim")
+takdir.soft gaya_snul = muat_snul("darah.snul")
 retas_memori_dom(ui, 1, "BLOOD BANK: " + status)
 retas_memori_dom(ui, 2, "VAULT .CHOE SEALED")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Fixed butuh .anu & try/catch Blood Bank app.',
   }),
@@ -1396,7 +1396,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/bendungan_hidro.unll"
 
-takdir.soft gates = ko("Gate-1", "Gate-2")
+takdir.soft gates = ["Gate-1", "Gate-2"]
 takdir.soft alert = status_siaga_waduk(9890, 9850)
 ketik("[FIX-DAM] " + gates[1] + " | " + alert)
 
@@ -1404,16 +1404,16 @@ layar_bersih()
 layar_piksel(1, 2, "garis_h", "#38BDF8")
 
 coba maka
-    ekspor("bendungan_hidro.imah", { "gate": gates[1], "alert": alert })
-tabu galat maka
+    ekspor({ "gate": gates[1], "alert": alert }, "bendungan_hidro.imah")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("bendungan.otim", "bendungan.snul")
+takdir.soft ui = muat_otim("bendungan.otim")
+takdir.soft gaya_snul = muat_snul("bendungan.snul")
 retas_memori_dom(ui, 1, "ACTIVE GATE: " + gates[1])
 retas_memori_dom(ui, 2, "STATUS: " + alert)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Fixed dynamic array & 1-indexed Dam Telemetry.',
   }),
@@ -1445,16 +1445,16 @@ layar_bersih()
 layar_piksel(2, 2, "penuh", "#4ADE80")
 
 coba maka
-    ekspor("ipal_limbah.imah", { "cod": 80, "dose": dose, "status": status })
-tabu galat maka
+    ekspor({ "cod": 80, "dose": dose, "status": status }, "ipal_limbah.imah")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ipal.otim", "ipal.snul")
+takdir.soft ui = muat_otim("ipal.otim")
+takdir.soft gaya_snul = muat_snul("ipal.snul")
 retas_memori_dom(ui, 1, "COAGULANT: " + dose + " kg")
 retas_memori_dom(ui, 2, "EFFLUENT: " + status)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Fixed coba/tabu/pasrah & sowan .unll in IPAL.',
   }),
@@ -1488,16 +1488,16 @@ layar_bersih()
 layar_piksel(3, 1, "penuh", "#FB923C")
 
 coba maka
-    ekspor("geotermal_pltp.imah", { "bar": tekanan, "katup": katup })
-tabu galat maka
+    ekspor({ "bar": tekanan, "katup": katup }, "geotermal_pltp.imah")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("geotermal.otim", "geotermal.snul")
+takdir.soft ui = muat_otim("geotermal.otim")
+takdir.soft gaya_snul = muat_snul("geotermal.snul")
 retas_memori_dom(ui, 1, "PRESSURE: " + tekanan + " BAR")
 retas_memori_dom(ui, 2, "VALVE: " + katup)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Fixed takdir.hard mutation in Geothermal PLTP.',
   }),
@@ -1522,26 +1522,26 @@ untuk array.dinamis
 sowan "lib/silo_gabah.unll"
 
 takdir.soft p = buka_portal()
-utas maka
-    kirim_portal(p, status_kadar_air(136, 140))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, status_kadar_air(136, 140))
 putus
-takdir.soft msg = terima_portal(p)
-tutup_portal(p)
+utas tugas_utas_latar()
+takdir.soft msg = tangkap(p)
 ketik("[FIX-SILO] " + msg)
 
 layar_bersih()
 layar_piksel(1, 2, "garis_h", "#A3E635")
 
 coba maka
-    ekspor("silo_gabah.imah", { "status": msg })
-tabu galat maka
+    ekspor({ "status": msg }, "silo_gabah.imah")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("silo.otim", "silo.snul")
+takdir.soft ui = muat_otim("silo.otim")
+takdir.soft gaya_snul = muat_snul("silo.snul")
 retas_memori_dom(ui, 1, "SILO PORTAL: " + msg)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Passed Enki C audit (0 errors) — Fixed BUG-ENKI-04 pragma & portal leak in Grain Silo.',
   }),
@@ -1554,7 +1554,7 @@ pergi`,
     title: 'Kiamat 修正: エビ養殖場アプリでの動的配列プラグマ欠落・0-indexed DOM',
     sourceRef: 'github.com/wisatamasalalu/unul',
     userPrompt:
-      '以下のエビ養殖場 UNUL コードは `untuk array.dinamis` 欠落と 0-indexed DOM 更新で失敗します。TUI・Raylib・tambak_udang.imah を含めて修正してください:\n```unul\ndatang\ntakdir.soft ike = ko("Ike-1", "Ike-2")\ntakdir.soft ui = rakit_ui("tambak.otim", "tambak.snul")\nretas_memori_dom(ui, 0, ike[0])\npergi\n```',
+      '以下のエビ養殖場 UNUL コードは `untuk array.dinamis` 欠落と 0-indexed DOM 更新で失敗します。TUI・Raylib・tambak_udang.imah を含めて修正してください:\n```unul\ndatang\ntakdir.soft ike = ko("Ike-1", "Ike-2")\ntakdir.soft ui = muat_otim("tambak.otim")\ntakdir.soft gaya_snul = muat_snul("tambak.snul")\nretas_memori_dom(ui, 0, ike[0])\npergi\n```',
     intro:
       '`untuk array.dinamis` を追加し、配列と `retas_memori_dom` を 1-indexed に修正して `jalan_ui(ui)` と `pasrah(ui)`・`.imah` 保存を完結させます。',
     extraFiles: [
@@ -1566,7 +1566,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/tambak_udang.unll"
 
-takdir.soft ike = ko("Ike-1", "Ike-2")
+takdir.soft ike = ["Ike-1", "Ike-2"]
 takdir.soft st = status_oksigen(5, 4)
 ketik("[FIX-AQUA] " + ike[1] + " | " + st)
 
@@ -1574,15 +1574,15 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#2DD4BF")
 
 coba maka
-    ekspor("tambak_udang.imah", { "ike": ike[1], "st": st })
-tabu galat maka
+    ekspor({ "ike": ike[1], "st": st }, "tambak_udang.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("tambak.otim", "tambak.snul")
+takdir.soft ui = muat_otim("tambak.otim")
+takdir.soft gaya_snul = muat_snul("tambak.snul")
 retas_memori_dom(ui, 1, ike[1] + " | " + st)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — エビ養殖場 1-indexed & プラグマ修正。',
   }),
@@ -1614,15 +1614,15 @@ layar_bersih()
 layar_piksel(1, 1, "garis_h", "#60A5FA")
 
 coba maka
-    ekspor("parkir_lpr.imah", { "aki": aki })
-tabu galat maka
+    ekspor({ "aki": aki }, "parkir_lpr.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("parkir.otim", "parkir.snul")
+takdir.soft ui = muat_otim("parkir.otim")
+takdir.soft gaya_snul = muat_snul("parkir.snul")
 retas_memori_dom(ui, 1, "AKI WAKU: " + aki + "/120")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — LPR 駐車場 sowan .unll & takdir.soft 修正。',
   }),
@@ -1656,15 +1656,15 @@ layar_bersih()
 layar_piksel(3, 2, "penuh", "#38BDF8")
 
 coba maka
-    ekspor("drone_medis.imah", { "bat": bat, "kyoka": kyoka })
-tabu galat maka
+    ekspor({ "bat": bat, "kyoka": kyoka }, "drone_medis.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("drone.otim", "drone.snul")
+takdir.soft ui = muat_otim("drone.otim")
+takdir.soft gaya_snul = muat_snul("drone.snul")
 retas_memori_dom(ui, 1, "BAT: " + bat + "% | " + kyoka)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — 医療ドローン BUG-ENKI-01 安全回避修正。',
   }),
@@ -1700,18 +1700,18 @@ tabu melanggar ralat maka
 pasrah
 
 coba maka
-    ekspor("panggung_dmx.imah", { "n": n, "avg": avg })
-tabu galat_io maka
+    ekspor({ "n": n, "avg": avg }, "panggung_dmx.imah")
+tabu melanggar galat_io maka
     ketik("[IMAH] " + galat_io)
 pasrah
 
 layar_bersih()
 layar_piksel(2, 1, "penuh", "#E879F9")
 
-takdir.soft ui = rakit_ui("dmx.otim", "dmx.snul")
+takdir.soft ui = muat_otim("dmx.otim")
+takdir.soft gaya_snul = muat_snul("dmx.snul")
 retas_memori_dom(ui, 1, "SAFE AVG WATT: " + avg)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — DMX512 Hukum Enlil ゼロ除算修正。',
   }),
@@ -1723,7 +1723,7 @@ pergi`,
     title: 'Kiamat 修正: 珈琲焙煎での putus 欠落・pasrah(ui) 解放漏れ修正',
     sourceRef: 'github.com/wisatamasalalu/unul',
     userPrompt:
-      '次の珈琲焙煎 UNUL コードは `jika` の `putus` と `pasrah(ui)` が欠落しています。roasting_kopi.imah 保存と TUI を含めて修正してください:\n```unul\ndatang\ntakdir.soft t = 203\njika t > 198 maka\n    ketik("MEDIUM")\ntakdir.soft ui = rakit_ui("kopi.otim", "kopi.snul")\njalan_ui(ui)\npergi\n```',
+      '次の珈琲焙煎 UNUL コードは `jika` の `putus` と `pasrah(ui)` が欠落しています。roasting_kopi.imah 保存と TUI を含めて修正してください:\n```unul\ndatang\ntakdir.soft t = 203\njika t > 198 maka\n    ketik("MEDIUM")\ntakdir.soft ui = muat_otim("kopi.otim")\ntakdir.soft gaya_snul = muat_snul("kopi.snul")\npergi\n```',
     intro:
       '閉じていない `jika` に `putus` を補い、`jalan_ui(ui)` の直後に `pasrah(ui)` を呼んで Raylib DOM メモリを確実に解放します。',
     extraFiles: [
@@ -1745,15 +1745,15 @@ layar_bersih()
 layar_piksel(3, 2, "garis_h", "#F59E0B")
 
 coba maka
-    ekspor("roasting_kopi.imah", { "temp": t, "tier": tier })
-tabu galat maka
+    ekspor({ "temp": t, "tier": tier }, "roasting_kopi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("kopi.otim", "kopi.snul")
+takdir.soft ui = muat_otim("kopi.otim")
+takdir.soft gaya_snul = muat_snul("kopi.snul")
 retas_memori_dom(ui, 1, "TEMP: " + t + "C | " + tier)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格 (エラー 0) — 珈琲焙煎 putus・pasrah(ui) 修正。',
   }),
@@ -1766,7 +1766,7 @@ pergi`,
     title: 'Corrección Kiamat: Falta butuh .anu y try/catch en Banco de Sangre .choe + .imah',
     sourceRef: 'github.com/wisatamasalalu/unul',
     userPrompt:
-      'Corrige este script UNUL de banco de sangre que falla por omitir `butuh .anu` y `coba/tabu/pasrah`, integrando CLI + TUI SNUL + Raylib/OTIM + bank_darah.imah:\n```unul\ndatang\ntakdir.hard CLAVE = rahasia("BLOOD_VAULT_KEY")\nekspor("bank_darah.imah", { "bolsas": 12 })\npergi\n```',
+      'Corrige este script UNUL de banco de sangre que falla por omitir `butuh .anu` y `coba/tabu/pasrah`, integrando CLI + TUI SNUL + Raylib/OTIM + bank_darah.imah:\n```unul\ndatang\ntakdir.hard CLAVE = tarik_rahasia("BLOOD_VAULT_KEY")\nekspor("bank_darah.imah", { "bolsas": 12 })\npergi\n```',
     intro:
       'Agrega `butuh .anu` al inicio para habilitar la bóveda `rahasia()` y protege el guardado y sellado `.choe` con `coba/tabu/pasrah`.',
     extraFiles: [
@@ -1779,7 +1779,7 @@ untuk array.dinamis
 butuh .anu
 sowan "lib/bank_darah.unll"
 
-takdir.hard CLAVE = rahasia("BLOOD_VAULT_KEY")
+takdir.hard CLAVE = tarik_rahasia("BLOOD_VAULT_KEY")
 takdir.soft estado = status_cadangan_darah(12, 10)
 ketik("[FIX-SANGRE] " + estado)
 
@@ -1787,16 +1787,16 @@ layar_bersih()
 layar_piksel(2, 1, "penuh", "#FB7185")
 
 coba maka
-    ekspor("bank_darah.imah", { "bolsas": 12, "estado": estado })
-    enkripsi_berkas("bank_darah.imah", CLAVE)
-tabu galat maka
+    ekspor({ "bolsas": 12, "estado": estado }, "bank_darah.imah")
+    enkripsi_berkas("bank_darah.imah", CLAVE, "bank_darah.choe")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("darah.otim", "darah.snul")
+takdir.soft ui = muat_otim("darah.otim")
+takdir.soft gaya_snul = muat_snul("darah.snul")
 retas_memori_dom(ui, 1, "BANCO SANGRE: " + estado)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Corrección butuh .anu y .choe en Banco de Sangre.',
   }),
@@ -1820,7 +1820,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/bendungan_hidro.unll"
 
-takdir.soft c = ko("Compuerta-1", "Compuerta-2")
+takdir.soft c = ["Compuerta-1", "Compuerta-2"]
 takdir.soft alerta = status_siaga_waduk(9810, 9850)
 ketik("[FIX-REPRESA] " + c[1] + " | " + alerta)
 
@@ -1828,15 +1828,15 @@ layar_bersih()
 layar_piksel(1, 2, "garis_h", "#38BDF8")
 
 coba maka
-    ekspor("bendungan_hidro.imah", { "compuerta": c[1], "alerta": alerta })
-tabu galat maka
+    ekspor({ "compuerta": c[1], "alerta": alerta }, "bendungan_hidro.imah")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("bendungan.otim", "bendungan.snul")
+takdir.soft ui = muat_otim("bendungan.otim")
+takdir.soft gaya_snul = muat_snul("bendungan.snul")
 retas_memori_dom(ui, 1, c[1] + " | " + alerta)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Corrección 1-indexed y pragma en Represa.',
   }),
@@ -1868,15 +1868,15 @@ layar_bersih()
 layar_piksel(2, 2, "penuh", "#4ADE80")
 
 coba maka
-    ekspor("ipal_limbah.imah", { "cod": 72, "dosis": dosis, "norma": norma })
-tabu galat maka
+    ekspor({ "cod": 72, "dosis": dosis, "norma": norma }, "ipal_limbah.imah")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ipal.otim", "ipal.snul")
+takdir.soft ui = muat_otim("ipal.otim")
+takdir.soft gaya_snul = muat_snul("ipal.snul")
 retas_memori_dom(ui, 1, "DOSIS: " + dosis + " kg | " + norma)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Corrección pasrah y sowan .unll en Planta IPAL.',
   }),
@@ -1910,15 +1910,15 @@ layar_bersih()
 layar_piksel(3, 1, "penuh", "#FB923C")
 
 coba maka
-    ekspor("geotermal_pltp.imah", { "bar": bar, "valvula": valvula })
-tabu galat maka
+    ekspor({ "bar": bar, "valvula": valvula }, "geotermal_pltp.imah")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("geotermal.otim", "geotermal.snul")
+takdir.soft ui = muat_otim("geotermal.otim")
+takdir.soft gaya_snul = muat_snul("geotermal.snul")
 retas_memori_dom(ui, 1, "PRESION: " + bar + " BAR | " + valvula)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Corrección takdir.hard en Central Geotérmica.',
   }),
@@ -1943,26 +1943,26 @@ untuk array.dinamis
 sowan "lib/silo_gabah.unll"
 
 takdir.soft p = buka_portal()
-utas maka
-    kirim_portal(p, status_kadar_air(150, 140))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, status_kadar_air(150, 140))
 putus
-takdir.soft estado = terima_portal(p)
-tutup_portal(p)
+utas tugas_utas_latar()
+takdir.soft estado = tangkap(p)
 ketik("[FIX-SILO] " + estado)
 
 layar_bersih()
 layar_piksel(1, 2, "garis_h", "#A3E635")
 
 coba maka
-    ekspor("silo_gabah.imah", { "estado": estado })
-tabu galat maka
+    ekspor({ "estado": estado }, "silo_gabah.imah")
+tabu melanggar galat maka
     ketik("[IMAH-ERR] " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("silo.otim", "silo.snul")
+takdir.soft ui = muat_otim("silo.otim")
+takdir.soft gaya_snul = muat_snul("silo.snul")
 retas_memori_dom(ui, 1, "ESTADO SILO: " + estado)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Aprobado Enki C (0 errores) — Corrección BUG-ENKI-04 y cierre de portal en Silo.',
   }),

@@ -1373,8 +1373,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
       en: 'Enki C Bugs & LLVM',
     },
     description: {
-      id: 'Dokumentasi teknis khusus developer inti dan kontributor tingkat lanjut: daftar 18 bug terverifikasi pada Engine C Enki (8 audit awal + 10 hasil pentest & ASan/UBSan 1.000 dataset) serta strategi migrasi bertahap menuju compiler AOT dan ORC JIT berbasis LLVM.',
-      en: 'Advanced engineering documentation for core contributors: 18 empirically verified bugs in the Enki C engine (8 static-audit + 10 ASan/UBSan & 1,000-corpus pentest findings) and the staged migration blueprint toward a standalone LLVM AOT/JIT compiler.',
+      id: 'Dokumentasi teknis khusus developer inti dan kontributor tingkat lanjut: daftar 24 bug terverifikasi pada Engine C Enki (8 audit awal + 16 hasil pentest & ASan/UBSan 2.000 dataset) serta strategi migrasi bertahap menuju compiler AOT dan ORC JIT berbasis LLVM.',
+      en: 'Advanced engineering documentation for core contributors: 24 empirically verified bugs in the Enki C engine (8 static-audit + 16 ASan/UBSan & 2,000-corpus pentest findings) and the staged migration blueprint toward a standalone LLVM AOT/JIT compiler.',
     },
     readMinutes: 9,
     audience: {
@@ -1428,13 +1428,13 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
       {
         id: 'ringkasan-bug-enki-c',
         heading: {
-          id: '18 Bug Terverifikasi pada Enki Engine C (Prioritas PR Komunitas)',
-          en: '18 Verified Bugs in Enki Engine C (Community PR Priorities)',
+          id: '24 Bug Terverifikasi pada Enki Engine C (Prioritas PR Komunitas)',
+          en: '24 Verified Bugs in Enki Engine C (Community PR Priorities)',
         },
         paragraphs: [
           {
-            id: 'Audit sumber C sekaligus pentest langsung menggunakan AddressSanitizer, UBSan, dan korpus 1.000 dataset UNUL pada github.com/wisatamasalalu/unul mengungkap 18 bug nyata — mencakup crash memori (heap-use-after-free, stack overflow), celah keamanan (.imah RCE & bypass .anu), hingga bug logika interpreter. Setiap bug dilengkapi bukti uji, perintah run, dan output error aktual di halaman /engine agar bisa direproduksi mandiri oleh komunitas.',
-            en: 'Combining C source auditing with live AddressSanitizer/UBSan fuzzing across 1,000 UNUL datasets on github.com/wisatamasalalu/unul surfaced 18 verified bugs — spanning memory safety crashes (heap-use-after-free, stack overflow), security flaws (.imah RCE & .anu privacy bypass), and interpreter logic defects. Every entry includes reproducible CLI run commands and exact terminal crash logs on /engine.',
+            id: 'Audit sumber C sekaligus pentest langsung menggunakan AddressSanitizer, UBSan, dan korpus 2.000 dataset UNUL pada github.com/wisatamasalalu/unul mengungkap 24 bug nyata — mencakup crash memori (heap-use-after-free, invalid free arena, futex EINVAL, stack overflow), celah keamanan (.imah RCE & bypass .anu), hingga bug parser & interpreter. Setiap bug dilengkapi bukti uji, perintah run, dan output error aktual di halaman /engine agar bisa direproduksi mandiri oleh komunitas.',
+            en: 'Combining C source auditing with live AddressSanitizer/UBSan fuzzing across 2,000 UNUL datasets on github.com/wisatamasalalu/unul surfaced 24 verified bugs — spanning memory safety crashes (heap-use-after-free, arena invalid-free, unaligned futex EINVAL, stack overflow), security flaws (.imah RCE & .anu privacy bypass), and parser/interpreter defects. Every entry includes reproducible CLI run commands and exact terminal crash logs on /engine.',
           },
         ],
         table: {
@@ -1588,6 +1588,54 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
                 en: '`jeda("20ms")` sleeps 1,000× too long (20s), `tambah_array()` ignores outer scope, & non-reentrant `strtok()` in `pecah_teks()`.',
               },
             ],
+            [
+              { id: 'BUG-ENKI-19 · Kritis', en: 'BUG-ENKI-19 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:1883–1890', en: 'src/core_c/enki_interpreter.c:1883–1890' },
+              {
+                id: '`ku()` memaksa `ambil_kunci_objek(target, 0)` di arena statis -> `SIGABRT free(): invalid pointer` saat mode dinamis.',
+                en: '`ku()` hardcodes static-arena allocation `ambil_kunci_objek(target, 0)` -> `SIGABRT free(): invalid pointer` in dynamic mode.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-20 · Kritis', en: 'BUG-ENKI-20 · Critical' },
+              { id: 'src/core/enki_object.c:22–23 & src/core_c/enki_os.c:174, 186', en: 'src/core/enki_object.c:22–23 & src/core_c/enki_os.c:174, 186' },
+              {
+                id: '`buka_portal()` menaruh `pthread_mutex_t`/`pthread_cond_t` tanpa alignment di arena statis -> `SIGABRT futex EINVAL`.',
+                en: '`buka_portal()` places unaligned `pthread_mutex_t`/`pthread_cond_t` in the static arena -> instant `SIGABRT futex EINVAL`.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-21 · Tinggi', en: 'BUG-ENKI-21 · High' },
+              { id: 'src/core_c/enki_interpreter.c:241–284', en: 'src/core_c/enki_interpreter.c:241–284' },
+              {
+                id: '`sihir_semayamkan_imah()` melewatkan tipe `ENKI_KOSONG`/`ENKI_BINER` -> korup permanen berkas `.imah` saat `ekspor()`.',
+                en: '`sihir_semayamkan_imah()` omits `ENKI_KOSONG`/`ENKI_BINER` -> permanently corrupts exported `.imah` files on disk.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-22 · Tinggi', en: 'BUG-ENKI-22 · High' },
+              { id: 'src/core_c/enki_parser.c:292–360', en: 'src/core_c/enki_parser.c:292–360' },
+              {
+                id: 'Loop postfix `.prop`/`[i]` terjebak di cabang `else`: `fn().prop` crash & `pecah_teks(...)[2]` diam-diam diabaikan.',
+                en: 'Postfix `.prop`/`[i]` loop is trapped inside `else`: `fn().prop` crashes and `pecah_teks(...)[2]` silently drops `[2]`.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-23 · Tinggi', en: 'BUG-ENKI-23 · High' },
+              { id: 'src/core_c/enki_parser.c:267–274, 543–619', en: 'src/core_c/enki_parser.c:267–274, 543–619' },
+              {
+                id: 'Operator relasional (`==`, `!=`, `<`, `>`, `<=`, `>=`) ditolak dalam kurung & ekspresi nilai (`jika (a == 5)` / `pulang a < b`).',
+                en: 'Relational operators (`==`, `!=`, `<`, `>`, `<=`, `>=`) crash inside parenthesized conditions and value expressions.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-24 · Tinggi', en: 'BUG-ENKI-24 · High' },
+              { id: 'src/core_c/enki_interpreter.c:840–917', en: 'src/core_c/enki_interpreter.c:840–917' },
+              {
+                id: 'Interpolasi `{...}` di `proses_sisipan_teks()` crash fatal pada teks template (`"{user}"`) & merusak regex (`"[a-z]{3}"`).',
+                en: 'Unescaped `{...}` interpolation in `proses_sisipan_teks()` fatally crashes template literals and corrupts regex quantifiers.',
+              },
+            ],
           ],
         },
       },
@@ -1605,8 +1653,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
         ],
         bullets: [
           {
-            id: 'Tahap 01 — Golden Oracle: Perbaiki 18 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 1.000+ kasus uji sebagai patokan output.',
-            en: 'Phase 01 — Golden Oracle: Patch the 18 Enki C bugs above, enable ASan/UBSan, and lock 1,000+ test cases as expected stdout/exit baselines.',
+            id: 'Tahap 01 — Golden Oracle: Perbaiki 24 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 2.000+ kasus uji sebagai patokan output.',
+            en: 'Phase 01 — Golden Oracle: Patch the 24 Enki C bugs above, enable ASan/UBSan, and lock 2,000+ test cases as expected stdout/exit baselines.',
           },
           {
             id: 'Tahap 02 — Frontend HIR Terpisah: Bangun Lexer UTF-8 dinamis, Pratt Parser (presedensi benar untuk bukan/dan/atau), serta Semantic Checker untuk takdir.hard dan pragma memori.',

@@ -169,7 +169,7 @@ layar_alternatif_tutup()
 coba
     tanam_imah("gua_enki.imah", "sesi.lantai", lantai)
     tanam_imah("gua_enki.imah", "sesi.item", item_aktif)
-    ekspor("gua_enki.imah", { "lantai": lantai, "hp": nyawa, "serangan": serangan, "status": kondisi })
+    ekspor({ "lantai": lantai, "hp": nyawa, "serangan": serangan, "status": kondisi }, "gua_enki.imah")
     enkripsi_berkas("gua_enki.imah", SEGEL, "simpan_gua.choe")
 tabu
     ketik("[TABU] Penyegelan progres Gua Enki tertahan.")
@@ -305,7 +305,7 @@ layar_alternatif_tutup()
 
 coba
     tanam_imah("bioma_conway.imah", "glider.generasi", label_gen)
-    ekspor("bioma_conway.imah", { "gen": label_gen, "sel": sel_berikut, "kepadatan": kepadatan })
+    ekspor({ "gen": label_gen, "sel": sel_berikut, "kepadatan": kepadatan }, "bioma_conway.imah")
     enkripsi_berkas("bioma_conway.imah", KUNCI_SIM, "snapshot_bioma.choe")
 tabu
     ketik("[TABU] Gagal membekukan snapshot bioma.")
@@ -443,7 +443,7 @@ layar_alternatif_tutup()
 
 coba
     tanam_imah("sequencer.imah", "proyek.trek", trek_aktif)
-    ekspor("sequencer.imah", { "bpm": bpm, "step_ms": step_ms, "nada": nada_utama, "epoch": waktu() })
+    ekspor({ "bpm": bpm, "step_ms": step_ms, "nada": nada_utama, "epoch": waktu() }, "sequencer.imah")
     enkripsi_berkas("sequencer.imah", KUNCI_STUDIO, "rekaman_pola.choe")
 tabu
     ketik("[TABU] Penyimpanan proyek sequencer gagal.")
@@ -576,7 +576,7 @@ layar_alternatif_tutup()
 
 coba
     tanam_imah("menara_boid.imah", "rekord.menara", andalan)
-    ekspor("menara_boid.imah", { "skor": skor, "benteng": benteng, "status": status })
+    ekspor({ "skor": skor, "benteng": benteng, "status": status }, "menara_boid.imah")
     enkripsi_berkas("menara_boid.imah", KUNCI_TD, "papan_menara.choe")
 tabu
     ketik("[TABU] Penyimpanan papan skor menara gagal.")
@@ -692,7 +692,7 @@ takdir.soft kelayakan = cek_kapasitas_stego(2048, 64)
 coba
     tulis_biner("polyglot_tersegel.png", gabungan)
     tanam_imah("stego_blob.imah", "polyglot.kelayakan", kelayakan)
-    ekspor("stego_blob.imah", { "kelayakan": kelayakan, "b64": b64, "sidik": hash(b64) })
+    ekspor({ "kelayakan": kelayakan, "b64": b64, "sidik": hash(b64) }, "stego_blob.imah")
     enkripsi_berkas("stego_blob.imah", KUNCI_STG, "manifest_stego.choe")
 tabu
     ketik("[TABU] Operasi biner steganografi gagal.")
@@ -801,7 +801,7 @@ takdir.soft jejak_bin = ke_biner(geser)
 
 coba
     tanam_imah("cipher_ascii.imah", "terakhir.simbol", simbol)
-    ekspor("cipher_ascii.imah", { "balik": balik, "hex": jejak_hex, "oktal": jejak_oktal, "biner": jejak_bin })
+    ekspor({ "balik": balik, "hex": jejak_hex, "oktal": jejak_oktal, "biner": jejak_bin }, "cipher_ascii.imah")
     enkripsi_berkas("cipher_ascii.imah", GARAM, "kunci_cipher.choe")
 tabu
     ketik("[TABU] Penyimpanan tabel cipher gagal.")
@@ -907,7 +907,7 @@ takdir.soft status_ttl = cek_kadaluarsa_token(t_buat, 900, t_buat + 45)
 
 coba
     tanam_imah("token_ttl.imah", "sesi.terakhir", status_ttl)
-    ekspor("token_ttl.imah", { "iat": t_buat, "status": status_ttl, "sidik": sidik_pin })
+    ekspor({ "iat": t_buat, "status": status_ttl, "sidik": sidik_pin }, "token_ttl.imah")
     enkripsi_berkas("token_ttl.imah", KUNCI_RAM, "audit_token.choe")
 tabu
     ketik("[TABU] Pencatatan audit token terhenti.")
@@ -1028,7 +1028,7 @@ pasrah
 
 takdir.soft h2 = hash(baca("dokumen_pulih.txt"), KUNCI_FRN)
 takdir.soft vonis = verifikasi_sidik_bukti(h1, h2)
-ekspor("forensik_choe.imah", { "berkas": berkas_ada, "vonis": vonis, "epoch": waktu() })
+ekspor({ "berkas": berkas_ada, "vonis": vonis, "epoch": waktu() }, "forensik_choe.imah")
 
 takdir.soft ui = muat_otim("forensik_choe.otim")
 takdir.soft gaya = muat_snul("forensik_choe.snul")
@@ -1135,7 +1135,7 @@ takdir.soft epoch = waktu()
 
 coba
     tanam_imah("posix_guard.imah", "audit.status", status)
-    ekspor("posix_guard.imah", { "kernel": kernel, "disk": angka_disk, "layanan": utama, "epoch": epoch })
+    ekspor({ "kernel": kernel, "disk": angka_disk, "layanan": utama, "epoch": epoch }, "posix_guard.imah")
     enkripsi_berkas("posix_guard.imah", TOKEN_OPS, "laporan_os.choe")
 tabu
     ketik("[TABU] Audit POSIX gagal menyegel laporan.")
@@ -1250,7 +1250,7 @@ coba
     setor(ENDPOINT + "/audit", muatan)
     hasil_put = ubah(ENDPOINT, muatan)
     tanam_imah("rest_sync.imah", "cluster.epoch", cap)
-    ekspor("rest_sync.imah", { "tls": status_tls, "epoch": cap, "put": hasil_put })
+    ekspor({ "tls": status_tls, "epoch": cap, "put": hasil_put }, "rest_sync.imah")
     enkripsi_berkas("rest_sync.imah", API_KEY, "dlq_rest.choe")
 tabu
     ketik("[TABU] Sinkronisasi HTTP PUT tertahan; DLQ tetap aman.")
@@ -1373,7 +1373,7 @@ coba
     tulis("manifest_tls.txt", hasil_portal + "|" + aksi_tls + "|" + waktu())
     enkripsi_berkas("manifest_tls.txt", KUNCI_BK, "arsip_tls")
     tanam_imah("tls_backup.imah", "terakhir.aksi", aksi_tls)
-    ekspor("tls_backup.imah", { "aksi": aksi_tls, "portal": hasil_portal, "epoch": waktu() })
+    ekspor({ "aksi": aksi_tls, "portal": hasil_portal, "epoch": waktu() }, "tls_backup.imah")
 tabu
     ketik("[TABU] Rotasi sertifikat TLS tertahan.")
 tebus
@@ -1466,7 +1466,7 @@ takdir.soft state_cb = status_circuit(2)
 takdir.soft antrean = buka_portal(16)
 
 ciptakan fungsi lapor_gateway() maka
-    takdir.soft res = ubah("https://gateway.unul.local/limits", "{\\"tokens\\":" + token_kini + "}")
+    takdir.soft res = setor("https://gateway.unul.local/limits", "{\\"tokens\\":" + token_kini + "}")
     lempar(antrean, res)
 putus
 
@@ -1488,7 +1488,7 @@ takdir.soft circuit = status_circuit(4)
 takdir.soft portal_gw = buka_portal(8)
 
 ciptakan fungsi sinkron_limit() maka
-    takdir.soft hasil = ubah("https://gateway.unul.local/circuit", "{\\"state\\":\\"" + circuit + "\\"}")
+    takdir.soft hasil = setor("https://gateway.unul.local/circuit", "{\\"state\\":\\"" + circuit + "\\"}")
     lempar(portal_gw, hasil)
 putus
 
@@ -1497,7 +1497,7 @@ takdir.soft status_put = tangkap(portal_gw)
 
 coba
     tanam_imah("ratelimiter.imah", "gateway.token", token)
-    ekspor("ratelimiter.imah", { "token": token, "circuit": circuit, "epoch": epoch })
+    ekspor({ "token": token, "circuit": circuit, "epoch": epoch }, "ratelimiter.imah")
     enkripsi_berkas("ratelimiter.imah", KUNCI_GW, "log_limiter.choe")
 tabu
     ketik("[TABU] Gagal menyimpan status gateway.")
@@ -1611,7 +1611,7 @@ coba
     putus
     debug(diskon_num)
     tanam_imah("rule_sandbox.imah", "aturan.terakhir", izin)
-    ekspor("rule_sandbox.imah", { "izin": izin, "nilai": diskon_num, "epoch": waktu() })
+    ekspor({ "izin": izin, "nilai": diskon_num, "epoch": waktu() }, "rule_sandbox.imah")
     enkripsi_berkas("rule_sandbox.imah", KUNCI_DSL, "aturan_tersegel.choe")
 tabu
     ketik("[TABU] Kegagalan evaluasi aturan dinamis.")
@@ -1728,7 +1728,7 @@ takdir.soft level = tingkat_log("warn: latensi portal tinggi")
 
 coba
     tanam_imah("stdin_etl.imah", "etl.level", level)
-    ekspor("stdin_etl.imah", { "level": level, "item": item, "epoch": waktu() })
+    ekspor({ "level": level, "item": item, "epoch": waktu() }, "stdin_etl.imah")
     enkripsi_berkas("stdin_etl.imah", KUNCI_ETL, "hasil_etl.choe")
 tabu
     ketik("[TABU] Penyimpanan hasil ETL gagal.")
@@ -1837,7 +1837,7 @@ takdir.soft final_cfg = ganti_teks(r2, "{{THREADS}}", "" + utas_maks)
 coba
     tulis("layanan_staging.conf", final_cfg)
     tanam_imah("template_dsl.imah", "staging.port", port)
-    ekspor("template_dsl.imah", { "port": port, "threads": utas_maks, "cfg": final_cfg })
+    ekspor({ "port": port, "threads": utas_maks, "cfg": final_cfg }, "template_dsl.imah")
     enkripsi_berkas("template_dsl.imah", KUNCI_TPL, "konfig_render.choe")
 tabu
     ketik("[TABU] Gagal merender berkas konfigurasi.")
@@ -1948,7 +1948,7 @@ debug(modul)
 
 coba
     tanam_imah("profiler_enki.imah", "profil.modul", aktif)
-    ekspor("profiler_enki.imah", { "modul": aktif, "rata_ms": rata, "epoch": t0 })
+    ekspor({ "modul": aktif, "rata_ms": rata, "epoch": t0 }, "profiler_enki.imah")
     enkripsi_berkas("profiler_enki.imah", KUNCI_PRF, "profil_enki.choe")
 tabu
     ketik("[TABU] Penyimpanan laporan profiler tertahan.")
@@ -2059,7 +2059,7 @@ putus
 
 coba
     tanam_imah("jeda_aman.imah", "bug07.chunks", total_chunk)
-    ekspor("jeda_aman.imah", { "target_s": target, "chunks_30s": total_chunk, "epoch": epoch_awal })
+    ekspor({ "target_s": target, "chunks_30s": total_chunk, "epoch": epoch_awal }, "jeda_aman.imah")
     enkripsi_berkas("jeda_aman.imah", KUNCI_B07, "jadwal_aman.choe")
 tabu
     ketik("[TABU] Penyimpanan jadwal anti-overflow gagal.")
@@ -2168,7 +2168,7 @@ debug(tabel_ku)
 
 coba
     tanam_imah("arena_guard.imah", "audit.strategi", strategi)
-    ekspor("arena_guard.imah", { "strategi": strategi, "segmen": ambil_array(antrean_ko, 2) })
+    ekspor({ "strategi": strategi, "segmen": ambil_array(antrean_ko, 2) }, "arena_guard.imah")
     enkripsi_berkas("arena_guard.imah", KUNCI_ARN, "arena_audit.choe")
 tabu
     ketik("[TABU] Audit arena memori gagal disimpan.")
@@ -2271,7 +2271,7 @@ takdir.soft hasil_salin = ""
 coba
     tanam_imah("isolasi_aman.imah", kunci_jalur, sandi)
     hasil_salin = dekripsi(tarik_imah("isolasi_aman.imah", kunci_jalur), KUNCI_ISO)
-    ekspor("isolasi_aman.imah", { "kunci": status_kunci, "sidik": hash(hasil_salin) })
+    ekspor({ "kunci": status_kunci, "sidik": hash(hasil_salin) }, "isolasi_aman.imah")
     enkripsi_berkas("isolasi_aman.imah", KUNCI_ISO, "snapshot_aman.choe")
 tabu
     ketik("[TABU] Gagal menyalin objek secara terisolasi.")
@@ -2373,7 +2373,7 @@ takdir.soft speedup = bulatkan(ke_angka("18.4"))
 coba
     tulis("golden_oracle_log.txt", vonis + "|" + speedup + "x|" + t0)
     tanam_imah("golden_oracle.imah", "benchmark.vonis", vonis)
-    ekspor("golden_oracle.imah", { "vonis": vonis, "speedup_x": speedup, "epoch": t0 })
+    ekspor({ "vonis": vonis, "speedup_x": speedup, "epoch": t0 }, "golden_oracle.imah")
     enkripsi_berkas("golden_oracle.imah", KUNCI_ORC, "oracle_llvm.choe")
 tabu
     ketik("[TABU] Pengujian diferensial gagal menulis arsip.")

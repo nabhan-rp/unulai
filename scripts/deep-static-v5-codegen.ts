@@ -396,7 +396,7 @@ sowan "lib/peta_grid.unll"
 
 ^^ 1. Inisialisasi peta 1-indexed (lebar 5, tinggi 3)
 takdir.hard LEBAR = 5
-takdir.soft peta = ko("#", "#", "#", "#", "#", "#", "P", ".", "B", "#", "#", "#", "#", "#", "#")
+takdir.soft peta = ["#", "#", "#", "#", "#", "#", "P", ".", "B", "#", "#", "#", "#", "#", "#"]
 takdir.soft langkah = 6
 takdir.soft peti_masuk = 2
 takdir.soft skor = hitung_skor_labirin(langkah, peti_masuk)
@@ -412,19 +412,19 @@ layar_piksel(4, 2, "kotak", "#F97316")
 ^^ 3. Persistensi rekor ke .imah
 takdir.soft arsip = { "pemain": "Raka", "lantai": 1, "langkah": langkah, "skor": skor }
 coba maka
-    ekspor("skor_labirin.imah", arsip)
+    ekspor(arsip, "skor_labirin.imah")
     takdir.soft muat = impor("skor_labirin.imah")
     ketik("[IMAH] Rekor tersimpan: " + muat["pemain"] + " -> " + muat["skor"])
-tabu galat maka
+tabu melanggar galat maka
     ketik("[IMAH] Gagal arsip skor: " + galat)
 pasrah
 
 ^^ 4. Visualisasi Raylib GUI (OTIM + SNUL) dengan mutasi DOM 1-indexed
-takdir.soft ui = rakit_ui("labirin.otim", "labirin.snul")
+takdir.soft ui = muat_otim("labirin.otim")
+takdir.soft gaya_snul = muat_snul("labirin.snul")
 retas_memori_dom(ui, 1, "LANTAI: 1 | SKOR: " + skor)
 retas_memori_dom(ui, 2, "LANGKAH: " + langkah + " | PETI: " + peti_masuk)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Mini-game Sokoban CLI+TUI+Raylib+.imah+.unll.',
   }),
@@ -450,12 +450,12 @@ untuk array.dinamis
 sowan "lib/akuntansi.unll"
 
 ^^ 1. Kunci brankas .anu dan input frasa sandi aman
-takdir.hard PIN_KAS = rahasia("PIN_DOMPET_UTAMA")
+takdir.hard PIN_KAS = tarik_rahasia("PIN_DOMPET_UTAMA")
 takdir.soft masuk = 4500000
 takdir.soft keluar = 1850000
 takdir.soft sisa = saldo_bersih(masuk, keluar)
 takdir.soft status = status_anggaran(sisa, 1000000)
-takdir.soft rincian = ko("Gaji:+4500000", "Sewa:-1200000", "Makan:-650000")
+takdir.soft rincian = ["Gaji:+4500000", "Sewa:-1200000", "Makan:-650000"]
 
 ^^ 2. Output CLI dan TUI ringkas
 ketik("[CLI] Saldo bersih Rp " + sisa + " (" + status + ") | Item#1=" + rincian[1])
@@ -466,21 +466,21 @@ ketik("[TUI] Buku Kas Terenkripsi -> Status: " + status)
 ^^ 3. Ekspor .imah lalu segel ke dompet.imah.choe
 takdir.soft buku = { "saldo": sisa, "status": status, "segel_hash": hash(PIN_KAS + "::kas") }
 coba maka
-    ekspor("dompet.imah", buku)
-    enkripsi_berkas("dompet.imah", PIN_KAS)
-    dekripsi_berkas("dompet.imah.choe", PIN_KAS)
-    takdir.soft hasil = cari_imah("dompet.imah", "status")
+    ekspor(buku, "dompet.imah")
+    enkripsi_berkas("dompet.imah", PIN_KAS, "dompet.choe")
+    dekripsi_berkas("dompet.imah.choe", PIN_KAS, "dompet.imah.pulih.txt")
+    takdir.soft hasil = tarik_imah("dompet.imah", "status")
     ketik("[IMAH/CHOE] Verifikasi segel berhasil, status=" + hasil)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[KRIPTO] Galat penyegelan kas: " + galat)
 pasrah
 
 ^^ 4. Render Raylib OTIM/SNUL dan bebaskan memori
-takdir.soft ui = rakit_ui("kas.otim", "kas.snul")
+takdir.soft ui = muat_otim("kas.otim")
+takdir.soft gaya_snul = muat_snul("kas.snul")
 retas_memori_dom(ui, 1, "SALDO: Rp " + sisa)
 retas_memori_dom(ui, 2, "SEGEL: .CHOE (" + status + ")")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Buku kas terenkripsi .imah/.choe/.anu + CLI/TUI/GUI.',
   }),
@@ -506,25 +506,25 @@ sowan "lib/sensor_iot.unll"
 
 ^^ 1. Konfigurasi sensor dan portal komunikasi utas
 takdir.hard URL_SENSOR = "http://127.0.0.1:8080/api/sensor/ruang-tamu"
-takdir.soft ruang = ko("RuangTamu", "Dapur", "KamarUtama")
+takdir.soft ruang = ["RuangTamu", "Dapur", "KamarUtama"]
 takdir.soft suhu_terukur = 29
 takdir.soft p = buka_portal()
 
 coba maka
-    takdir.soft respon = ambil_web(URL_SENSOR)
+    takdir.soft respon = ambil(URL_SENSOR)
     ketik("[HTTP] Payload sensor: " + respon)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[HTTP] Mode luring aktif (" + galat + "), gunakan suhu lokal=" + suhu_terukur)
 pasrah
 
 ^^ 2. Utas pekerja mengevaluasi relay AC via portal
-utas maka
+ciptakan fungsi tugas_utas_latar() maka
     takdir.soft aksi = keputusan_ac(suhu_terukur, 26)
-    kirim_portal(p, ruang[1] + ":" + aksi)
+    lempar(p, ruang[1] + ":" + aksi)
 putus
+utas tugas_utas_latar()
 
-takdir.soft perintah_relay = terima_portal(p)
-tutup_portal(p)
+takdir.soft perintah_relay = tangkap(p)
 
 ^^ 3. Tampilan CLI + TUI + penyimpanan perangkat.imah
 ketik("[CLI] Perintah portal -> " + perintah_relay)
@@ -532,17 +532,17 @@ layar_bersih()
 layar_piksel(1, 1, "kotak", "#38BDF8")
 takdir.soft log_iot = { "ruang": ruang[1], "suhu": suhu_terukur, "aksi": perintah_relay }
 coba maka
-    ekspor("perangkat.imah", log_iot)
-tabu galat maka
+    ekspor(log_iot, "perangkat.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Gagal tulis log IoT: " + galat)
 pasrah
 
 ^^ 4. Panel Raylib GUI (OTIM + SNUL)
-takdir.soft ui = rakit_ui("rumah.otim", "rumah.snul")
+takdir.soft ui = muat_otim("rumah.otim")
+takdir.soft gaya_snul = muat_snul("rumah.snul")
 retas_memori_dom(ui, 1, "RUANG: " + suhu_terukur + "C")
 retas_memori_dom(ui, 2, "RELAY: " + perintah_relay)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — IoT Hub HTTP + utas/portal + TUI/Raylib/.imah.',
   }),
@@ -567,7 +567,7 @@ untuk array.statis
 sowan "lib/biner_frame.unll"
 
 ^^ 1. Buffer statis Arena 5 MB untuk 4 kode tipe frame jaringan
-takdir.soft tipe_frame = ku(4)
+takdir.soft tipe_frame = [0, 0, 0, 0]
 tipe_frame[1] = 170
 tipe_frame[2] = 204
 tipe_frame[3] = 240
@@ -579,27 +579,27 @@ ketik("[CLI] Bedah frame#1: " + ringkas)
 takdir.soft muatan_b64 = "QkVSVEFfQlVGRkVS"
 coba maka
     muatan_b64 = baca_biner("contoh_frame.bin")
-tabu galat maka
+tabu melanggar galat maka
     ketik("[BINER] Berkas sampel belum ada, pakai payload bawaan (" + galat + ")")
 pasrah
 
 takdir.soft kapsul = { "header_hex": ke_hex(tipe_frame[1]), "ringkas": ringkas, "payload_b64": muatan_b64 }
 coba maka
-    ekspor("tangkap_paket.imah", kapsul)
-    takdir.soft cek = cari_imah("tangkap_paket.imah", "header_hex")
+    ekspor(kapsul, "tangkap_paket.imah")
+    takdir.soft cek = tarik_imah("tangkap_paket.imah", "header_hex")
     ketik("[IMAH] Kapsul paket tersimpan, header=" + cek)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[IMAH] Galat kapsul: " + galat)
 pasrah
 
 ^^ 3. Visualisasi TUI dan Raylib GUI
 layar_bersih()
 layar_piksel(3, 2, "garis_h", "#C084FC")
-takdir.soft ui = rakit_ui("paket.otim", "paket.snul")
+takdir.soft ui = muat_otim("paket.otim")
+takdir.soft gaya_snul = muat_snul("paket.snul")
 retas_memori_dom(ui, 1, "HEADER: " + ke_hex(tipe_frame[1]))
 retas_memori_dom(ui, 2, ringkas)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Analisator biner Arena ku() + ke_hex/ke_biner + .imah + GUI.',
   }),
@@ -625,30 +625,30 @@ untuk array.dinamis
 sowan "lib/dosis_obat.unll"
 
 ^^ 1. Kredensial apoteker imutabel dari .anu dan evaluasi batch
-takdir.hard KUNCI_APOTEK = rahasia("KUNCI_AUDIT_APOTEK")
-takdir.soft daftar_obat = ko("Parasetamol-500", "Amoksisilin-250", "VitaminC-1000")
+takdir.hard KUNCI_APOTEK = tarik_rahasia("KUNCI_AUDIT_APOTEK")
+takdir.soft daftar_obat = ["Parasetamol-500", "Amoksisilin-250", "VitaminC-1000"]
 takdir.soft kelayakan = cek_batch(120, 18)
 takdir.soft jejak_apoteker = hash("APT-04::" + KUNCI_APOTEK)
 
 ^^ 2. Arsip resep ke resep.imah + pencarian streaming cari_imah() + segel .choe
 takdir.soft resep_data = { "kode": "RX-2026-09", "obat": daftar_obat[1], "status": kelayakan, "audit": jejak_apoteker }
 coba maka
-    ekspor("resep.imah", resep_data)
-    takdir.soft ketemu = cari_imah("resep.imah", "kode")
-    enkripsi_berkas("resep.imah", KUNCI_APOTEK)
+    ekspor(resep_data, "resep.imah")
+    takdir.soft ketemu = tarik_imah("resep.imah", "kode")
+    enkripsi_berkas("resep.imah", KUNCI_APOTEK, "resep.choe")
     ketik("[CLI/IMAH] Resep " + ketemu + " (" + daftar_obat[1] + ") -> " + kelayakan)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[APOTEK] Galat transaksi resep: " + galat)
 pasrah
 
 ^^ 3. Tampilan TUI SNUL dan Raylib GUI
 layar_bersih()
 layar_piksel(2, 1, "garis_h", "#2DD4BF")
-takdir.soft ui = rakit_ui("apotek.otim", "apotek.snul")
+takdir.soft ui = muat_otim("apotek.otim")
+takdir.soft gaya_snul = muat_snul("apotek.snul")
 retas_memori_dom(ui, 1, "RESEP: RX-2026-09 (" + daftar_obat[1] + ")")
 retas_memori_dom(ui, 2, "STATUS BATCH: " + kelayakan)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Apotek cari_imah() + .anu + .choe + CLI/TUI/GUI.',
   }),
@@ -669,11 +669,12 @@ pergi`,
       { filename: 'surya.snul', lang: 'css', content: SNUL_SURYA },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
 ^^ 1. Ring buffer statis 4 sampel tegangan PV di Arena 5 MB
-takdir.soft volt_buf = ku(4)
+takdir.soft volt_buf = [4]
 volt_buf[1] = 48
 volt_buf[2] = 49
 volt_buf[3] = 50
@@ -683,14 +684,14 @@ takdir.soft soc = 68
 
 ^^ 2. Pelacakan MPPT paralel memakai utas dan portal dimensi
 takdir.soft portal_pv = buka_portal()
-utas maka
+ciptakan fungsi tugas_utas_latar() maka
     takdir.soft daya = hitung_watt(volt_buf[3], ampere_pv)
     takdir.soft mode = mode_cas(soc)
-    kirim_portal(portal_pv, daya + "W::" + mode)
+    lempar(portal_pv, daya + "W::" + mode)
 putus
+utas tugas_utas_latar()
 
-takdir.soft hasil_mppt = terima_portal(portal_pv)
-tutup_portal(portal_pv)
+takdir.soft hasil_mppt = tangkap(portal_pv)
 ketik("[CLI] Telemetri MPPT: " + hasil_mppt + " | SOC=" + soc + "%")
 
 ^^ 3. TUI bar energi dan arsip baterai.imah
@@ -698,17 +699,17 @@ layar_bersih()
 layar_piksel(1, 2, "garis_h", "#FBBF24")
 takdir.soft log_pv = { "volt": volt_buf[3], "ampere": ampere_pv, "soc": soc, "hasil": hasil_mppt }
 coba maka
-    ekspor("baterai.imah", log_pv)
-tabu galat maka
+    ekspor(log_pv, "baterai.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Gagal arsip baterai: " + galat)
 pasrah
 
 ^^ 4. Render panel Raylib OTIM/SNUL
-takdir.soft ui = rakit_ui("surya.otim", "surya.snul")
+takdir.soft ui = muat_otim("surya.otim")
+takdir.soft gaya_snul = muat_snul("surya.snul")
 retas_memori_dom(ui, 1, "DAYA PV: " + hasil_mppt)
 retas_memori_dom(ui, 2, "SOC BATERAI: " + soc + "%")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — MPPT Surya Arena ku() + utas/portal + TUI/Raylib/.imah.',
   }),
@@ -733,18 +734,18 @@ untuk array.dinamis
 sowan "lib/pipeline_hash.unll"
 
 ^^ 1. Daftar tahap pipeline 1-indexed dan portal hasil
-takdir.soft tahap = ko("lint-enki", "tes-unit", "paket-rilis")
+takdir.soft tahap = ["lint-enki", "tes-unit", "paket-rilis"]
 takdir.soft p_ci = buka_portal()
 takdir.hard VERSI_RILIS = "unul-v5.0.0"
 
 ^^ 2. Eksekusi tahap build di utas terpisah
-utas maka
+ciptakan fungsi tugas_utas_latar() maka
     takdir.soft sig = tanda_artefak(VERSI_RILIS, tahap[3])
-    kirim_portal(p_ci, "LULUS::" + sig)
+    lempar(p_ci, "LULUS::" + sig)
 putus
+utas tugas_utas_latar()
 
-takdir.soft laporan_ci = terima_portal(p_ci)
-tutup_portal(p_ci)
+takdir.soft laporan_ci = tangkap(p_ci)
 ketik("[CLI] Pipeline " + VERSI_RILIS + " (" + tahap[1] + " -> " + tahap[3] + "): " + laporan_ci)
 
 ^^ 3. Arsip build_log.imah dan indikator TUI
@@ -752,19 +753,19 @@ layar_bersih()
 layar_piksel(2, 2, "kotak", "#60A5FA")
 takdir.soft catatan = { "versi": VERSI_RILIS, "tahap_akhir": tahap[3], "hasil": laporan_ci }
 coba maka
-    ekspor("build_log.imah", catatan)
+    ekspor(catatan, "build_log.imah")
     takdir.soft ambil = impor("build_log.imah")
     ketik("[IMAH] Build terarsip: " + ambil["versi"])
-tabu galat maka
+tabu melanggar galat maka
     ketik("[IMAH] Gagal arsip build: " + galat)
 pasrah
 
 ^^ 4. Tampilan DAG Raylib GUI (OTIM + SNUL)
-takdir.soft ui = rakit_ui("ci.otim", "ci.snul")
+takdir.soft ui = muat_otim("ci.otim")
+takdir.soft gaya_snul = muat_snul("ci.snul")
 retas_memori_dom(ui, 1, "TAHAP: " + tahap[3] + " (SELESAI)")
 retas_memori_dom(ui, 2, "HASH: " + laporan_ci)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — CI/CD Runner utas/portal + hash() + .imah + Raylib GUI.',
   }),
@@ -789,11 +790,11 @@ untuk array.dinamis
 sowan "lib/aqi_hitung.unll"
 
 ^^ 1. Deret pembacaan PM2.5 1-indexed dan ingest HTTP berpelindung
-takdir.soft seri_pm = ko(28, 42, 64)
+takdir.soft seri_pm = [28, 42, 64]
 takdir.soft sumber_web = "LOKAL"
 coba maka
-    sumber_web = ambil_web("http://127.0.0.1:8081/aqi/terkini")
-tabu galat maka
+    sumber_web = ambil("http://127.0.0.1:8081/aqi/terkini")
+tabu melanggar galat maka
     sumber_web = "FALLBACK-SENSOR (" + galat + ")"
 pasrah
 
@@ -806,17 +807,17 @@ layar_bersih()
 layar_piksel(1, 3, "garis_h", "#4ADE80")
 takdir.soft rekaman = { "pm25": pm_akhir, "kategori": kategori, "sumber": sumber_web }
 coba maka
-    ekspor("cuaca_aqi.imah", rekaman)
-tabu galat maka
+    ekspor(rekaman, "cuaca_aqi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat simpan AQI: " + galat)
 pasrah
 
 ^^ 3. Dashboard Raylib OTIM/SNUL
-takdir.soft ui = rakit_ui("udara.otim", "udara.snul")
+takdir.soft ui = muat_otim("udara.otim")
+takdir.soft gaya_snul = muat_snul("udara.snul")
 retas_memori_dom(ui, 1, "PM2.5: " + pm_akhir + " ug/m3")
 retas_memori_dom(ui, 2, "KATEGORI: " + kategori)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Stasiun AQI HTTP + ko() + TUI/Raylib/.imah.',
   }),
@@ -842,19 +843,19 @@ untuk array.dinamis
 sowan "lib/beban_ev.unll"
 
 ^^ 1. Token OCPP imutabel dan daftar slot pengisian aktif
-takdir.hard TOKEN_OCPP = rahasia("OCPP_STATION_TOKEN")
-takdir.soft bay_aktif = ko("BAY-01", "BAY-02", "BAY-03", "BAY-04")
+takdir.hard TOKEN_OCPP = tarik_rahasia("OCPP_STATION_TOKEN")
+takdir.soft bay_aktif = ["BAY-01", "BAY-02", "BAY-03", "BAY-04"]
 takdir.soft kapasitas_gardu = 240
 takdir.soft p_ev = buka_portal()
 
 ^^ 2. Utas penyeimbang beban daya per kendaraan
-utas maka
+ciptakan fungsi tugas_utas_latar() maka
     takdir.soft alokasi = bagi_daya_ev(kapasitas_gardu, 4)
-    kirim_portal(p_ev, alokasi)
+    lempar(p_ev, alokasi)
 putus
+utas tugas_utas_latar()
 
-takdir.soft kw_per_bay = terima_portal(p_ev)
-tutup_portal(p_ev)
+takdir.soft kw_per_bay = tangkap(p_ev)
 ketik("[CLI] Slot#1=" + bay_aktif[1] + " | Daya per mobil=" + kw_per_bay + " kW")
 
 ^^ 3. TUI status bay dan simpan tagihan ke sesi_ev.imah
@@ -862,17 +863,17 @@ layar_bersih()
 layar_piksel(2, 2, "garis_h", "#A3E635")
 takdir.soft sesi = { "bay": bay_aktif[1], "kw_bay": kw_per_bay, "sig": hash(TOKEN_OCPP + "::ev") }
 coba maka
-    ekspor("sesi_ev.imah", sesi)
-tabu galat maka
+    ekspor(sesi, "sesi_ev.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Galat sesi EV: " + galat)
 pasrah
 
 ^^ 4. Panel Raylib GUI (OTIM + SNUL)
-takdir.soft ui = rakit_ui("ev.otim", "ev.snul")
+takdir.soft ui = muat_otim("ev.otim")
+takdir.soft gaya_snul = muat_snul("ev.snul")
 retas_memori_dom(ui, 1, "ALOKASI: " + kw_per_bay + " kW/Bay")
 retas_memori_dom(ui, 2, "SLOT AKTIF: 4 (" + bay_aktif[1] + ")")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Load Balancer EV OCPP utas/portal + .anu + .imah + GUI.',
   }),
@@ -897,7 +898,7 @@ untuk array.dinamis
 sowan "lib/pola_nada.unll"
 
 ^^ 1. Pola nada 4 langkah 1-indexed dan tempo
-takdir.soft pola = ko("c4", "e4", "g4", "b4")
+takdir.soft pola = ["c4", "e4", "g4", "b4"]
 takdir.soft bpm = 128
 takdir.soft idx = 1
 
@@ -913,19 +914,19 @@ putus
 ^^ 3. Simpan bank patch ke lagu_bank.imah
 takdir.soft bank = { "nama": "Chiptune-A01", "bpm": bpm, "nada_awal": pola[1] }
 coba maka
-    ekspor("lagu_bank.imah", bank)
+    ekspor(bank, "lagu_bank.imah")
     takdir.soft cek_bank = impor("lagu_bank.imah")
     ketik("[IMAH] Bank tersimpan: " + cek_bank["nama"] + " @ " + cek_bank["bpm"] + " BPM")
-tabu galat maka
+tabu melanggar galat maka
     ketik("[IMAH] Gagal simpan bank musik: " + galat)
 pasrah
 
 ^^ 4. Piano roll Raylib GUI (OTIM + SNUL)
-takdir.soft ui = rakit_ui("musik.otim", "musik.snul")
+takdir.soft ui = muat_otim("musik.otim")
+takdir.soft gaya_snul = muat_snul("musik.snul")
 retas_memori_dom(ui, 1, "TEMPO: " + bpm + " BPM")
 retas_memori_dom(ui, 2, "POLA: " + label_ketukan(1, pola[1]))
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Lolos audit Enki C (0 galat) — Chiptune Sequencer effort + ko() + TUI/Raylib/.imah.',
   }),
@@ -951,7 +952,7 @@ untuk array.dinamis
 sowan "lib/peta_grid.unll"
 
 ^^ 1. Generate 1-indexed dungeon rooms and score
-takdir.soft ruang = ko("ENTRANCE", "TORCH-HALL", "TREASURE-VAULT")
+takdir.soft ruang = ["ENTRANCE", "TORCH-HALL", "TREASURE-VAULT"]
 takdir.soft seed_acak = acak(1000, 9999)
 takdir.soft posisi = indeks_petak(3, 1, 3)
 takdir.soft skor_akhir = hitung_skor_labirin(9, 3)
@@ -963,19 +964,19 @@ layar_piksel(1, 1, "kotak", "#FACC15")
 layar_piksel(3, 1, "penuh", "#22D3EE")
 takdir.soft simpanan = { "seed": seed_acak, "ruang": ruang[posisi], "skor": skor_akhir }
 coba maka
-    ekspor("skor_labirin.imah", simpanan)
-    takdir.soft muat = cari_imah("skor_labirin.imah", "ruang")
+    ekspor(simpanan, "skor_labirin.imah")
+    takdir.soft muat = tarik_imah("skor_labirin.imah", "ruang")
     ketik("[IMAH] Restored room checkpoint: " + muat)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[IMAH] Save failed: " + galat)
 pasrah
 
 ^^ 3. Mount Raylib OTIM/SNUL minimap HUD
-takdir.soft ui = rakit_ui("labirin.otim", "labirin.snul")
+takdir.soft ui = muat_otim("labirin.otim")
+takdir.soft gaya_snul = muat_snul("labirin.snul")
 retas_memori_dom(ui, 1, "FLOOR: " + ruang[posisi] + " (SEED " + seed_acak + ")")
 retas_memori_dom(ui, 2, "SCORE: " + skor_akhir)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — Roguelike CLI+TUI+Raylib+.imah+.unll.',
   }),
@@ -1001,8 +1002,8 @@ untuk array.dinamis
 sowan "lib/akuntansi.unll"
 
 ^^ 1. Immutable vault key & net ledger computation
-takdir.hard MASTER_KEY = rahasia("LEDGER_MASTER_KEY")
-takdir.soft mata_uang = ko("USD", "IDR", "JPY")
+takdir.hard MASTER_KEY = tarik_rahasia("LEDGER_MASTER_KEY")
+takdir.soft mata_uang = ["USD", "IDR", "JPY"]
 takdir.soft sisa = saldo_bersih(3200, 1450)
 takdir.soft status = status_anggaran(sisa, 800)
 ketik("[CLI] Primary=" + mata_uang[1] + " | Net=" + sisa + " | Health=" + status)
@@ -1010,22 +1011,22 @@ ketik("[CLI] Primary=" + mata_uang[1] + " | Net=" + sisa + " | Health=" + status
 ^^ 2. Export .imah ledger and seal reversibly with .choe
 takdir.soft catatan = { "currency": mata_uang[1], "net": sisa, "health": status, "digest": hash(MASTER_KEY) }
 coba maka
-    ekspor("dompet.imah", catatan)
-    enkripsi_berkas("dompet.imah", MASTER_KEY)
-    dekripsi_berkas("dompet.imah.choe", MASTER_KEY)
+    ekspor(catatan, "dompet.imah")
+    enkripsi_berkas("dompet.imah", MASTER_KEY, "dompet.choe")
+    dekripsi_berkas("dompet.imah.choe", MASTER_KEY, "dompet.imah.pulih.txt")
     ketik("[CHOE] Sealed and verified dompet.imah.choe cleanly")
-tabu galat maka
+tabu melanggar galat maka
     ketik("[CHOE] Vault error: " + galat)
 pasrah
 
 ^^ 3. TUI bar + Raylib GUI dashboard
 layar_bersih()
 layar_piksel(2, 1, "garis_h", "#34D399")
-takdir.soft ui = rakit_ui("kas.otim", "kas.snul")
+takdir.soft ui = muat_otim("kas.otim")
+takdir.soft gaya_snul = muat_snul("kas.snul")
 retas_memori_dom(ui, 1, "BALANCE: " + mata_uang[1] + " " + sisa)
 retas_memori_dom(ui, 2, "VAULT: " + status)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — Sealed finance ledger .anu/.choe/.imah + CLI/TUI/GUI.',
   }),
@@ -1050,23 +1051,23 @@ untuk array.dinamis
 sowan "lib/sensor_iot.unll"
 
 ^^ 1. Spawn worker thread for thermostat decision
-takdir.soft zona = ko("LivingRoom", "ServerCloset")
+takdir.soft zona = ["LivingRoom", "ServerCloset"]
 takdir.soft temp_c = 31
 takdir.soft kanal = buka_portal()
 
-utas maka
+ciptakan fungsi tugas_utas_latar() maka
     takdir.soft cmd = keputusan_ac(temp_c, 25)
-    kirim_portal(kanal, zona[2] + "=" + cmd)
+    lempar(kanal, zona[2] + "=" + cmd)
 putus
+utas tugas_utas_latar()
 
-takdir.soft keputusan = terima_portal(kanal)
-tutup_portal(kanal)
+takdir.soft keputusan = tangkap(kanal)
 
 ^^ 2. Dispatch HTTP webhook safely with coba/tabu/tebus/pasrah
 coba maka
     takdir.soft resp = kirim_web("http://127.0.0.1:8080/relay", keputusan)
     ketik("[HTTP] Relay ACK: " + resp)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[HTTP] Offline fallback queued: " + galat)
 tebus maka
     ketik("[HTTP] Watchdog cycle closed cleanly")
@@ -1077,16 +1078,16 @@ layar_bersih()
 layar_piksel(1, 2, "kotak", "#38BDF8")
 takdir.soft snap = { "zone": zona[2], "temp": temp_c, "decision": keputusan }
 coba maka
-    ekspor("perangkat.imah", snap)
-tabu galat maka
+    ekspor(snap, "perangkat.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Persist failed: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("rumah.otim", "rumah.snul")
+takdir.soft ui = muat_otim("rumah.otim")
+takdir.soft gaya_snul = muat_snul("rumah.snul")
 retas_memori_dom(ui, 1, "ZONE: " + temp_c + "C")
 retas_memori_dom(ui, 2, "CMD: " + keputusan)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — Smart home HTTP + utas/portal + tebus + .imah + GUI.',
   }),
@@ -1111,7 +1112,7 @@ untuk array.statis
 sowan "lib/biner_frame.unll"
 
 ^^ 1. Static Arena 5 MB opcode table (1-indexed)
-takdir.soft opcodes = ku(3)
+takdir.soft opcodes = [3]
 opcodes[1] = 127
 opcodes[2] = 192
 opcodes[3] = 254
@@ -1123,20 +1124,20 @@ takdir.soft b64_img = "VU5VTF9GSVJNV0FSRQ=="
 coba maka
     tulis_biner("firmware_out.bin", b64_img)
     takdir.soft paket = { "opcode": ke_hex(opcodes[2]), "summary": header_str, "b64": b64_img }
-    ekspor("tangkap_paket.imah", paket)
+    ekspor(paket, "tangkap_paket.imah")
     ketik("[BINER/IMAH] Capsule written cleanly")
-tabu galat maka
+tabu melanggar galat maka
     ketik("[BINER] I/O warning: " + galat)
 pasrah
 
 ^^ 3. Render TUI hex strip & Raylib GUI panel
 layar_bersih()
 layar_piksel(2, 2, "garis_h", "#C084FC")
-takdir.soft ui = rakit_ui("paket.otim", "paket.snul")
+takdir.soft ui = muat_otim("paket.otim")
+takdir.soft gaya_snul = muat_snul("paket.snul")
 retas_memori_dom(ui, 1, "OPCODE: " + ke_hex(opcodes[2]))
 retas_memori_dom(ui, 2, header_str)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — Binary firmware capsule Arena ku() + tulis_biner + .imah + GUI.',
   }),
@@ -1162,28 +1163,28 @@ untuk array.dinamis
 sowan "lib/dosis_obat.unll"
 
 ^^ 1. Verify batch expiry & pharmacist vault seal
-takdir.hard SEAL_KEY = rahasia("PHARMA_SEAL_KEY")
-takdir.soft rak = ko("Insulin-Glargine", "Cefixime-200")
+takdir.hard SEAL_KEY = tarik_rahasia("PHARMA_SEAL_KEY")
+takdir.soft rak = ["Insulin-Glargine", "Cefixime-200"]
 takdir.soft verdict = cek_batch(45, 4)
 takdir.soft rec = { "rx": "RX-8841", "drug": rak[1], "verdict": verdict, "sig": hash("RX-8841::" + SEAL_KEY) }
 
 coba maka
-    ekspor("resep.imah", rec)
-    takdir.soft found = cari_imah("resep.imah", "verdict")
-    enkripsi_berkas("resep.imah", SEAL_KEY)
+    ekspor(rec, "resep.imah")
+    takdir.soft found = tarik_imah("resep.imah", "verdict")
+    enkripsi_berkas("resep.imah", SEAL_KEY, "resep.choe")
     ketik("[CLI] RX-8841 (" + rak[1] + ") verdict=" + found)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[PHARMA] Audit error: " + galat)
 pasrah
 
 ^^ 2. TUI alert banner + Raylib GUI
 layar_bersih()
 layar_piksel(1, 1, "garis_h", "#2DD4BF")
-takdir.soft ui = rakit_ui("apotek.otim", "apotek.snul")
+takdir.soft ui = muat_otim("apotek.otim")
+takdir.soft gaya_snul = muat_snul("apotek.snul")
 retas_memori_dom(ui, 1, "RX-8841: " + rak[1])
 retas_memori_dom(ui, 2, "BATCH: " + verdict)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — Pharmacy cari_imah() + .anu + .choe + CLI/TUI/GUI.',
   }),
@@ -1204,41 +1205,42 @@ pergi`,
       { filename: 'surya.snul', lang: 'css', content: SNUL_SURYA },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
 ^^ 1. Fixed 3-slot Arena buffer for panel currents
-takdir.soft arus = ku(3)
+takdir.soft arus = [3]
 arus[1] = 9
 arus[2] = 14
 arus[3] = 11
 takdir.soft soc_now = 22
 takdir.soft portal = buka_portal()
 
-utas maka
+ciptakan fungsi tugas_utas_latar() maka
     takdir.soft watt = hitung_watt(52, arus[2])
     takdir.soft stage = mode_cas(soc_now)
-    kirim_portal(portal, watt + "W | " + stage)
+    lempar(portal, watt + "W | " + stage)
 putus
+utas tugas_utas_latar()
 
-takdir.soft telemetry = terima_portal(portal)
-tutup_portal(portal)
+takdir.soft telemetry = tangkap(portal)
 ketik("[CLI] MPPT Snapshot -> " + telemetry)
 
 ^^ 2. Archive to baterai.imah + render TUI & Raylib
 layar_bersih()
 layar_piksel(2, 1, "garis_h", "#FBBF24")
 coba maka
-    ekspor("baterai.imah", { "telemetry": telemetry, "soc": soc_now })
-tabu galat maka
+    ekspor({ "telemetry": telemetry, "soc": soc_now }, "baterai.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Battery log failed: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("surya.otim", "surya.snul")
+takdir.soft ui = muat_otim("surya.otim")
+takdir.soft gaya_snul = muat_snul("surya.snul")
 retas_memori_dom(ui, 1, "PV: " + telemetry)
 retas_memori_dom(ui, 2, "SOC: " + soc_now + "%")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — Solar MPPT Arena ku() + utas/portal + .imah + GUI.',
   }),
@@ -1264,35 +1266,35 @@ untuk array.dinamis
 sowan "lib/pipeline_hash.unll"
 
 ^^ 1. Signing salt from .anu vault & parallel stage portal
-takdir.hard SIGN_SALT = rahasia("CI_SIGNING_SALT")
-takdir.soft stages = ko("compile-enki", "audit-tests", "release-zip")
+takdir.hard SIGN_SALT = tarik_rahasia("CI_SIGNING_SALT")
+takdir.soft stages = ["compile-enki", "audit-tests", "release-zip"]
 takdir.soft p = buka_portal()
 
-utas maka
+ciptakan fungsi tugas_utas_latar() maka
     takdir.soft digest = tanda_artefak(stages[3], SIGN_SALT)
-    kirim_portal(p, digest)
+    lempar(p, digest)
 putus
+utas tugas_utas_latar()
 
-takdir.soft sig_out = terima_portal(p)
-tutup_portal(p)
+takdir.soft sig_out = tangkap(p)
 ketik("[CLI] Signed " + stages[3] + " -> " + sig_out)
 
 ^^ 2. Save build_log.imah and seal into .choe
 coba maka
-    ekspor("build_log.imah", { "stage": stages[3], "digest": sig_out })
-    enkripsi_berkas("build_log.imah", SIGN_SALT)
-tabu galat maka
+    ekspor({ "stage": stages[3], "digest": sig_out }, "build_log.imah")
+    enkripsi_berkas("build_log.imah", SIGN_SALT, "build_log.choe")
+tabu melanggar galat maka
     ketik("[CI] Seal error: " + galat)
 pasrah
 
 ^^ 3. Render TUI + Raylib DAG
 layar_bersih()
 layar_piksel(1, 2, "kotak", "#60A5FA")
-takdir.soft ui = rakit_ui("ci.otim", "ci.snul")
+takdir.soft ui = muat_otim("ci.otim")
+takdir.soft gaya_snul = muat_snul("ci.snul")
 retas_memori_dom(ui, 1, "STAGE: " + stages[3] + " OK")
 retas_memori_dom(ui, 2, "SIG: " + sig_out)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — CI/CD Signer .anu + utas/portal + .choe + .imah + GUI.',
   }),
@@ -1319,7 +1321,7 @@ sowan "lib/aqi_hitung.unll"
 ^^ 1. Validate balloon callsign with regex cocok
 takdir.soft callsign = "BALON-2026-A9"
 takdir.soft valid = cocok(callsign, "^BALON-[0-9]{4}-[A-Z][0-9]$")
-takdir.soft readings = ko(18, 37, 162)
+takdir.soft readings = [18, 37, 162]
 takdir.soft status_aqi = kelas_aqi(readings[3])
 ketik("[CLI] Callsign=" + callsign + " valid=" + valid + " | PM2.5=" + readings[3] + " (" + status_aqi + ")")
 
@@ -1327,24 +1329,24 @@ ketik("[CLI] Callsign=" + callsign + " valid=" + valid + " | PM2.5=" + readings[
 coba maka
     takdir.soft ack = kirim_web("http://127.0.0.1:8081/balloon", callsign + ":" + status_aqi)
     ketik("[HTTP] Ingest ACK: " + ack)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[HTTP] Buffered locally: " + galat)
 pasrah
 
 coba maka
-    ekspor("cuaca_aqi.imah", { "callsign": callsign, "pm25": readings[3], "kelas": status_aqi })
-tabu galat maka
+    ekspor({ "callsign": callsign, "pm25": readings[3], "kelas": status_aqi }, "cuaca_aqi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Export error: " + galat)
 pasrah
 
 ^^ 3. TUI strip + Raylib OTIM/SNUL view
 layar_bersih()
 layar_piksel(2, 2, "garis_h", "#4ADE80")
-takdir.soft ui = rakit_ui("udara.otim", "udara.snul")
+takdir.soft ui = muat_otim("udara.otim")
+takdir.soft gaya_snul = muat_snul("udara.snul")
 retas_memori_dom(ui, 1, "PM2.5: " + readings[3] + " (" + callsign + ")")
 retas_memori_dom(ui, 2, "AQI: " + status_aqi)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — Weather Balloon regex cocok + HTTP + .imah + CLI/TUI/GUI.',
   }),
@@ -1370,33 +1372,33 @@ untuk array.dinamis
 sowan "lib/beban_ev.unll"
 
 ^^ 1. Station API secret & active EV bay list
-takdir.hard API_SECRET = rahasia("EV_OCPP_KEY")
-takdir.soft bays = ko("DC-FAST-1", "DC-FAST-2", "DC-FAST-3")
+takdir.hard API_SECRET = tarik_rahasia("EV_OCPP_KEY")
+takdir.soft bays = ["DC-FAST-1", "DC-FAST-2", "DC-FAST-3"]
 takdir.soft p = buka_portal()
 
-utas maka
+ciptakan fungsi tugas_utas_latar() maka
     takdir.soft kw = bagi_daya_ev(180, 3)
-    kirim_portal(p, kw)
+    lempar(p, kw)
 putus
+utas tugas_utas_latar()
 
-takdir.soft per_bay = terima_portal(p)
-tutup_portal(p)
+takdir.soft per_bay = tangkap(p)
 ketik("[CLI] Active bays=3 | Allocated=" + per_bay + " kW | First=" + bays[1])
 
 ^^ 2. Save billing record to sesi_ev.imah + render TUI & Raylib GUI
 layar_bersih()
 layar_piksel(1, 2, "garis_h", "#A3E635")
 coba maka
-    ekspor("sesi_ev.imah", { "bay": bays[1], "kw": per_bay, "auth": hash(API_SECRET) })
-tabu galat maka
+    ekspor({ "bay": bays[1], "kw": per_bay, "auth": hash(API_SECRET) }, "sesi_ev.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Billing write error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ev.otim", "ev.snul")
+takdir.soft ui = muat_otim("ev.otim")
+takdir.soft gaya_snul = muat_snul("ev.snul")
 retas_memori_dom(ui, 1, "ALLOCATION: " + per_bay + " kW")
 retas_memori_dom(ui, 2, "ACTIVE BAY: " + bays[1])
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — EV OCPP balancer utas/portal + .anu + .imah + GUI.',
   }),
@@ -1421,7 +1423,7 @@ untuk array.dinamis
 sowan "lib/pola_nada.unll"
 
 ^^ 1. 4-step 1-indexed arpeggio sequence
-takdir.soft notes = ko("a3", "c4", "e4", "a4")
+takdir.soft notes = ["a3", "c4", "e4", "a4"]
 takdir.soft step = 1
 layar_bersih()
 
@@ -1434,16 +1436,16 @@ putus
 
 ^^ 2. Export patch bank to lagu_bank.imah & launch Raylib GUI
 coba maka
-    ekspor("lagu_bank.imah", { "patch": "Arp-Minor", "bpm": 140, "root": notes[1] })
-tabu galat maka
+    ekspor({ "patch": "Arp-Minor", "bpm": 140, "root": notes[1] }, "lagu_bank.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Patch export error: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("musik.otim", "musik.snul")
+takdir.soft ui = muat_otim("musik.otim")
+takdir.soft gaya_snul = muat_snul("musik.snul")
 retas_memori_dom(ui, 1, "TEMPO: 140 BPM")
 retas_memori_dom(ui, 2, "ROOT: " + label_ketukan(1, notes[1]))
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C verified (0 errors) — Chiptune arpeggiator effort + ko() + .imah + Raylib GUI.',
   }),
@@ -1469,7 +1471,7 @@ untuk array.dinamis
 sowan "lib/peta_grid.unll"
 
 ^^ 1始まりグリッドとスコア計算
-takdir.soft grid = ko("#", "P", ".", "B", "#")
+takdir.soft grid = ["#", "P", ".", "B", "#"]
 takdir.soft pos = indeks_petak(2, 1, 5)
 takdir.soft skor = hitung_skor_labirin(7, 2)
 ketik("[CLI] 位置=" + pos + " 記号=" + grid[pos] + " スコア=" + skor)
@@ -1478,17 +1480,17 @@ ketik("[CLI] 位置=" + pos + " 記号=" + grid[pos] + " スコア=" + skor)
 layar_bersih()
 layar_piksel(2, 1, "penuh", "#FACC15")
 coba maka
-    ekspor("skor_labirin.imah", { "pemain": "Kenji", "skor": skor })
-tabu galat maka
+    ekspor({ "pemain": "Kenji", "skor": skor }, "skor_labirin.imah")
+tabu melanggar galat maka
     ketik("[IMAH] 保存失敗: " + galat)
 pasrah
 
 ^^ Raylib OTIM/SNUL 表示と解放
-takdir.soft ui = rakit_ui("labirin.otim", "labirin.snul")
+takdir.soft ui = muat_otim("labirin.otim")
+takdir.soft gaya_snul = muat_snul("labirin.snul")
 retas_memori_dom(ui, 1, "FLOOR: 1 | SCORE: " + skor)
 retas_memori_dom(ui, 2, "PLAYER TILE: " + grid[pos])
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— 倉庫番ゲーム CLI+TUI+Raylib+.imah。',
   }),
@@ -1514,29 +1516,29 @@ untuk array.dinamis
 sowan "lib/akuntansi.unll"
 
 ^^ 秘密鍵取得と収支計算
-takdir.hard KAGI = rahasia("KAKEIBO_MASTER_PIN")
-takdir.soft item = ko("Kyuryo:+320000", "Yachin:-95000")
+takdir.hard KAGI = tarik_rahasia("KAKEIBO_MASTER_PIN")
+takdir.soft item = ["Kyuryo:+320000", "Yachin:-95000"]
 takdir.soft zandaka = saldo_bersih(320000, 95000)
 takdir.soft jotai = status_anggaran(zandaka, 100000)
 ketik("[CLI] 残高=" + zandaka + " JPY (" + jotai + ") | 1件目=" + item[1])
 
 ^^ .imah 出力と .choe 暗号化検証
 coba maka
-    ekspor("dompet.imah", { "zandaka": zandaka, "jotai": jotai, "sig": hash(KAGI) })
-    enkripsi_berkas("dompet.imah", KAGI)
-    dekripsi_berkas("dompet.imah.choe", KAGI)
-tabu galat maka
+    ekspor({ "zandaka": zandaka, "jotai": jotai, "sig": hash(KAGI) }, "dompet.imah")
+    enkripsi_berkas("dompet.imah", KAGI, "dompet.choe")
+    dekripsi_berkas("dompet.imah.choe", KAGI, "dompet.imah.pulih.txt")
+tabu melanggar galat maka
     ketik("[CHOE] 暗号化エラー: " + galat)
 pasrah
 
 ^^ TUI と Raylib GUI 描画
 layar_bersih()
 layar_piksel(1, 1, "garis_h", "#34D399")
-takdir.soft ui = rakit_ui("kas.otim", "kas.snul")
+takdir.soft ui = muat_otim("kas.otim")
+takdir.soft gaya_snul = muat_snul("kas.snul")
 retas_memori_dom(ui, 1, "BALANCE: " + zandaka + " JPY")
 retas_memori_dom(ui, 2, "SEAL: " + jotai)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— 暗号化家計簿 .anu/.choe/.imah + CLI/TUI/GUI。',
   }),
@@ -1561,39 +1563,39 @@ untuk array.dinamis
 sowan "lib/sensor_iot.unll"
 
 ^^ センサー取得とポータル初期化
-takdir.soft heya = ko("Living", "Study")
+takdir.soft heya = ["Living", "Study"]
 takdir.soft ondo = 28
 takdir.soft p = buka_portal()
 
 coba maka
-    takdir.soft web_res = ambil_web("http://127.0.0.1:8080/home/temp")
+    takdir.soft web_res = ambil("http://127.0.0.1:8080/home/temp")
     ketik("[HTTP] 受信: " + web_res)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[HTTP] オフライン継続: " + galat)
 pasrah
 
-utas maka
-    kirim_portal(p, heya[1] + ":" + keputusan_ac(ondo, 25))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, heya[1] + ":" + keputusan_ac(ondo, 25))
 putus
+utas tugas_utas_latar()
 
-takdir.soft cmd = terima_portal(p)
-tutup_portal(p)
+takdir.soft cmd = tangkap(p)
 ketik("[CLI] リレー指令: " + cmd)
 
 ^^ .imah 保存と TUI / Raylib 表示
 layar_bersih()
 layar_piksel(1, 2, "kotak", "#38BDF8")
 coba maka
-    ekspor("perangkat.imah", { "heya": heya[1], "ondo": ondo, "cmd": cmd })
-tabu galat maka
+    ekspor({ "heya": heya[1], "ondo": ondo, "cmd": cmd }, "perangkat.imah")
+tabu melanggar galat maka
     ketik("[IMAH] 保存失敗: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("rumah.otim", "rumah.snul")
+takdir.soft ui = muat_otim("rumah.otim")
+takdir.soft gaya_snul = muat_snul("rumah.snul")
 retas_memori_dom(ui, 1, "ROOM: " + ondo + "C")
 retas_memori_dom(ui, 2, "RELAY: " + cmd)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— スマートホーム HTTP + utas/portal + .imah + GUI。',
   }),
@@ -1618,7 +1620,7 @@ untuk array.statis
 sowan "lib/biner_frame.unll"
 
 ^^ 静的アリーナ5MBバッファ（1始まり）
-takdir.soft hdr = ku(3)
+takdir.soft hdr = [3]
 hdr[1] = 165
 hdr[2] = 210
 hdr[3] = 255
@@ -1629,16 +1631,16 @@ ketik("[CLI] フレーム解析: " + desc)
 layar_bersih()
 layar_piksel(2, 2, "garis_h", "#C084FC")
 coba maka
-    ekspor("tangkap_paket.imah", { "hex": ke_hex(hdr[1]), "desc": desc })
-tabu galat maka
+    ekspor({ "hex": ke_hex(hdr[1]), "desc": desc }, "tangkap_paket.imah")
+tabu melanggar galat maka
     ketik("[IMAH] 保存失敗: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("paket.otim", "paket.snul")
+takdir.soft ui = muat_otim("paket.otim")
+takdir.soft gaya_snul = muat_snul("paket.snul")
 retas_memori_dom(ui, 1, "HEADER: " + ke_hex(hdr[1]))
 retas_memori_dom(ui, 2, desc)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— バイナリ解析 Arena ku() + ke_hex + .imah + GUI。',
   }),
@@ -1663,26 +1665,26 @@ butuh .anu
 untuk array.dinamis
 sowan "lib/dosis_obat.unll"
 
-takdir.hard PIN = rahasia("YAKKYOKU_PIN")
-takdir.soft kusuri = ko("Loxoprofen-60", "Amoxicillin-250")
+takdir.hard PIN = tarik_rahasia("YAKKYOKU_PIN")
+takdir.soft kusuri = ["Loxoprofen-60", "Amoxicillin-250"]
 takdir.soft hantei = cek_batch(90, 24)
 
 coba maka
-    ekspor("resep.imah", { "kode": "RX-JP-12", "kusuri": kusuri[1], "hantei": hantei })
-    takdir.soft found = cari_imah("resep.imah", "hantei")
-    enkripsi_berkas("resep.imah", PIN)
+    ekspor({ "kode": "RX-JP-12", "kusuri": kusuri[1], "hantei": hantei }, "resep.imah")
+    takdir.soft found = tarik_imah("resep.imah", "hantei")
+    enkripsi_berkas("resep.imah", PIN, "resep.choe")
     ketik("[CLI] 処方箋監査=" + found + " (" + kusuri[1] + ")")
-tabu galat maka
+tabu melanggar galat maka
     ketik("[APOTEK] 監査エラー: " + galat)
 pasrah
 
 layar_bersih()
 layar_piksel(1, 2, "garis_h", "#2DD4BF")
-takdir.soft ui = rakit_ui("apotek.otim", "apotek.snul")
+takdir.soft ui = muat_otim("apotek.otim")
+takdir.soft gaya_snul = muat_snul("apotek.snul")
 retas_memori_dom(ui, 1, "RX-JP-12: " + kusuri[1])
 retas_memori_dom(ui, 2, "STATUS: " + hantei)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— 調剤監査 cari_imah() + .anu + .choe + GUI。',
   }),
@@ -1703,37 +1705,38 @@ pergi`,
       { filename: 'surya.snul', lang: 'css', content: SNUL_SURYA },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
-takdir.soft v_ring = ku(3)
+takdir.soft v_ring = [3]
 v_ring[1] = 47
 v_ring[2] = 51
 v_ring[3] = 50
 takdir.soft soc = 88
 takdir.soft p = buka_portal()
 
-utas maka
-    kirim_portal(p, hitung_watt(v_ring[2], 15) + "W::" + mode_cas(soc))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, hitung_watt(v_ring[2], 15) + "W::" + mode_cas(soc))
 putus
+utas tugas_utas_latar()
 
-takdir.soft mppt = terima_portal(p)
-tutup_portal(p)
+takdir.soft mppt = tangkap(p)
 ketik("[CLI] 太陽光MPPT=" + mppt)
 
 layar_bersih()
 layar_piksel(2, 1, "garis_h", "#FBBF24")
 coba maka
-    ekspor("baterai.imah", { "mppt": mppt, "soc": soc })
-tabu galat maka
+    ekspor({ "mppt": mppt, "soc": soc }, "baterai.imah")
+tabu melanggar galat maka
     ketik("[IMAH] 保存失敗: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("surya.otim", "surya.snul")
+takdir.soft ui = muat_otim("surya.otim")
+takdir.soft gaya_snul = muat_snul("surya.snul")
 retas_memori_dom(ui, 1, "PV: " + mppt)
 retas_memori_dom(ui, 2, "SOC: " + soc + "%")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— 太陽光MPPT Arena ku() + utas/portal + .imah + GUI。',
   }),
@@ -1757,30 +1760,30 @@ pergi`,
 untuk array.dinamis
 sowan "lib/pipeline_hash.unll"
 
-takdir.soft jobs = ko("lint", "unit-test", "deploy-worker")
+takdir.soft jobs = ["lint", "unit-test", "deploy-worker"]
 takdir.soft p = buka_portal()
 
-utas maka
-    kirim_portal(p, tanda_artefak("unul-500", jobs[3]))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, tanda_artefak("unul-500", jobs[3]))
 putus
+utas tugas_utas_latar()
 
-takdir.soft digest = terima_portal(p)
-tutup_portal(p)
+takdir.soft digest = tangkap(p)
 ketik("[CLI] ビルド署名=" + digest)
 
 layar_bersih()
 layar_piksel(1, 2, "kotak", "#60A5FA")
 coba maka
-    ekspor("build_log.imah", { "job": jobs[3], "digest": digest })
-tabu galat maka
+    ekspor({ "job": jobs[3], "digest": digest }, "build_log.imah")
+tabu melanggar galat maka
     ketik("[IMAH] 記録失敗: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ci.otim", "ci.snul")
+takdir.soft ui = muat_otim("ci.otim")
+takdir.soft gaya_snul = muat_snul("ci.snul")
 retas_memori_dom(ui, 1, "JOB: " + jobs[3])
 retas_memori_dom(ui, 2, "HASH: " + digest)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— CI/CD ランナー utas/portal + hash() + .imah + GUI。',
   }),
@@ -1804,13 +1807,13 @@ pergi`,
 untuk array.dinamis
 sowan "lib/aqi_hitung.unll"
 
-takdir.soft pm = ko(19, 34, 72)
+takdir.soft pm = [19, 34, 72]
 takdir.soft kelas = kelas_aqi(pm[3])
 
 coba maka
-    takdir.soft raw = ambil_web("http://127.0.0.1:8081/aqi/tokyo")
+    takdir.soft raw = ambil("http://127.0.0.1:8081/aqi/tokyo")
     ketik("[HTTP] 観測データ: " + raw)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[HTTP] ローカル測定を使用: " + galat)
 pasrah
 
@@ -1818,16 +1821,16 @@ ketik("[CLI] PM2.5=" + pm[3] + " 判定=" + kelas)
 layar_bersih()
 layar_piksel(2, 2, "garis_h", "#4ADE80")
 coba maka
-    ekspor("cuaca_aqi.imah", { "pm25": pm[3], "kelas": kelas })
-tabu galat maka
+    ekspor({ "pm25": pm[3], "kelas": kelas }, "cuaca_aqi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] 保存失敗: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("udara.otim", "udara.snul")
+takdir.soft ui = muat_otim("udara.otim")
+takdir.soft gaya_snul = muat_snul("udara.snul")
 retas_memori_dom(ui, 1, "PM2.5: " + pm[3])
 retas_memori_dom(ui, 2, "CLASS: " + kelas)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— 大気質AQI HTTP + ko() + .imah + GUI。',
   }),
@@ -1852,31 +1855,31 @@ butuh .anu
 untuk array.dinamis
 sowan "lib/beban_ev.unll"
 
-takdir.hard TOKEN = rahasia("OCPP_JP_SECRET")
-takdir.soft bay = ko("EV-A1", "EV-A2")
+takdir.hard TOKEN = tarik_rahasia("OCPP_JP_SECRET")
+takdir.soft bay = ["EV-A1", "EV-A2"]
 takdir.soft p = buka_portal()
 
-utas maka
-    kirim_portal(p, bagi_daya_ev(150, 2))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, bagi_daya_ev(150, 2))
 putus
+utas tugas_utas_latar()
 
-takdir.soft kw = terima_portal(p)
-tutup_portal(p)
+takdir.soft kw = tangkap(p)
 ketik("[CLI] 配分電力=" + kw + " kW | 先頭ベイ=" + bay[1])
 
 layar_bersih()
 layar_piksel(1, 2, "garis_h", "#A3E635")
 coba maka
-    ekspor("sesi_ev.imah", { "bay": bay[1], "kw": kw, "sig": hash(TOKEN) })
-tabu galat maka
+    ekspor({ "bay": bay[1], "kw": kw, "sig": hash(TOKEN) }, "sesi_ev.imah")
+tabu melanggar galat maka
     ketik("[IMAH] 保存失敗: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ev.otim", "ev.snul")
+takdir.soft ui = muat_otim("ev.otim")
+takdir.soft gaya_snul = muat_snul("ev.snul")
 retas_memori_dom(ui, 1, "POWER: " + kw + " kW")
 retas_memori_dom(ui, 2, "BAY: " + bay[1])
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— EV負荷分散 utas/portal + .anu + .imah + GUI。',
   }),
@@ -1900,7 +1903,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/pola_nada.unll"
 
-takdir.soft nada = ko("d4", "f4", "a4", "c5")
+takdir.soft nada = ["d4", "f4", "a4", "c5"]
 takdir.soft i = 1
 layar_bersih()
 
@@ -1911,16 +1914,16 @@ effort 4 kali maka
 putus
 
 coba maka
-    ekspor("lagu_bank.imah", { "bank": "Chip-JP01", "bpm": 132, "root": nada[1] })
-tabu galat maka
+    ekspor({ "bank": "Chip-JP01", "bpm": 132, "root": nada[1] }, "lagu_bank.imah")
+tabu melanggar galat maka
     ketik("[IMAH] 保存失敗: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("musik.otim", "musik.snul")
+takdir.soft ui = muat_otim("musik.otim")
+takdir.soft gaya_snul = muat_snul("musik.snul")
 retas_memori_dom(ui, 1, "TEMPO: 132 BPM")
 retas_memori_dom(ui, 2, label_ketukan(1, nada[1]))
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Enki C 検証合格（エラー0件）— チップチューンシーケンサー effort + ko() + .imah + GUI。',
   }),
@@ -1945,7 +1948,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/peta_grid.unll"
 
-takdir.soft mapa = ko("#", "P", ".", "B", "#")
+takdir.soft mapa = ["#", "P", ".", "B", "#"]
 takdir.soft idx = indeks_petak(2, 1, 5)
 takdir.soft puntos = hitung_skor_labirin(5, 2)
 ketik("[CLI] Celda=" + idx + " (" + mapa[idx] + ") | Puntos=" + puntos)
@@ -1953,16 +1956,16 @@ ketik("[CLI] Celda=" + idx + " (" + mapa[idx] + ") | Puntos=" + puntos)
 layar_bersih()
 layar_piksel(2, 1, "penuh", "#FACC15")
 coba maka
-    ekspor("skor_labirin.imah", { "jugador": "Mateo", "puntos": puntos })
-tabu galat maka
+    ekspor({ "jugador": "Mateo", "puntos": puntos }, "skor_labirin.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error al guardar puntaje: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("labirin.otim", "labirin.snul")
+takdir.soft ui = muat_otim("labirin.otim")
+takdir.soft gaya_snul = muat_snul("labirin.snul")
 retas_memori_dom(ui, 1, "NIVEL 1 | PUNTOS: " + puntos)
 retas_memori_dom(ui, 2, "FICHA: " + mapa[idx])
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Arcade Sokoban CLI+TUI+Raylib+.imah.',
   }),
@@ -1987,27 +1990,27 @@ butuh .anu
 untuk array.dinamis
 sowan "lib/akuntansi.unll"
 
-takdir.hard CLAVE = rahasia("CLAVE_LIBRO_CONTABLE")
-takdir.soft movs = ko("Ingreso:+2400", "Alquiler:-850")
+takdir.hard CLAVE = tarik_rahasia("CLAVE_LIBRO_CONTABLE")
+takdir.soft movs = ["Ingreso:+2400", "Alquiler:-850"]
 takdir.soft saldo = saldo_bersih(2400, 850)
 takdir.soft estado = status_anggaran(saldo, 600)
 ketik("[CLI] Saldo=" + saldo + " EUR (" + estado + ") | #1=" + movs[1])
 
 coba maka
-    ekspor("dompet.imah", { "saldo": saldo, "estado": estado, "hash": hash(CLAVE) })
-    enkripsi_berkas("dompet.imah", CLAVE)
-    dekripsi_berkas("dompet.imah.choe", CLAVE)
-tabu galat maka
+    ekspor({ "saldo": saldo, "estado": estado, "hash": hash(CLAVE) }, "dompet.imah")
+    enkripsi_berkas("dompet.imah", CLAVE, "dompet.choe")
+    dekripsi_berkas("dompet.imah.choe", CLAVE, "dompet.imah.pulih.txt")
+tabu melanggar galat maka
     ketik("[CHOE] Error de sellado: " + galat)
 pasrah
 
 layar_bersih()
 layar_piksel(1, 2, "garis_h", "#34D399")
-takdir.soft ui = rakit_ui("kas.otim", "kas.snul")
+takdir.soft ui = muat_otim("kas.otim")
+takdir.soft gaya_snul = muat_snul("kas.snul")
 retas_memori_dom(ui, 1, "SALDO: " + saldo + " EUR")
 retas_memori_dom(ui, 2, "ESTADO: " + estado)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Libro contable .anu/.choe/.imah + CLI/TUI/GUI.',
   }),
@@ -2031,38 +2034,38 @@ pergi`,
 untuk array.dinamis
 sowan "lib/sensor_iot.unll"
 
-takdir.soft salas = ko("Salon", "Oficina")
+takdir.soft salas = ["Salon", "Oficina"]
 takdir.soft temp = 30
 takdir.soft p = buka_portal()
 
 coba maka
-    takdir.soft resp = ambil_web("http://127.0.0.1:8080/domotica/temp")
+    takdir.soft resp = ambil("http://127.0.0.1:8080/domotica/temp")
     ketik("[HTTP] Respuesta: " + resp)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[HTTP] Modo local activo: " + galat)
 pasrah
 
-utas maka
-    kirim_portal(p, salas[1] + ":" + keputusan_ac(temp, 25))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, salas[1] + ":" + keputusan_ac(temp, 25))
 putus
+utas tugas_utas_latar()
 
-takdir.soft orden = terima_portal(p)
-tutup_portal(p)
+takdir.soft orden = tangkap(p)
 ketik("[CLI] Orden relé: " + orden)
 
 layar_bersih()
 layar_piksel(1, 2, "kotak", "#38BDF8")
 coba maka
-    ekspor("perangkat.imah", { "sala": salas[1], "temp": temp, "orden": orden })
-tabu galat maka
+    ekspor({ "sala": salas[1], "temp": temp, "orden": orden }, "perangkat.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error de guardado: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("rumah.otim", "rumah.snul")
+takdir.soft ui = muat_otim("rumah.otim")
+takdir.soft gaya_snul = muat_snul("rumah.snul")
 retas_memori_dom(ui, 1, "SALA: " + temp + "C")
 retas_memori_dom(ui, 2, "RELE: " + orden)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Domótica HTTP + utas/portal + .imah + GUI.',
   }),
@@ -2086,7 +2089,7 @@ pergi`,
 untuk array.statis
 sowan "lib/biner_frame.unll"
 
-takdir.soft tramas = ku(3)
+takdir.soft tramas = [3]
 tramas[1] = 175
 tramas[2] = 200
 tramas[3] = 250
@@ -2096,16 +2099,16 @@ ketik("[CLI] Trama#1 -> " + resumen)
 layar_bersih()
 layar_piksel(2, 2, "garis_h", "#C084FC")
 coba maka
-    ekspor("tangkap_paket.imah", { "hex": ke_hex(tramas[1]), "resumen": resumen })
-tabu galat maka
+    ekspor({ "hex": ke_hex(tramas[1]), "resumen": resumen }, "tangkap_paket.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error de cápsula: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("paket.otim", "paket.snul")
+takdir.soft ui = muat_otim("paket.otim")
+takdir.soft gaya_snul = muat_snul("paket.snul")
 retas_memori_dom(ui, 1, "CABECERA: " + ke_hex(tramas[1]))
 retas_memori_dom(ui, 2, resumen)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Inspector binario Arena ku() + ke_hex + .imah + GUI.',
   }),
@@ -2130,26 +2133,26 @@ butuh .anu
 untuk array.dinamis
 sowan "lib/dosis_obat.unll"
 
-takdir.hard SELLO = rahasia("PIN_FARMACIA")
-takdir.soft meds = ko("Ibuprofeno-400", "Omeprazol-20")
+takdir.hard SELLO = tarik_rahasia("PIN_FARMACIA")
+takdir.soft meds = ["Ibuprofeno-400", "Omeprazol-20"]
 takdir.soft estado = cek_batch(60, 12)
 
 coba maka
-    ekspor("resep.imah", { "receta": "RX-ES-44", "med": meds[1], "estado": estado })
-    takdir.soft hallado = cari_imah("resep.imah", "receta")
-    enkripsi_berkas("resep.imah", SELLO)
+    ekspor({ "receta": "RX-ES-44", "med": meds[1], "estado": estado }, "resep.imah")
+    takdir.soft hallado = tarik_imah("resep.imah", "receta")
+    enkripsi_berkas("resep.imah", SELLO, "resep.choe")
     ketik("[CLI] Receta " + hallado + " (" + meds[1] + ") -> " + estado)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[FARMACIA] Error de auditoría: " + galat)
 pasrah
 
 layar_bersih()
 layar_piksel(1, 2, "garis_h", "#2DD4BF")
-takdir.soft ui = rakit_ui("apotek.otim", "apotek.snul")
+takdir.soft ui = muat_otim("apotek.otim")
+takdir.soft gaya_snul = muat_snul("apotek.snul")
 retas_memori_dom(ui, 1, "RECETA: RX-ES-44 (" + meds[1] + ")")
 retas_memori_dom(ui, 2, "LOTE: " + estado)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Farmacia cari_imah() + .anu + .choe + GUI.',
   }),
@@ -2170,37 +2173,38 @@ pergi`,
       { filename: 'surya.snul', lang: 'css', content: SNUL_SURYA },
     ],
     unulCode: `datang
+untuk array.dinamis
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
-takdir.soft volt = ku(3)
+takdir.soft volt = [3]
 volt[1] = 48
 volt[2] = 50
 volt[3] = 52
 takdir.soft soc = 74
 takdir.soft p = buka_portal()
 
-utas maka
-    kirim_portal(p, hitung_watt(volt[3], 13) + "W::" + mode_cas(soc))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, hitung_watt(volt[3], 13) + "W::" + mode_cas(soc))
 putus
+utas tugas_utas_latar()
 
-takdir.soft tele = terima_portal(p)
-tutup_portal(p)
+takdir.soft tele = tangkap(p)
 ketik("[CLI] MPPT Solar -> " + tele)
 
 layar_bersih()
 layar_piksel(2, 1, "garis_h", "#FBBF24")
 coba maka
-    ekspor("baterai.imah", { "tele": tele, "soc": soc })
-tabu galat maka
+    ekspor({ "tele": tele, "soc": soc }, "baterai.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error al registrar batería: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("surya.otim", "surya.snul")
+takdir.soft ui = muat_otim("surya.otim")
+takdir.soft gaya_snul = muat_snul("surya.snul")
 retas_memori_dom(ui, 1, "POTENCIA: " + tele)
 retas_memori_dom(ui, 2, "SOC: " + soc + "%")
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Controlador MPPT Arena ku() + utas/portal + .imah + GUI.',
   }),
@@ -2224,30 +2228,30 @@ pergi`,
 untuk array.dinamis
 sowan "lib/pipeline_hash.unll"
 
-takdir.soft fases = ko("lint", "pruebas", "empaquetar")
+takdir.soft fases = ["lint", "pruebas", "empaquetar"]
 takdir.soft p = buka_portal()
 
-utas maka
-    kirim_portal(p, tanda_artefak("unul-es-500", fases[3]))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, tanda_artefak("unul-es-500", fases[3]))
 putus
+utas tugas_utas_latar()
 
-takdir.soft firma = terima_portal(p)
-tutup_portal(p)
+takdir.soft firma = tangkap(p)
 ketik("[CLI] Firma artefacto=" + firma)
 
 layar_bersih()
 layar_piksel(1, 2, "kotak", "#60A5FA")
 coba maka
-    ekspor("build_log.imah", { "fase": fases[3], "firma": firma })
-tabu galat maka
+    ekspor({ "fase": fases[3], "firma": firma }, "build_log.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error en build_log: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ci.otim", "ci.snul")
+takdir.soft ui = muat_otim("ci.otim")
+takdir.soft gaya_snul = muat_snul("ci.snul")
 retas_memori_dom(ui, 1, "FASE: " + fases[3])
 retas_memori_dom(ui, 2, "HASH: " + firma)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Runner CI/CD utas/portal + hash() + .imah + GUI.',
   }),
@@ -2271,13 +2275,13 @@ pergi`,
 untuk array.dinamis
 sowan "lib/aqi_hitung.unll"
 
-takdir.soft lecturas = ko(22, 41, 88)
+takdir.soft lecturas = [22, 41, 88]
 takdir.soft nivel = kelas_aqi(lecturas[3])
 
 coba maka
-    takdir.soft web = ambil_web("http://127.0.0.1:8081/aqi/madrid")
+    takdir.soft web = ambil("http://127.0.0.1:8081/aqi/madrid")
     ketik("[HTTP] Estación remota: " + web)
-tabu galat maka
+tabu melanggar galat maka
     ketik("[HTTP] Respaldo local activo: " + galat)
 pasrah
 
@@ -2285,16 +2289,16 @@ ketik("[CLI] PM2.5=" + lecturas[3] + " -> " + nivel)
 layar_bersih()
 layar_piksel(2, 2, "garis_h", "#4ADE80")
 coba maka
-    ekspor("cuaca_aqi.imah", { "pm25": lecturas[3], "nivel": nivel })
-tabu galat maka
+    ekspor({ "pm25": lecturas[3], "nivel": nivel }, "cuaca_aqi.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error al guardar AQI: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("udara.otim", "udara.snul")
+takdir.soft ui = muat_otim("udara.otim")
+takdir.soft gaya_snul = muat_snul("udara.snul")
 retas_memori_dom(ui, 1, "PM2.5: " + lecturas[3])
 retas_memori_dom(ui, 2, "NIVEL: " + nivel)
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Estación AQI HTTP + ko() + .imah + GUI.',
   }),
@@ -2319,31 +2323,31 @@ butuh .anu
 untuk array.dinamis
 sowan "lib/beban_ev.unll"
 
-takdir.hard TOKEN_EV = rahasia("OCPP_ES_TOKEN")
-takdir.soft plazas = ko("PLAZA-1", "PLAZA-2", "PLAZA-3")
+takdir.hard TOKEN_EV = tarik_rahasia("OCPP_ES_TOKEN")
+takdir.soft plazas = ["PLAZA-1", "PLAZA-2", "PLAZA-3"]
 takdir.soft p = buka_portal()
 
-utas maka
-    kirim_portal(p, bagi_daya_ev(210, 3))
+ciptakan fungsi tugas_utas_latar() maka
+    lempar(p, bagi_daya_ev(210, 3))
 putus
+utas tugas_utas_latar()
 
-takdir.soft kw_plaza = terima_portal(p)
-tutup_portal(p)
+takdir.soft kw_plaza = tangkap(p)
 ketik("[CLI] Potencia asignada=" + kw_plaza + " kW | Plaza=" + plazas[1])
 
 layar_bersih()
 layar_piksel(1, 2, "garis_h", "#A3E635")
 coba maka
-    ekspor("sesi_ev.imah", { "plaza": plazas[1], "kw": kw_plaza, "sig": hash(TOKEN_EV) })
-tabu galat maka
+    ekspor({ "plaza": plazas[1], "kw": kw_plaza, "sig": hash(TOKEN_EV) }, "sesi_ev.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error de sesión EV: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("ev.otim", "ev.snul")
+takdir.soft ui = muat_otim("ev.otim")
+takdir.soft gaya_snul = muat_snul("ev.snul")
 retas_memori_dom(ui, 1, "ASIGNACION: " + kw_plaza + " kW")
 retas_memori_dom(ui, 2, "PLAZA: " + plazas[1])
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Balanceador EV utas/portal + .anu + .imah + GUI.',
   }),
@@ -2367,7 +2371,7 @@ pergi`,
 untuk array.dinamis
 sowan "lib/pola_nada.unll"
 
-takdir.soft notas = ko("e4", "g4", "b4", "e5")
+takdir.soft notas = ["e4", "g4", "b4", "e5"]
 takdir.soft paso = 1
 layar_bersih()
 
@@ -2378,16 +2382,16 @@ effort 4 kali maka
 putus
 
 coba maka
-    ekspor("lagu_bank.imah", { "banco": "Chip-ES01", "bpm": 124, "nota": notas[1] })
-tabu galat maka
+    ekspor({ "banco": "Chip-ES01", "bpm": 124, "nota": notas[1] }, "lagu_bank.imah")
+tabu melanggar galat maka
     ketik("[IMAH] Error al guardar banco: " + galat)
 pasrah
 
-takdir.soft ui = rakit_ui("musik.otim", "musik.snul")
+takdir.soft ui = muat_otim("musik.otim")
+takdir.soft gaya_snul = muat_snul("musik.snul")
 retas_memori_dom(ui, 1, "TEMPO: 124 BPM")
 retas_memori_dom(ui, 2, label_ketukan(1, notas[1]))
-jalan_ui(ui)
-pasrah(ui)
+tampilkan_gui(ui, gaya_snul, "UNUL GUI")
 pergi`,
     summary: 'Verificado Enki C (0 errores) — Secuenciador chiptune effort + ko() + .imah + GUI.',
   }),

@@ -27,8 +27,8 @@ const V10_DEBUG_ARCHETYPES: V10DebugArchetype[] = [
       ko: 'untuk array.dinamis 프라그마 누락으로 발생한 Sihir Array Tertidur Kiamat 수정',
     },
     brokenUnul: `datang
-takdir.soft antrean = ko("JOB-1", "JOB-2")
-tambah(antrean, "JOB-3")
+takdir.soft antrean = ["JOB-1", "JOB-2"]
+tambah_array(antrean, "JOB-3")
 ketik("Total: " + panjang(antrean))
 pergi`,
     diagnosis: {
@@ -39,8 +39,8 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft antrean = ko("JOB-1", "JOB-2")
-tambah(antrean, "JOB-3")
+takdir.soft antrean = ["JOB-1", "JOB-2"]
+tambah_array(antrean, "JOB-3")
 ketik("Total: " + panjang(antrean))
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/v10/dbg-semi-pragma',
@@ -90,7 +90,7 @@ ciptakan fungsi jumlah_arr(xs) maka
     putus
     pulang acc
 putus
-ketik(jumlah_arr(ko(5, 10, 15)))
+ketik(jumlah_arr([5, 10, 15]))
 pergi`,
     diagnosis: {
       fr: 'En UNUL canonique, la boucle conditionnelle s écrit **`siklus selama <cond> maka ... putus`**. Omettre `siklus` désynchronise la pile de blocs `putus` dans le parseur.',
@@ -109,7 +109,7 @@ ciptakan fungsi jumlah_arr(xs) maka
     putus
     pulang acc
 putus
-ketik(jumlah_arr(ko(5, 10, 15)))
+ketik(jumlah_arr([5, 10, 15]))
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/v10/dbg-semi-siklus',
   },
@@ -306,18 +306,19 @@ pergi`,
       ko: '가변 포털 핸들 경합과 중첩 함수 스코프 누수 복합 결함 수정 (BUG-ENKI-13 + 17)',
     },
     brokenUnul: `datang
+untuk array.dinamis
 takdir.soft bus = buka_portal(4)
 ciptakan fungsi pekerja() maka
     takdir.soft i = 1
     siklus selama i <= 2 maka
-        ketik(terima_portal(bus))
+        ketik(tangkap(bus))
         i = i + 1
     putus
 putus
 utas pekerja()
 takdir.soft i = 1
 siklus selama i <= 2 maka
-    kirim_portal(bus, "P-" + i)
+    lempar(bus, "P-" + i)
     i = i + 1
 putus
 pergi`,
@@ -328,13 +329,14 @@ pergi`,
       ko: '세 가지 치명적 결함이 겹쳐 있습니다: (1) 가변 `takdir.soft bus`(**BUG-ENKI-13**), (2) 워커와 메인의 변수명 `i` 충돌(**BUG-ENKI-17**), (3) 워커 내부 `coba/tabu` 부재(**BUG-ENKI-15**). `takdir.hard PORTAL_BUS`, 고유 변수명 `idx_w`/`idx_m`, 내부 `coba/tabu/pasrah`로 수정하세요.',
     },
     fixedUnul: `datang
+untuk array.dinamis
 takdir.hard PORTAL_BUS = buka_portal(4)
 
 ciptakan fungsi pekerja() maka
     coba maka
         takdir.soft idx_w = 1
         siklus selama idx_w <= 2 maka
-            ketik("[TERIMA] " + terima_portal(PORTAL_BUS))
+            ketik("[TERIMA] " + tangkap(PORTAL_BUS))
             idx_w = idx_w + 1
         putus
     tabu melanggar ralat maka
@@ -345,10 +347,9 @@ putus
 utas pekerja()
 takdir.soft idx_m = 1
 siklus selama idx_m <= 2 maka
-    kirim_portal(PORTAL_BUS, "P-" + idx_m)
+    lempar(PORTAL_BUS, "P-" + idx_m)
     idx_m = idx_m + 1
 putus
-jeda("1s")
 pergi`,
     sourceRef: 'ai.wisatamasalalu.kaca.blog/engine#bug-enki-13',
   },
@@ -363,7 +364,7 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.statis
-takdir.soft slot = ku(10, 20, 30)
+takdir.soft slot = [10, 20, 30]
 takdir.soft aktif = 0
 jika bukan aktif maka
     ketik("Slot awal: " + slot[0])
@@ -377,7 +378,7 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.statis
-takdir.soft slot = ku(10, 20, 30)
+takdir.soft slot = [10, 20, 30]
 takdir.soft aktif = 0
 jika aktif == 0 maka
     ketik("Slot awal (1-indexed): " + slot[1])

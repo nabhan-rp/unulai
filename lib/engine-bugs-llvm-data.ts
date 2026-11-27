@@ -556,12 +556,12 @@ export const LLVM_MIGRATION_PHASES: LlvmMigrationPhase[] = [
     id: 'phase-1-stabilize-c',
     order: 'Tahap 01',
     title: 'Stabilisasi Enki C sebagai Golden Reference',
-    subtitle: 'Perbaiki 18 bug inti & celah pentest sebelum menulis backend baru',
+    subtitle: 'Perbaiki 24 bug inti & celah pentest sebelum menulis backend baru',
     summary:
       'Sebelum membangun backend LLVM, Enki C harus dijadikan oracle referensi yang perilakunya konsisten dan bebas undefined behavior. Jika perilaku C masih penuh bug diam-diam (seperti `bukan` yang selalu false, `sowan` use-after-free, atau `impor()` memotong array `.imah`), tim migrasi tidak punya patokan kebenaran.',
     deliverables: [
-      'Menutup 18 bug terverifikasi (BUG-ENKI-01 s.d. BUG-ENKI-18) dengan PR komunitas di github.com/wisatamasalalu/unul',
-      'Menyusun Golden Test Suite otomatis (input `.unul` → stdout + exit code eksak) dari contoh resmi & korpus 1.000 baris',
+      'Menutup 24 bug terverifikasi (BUG-ENKI-01 s.d. BUG-ENKI-24) dengan PR komunitas di github.com/wisatamasalalu/unul',
+      'Menyusun Golden Test Suite otomatis (input `.unul` → stdout + exit code eksak) dari contoh resmi & korpus 2.000 baris',
       'Membekukan spesifikasi formal tata bahasa UNUL (daftar token, prioritas operator, aturan 1-indexed, kontrak Kiamat)',
     ],
     unulAiRole:

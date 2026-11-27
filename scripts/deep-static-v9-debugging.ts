@@ -24,7 +24,7 @@ const V9_DEBUG_ARCHETYPES: V9DebugArchetype[] = [
     },
     brokenUnul: `datang
 untuk array.dinamis
-takdir.soft angka = ko(10, 20, 30)
+takdir.soft angka = [10, 20, 30]
 takdir.soft i = 0
 takdir.soft total = 0
 siklus selama i < panjang(angka) maka
@@ -39,7 +39,7 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft angka = ko(10, 20, 30)
+takdir.soft angka = [10, 20, 30]
 takdir.soft i = 1
 takdir.soft total = 0
 siklus selama i <= panjang(angka) maka
@@ -58,7 +58,7 @@ pergi`,
       en: 'Fixing Sihir Array Tertidur Kiamat When Using ko() Without Pragma',
     },
     brokenUnul: `datang
-takdir.soft nilai = ko(80, 90, 85)
+takdir.soft nilai = [80, 90, 85]
 ketik("Elemen 1: " + nilai[1])
 pergi`,
     diagnosis: {
@@ -67,7 +67,7 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft nilai = ko(80, 90, 85)
+takdir.soft nilai = [80, 90, 85]
 ketik("Elemen 1: " + nilai[1])
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/debug/menengah-pragma-dinamis',
@@ -81,7 +81,7 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.dinamis
-takdir.soft d = ko(9, 4, 7)
+takdir.soft d = [9, 4, 7]
 takdir.soft j = 1
 siklus selama j <= panjang(d) maka
     jika d[j] > d[j + 1] maka
@@ -96,7 +96,7 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft d = ko(9, 4, 7)
+takdir.soft d = [9, 4, 7]
 takdir.soft j = 1
 siklus selama j < panjang(d) maka
     jika d[j] > d[j + 1] maka
@@ -133,7 +133,7 @@ takdir.soft kol = pecah_teks("Kopi;3;25000", ";")
 coba
     takdir.soft subtotal = ke_angka(kol[2]) * ke_angka(kol[3])
     ketik("Subtotal: Rp" + subtotal)
-tabu galat
+tabu melanggar galat maka
     ketik("Format angka CSV salah: " + galat)
 pasrah
 pergi`,
@@ -148,7 +148,7 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.dinamis
-takdir.soft a = ko(10, 20, 30, 40)
+takdir.soft a = [10, 20, 30, 40]
 takdir.soft kiri = 1
 takdir.soft kanan = panjang(a)
 siklus selama kiri <= kanan maka
@@ -162,7 +162,7 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft a = ko(10, 20, 30, 40)
+takdir.soft a = [10, 20, 30, 40]
 takdir.soft kiri = 1
 takdir.soft kanan = panjang(a)
 takdir.soft ketemu = -1
@@ -171,7 +171,7 @@ siklus selama kiri <= kanan maka
     jika a[mid] == 30 maka
         ketemu = mid
         kiri = kanan + 1
-    kecuali a[mid] < 30 maka
+    lain jika a[mid] < 30 maka
         kiri = mid + 1
     lain maka
         kanan = mid - 1
@@ -190,7 +190,7 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.dinamis
-takdir.soft skor = ko()
+takdir.soft skor = []
 takdir.soft rata = 0 / panjang(skor)
 ketik(rata)
 pergi`,
@@ -200,7 +200,7 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft skor = ko()
+takdir.soft skor = []
 jika panjang(skor) == 0 maka
     ketik("Belum ada data skor untuk dirata-rata.")
 lain maka
@@ -310,7 +310,7 @@ takdir.soft cfg = { "tema": "terang" }
 jika cari(DB) maka
     coba
         cfg = impor(DB)
-    tabu galat
+    tabu melanggar galat maka
         ketik("Pakai default: " + galat)
     pasrah
 lain maka
@@ -328,7 +328,7 @@ pergi`,
       en: 'Fixing Missing untuk array.statis Pragma When Calling ku()',
     },
     brokenUnul: `datang
-takdir.soft slot = ku(1, 2, 3)
+takdir.soft slot = [1, 2, 3]
 ketik(slot[1])
 pergi`,
     diagnosis: {
@@ -337,7 +337,7 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.statis
-takdir.soft slot = ku(1, 2, 3)
+takdir.soft slot = [1, 2, 3]
 ketik("Slot 1: " + slot[1])
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/debug/menengah-pragma-statis',
@@ -362,7 +362,7 @@ takdir.soft isi = ""
 jika cari("opsional_tidak_ada.log") maka
     coba
         isi = baca("opsional_tidak_ada.log")
-    tabu galat
+    tabu melanggar galat maka
         isi = ""
     pasrah
 putus
@@ -379,7 +379,7 @@ pergi`,
     },
     brokenUnul: `datang
 ekspor({ "admin": "aktif" }, "akun.imah")
-takdir.soft hasil = cari_imah("akun.imah", "tamu")
+takdir.soft hasil = tarik_imah("akun.imah", "tamu")
 ketik(hasil |> huruf_besar())
 pergi`,
     diagnosis: {
@@ -388,7 +388,7 @@ pergi`,
     },
     fixedUnul: `datang
 ekspor({ "admin": "aktif" }, "akun.imah")
-takdir.soft hasil = cari_imah("akun.imah", "tamu")
+takdir.soft hasil = tarik_imah("akun.imah", "tamu")
 jika hasil != kosong maka
     ketik(hasil |> huruf_besar())
 lain maka
@@ -415,7 +415,7 @@ pergi`,
     },
     fixedUnul: `datang
 tulis("harian.log", "Baris 1\n")
-takdir.soft lama = cari("harian.log") ? baca("harian.log") : ""
+takdir.soft lama = jika cari("harian.log") maka baca("harian.log") lain ""
 tulis("harian.log", lama + "Baris 2\n")
 ketik(baca("harian.log"))
 pergi`,
@@ -430,7 +430,7 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.dinamis
-ekspor({ "item": ko() }, "keranjang.imah")
+ekspor({ "item": [] }, "keranjang.imah")
 takdir.soft k = impor("keranjang.imah")
 ketik("Item pertama: " + k.item[1])
 pergi`,
@@ -440,7 +440,7 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.dinamis
-ekspor({ "item": ko() }, "keranjang.imah")
+ekspor({ "item": [] }, "keranjang.imah")
 takdir.soft k = impor("keranjang.imah")
 jika panjang(k.item) > 0 maka
     ketik("Item pertama: " + k.item[1])
@@ -510,8 +510,8 @@ pergi`,
     },
     brokenUnul: `datang
 tulis("data.txt", "rahasia")
-enkripsi_berkas("data.txt", "Kunci99")
-dekripsi_berkas("data.txt", "Kunci99")
+enkripsi_berkas("data.txt", "Kunci99", "data.choe")
+dekripsi_berkas("data.txt", "Kunci99", "data.txt.pulih.txt")
 pergi`,
     diagnosis: {
       id: '`enkripsi_berkas("data.txt", ...)` menghasilkan berkas bernama `data.txt.choe`. Saat membuka segel, `dekripsi_berkas()` wajib menerima jalur `data.txt.choe`.',
@@ -519,11 +519,11 @@ pergi`,
     },
     fixedUnul: `datang
 tulis("data.txt", "rahasia")
-enkripsi_berkas("data.txt", "Kunci99")
+enkripsi_berkas("data.txt", "Kunci99", "data.choe")
 coba
-    dekripsi_berkas("data.txt.choe", "Kunci99")
+    dekripsi_berkas("data.txt.choe", "Kunci99", "data.txt.pulih.txt")
     ketik("Pulih: " + baca("data.txt"))
-tabu galat
+tabu melanggar galat maka
     ketik("Dekripsi gagal: " + galat)
 pasrah
 pergi`,
@@ -572,7 +572,7 @@ pergi`,
 coba
     takdir.soft res = ambil("https://httpbin.org/get")
     ketik("Respon diterima: " + panjang(res) + "B")
-tabu galat
+tabu melanggar galat maka
     ketik("[FALLBACK] Jaringan tidak terjangkau: " + galat)
 pasrah
 pergi`,
@@ -588,7 +588,6 @@ pergi`,
     brokenUnul: `datang
 effort 2 kali maka
     ketik("Coba konek...")
-    jeda("20ms")
 putus
 pergi`,
     diagnosis: {
@@ -598,7 +597,6 @@ pergi`,
     fixedUnul: `datang
 effort 2 kali maka
     ketik("Coba konek...")
-    jeda("1s")
 putus
 ketik("Retry selesai tepat waktu.")
 pergi`,
@@ -647,8 +645,10 @@ pergi`,
     fixedUnul: `datang
 ekspor({ "status": "aman" }, "lokal_uji.imah")
 takdir.soft mentah = baca("lokal_uji.imah")
-takdir.soft bahaya = (panjang(ganti_teks(mentah, "eksekusi(", "")) < panjang(mentah)) || (panjang(ganti_teks(mentah, "evaluasi(", "")) < panjang(mentah))
-jika bahaya maka
+takdir.soft bahaya = 0
+jika panjang(ganti_teks(mentah, "eksekusi(", "")) < panjang(mentah) maka bahaya = 1 putus
+jika panjang(ganti_teks(mentah, "evaluasi(", "")) < panjang(mentah) maka bahaya = 1 putus
+jika bahaya == 1 maka
     ketik("[TOLAK] Pola eksekusi terdeteksi di berkas .imah!")
 lain maka
     takdir.soft aman = impor("lokal_uji.imah")
@@ -697,7 +697,7 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.dinamis
-takdir.soft log_global = ko()
+takdir.soft log_global = []
 ciptakan fungsi catat(pesan) maka
     tambah_array(log_global, pesan)
 putus
@@ -807,7 +807,7 @@ pergi`,
     brokenUnul: `datang
 takdir.soft skor = 95
 jika skor >= 60 maka ketik("C")
-kecuali skor >= 85 maka ketik("A")
+lain jika skor >= 85 maka ketik("A")
 lain maka ketik("D") putus
 pergi`,
     diagnosis: {
@@ -818,9 +818,9 @@ pergi`,
 takdir.soft skor = 95
 jika skor >= 85 maka
     ketik("A")
-kecuali skor >= 75 maka
+lain jika skor >= 75 maka
     ketik("B")
-kecuali skor >= 60 maka
+lain jika skor >= 60 maka
     ketik("C")
 lain maka
     ketik("D")
@@ -909,8 +909,8 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.dinamis
-takdir.soft nama = ko("CPU", "Database .imah")
-takdir.soft val = ko("12%", "OK")
+takdir.soft nama = ["CPU", "Database .imah"]
+takdir.soft val = ["12%", "OK"]
 takdir.soft i = 1
 siklus selama i <= panjang(nama) maka
     ketik("| " + nama[i] + " | " + val[i] + " |")
@@ -929,8 +929,8 @@ ciptakan fungsi pad(t, n) maka
     pulang s
 putus
 
-takdir.soft nama = ko("CPU", "Database .imah")
-takdir.soft val = ko("12%", "OK")
+takdir.soft nama = ["CPU", "Database .imah"]
+takdir.soft val = ["12%", "OK"]
 takdir.soft i = 1
 siklus selama i <= panjang(nama) maka
     ketik("| " + pad(nama[i], 16) + " | " + pad(val[i], 5) + " |")
@@ -1081,8 +1081,8 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.dinamis
-takdir.soft antre = ko("A", "B", "C")
-takdir.soft selesai = ko("X")
+takdir.soft antre = ["A", "B", "C"]
+takdir.soft selesai = ["X"]
 takdir.soft i = 1
 siklus selama i <= panjang(antre) maka
     ketik(antre[i] + " | " + selesai[i])
@@ -1095,11 +1095,11 @@ pergi`,
     },
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft antre = ko("A", "B", "C")
-takdir.soft selesai = ko("X")
+takdir.soft antre = ["A", "B", "C"]
+takdir.soft selesai = ["X"]
 takdir.soft i = 1
 siklus selama i <= panjang(antre) maka
-    takdir.soft kanan = (i <= panjang(selesai)) ? selesai[i] : "-"
+    takdir.soft kanan = jika i <= panjang(selesai) maka selesai[i] lain "-"
     ketik(antre[i] + " | " + kanan)
     i = i + 1
 putus
@@ -1126,7 +1126,7 @@ pergi`,
 takdir.soft tab = "profil_lama"
 jika tab == "ringkasan" maka
     ketik("Panel Ringkasan")
-kecuali tab == "log" maka
+lain jika tab == "log" maka
     ketik("Panel Log")
 lain maka
     ketik("Panel Ringkasan (fallback default)")

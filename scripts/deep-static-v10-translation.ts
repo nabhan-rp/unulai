@@ -44,7 +44,7 @@ print("Total A:", total_a)`,
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft baris = ko("A,120", "B,80", "A,50")
+takdir.soft baris = ["A,120", "B,80", "A,50"]
 takdir.soft total_a = 0
 takdir.soft i = 1
 siklus selama i <= panjang(baris) maka
@@ -117,7 +117,7 @@ ciptakan fungsi jepit(v, batas_bawah, batas_atas) maka
     pulang v
 putus
 
-takdir.soft sampel = ko(-10, 42, 135)
+takdir.soft sampel = [-10, 42, 135]
 takdir.soft i = 1
 siklus selama i <= panjang(sampel) maka
     ketik("Norm#" + i + "=" + jepit(sampel[i], 0, 100))
@@ -155,14 +155,13 @@ for attempt in range(1, 4):
     unulCode: `datang
 takdir.soft ke = 1
 takdir.soft ok = 0
-siklus selama ke <= 3 && ok == 0 maka
+siklus selama ke <= 3  dan  ok == 0 maka
     coba maka
         takdir.soft res = ambil("https://api.local/health")
         ketik("OK: " + res)
         ok = 1
     tabu melanggar ralat maka
         ketik("Gagal percobaan #" + ke)
-        jeda("1s")
     pasrah
     ke = ke + 1
 putus
@@ -197,7 +196,7 @@ takdir.hard DB = "users_v10.imah"
 ekspor({ "alice": hash("Sec#1" + SALT) }, DB)
 
 takdir.soft pw = bisik("Sandi: ")
-takdir.soft tersimpan = cari_imah(DB, "alice")
+takdir.soft tersimpan = tarik_imah(DB, "alice")
 jika hash(pw + SALT) == tersimpan maka
     ketik("AUTH")
 lain maka
@@ -232,19 +231,28 @@ function move(next) {
     unulCode: `datang
 untuk array.dinamis
 takdir.soft status = "DRAFT"
-takdir.soft jejak = ko()
+takdir.soft jejak = []
 
-ciptakan fungsi pindah(target) maka
-    jika (status == "DRAFT" && target == "REVIEW") || (status == "REVIEW" && target == "PUBLISHED") maka
-        tambah(jejak, status + "->" + target)
-        status = target
-        pulang 1
+ciptakan fungsi pindah(status_arg, target) maka
+    jika status_arg == "DRAFT" dan target == "REVIEW" maka
+        pulang target
     putus
-    pulang 0
+    jika status_arg == "REVIEW" dan target == "PUBLISHED" maka
+        pulang target
+    putus
+    pulang status_arg
 putus
 
-pindah("REVIEW")
-pindah("PUBLISHED")
+takdir.soft s1 = pindah(status, "REVIEW")
+jika s1 != status maka
+    tambah_array(jejak, status + "->" + s1)
+    status = s1
+putus
+takdir.soft s2 = pindah(status, "PUBLISHED")
+jika s2 != status maka
+    tambah_array(jejak, status + "->" + s2)
+    status = s2
+putus
 ekspor(jejak, "state_audit.imah")
 ketik("Status akhir: " + status)
 pergi`,
@@ -273,12 +281,13 @@ for i := 0; i < 2; i++ { fmt.Println(<-ch) }`,
       ko: '`make(chan string, 4)`를 `takdir.hard CH = buka_portal(4)`(BUG-ENKI-13 안전)로, 고루틴을 로컬 `coba/tabu`가 포함된 `utas` 함수로 번역했습니다.',
     },
     unulCode: `datang
+untuk array.dinamis
 takdir.hard PORTAL_CH = buka_portal(4)
 
 ciptakan fungsi kirim_tugas() maka
     coba maka
-        kirim_portal(PORTAL_CH, "task-1")
-        kirim_portal(PORTAL_CH, "task-2")
+        lempar(PORTAL_CH, "task-1")
+        lempar(PORTAL_CH, "task-2")
     tabu melanggar ralat maka
         ketik("[GALAT] Gagal mengirim ke portal.")
     pasrah
@@ -287,7 +296,7 @@ putus
 utas kirim_tugas()
 takdir.soft idx_c = 1
 siklus selama idx_c <= 2 maka
-    ketik("Terima: " + terima_portal(PORTAL_CH))
+    ketik("Terima: " + tangkap(PORTAL_CH))
     idx_c = idx_c + 1
 putus
 pergi`,
@@ -356,7 +365,7 @@ takdir.hard MASTER_KEY = "VAULT_MASTER_2026"
 coba maka
     takdir.soft sandi = enkripsi("db_url=pg://prod", MASTER_KEY)
     tulis("vault_konfig.txt", sandi)
-    enkripsi_berkas("vault_konfig.txt", MASTER_KEY)
+    enkripsi_berkas("vault_konfig.txt", MASTER_KEY, "vault_konfig.choe")
     ketik("Brankas tersegel ke vault_konfig.txt.choe")
 tabu melanggar ralat maka
     ketik("Gagal menyegel brankas.")
@@ -386,13 +395,13 @@ for item in ["tx1", "tx2", "tx3"]:
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft item = ko("tx1", "tx2", "tx3")
-takdir.soft rantai = ko()
+takdir.soft item = ["tx1", "tx2", "tx3"]
+takdir.soft rantai = []
 takdir.soft prev = "00000000"
 takdir.soft i = 1
 siklus selama i <= panjang(item) maka
     takdir.soft h = hash(prev + item[i])
-    tambah(rantai, h)
+    tambah_array(rantai, h)
     prev = h
     i = i + 1
 putus
@@ -427,9 +436,9 @@ for (int i = 0; i < 6; i++) { ring[head] = samples[i]; head = (head + 1) % 4; }`
 untuk array.statis
 untuk array.dinamis
 takdir.hard KAP = 4
-takdir.soft ring = ku(0, 0, 0, 0)
+takdir.soft ring = [0, 0, 0, 0]
 takdir.soft kepala = 1
-takdir.soft sampel = ko(10, 20, 30, 40, 50, 60)
+takdir.soft sampel = [10, 20, 30, 40, 50, 60]
 
 takdir.soft i = 1
 siklus selama i <= panjang(sampel) maka
@@ -513,18 +522,18 @@ pergi`,
     unulCode: `datang
 untuk array.dinamis
 ciptakan fungsi eval_aman(ekspresi) maka
-    jika cocok(ekspresi, "^[0-9+\\-*/() ]+$") == 0 maka
-        pulang ko(0, 0, "BLOCKED")
+    jika cocok(ekspresi, "^[0-9+*/() -]+$") == 0 maka
+        pulang [0, 0, "BLOCKED"]
     putus
     coba maka
-        pulang ko(1, evaluasi(ekspresi), "OK")
+        pulang [1, evaluasi(ekspresi), "OK"]
     tabu melanggar ralat maka
-        pulang ko(0, 0, "EVAL_ERR")
+        pulang [0, 0, "EVAL_ERR"]
     pasrah
 putus
 
 takdir.soft r1 = eval_aman("(12 + 8) * 5")
-takdir.soft r2 = eval_aman("eksekusi(\"ls\")")
+takdir.soft r2 = eval_aman("eksekusi(\\\"ls\\\")")
 ketik("r1 ok=" + r1[1] + " val=" + r1[2] + " | r2 ok=" + r2[1] + " err=" + r2[3])
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/v10/tr-ultra-rust-sandbox',

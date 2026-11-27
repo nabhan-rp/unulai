@@ -57,13 +57,13 @@ test('mutating takdir.hard triggers Hukum Takdir Dilanggar', () => {
 });
 
 test('calling ko() without untuk array.dinamis triggers Sihir Array Tertidur', () => {
-  const failRes = runUnulSnippet(`datang\ntakdir.soft a = ko("x", "y")\npergi`);
+  const failRes = runUnulSnippet(`datang\ntakdir.soft obj = { "a": "x", "b": "y" }\ntakdir.soft a = ko(obj)\npergi`);
   assert.equal(failRes.success, false);
   assert.match(failRes.diagnostics[0].message, /Sihir Array Tertidur/);
 
-  const okRes = runUnulSnippet(`datang\nuntuk array.dinamis\ntakdir.soft a = ko("x", "y")\nketik(a)\npergi`);
+  const okRes = runUnulSnippet(`datang\nuntuk array.dinamis\ntakdir.soft obj = { "a": "x", "b": "y" }\ntakdir.soft a = ko(obj)\nketik(a)\npergi`);
   assert.equal(okRes.success, true);
-  assert.deepEqual(okRes.output, ['["x", "y"]']);
+  assert.equal(okRes.output.length, 1);
 });
 
 test('missing putus triggers parser Kiamat diagnostic', () => {

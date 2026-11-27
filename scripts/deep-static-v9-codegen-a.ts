@@ -125,7 +125,7 @@ ciptakan fungsi urutkan_menaik(data) maka
     pulang data
 putus
 
-takdir.soft nilai = ko(78, 92, 64, 85, 71, 99, 58)
+takdir.soft nilai = [78, 92, 64, 85, 71, 99, 58]
 takdir.soft hasil = urutkan_menaik(nilai)
 ketik("Hasil urut: " + hasil)
 ketik("Terendah: " + hasil[1] + " | Tertinggi: " + hasil[panjang(hasil)])
@@ -158,7 +158,7 @@ ciptakan fungsi cari_biner(daftar, target) maka
         takdir.soft tengah = bulatkan((kiri + kanan) / 2)
         jika daftar[tengah] == target maka
             pulang tengah
-        kecuali daftar[tengah] < target maka
+        lain jika daftar[tengah] < target maka
             kiri = tengah + 1
         lain maka
             kanan = tengah - 1
@@ -167,7 +167,7 @@ ciptakan fungsi cari_biner(daftar, target) maka
     pulang -1
 putus
 
-takdir.soft katalog = ko(5000, 12000, 18500, 25000, 42000, 75000, 99000)
+takdir.soft katalog = [5000, 12000, 18500, 25000, 42000, 75000, 99000]
 takdir.soft posisi = cari_biner(katalog, 42000)
 jika posisi > 0 maka
     ketik("Harga ditemukan di indeks #" + posisi)
@@ -199,18 +199,18 @@ untuk array.dinamis
 ciptakan fungsi sudah_ada(daftar, item) maka
     takdir.soft i = 1
     siklus selama i <= panjang(daftar) maka
-        jika daftar[i] == item maka pulang benar putus
+        jika daftar[i] == item maka pulang 1 putus
         i = i + 1
     putus
-    pulang salah
+    pulang 0
 putus
 
 ciptakan fungsi saring_unik(sumber) maka
-    takdir.soft unik = ko()
+    takdir.soft unik = []
     takdir.soft i = 1
     siklus selama i <= panjang(sumber) maka
         takdir.soft kata = sumber[i] |> huruf_kecil()
-        jika sudah_ada(unik, kata) == salah maka
+        jika sudah_ada(unik, kata) == 0 maka
             tambah_array(unik, kata)
         putus
         i = i + 1
@@ -218,7 +218,7 @@ ciptakan fungsi saring_unik(sumber) maka
     pulang unik
 putus
 
-takdir.soft tag_mentah = ko("UNUL", "cli", "Enki", "unul", "TUI", "CLI", "imah")
+takdir.soft tag_mentah = ["UNUL", "cli", "Enki", "unul", "TUI", "CLI", "imah"]
 takdir.soft tag_bersih = saring_unik(tag_mentah)
 ketik("Unik (" + panjang(tag_bersih) + "): " + tag_bersih)
 pergi`,
@@ -257,7 +257,7 @@ takdir.soft paragraf = "UNUL cepat, UNUL ringan! Mesin Enki membantu developer m
 takdir.soft bersih = paragraf |> huruf_kecil() |> ganti_teks(",", "") |> ganti_teks("!", "") |> ganti_teks(".", "")
 takdir.soft kata_kata = pecah_teks(bersih, " ")
 
-takdir.soft kunci = ko("unul", "enki", "skrip")
+takdir.soft kunci = ["unul", "enki", "skrip"]
 takdir.soft idx = 1
 siklus selama idx <= panjang(kunci) maka
     ketik("Kata '" + kunci[idx] + "': " + hitung_kemunculan(kata_kata, kunci[idx]) + "x")
@@ -285,12 +285,7 @@ pergi`,
 untuk array.dinamis
 ^^ Parser CSV transaksi dan agregasi omzet per kategori
 
-takdir.soft baris_csv = ko(
-    "Kopi Arabika;Minuman;3;28000",
-    "Roti Sourdough;Makanan;2;35000",
-    "Teh Matcha;Minuman;4;22000",
-    "Croissant Mentega;Makanan;5;18000"
-)
+takdir.soft baris_csv = ["Kopi Arabika;Minuman;3;28000", "Roti Sourdough;Makanan;2;35000", "Teh Matcha;Minuman;4;22000", "Croissant Mentega;Makanan;5;18000"]
 
 takdir.soft total_minuman = 0
 takdir.soft total_makanan = 0
@@ -306,7 +301,7 @@ siklus selama i <= panjang(baris_csv) maka
                 total_makanan = total_makanan + sub
             putus
             ketik("- " + kol[1] + " = Rp" + sub)
-        tabu galat
+        tabu melanggar galat maka
             ketik("Baris #" + i + " dilewati: " + galat)
         pasrah
     putus
@@ -343,10 +338,10 @@ takdir.hard POLA_SKU = "^SKU-[A-Z]{3}-[0-9]{4}$"
 ciptakan fungsi lapor_cek(label, nilai, pola) maka
     jika cocok(nilai, pola) maka
         ketik("[VALID] " + label + " -> " + nilai)
-        pulang benar
+        pulang 1
     lain maka
         ketik("[TOLAK] " + label + " -> " + nilai)
-        pulang salah
+        pulang 0
     putus
 putus
 
@@ -379,7 +374,7 @@ untuk array.dinamis
 ^^ Statistik deskriptif pada kumpulan skor ujian
 
 takdir.hard KKM = 75
-takdir.soft skor = ko(82, 68, 91, 75, 88, 60, 95, 79)
+takdir.soft skor = [82, 68, 91, 75, 88, 60, 95, 79]
 takdir.soft n = panjang(skor)
 
 takdir.soft terkecil = skor[1]
@@ -425,17 +420,18 @@ untuk array.dinamis
 ciptakan fungsi mengandung(teks, potongan) maka
     takdir.soft a = teks |> huruf_kecil()
     takdir.soft b = potongan |> huruf_kecil()
-    pulang panjang(ganti_teks(a, b, "")) < panjang(a)
+    jika panjang(ganti_teks(a, b, "")) < panjang(a) maka pulang 1 putus
+    pulang 0
 putus
 
-takdir.soft nama = ko("Keyboard Mekanikal Mini", "Mouse Wireless", "Keyboard Full RGB", "Keyboard Slim")
-takdir.soft harga = ko(450000, 180000, 720000, 390000)
+takdir.soft nama = ["Keyboard Mekanikal Mini", "Mouse Wireless", "Keyboard Full RGB", "Keyboard Slim"]
+takdir.soft harga = [450000, 180000, 720000, 390000]
 
 takdir.hard BATAS = 500000
 takdir.soft ketemu = 0
 takdir.soft i = 1
 siklus selama i <= panjang(nama) maka
-    jika mengandung(nama[i], "keyboard") && harga[i] <= BATAS maka
+    jika cocok(nama[i], "keyboard")  dan  harga[i] <= BATAS maka
         ketemu = ketemu + 1
         ketik(ketemu + ". " + nama[i] + " — Rp" + harga[i])
     putus
@@ -465,10 +461,10 @@ untuk array.dinamis
 ^^ Stack LIFO untuk riwayat Undo editor
 
 takdir.hard KAPASITAS = 5
-takdir.soft tumpukan = ko("", "", "", "", "")
+takdir.soft tumpukan = ["", "", "", "", ""]
 takdir.soft atas = 0
 
-takdir.soft aksi = ko("Tulis Judul", "Tambah Paragraf", "Sisip Gambar", "Hapus Spasi")
+takdir.soft aksi = ["Tulis Judul", "Tambah Paragraf", "Sisip Gambar", "Hapus Spasi"]
 takdir.soft i = 1
 siklus selama i <= panjang(aksi) maka
     jika atas < KAPASITAS maka
@@ -481,7 +477,7 @@ putus
 
 ketik("PEEK teratas: " + tumpukan[atas])
 takdir.soft langkah = 1
-siklus selama langkah <= 2 && atas > 0 maka
+siklus selama langkah <= 2  dan  atas > 0 maka
     ketik("[UNDO] " + tumpukan[atas])
     tumpukan[atas] = ""
     atas = atas - 1
@@ -511,12 +507,12 @@ untuk array.dinamis
 ^^ Antrean FIFO loket pelayanan dengan pointer kepala & ekor
 
 takdir.hard MENIT_LAYANAN = 4
-takdir.soft antrean = ko("A01-Rina", "A02-Budi", "A03-Sari", "A04-Dewa", "A05-Lina")
+takdir.soft antrean = ["A01-Rina", "A02-Budi", "A03-Sari", "A04-Dewa", "A05-Lina"]
 takdir.soft kepala = 1
 takdir.soft ekor = panjang(antrean)
 
 takdir.soft k = 1
-siklus selama k <= 3 && kepala <= ekor maka
+siklus selama k <= 3  dan  kepala <= ekor maka
     ketik("[LOKET] Melayani " + antrean[kepala])
     kepala = kepala + 1
     k = k + 1
@@ -584,12 +580,7 @@ untuk array.dinamis
 ^^ Analyzer log akses HTTP dan detektor latensi tinggi
 
 takdir.hard AMBANG_MS = 250
-takdir.soft log = ko(
-    "GET|/api/produk|200|48",
-    "POST|/api/pesanan|201|310",
-    "GET|/api/profil|404|22",
-    "GET|/api/laporan|500|640"
-)
+takdir.soft log = ["GET|/api/produk|200|48", "POST|/api/pesanan|201|310", "GET|/api/profil|404|22", "GET|/api/laporan|500|640"]
 
 takdir.soft s2 = 0
 takdir.soft s4 = 0
@@ -601,7 +592,7 @@ siklus selama i <= panjang(log) maka
     takdir.soft ms = ke_angka(b[4])
     jika st >= 500 maka
         s5 = s5 + 1
-    kecuali st >= 400 maka
+    lain jika st >= 400 maka
         s4 = s4 + 1
     lain maka
         s2 = s2 + 1
@@ -643,11 +634,7 @@ ciptakan fungsi buat_slug(judul) maka
         |> ganti_teks(" ", "-")
 putus
 
-takdir.soft judul = ko(
-    "Panduan Cepat: Belajar UNUL!",
-    "Kenapa Array UNUL Mulai Indeks 1?",
-    "Tips Memori, Pipa, dan Modul"
-)
+takdir.soft judul = ["Panduan Cepat: Belajar UNUL!", "Kenapa Array UNUL Mulai Indeks 1?", "Tips Memori, Pipa, dan Modul"]
 
 takdir.soft i = 1
 siklus selama i <= panjang(judul) maka
@@ -680,9 +667,9 @@ takdir.hard TARIF_PPN = 11
 ciptakan fungsi persen_diskon(subtotal) maka
     jika subtotal >= 1000000 maka
         pulang 15
-    kecuali subtotal >= 500000 maka
+    lain jika subtotal >= 500000 maka
         pulang 10
-    kecuali subtotal >= 250000 maka
+    lain jika subtotal >= 250000 maka
         pulang 5
     lain maka
         pulang 0
@@ -691,7 +678,7 @@ putus
 
 ciptakan fungsi hitung_struk(subtotal, kupon) maka
     takdir.soft pot_tier = bulatkan((subtotal * persen_diskon(subtotal)) / 100)
-    takdir.soft pot_kupon = ((kupon |> huruf_besar()) == "UNULHEMAT") ? 25000 : 0
+    takdir.soft pot_kupon = jika (kupon |> huruf_besar()) == "UNULHEMAT" maka 25000 lain 0
     takdir.soft dasar = subtotal - pot_tier - pot_kupon
     jika dasar < 0 maka dasar = 0 putus
     takdir.soft ppn = bulatkan((dasar * TARIF_PPN) / 100)
@@ -723,13 +710,13 @@ pergi`,
 untuk array.dinamis
 ^^ Matriks 2D 1-Indexed untuk rekap jam shift mingguan
 
-takdir.soft anggota = ko("Nadia", "Bima", "Tari")
-takdir.soft jadwal = ko(ko(8, 8, 7, 8, 9), ko(8, 6, 8, 8, 8), ko(9, 8, 8, 7, 8))
+takdir.soft anggota = ["Nadia", "Bima", "Tari"]
+takdir.soft daftar_jadwal = [[8, 8, 7, 8, 9], [8, 6, 8, 8, 8], [9, 8, 8, 7, 8]]
 
 takdir.soft total_tim = 0
 takdir.soft r = 1
 siklus selama r <= panjang(anggota) maka
-    takdir.soft baris = jadwal[r]
+    takdir.soft baris = daftar_jadwal[r]
     takdir.soft jam = 0
     takdir.soft h = 1
     siklus selama h <= panjang(baris) maka
@@ -763,7 +750,7 @@ pergi`,
 untuk array.dinamis
 ^^ Pencarian pasangan berjumlah tepat anggaran dengan Two-Pointer O(n)
 
-takdir.soft harga = ko(15000, 25000, 35000, 45000, 55000, 65000, 75000)
+takdir.soft harga = [15000, 25000, 35000, 45000, 55000, 65000, 75000]
 takdir.hard ANGGARAN = 100000
 
 takdir.soft kiri = 1
@@ -777,7 +764,7 @@ siklus selama kiri < kanan maka
         ketik("Paket #" + jumlah_pasangan + ": Rp" + harga[kiri] + " + Rp" + harga[kanan])
         kiri = kiri + 1
         kanan = kanan - 1
-    kecuali tot < ANGGARAN maka
+    lain jika tot < ANGGARAN maka
         kiri = kiri + 1
     lain maka
         kanan = kanan - 1
@@ -811,7 +798,7 @@ untuk array.dinamis
 sowan "util_catatan.unll"
 
 takdir.hard BERKAS_DB = "catatan_harian.imah"
-ekspor({ "pemilik": "Tim UNUL", "catatan": ko("Review PR parser", "Backup arsip", "Uji 1-indexed") }, BERKAS_DB)
+ekspor({ "pemilik": "Tim UNUL", "catatan": ["Review PR parser", "Backup arsip", "Uji 1-indexed"] }, BERKAS_DB)
 
 coba
     takdir.soft dimuat = impor(BERKAS_DB)
@@ -821,7 +808,7 @@ coba
         ketik(format_baris_catatan(i, dimuat.catatan[i]))
         i = i + 1
     putus
-tabu galat
+tabu melanggar galat maka
     ketik("Gagal memuat catatan: " + galat)
 pasrah
 pergi`,
@@ -863,8 +850,8 @@ untuk array.dinamis
 takdir.hard BERKAS = "anggaran_harian.imah"
 ekspor({
     "plafon": 150000,
-    "pos": ko("Sarapan", "Transportasi", "Makan Siang", "Kopi Sore"),
-    "nominal": ko(22000, 35000, 48000, 32000)
+    "pos": ["Sarapan", "Transportasi", "Makan Siang", "Kopi Sore"],
+    "nominal": [22000, 35000, 48000, 32000]
 }, BERKAS)
 
 takdir.soft data = impor(BERKAS)
@@ -907,17 +894,17 @@ untuk array.dinamis
 takdir.hard DB = "kontak_tim.imah"
 ekspor({ "andi": "0812-3300-1101 | Backend", "citra": "0813-4400-2202 | DevOps" }, DB)
 
-takdir.soft kueri = ko("citra", "tidak_ada")
+takdir.soft kueri = ["citra", "tidak_ada"]
 takdir.soft i = 1
 siklus selama i <= panjang(kueri) maka
     coba
-        takdir.soft info = cari_imah(DB, kueri[i])
+        takdir.soft info = tarik_imah(DB, kueri[i])
         jika info != kosong maka
             ketik("[KETEMU] " + kueri[i] + " -> " + info)
         lain maka
             ketik("[NIHIL] " + kueri[i] + " tidak ditemukan.")
         putus
-    tabu galat
+    tabu melanggar galat maka
         ketik("[GALAT] " + galat)
     pasrah
     i = i + 1
@@ -945,8 +932,8 @@ untuk array.dinamis
 ^^ Manajemen stok gudang mini dengan ambang peringatan otomatis
 
 takdir.hard STOK_MIN = 5
-takdir.soft barang = ko("Kabel LAN 5m", "Switch 8-Port", "Adaptor 12V", "Konektor RJ45")
-takdir.soft stok = ko(12, 4, 7, 3)
+takdir.soft barang = ["Kabel LAN 5m", "Switch 8-Port", "Adaptor 12V", "Konektor RJ45"]
+takdir.soft stok = [12, 4, 7, 3]
 
 jika stok[3] >= 4 maka stok[3] = stok[3] - 4 putus
 ekspor({ "barang": barang, "stok": stok }, "gudang_mini.imah")
@@ -980,8 +967,8 @@ pergi`,
 untuk array.dinamis
 ^^ Generator berkas laporan Markdown dari daftar tugas sprint
 
-takdir.soft tugas = ko("Refactor parser CSV", "Tambah tes HTTP", "Rapikan menu TUI")
-takdir.soft status = ko("Selesai", "Proses", "Selesai")
+takdir.soft tugas = ["Refactor parser CSV", "Tambah tes HTTP", "Rapikan menu TUI"]
+takdir.soft status = ["Selesai", "Proses", "Selesai"]
 
 takdir.soft md = "# Laporan Sprint\n\n| No | Tugas | Status |\n| --- | --- | --- |\n"
 takdir.soft selesai = 0
@@ -1020,7 +1007,7 @@ untuk array.dinamis
 tulis("log_auth.txt", "[INFO] Login sukses\n")
 tulis("log_api.txt", "[INFO] GET /health 200\n")
 
-takdir.soft sumber = ko("log_auth.txt", "log_api.txt", "log_opsional.txt")
+takdir.soft sumber = ["log_auth.txt", "log_api.txt", "log_opsional.txt"]
 takdir.soft gabungan = "=== LOG @" + waktu() + " ===\n"
 takdir.soft termuat = 0
 
@@ -1059,8 +1046,8 @@ pergi`,
 untuk array.dinamis
 sowan "prioritas.unll"
 
-takdir.soft tugas = ko("Tambal memori", "Rapikan README", "Siapkan rilis v2", "Bersihkan log")
-takdir.soft tingkat = ko("Tinggi", "Rendah", "Tinggi", "Sedang")
+takdir.soft tugas = ["Tambal memori", "Rapikan README", "Siapkan rilis v2", "Bersihkan log"]
+takdir.soft tingkat = ["Tinggi", "Rendah", "Tinggi", "Sedang"]
 
 takdir.soft i = 1
 takdir.soft mendesak = 0
@@ -1079,7 +1066,9 @@ pergi`,
         lang: 'unul',
         content: `^^ Modul utilitas prioritas tugas (.unll)
 ciptakan fungsi apakah_mendesak(level) maka
-    pulang (level |> huruf_besar()) == "TINGGI"
+    takdir.soft l = level |> huruf_besar()
+    jika l == "TINGGI" maka pulang 1 putus
+    pulang 0
 putus
 
 ciptakan fungsi label_prioritas(level) maka
@@ -1145,7 +1134,7 @@ pergi`,
 untuk array.dinamis
 ^^ Kalkulator split bill dengan pajak, layanan, dan simpan .imah
 
-takdir.soft peserta = ko("Dina", "Fajar", "Gilang", "Hana")
+takdir.soft peserta = ["Dina", "Fajar", "Gilang", "Hana"]
 takdir.soft subtotal = 360000
 takdir.soft layanan = bulatkan(subtotal * 5 / 100)
 takdir.soft pajak = bulatkan((subtotal + layanan) * 10 / 100)
@@ -1159,7 +1148,7 @@ coba
         ketik("- " + peserta[i] + " bayar Rp" + patungan)
         i = i + 1
     putus
-tabu galat
+tabu melanggar galat maka
     ketik("Gagal membagi tagihan: " + galat)
 pasrah
 pergi`,
@@ -1184,15 +1173,20 @@ pergi`,
 untuk array.dinamis
 ^^ Pelacak progres buku bacaan dan simpan ke rak_buku.imah
 
-takdir.soft judul = ko("Arsitektur Compiler", "Clean Code Praktis", "Dasar Jaringan")
-takdir.soft dibaca = ko(320, 145, 0)
-takdir.soft total = ko(320, 290, 240)
+takdir.soft judul = ["Arsitektur Compiler", "Clean Code Praktis", "Dasar Jaringan"]
+takdir.soft dibaca = [320, 145, 0]
+takdir.soft total = [320, 290, 240]
 
 takdir.soft tuntas = 0
 takdir.soft i = 1
 siklus selama i <= panjang(judul) maka
     takdir.soft persen = bulatkan((dibaca[i] * 100) / total[i])
-    takdir.soft st = (persen >= 100) ? "Selesai" : ((persen > 0) ? "Dibaca" : "Antre")
+    takdir.soft st = "Antre"
+    jika persen >= 100 maka
+        st = "Selesai"
+    lain jika persen > 0 maka
+        st = "Dibaca"
+    putus
     jika st == "Selesai" maka tuntas = tuntas + 1 putus
     ketik(i + ". " + judul[i] + " [" + st + "] " + persen + "%")
     i = i + 1
@@ -1222,7 +1216,7 @@ pergi`,
 untuk array.dinamis
 sowan "berkas.unll"
 
-takdir.soft daftar = ko("main.unul", "helper.unll", "cache.imah", "cli.unul", "README.md")
+takdir.soft daftar = ["main.unul", "helper.unll", "cache.imah", "cli.unul", "README.md"]
 takdir.soft c_unul = 0
 takdir.soft c_unll = 0
 takdir.soft c_imah = 0
@@ -1307,8 +1301,8 @@ untuk array.dinamis
 
 tulis("pelanggan.csv", "Ayu,AYU@UNUL.ID,Bandung\nBagas,Bagas@UNUL.id,Surabaya\n")
 takdir.soft baris = pecah_teks(baca("pelanggan.csv"), "\n")
-takdir.soft nama_list = ko()
-takdir.soft email_list = ko()
+takdir.soft nama_list = []
+takdir.soft email_list = []
 
 takdir.soft i = 1
 siklus selama i <= panjang(baris) maka
@@ -1344,9 +1338,9 @@ pergi`,
 untuk array.dinamis
 sowan "akademik.unll"
 
-takdir.soft matkul = ko("Struktur Data", "Sistem Operasi", "Basis Data", "Jaringan")
-takdir.soft sks = ko(4, 3, 3, 2)
-takdir.soft huruf = ko("A", "B", "A", "B")
+takdir.soft matkul = ["Struktur Data", "Sistem Operasi", "Basis Data", "Jaringan"]
+takdir.soft sks = [4, 3, 3, 2]
+takdir.soft huruf = ["A", "B", "A", "B"]
 
 takdir.soft mutu = 0
 takdir.soft total_sks = 0
@@ -1397,7 +1391,7 @@ putus`,
 untuk array.dinamis
 ^^ Pelacak kebiasaan harian dan rekor streak beruntun
 
-takdir.soft log_7 = ko(1, 1, 1, 0, 1, 1, 1)
+takdir.soft log_7 = [1, 1, 1, 0, 1, 1, 1]
 takdir.soft kini = 0
 takdir.soft terbaik = 0
 takdir.soft aktif = 0
@@ -1448,8 +1442,9 @@ takdir.hard BERKAS = "counter_faktur.imah"
 takdir.soft nomor = 0
 jika cari(BERKAS) maka
     coba
-        nomor = impor(BERKAS).terakhir
-    tabu galat
+        takdir.soft data_lama = impor(BERKAS)
+        nomor = data_lama.terakhir
+    tabu melanggar galat maka
         nomor = 0
     pasrah
 putus
@@ -1490,7 +1485,7 @@ ciptakan fungsi ambil_retry(url, maks) maka
         coba
             takdir.soft res = ambil(url)
             jika panjang(res) > 0 maka pulang res putus
-        tabu galat
+        tabu melanggar galat maka
             ketik("[ULANG #" + coba_ke + "] " + galat)
         pasrah
         coba_ke = coba_ke + 1
@@ -1525,15 +1520,15 @@ pergi`,
 takdir.hard HOOK = "https://httpbin.org/post"
 
 ciptakan fungsi kirim_notif(judul, isi) maka
-    jika panjang(judul) == 0 || panjang(isi) == 0 maka pulang salah putus
-    takdir.soft body = "{\"judul\":\"" + judul + "\",\"isi\":\"" + isi + "\"}"
+    jika panjang(judul) == 0  atau  panjang(isi) == 0 maka pulang 0 putus
+    takdir.soft body = "{\\\"judul\\\":\\\"" + judul + "\\\",\\\"isi\\\":\\\"" + isi + "\\\"}"
     coba
-        takdir.soft res = kirim(HOOK, body)
+        takdir.soft res = setor(HOOK, body)
         ketik("[TERKIRIM] Respon=" + panjang(res) + "B")
-        pulang benar
-    tabu galat
+        pulang 1
+    tabu melanggar galat maka
         ketik("[GAGAL] " + galat)
-        pulang salah
+        pulang 0
     pasrah
 putus
 
@@ -1559,11 +1554,11 @@ pergi`,
     unulCode: `datang
 ^^ Sinkronisasi profil via HTTP PUT ubah() dengan cadangan offline .imah
 
-takdir.soft profil = { "nama": "Rani Pratama", "peran": "Maintainer", "tersinkron": salah }
+takdir.soft profil = { "nama": "Rani Pratama", "peran": "Maintainer", "tersinkron": 0 }
 coba
-    takdir.soft res = ubah("https://httpbin.org/put", "{\"nama\":\"Rani Pratama\"}")
-    jika panjang(res) > 0 maka profil.tersinkron = benar putus
-tabu galat
+    takdir.soft res = setor("https://httpbin.org/put", "{\\\"nama\\\":\\\"Rani Pratama\\\"}")
+    jika panjang(res) > 0 maka profil.tersinkron = 1 putus
+tabu melanggar galat maka
     ketik("[OFFLINE] Simpan ke antrean lokal (" + galat + ")")
 pasrah
 
@@ -1593,13 +1588,13 @@ pergi`,
 takdir.hard GARAM = "UNUL_SALT_2026_V9"
 
 ciptakan fungsi daftarkan(user, sandi) maka
-    jika panjang(user) < 3 || panjang(sandi) < 8 maka
+    jika panjang(user) < 3  atau  panjang(sandi) < 8 maka
         ketik("[TOLAK] Username >= 3 kar & sandi >= 8 kar.")
-        pulang salah
+        pulang 0
     putus
     ekspor({ "pengguna": user, "sandi_hash": hash(sandi + GARAM), "waktu": waktu() }, "akun_lokal.imah")
     ketik("[SUKSES] Akun '" + user + "' tersimpan aman.")
-    pulang benar
+    pulang 1
 putus
 
 takdir.soft sandi = bisik("Masukkan sandi baru: ")
@@ -1630,13 +1625,13 @@ takdir.hard GARAM = "UNUL_AUTH_99"
 takdir.hard DB = "users_auth.imah"
 ekspor({ "admin": hash("RahasiaKu2026" + GARAM) }, DB)
 
-takdir.soft coba_list = ko("salah1", "salah2", "RahasiaKu2026")
-takdir.soft target = cari_imah(DB, "admin")
+takdir.soft coba_list = ["salah1", "salah2", "RahasiaKu2026"]
+takdir.soft target = tarik_imah(DB, "admin")
 takdir.soft gagal = 0
 takdir.soft masuk = 0
 takdir.soft i = 1
 
-siklus selama i <= panjang(coba_list) && gagal < 3 && masuk == 0 maka
+siklus selama i <= panjang(coba_list)  dan  gagal < 3  dan  masuk == 0 maka
     jika hash(coba_list[i] + GARAM) == target maka
         masuk = 1
         ketik("[LOGIN OK] Percobaan #" + i)
@@ -1674,9 +1669,9 @@ tulis(ASLI, "RAHASIA: Rekap Bonus Q4 - Rp125.000.000\n")
 takdir.soft kunci = bisik("Kunci penyegelan .choe (min 6 kar): ")
 jika panjang(kunci) >= 6 maka
     coba
-        enkripsi_berkas(ASLI, kunci)
+        enkripsi_berkas(ASLI, kunci, ASLI + ".choe")
         jika cari(ASLI + ".choe") maka ketik("[TERSEGEL] " + ASLI + ".choe") putus
-    tabu galat
+    tabu melanggar galat maka
         ketik("[GALAT] " + galat)
     pasrah
 lain maka
@@ -1705,14 +1700,14 @@ pergi`,
 
 takdir.hard KUNCI = "KunciTim2026"
 tulis("dokumen_klien.txt", "Kontrak Layanan Tahunan UNUL Cloud")
-enkripsi_berkas("dokumen_klien.txt", KUNCI)
+enkripsi_berkas("dokumen_klien.txt", KUNCI, "dokumen_klien.txt.choe")
 
 takdir.soft target = "dokumen_klien.txt.choe"
-jika cocok(target, "\\.choe$") && cari(target) maka
+jika cocok(target, "\\.choe$")  dan  cari(target) maka
     coba
-        dekripsi_berkas(target, KUNCI)
-        ketik("[TERBUKA] " + baca("dokumen_klien.txt"))
-    tabu galat
+        dekripsi_berkas(target, KUNCI, "pulih.txt")
+        ketik("[TERBUKA] " + baca("pulih.txt"))
+    tabu melanggar galat maka
         ketik("[GALAT] " + galat)
     pasrah
 lain maka
@@ -1741,12 +1736,12 @@ butuh .anu
 ^^ Loader konfigurasi rahasia dari brankas .anu tanpa membocorkan plaintext
 
 ciptakan fungsi cek_rahasia(nama, nilai) maka
-    jika nilai != kosong && panjang(nilai) >= 8 maka
+    jika nilai != kosong  dan  panjang(nilai) >= 8 maka
         ketik("[OK] " + nama + " termuat (len=" + panjang(nilai) + ", hash=" + hash(nilai) + ")")
-        pulang benar
+        pulang 1
     putus
     ketik("[PERINGATAN] " + nama + " kosong atau terlalu pendek.")
-    pulang salah
+    pulang 0
 putus
 
 takdir.hard TOKEN_SIM = "sk_live_unul_99887766"
@@ -1841,8 +1836,8 @@ untuk array.dinamis
 tulis("artefak_a.txt", "versi=2.4.0\n")
 tulis("artefak_b.txt", "modul=enki_core\n")
 
-takdir.soft berkas = ko("artefak_a.txt", "artefak_b.txt")
-takdir.soft ref = ko(hash(baca("artefak_a.txt")), hash(baca("artefak_b.txt")))
+takdir.soft berkas = ["artefak_a.txt", "artefak_b.txt"]
+takdir.soft ref = [hash(baca("artefak_a.txt")), hash(baca("artefak_b.txt"))]
 tulis("artefak_b.txt", "modul=diubah\n")
 
 takdir.soft i = 1
@@ -1876,8 +1871,8 @@ pergi`,
 untuk array.dinamis
 ^^ Monitor kesehatan 3 endpoint HTTP
 
-takdir.soft nama = ko("Gateway API", "Docs Portal", "Webhook Echo")
-takdir.soft url = ko("https://httpbin.org/status/200", "https://httpbin.org/get", "https://httpbin.org/uuid")
+takdir.soft nama = ["Gateway API", "Docs Portal", "Webhook Echo"]
+takdir.soft url = ["https://httpbin.org/status/200", "https://httpbin.org/get", "https://httpbin.org/uuid"]
 
 takdir.soft sehat = 0
 takdir.soft i = 1
@@ -1886,7 +1881,7 @@ siklus selama i <= panjang(url) maka
         takdir.soft res = ambil(url[i])
         sehat = sehat + 1
         ketik("[UP]   " + nama[i] + " (" + panjang(res) + "B)")
-    tabu galat
+    tabu melanggar galat maka
         ketik("[DOWN] " + nama[i] + " -> " + galat)
     pasrah
     i = i + 1
@@ -1949,10 +1944,10 @@ pergi`,
 untuk array.dinamis
 ^^ Generator sandi acak dan validator kekuatan kata sandi
 
-takdir.soft besar = ko("A", "C", "E", "G", "K", "M", "P", "R")
-takdir.soft kecil = ko("b", "d", "f", "h", "j", "n", "q", "v")
-takdir.soft angka = ko("2", "3", "4", "5", "6", "7", "8", "9")
-takdir.soft simbol = ko("!", "@", "#", "%", "&", "*")
+takdir.soft besar = ["A", "C", "E", "G", "K", "M", "P", "R"]
+takdir.soft kecil = ["b", "d", "f", "h", "j", "n", "q", "v"]
+takdir.soft angka = ["2", "3", "4", "5", "6", "7", "8", "9"]
+takdir.soft simbol = ["!", "@", "#", "%", "&", "*"]
 
 takdir.soft sandi = ""
 effort 3 kali maka
@@ -1962,8 +1957,9 @@ effort 3 kali maka
     sandi = sandi + simbol[acak(1, panjang(simbol))]
 putus
 
-takdir.soft kuat = panjang(sandi) >= 12 && cocok(sandi, "[A-Z]") && cocok(sandi, "[0-9]")
-ketik("Sandi: " + sandi + " | Status: " + (kuat ? "KUAT" : "ULANG"))
+takdir.soft kuat = jika panjang(sandi) >= 12 dan cocok(sandi, "[A-Z]") == 1 dan cocok(sandi, "[0-9]") == 1 maka 1 lain 0
+takdir.soft status_sandi = jika kuat == 1 maka "KUAT" lain "ULANG"
+ketik("Sandi: " + sandi + " | Status: " + status_sandi)
 pergi`,
   },
   {
@@ -1992,7 +1988,7 @@ coba
     takdir.soft muat = impor("kapsul_aset.imah")
     tulis_biner("aset_pulih.dat", dari_base64(muat.payload_b64))
     ketik("[OK] Pulih. Checksum=" + muat.checksum)
-tabu galat
+tabu melanggar galat maka
     ketik("[GALAT] " + galat)
 pasrah
 pergi`,
@@ -2020,17 +2016,19 @@ untuk array.dinamis
 ciptakan fungsi boleh_aksi(peran, aksi) maka
     takdir.soft p = peran |> huruf_kecil()
     takdir.soft a = aksi |> huruf_kecil()
-    jika p == "admin" maka pulang benar putus
-    jika p == "editor" && (a == "baca" || a == "tulis") maka pulang benar putus
-    jika p == "tamu" && a == "baca" maka pulang benar putus
-    pulang salah
+    jika p == "admin" maka pulang 1 putus
+    jika p == "editor" dan a == "baca" maka pulang 1 putus
+    jika p == "editor" dan a == "tulis" maka pulang 1 putus
+    jika p == "tamu" dan a == "baca" maka pulang 1 putus
+    pulang 0
 putus
 
-takdir.soft peran = ko("admin", "editor", "editor", "tamu")
-takdir.soft aksi = ko("hapus", "tulis", "hapus", "baca")
+takdir.soft peran = ["admin", "editor", "editor", "tamu"]
+takdir.soft aksi = ["hapus", "tulis", "hapus", "baca"]
 takdir.soft i = 1
 siklus selama i <= panjang(peran) maka
-    ketik(peran[i] + ":" + aksi[i] + " => " + (boleh_aksi(peran[i], aksi[i]) ? "IZIN" : "TOLAK"))
+    takdir.soft status_izin = jika boleh_aksi(peran[i], aksi[i]) == 1 maka "IZIN" lain "TOLAK"
+    ketik(peran[i] + ":" + aksi[i] + " => " + status_izin)
     i = i + 1
 putus
 pergi`,

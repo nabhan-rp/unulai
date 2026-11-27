@@ -38,7 +38,7 @@ print(nums)`,
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft angka = ko(42, 15, 88, 7, 31)
+takdir.soft angka = [42, 15, 88, 7, 31]
 takdir.soft n = panjang(angka)
 takdir.soft i = 1
 siklus selama i <= n maka
@@ -76,7 +76,7 @@ console.log("Passed:", passed.length);`,
     unulCode: `datang
 untuk array.dinamis
 ciptakan fungsi saring_lulus(skor, kkm) maka
-    takdir.soft hasil = ko()
+    takdir.soft hasil = []
     takdir.soft i = 1
     siklus selama i <= panjang(skor) maka
         jika skor[i] >= kkm maka tambah_array(hasil, skor[i]) putus
@@ -85,7 +85,7 @@ ciptakan fungsi saring_lulus(skor, kkm) maka
     pulang hasil
 putus
 
-takdir.soft skor = ko(55, 82, 90, 68, 76)
+takdir.soft skor = [55, 82, 90, 68, 76]
 takdir.soft lulus = saring_lulus(skor, 75)
 ketik("Lulus: " + panjang(lulus) + " -> " + lulus)
 pergi`,
@@ -121,7 +121,7 @@ ciptakan fungsi cari_indeks(daftar, target) maka
     pulang -1
 putus
 
-takdir.soft data = ko(14, 29, 33, 47, 51)
+takdir.soft data = [14, 29, 33, 47, 51]
 ketik("Posisi 33: #" + cari_indeks(data, 33))
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/translasi/menengah-linear-search',
@@ -144,7 +144,7 @@ print("Total:", total)`,
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft baris = ko("apel,12000", "jeruk,15000", "mangga,18000")
+takdir.soft baris = ["apel,12000", "jeruk,15000", "mangga,18000"]
 takdir.soft total = 0
 takdir.soft i = 1
 siklus selama i <= panjang(baris) maka
@@ -177,7 +177,7 @@ print(is_palindrome("Kasur Rusak"))`,
 ciptakan fungsi cek_palindrom(teks) maka
     takdir.soft bersih = teks |> huruf_kecil() |> ganti_teks(" ", "")
     takdir.soft balik = bersih |> udang()
-    pulang bersih == balik
+    pulang jika bersih == balik maka 1 lain 0
 putus
 
 ketik("Kasur Rusak => " + cek_palindrom("Kasur Rusak"))
@@ -204,11 +204,12 @@ for (const hp of ["08123456789", "021555123"]) {
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.hard POLA_HP = "^08[0-9]{8,11}$"
-takdir.soft daftar = ko("08123456789", "021555123")
+takdir.hard POLA_HP = "^08[0-9]+$"
+takdir.soft daftar = ["08123456789", "021555123"]
 takdir.soft i = 1
 siklus selama i <= panjang(daftar) maka
-    ketik(daftar[i] + " => " + (cocok(daftar[i], POLA_HP) ? "VALID" : "TOLAK"))
+    takdir.soft label = jika cocok(daftar[i], POLA_HP) == 1 maka "VALID" lain "TOLAK"
+    ketik(daftar[i] + " => " + label)
     i = i + 1
 putus
 pergi`,
@@ -272,7 +273,7 @@ print(len(long_words), long_words)`,
     unulCode: `datang
 untuk array.dinamis
 takdir.soft kata = pecah_teks("belajar unul setiap hari agar mahir", " ")
-takdir.soft panjang_kata = ko()
+takdir.soft panjang_kata = []
 takdir.soft i = 1
 siklus selama i <= panjang(kata) maka
     jika panjang(kata[i]) >= 5 maka tambah_array(panjang_kata, kata[i]) putus
@@ -333,7 +334,7 @@ console.log("Avg latency:", avg, "ms");`,
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft lat = ko(42, 58, 35, 61, 49)
+takdir.soft lat = [42, 58, 35, 61, 49]
 takdir.soft jumlah = 0
 takdir.soft i = 1
 siklus selama i <= panjang(lat) maka
@@ -442,7 +443,7 @@ open("job.log", "w").write(old + entry)`,
     },
     unulCode: `datang
 takdir.soft entri = "[" + waktu() + "] Job selesai\n"
-takdir.soft lama = cari("job.log") ? baca("job.log") : ""
+takdir.soft lama = jika cari("job.log") maka baca("job.log") lain ""
 tulis("job.log", lama + entri)
 ketik("Log diperbarui.")
 pergi`,
@@ -471,7 +472,7 @@ tulis("daftar.txt", "satu\ndua\ntiga")
 coba
     takdir.soft baris = pecah_teks(baca("daftar.txt"), "\n")
     ketik("Jumlah baris: " + panjang(baris))
-tabu galat
+tabu melanggar galat maka
     ketik("Gagal membaca berkas: " + galat)
 pasrah
 pergi`,
@@ -518,8 +519,9 @@ console.log(db["s2"] ?? "Tidak diketahui");`,
     },
     unulCode: `datang
 ekspor({ "s1": "Aktif", "s2": "Pemeliharaan" }, "status_node.imah")
-takdir.soft hasil = cari_imah("status_node.imah", "s2")
-ketik("Status s2: " + ((hasil != kosong) ? hasil : "Tidak diketahui"))
+takdir.soft hasil = tarik_imah("status_node.imah", "s2")
+takdir.soft teks_hasil = jika hasil != kosong maka hasil lain "Tidak diketahui"
+ketik("Status s2: " + teks_hasil)
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/translasi/menengah-cari-imah',
   },
@@ -594,7 +596,7 @@ printf("Sum=%d\\n", sum);`,
     },
     unulCode: `datang
 untuk array.statis
-takdir.soft buf = ku(10, 20, 30, 40)
+takdir.soft buf = [10, 20, 30, 40]
 takdir.soft total = 0
 takdir.soft i = 1
 siklus selama i <= panjang(buf) maka
@@ -630,7 +632,7 @@ except Exception as e:
 coba
     takdir.soft res = ambil("https://httpbin.org/get")
     ketik("Panjang respon: " + panjang(res))
-tabu galat
+tabu melanggar galat maka
     ketik("Galat jaringan: " + galat)
 pasrah
 pergi`,
@@ -656,9 +658,9 @@ console.log((await res.text()).length);`,
     },
     unulCode: `datang
 coba
-    takdir.soft res = kirim("https://httpbin.org/post", "{\"event\":\"ping\"}")
+    takdir.soft res = setor("https://httpbin.org/post", "{\\\"event\\\":\\\"ping\\\"}")
     ketik("Panjang balasan POST: " + panjang(res))
-tabu galat
+tabu melanggar galat maka
     ketik("Gagal POST: " + galat)
 pasrah
 pergi`,
@@ -682,9 +684,9 @@ print(len(r.text))`,
     },
     unulCode: `datang
 coba
-    takdir.soft res = ubah("https://httpbin.org/put", "{\"status\":\"ready\"}")
+    takdir.soft res = setor("https://httpbin.org/put", "{\\\"status\\\":\\\"ready\\\"}")
     ketik("Panjang balasan PUT: " + panjang(res))
-tabu galat
+tabu melanggar galat maka
     ketik("Gagal PUT: " + galat)
 pasrah
 pergi`,
@@ -736,7 +738,8 @@ print("Loaded:", len(api_key) > 0)`,
     unulCode: `datang
 butuh .anu
 takdir.hard API_KEY = "kunci_demo_12345"
-ketik("Kunci siap: " + (panjang(API_KEY) > 0))
+takdir.soft siap = jika panjang(API_KEY) > 0 maka 1 lain 0
+ketik("Kunci siap: " + siap)
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/translasi/menengah-dotenv-anu',
   },
@@ -759,9 +762,9 @@ decrypt_file("rahasia.txt.choe", "Kunci42")`,
     unulCode: `datang
 tulis("rahasia.txt", "Isi rahasia proyek UNUL")
 takdir.hard KUNCI = "Kunci42"
-enkripsi_berkas("rahasia.txt", KUNCI)
-dekripsi_berkas("rahasia.txt.choe", KUNCI)
-ketik("Pulih: " + baca("rahasia.txt"))
+enkripsi_berkas("rahasia.txt", KUNCI, "rahasia.choe")
+dekripsi_berkas("rahasia.choe", KUNCI, "rahasia.pulih.txt")
+ketik("Pulih: " + baca("rahasia.pulih.txt"))
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/translasi/menengah-file-choe',
   },
@@ -808,7 +811,8 @@ assert plain == "kode-akses-99"`,
 takdir.hard KUNCI = "KunciSesi"
 takdir.soft sandi = enkripsi("kode-akses-99", KUNCI)
 takdir.soft pulih = dekripsi(sandi, KUNCI)
-ketik("Cocok: " + (pulih == "kode-akses-99"))
+takdir.soft cocok_sandi = jika pulih == "kode-akses-99" maka 1 lain 0
+ketik("Cocok: " + cocok_sandi)
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/translasi/menengah-inmem-cipher',
   },
@@ -854,7 +858,9 @@ console.log(canDelete("Admin"), canDelete("Guest"));`,
     },
     unulCode: `datang
 ciptakan fungsi boleh_hapus(peran) maka
-    pulang (peran |> huruf_kecil()) == "admin"
+    takdir.soft p = peran |> huruf_kecil()
+    jika p == "admin" maka pulang 1 putus
+    pulang 0
 putus
 
 ketik("Admin=" + boleh_hapus("Admin") + " | Tamu=" + boleh_hapus("Tamu"))
@@ -964,9 +970,9 @@ console.log(msg);`,
       en: 'JS `.replace()` chaining translates idiomatically to UNUL `|> ganti_teks()`.',
     },
     unulCode: `datang
-takdir.soft msg = "Hi {user}, kode={code}"
-    |> ganti_teks("{user}", "Ayu")
-    |> ganti_teks("{code}", "77A")
+takdir.soft msg = "Hi [user], kode=[code]"
+    |> ganti_teks("[user]", "Ayu")
+    |> ganti_teks("[code]", "77A")
 ketik(msg)
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/translasi/menengah-replace-pipa',
@@ -990,7 +996,7 @@ print(items[start:start + size])`,
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft items = ko("A", "B", "C", "D", "E")
+takdir.soft items = ["A", "B", "C", "D", "E"]
 takdir.soft hal = 2
 takdir.soft ukuran = 2
 takdir.soft awal = ((hal - 1) * ukuran) + 1
@@ -1027,7 +1033,7 @@ pergi`,
 ciptakan fungsi label_status(kode) maka
     jika kode == 200 maka
         pulang "OK"
-    kecuali kode == 404 maka
+    lain jika kode == 404 maka
         pulang "NOT_FOUND"
     lain maka
         pulang "ERROR"
@@ -1058,9 +1064,9 @@ pergi`,
     unulCode: `datang
 ciptakan fungsi parse_port(s) maka
     coba
-        pulang { "ok": benar, "val": ke_angka(s) }
-    tabu galat
-        pulang { "ok": salah, "val": 3000 }
+        pulang { "ok": 1, "val": ke_angka(s) }
+    tabu melanggar galat maka
+        pulang { "ok": 0, "val": 3000 }
     pasrah
 putus
 
@@ -1087,7 +1093,7 @@ print("Status:", badge)`,
     },
     unulCode: `datang
 takdir.soft stok = 3
-takdir.soft lencana = (stok < 5) ? "RENDAH" : "AMAN"
+takdir.soft lencana = jika stok < 5 maka "RENDAH" lain "AMAN"
 ketik("Status stok: " + lencana)
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/translasi/menengah-ternary',
@@ -1135,7 +1141,7 @@ if cmd[0] == "echo":
     unulCode: `datang
 untuk array.dinamis
 takdir.soft cmd = pecah_teks("echo Halo", " ")
-jika panjang(cmd) >= 2 && cmd[1] == "echo" maka
+jika panjang(cmd) >= 2  dan  cmd[1] == "echo" maka
     ketik(cmd[2])
 putus
 pergi`,
@@ -1165,7 +1171,11 @@ ciptakan fungsi batang(kini, total, lebar) maka
     takdir.soft s = ""
     takdir.soft i = 1
     siklus selama i <= lebar maka
-        s = s + ((i <= isi) ? "#" : "-")
+        jika i <= isi maka
+            s = s + "#"
+        lain maka
+            s = s + "-"
+        putus
         i = i + 1
     putus
     pulang "[" + s + "]"
@@ -1200,8 +1210,8 @@ ciptakan fungsi pad_kanan(t, n) maka
     pulang s
 putus
 
-takdir.soft kunci = ko("CPU", "RAM")
-takdir.soft nilai = ko("24%", "61%")
+takdir.soft kunci = ["CPU", "RAM"]
+takdir.soft nilai = ["24%", "61%"]
 takdir.soft i = 1
 siklus selama i <= panjang(kunci) maka
     ketik(pad_kanan(kunci[i], 8) + "| " + nilai[i])
@@ -1230,7 +1240,10 @@ print(border); print(f"| {title} |"); print(border)`,
 ciptakan fungsi ulang_kar(ch, n) maka
     takdir.soft s = ""
     takdir.soft i = 1
-    siklus selama i <= n maka s = s + ch; i = i + 1 putus
+    siklus selama i <= n maka
+        s = s + ch
+        i = i + 1
+    putus
     pulang s
 putus
 
@@ -1263,15 +1276,18 @@ setTab("logs"); console.log(activeTab);`,
     unulCode: `datang
 untuk array.dinamis
 takdir.soft tab_aktif = "home"
-takdir.soft valid = ko("home", "logs", "cfg")
+takdir.soft valid = ["home", "logs", "cfg"]
 
 ciptakan fungsi pilih_tab(t) maka
     takdir.soft i = 1
     siklus selama i <= panjang(valid) maka
-        jika valid[i] == t maka tab_aktif = t; pulang benar putus
+        jika valid[i] == t maka
+            tab_aktif = t
+            pulang 1
+        putus
         i = i + 1
     putus
-    pulang salah
+    pulang 0
 putus
 
 pilih_tab("logs")
@@ -1298,7 +1314,7 @@ console.log(toggleModal(), toggleModal());`,
     unulCode: `datang
 takdir.soft terbuka = 0
 ciptakan fungsi toggle_modal() maka
-    terbuka = (terbuka == 0) ? 1 : 0
+    terbuka = jika terbuka == 0 maka 1 lain 0
     pulang terbuka
 putus
 
@@ -1378,7 +1394,7 @@ for line in logs:
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft logs = ko("INFO:ok", "ERR:disk", "WARN:mem")
+takdir.soft logs = ["INFO:ok", "ERR:disk", "WARN:mem"]
 takdir.soft i = 1
 siklus selama i <= panjang(logs) maka
     jika cocok(logs[i], "^ERR") maka ketik(">> " + logs[i]) putus
@@ -1406,7 +1422,7 @@ console.log(cls("warn"));`,
 ciptakan fungsi kelas_snul(lvl) maka
     jika lvl == "err" maka
         pulang "toast-merah"
-    kecuali lvl == "warn" maka
+    lain jika lvl == "warn" maka
         pulang "toast-kuning"
     lain maka
         pulang "toast-hijau"

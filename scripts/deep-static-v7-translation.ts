@@ -123,8 +123,8 @@ untuk array.dinamis
 untuk array.statis
 sowan "${bp.unllFile}"
 
-takdir.soft arena_item = ku(${10 + idx}, ${20 + idx}, ${30 + idx}, ${40 + idx})
-takdir.soft daftar = ko(${10 + idx}, ${20 + idx}, ${30 + idx})
+takdir.soft arena_item = [${10 + idx}, ${20 + idx}, ${30 + idx}, ${40 + idx}]
+takdir.soft daftar = [${10 + idx}, ${20 + idx}, ${30 + idx}]
 tambah_array(daftar, ${40 + idx})
 takdir.soft pertama = ambil_array(daftar, 1)
 takdir.soft cap_waktu = waktu()
@@ -157,7 +157,7 @@ takdir.soft cap = waktu()
 
 coba
     tanam_imah("${bp.dbFile}", "translasi_py.sidik", sidik)
-    ekspor("${bp.dbFile}", { "rev": balik, "b64": b64, "epoch": cap })
+    ekspor({ "rev": balik, "b64": b64, "epoch": cap }, "${bp.dbFile}")
 tabu
     ketik("[TABU] Gagal menyimpan hasil translasi Python.")
 tebus
@@ -182,10 +182,10 @@ takdir.soft payload = "{\\"kernel\\":\\"" + kernel + "\\",\\"ts\\":" + epoch + "
 takdir.soft res_put = ""
 
 coba
-    res_put = ubah(target, payload)
+    res_put = setor(target, payload)
     tanam_imah("${bp.dbFile}", "bash_put.epoch", epoch)
 tabu
-    ketik("[TABU] Permintaan HTTP PUT ubah() tertahan.")
+    ketik("[TABU] Permintaan HTTP POST setor() tertahan.")
 tebus
     ketik("[TEBUS] Pipa stdin & curl selesai bersih.")
 pasrah
@@ -200,6 +200,7 @@ pergi`;
   if (src.sourceLang === 'rust') {
     const shift = idx % 12;
     return `datang
+untuk array.dinamis
 ${header}
 sowan "${bp.unllFile}"
 
@@ -210,7 +211,6 @@ takdir.soft huruf = dari_ascii(kode_baru)
 takdir.soft bulat = bulatkan(ke_angka("${((idx + 3) * 1.4).toFixed(1)}"))
 
 ciptakan fungsi pekerja_rust() maka
-    jeda("20ms")
     lempar(portal, "${bp.key}:" + huruf + ":" + kode_baru)
 putus
 
@@ -233,7 +233,7 @@ takdir.soft total_byte = panjang_biner(berkas_bin)
 takdir.soft irisan = potong_biner(berkas_bin, 0, ${64 + idx})
 takdir.soft gabungan = gabung_biner(irisan, dari_base64(ke_base64("ENKI")))
 takdir.soft bagian = pecah_teks("prod,staging,dev", ",")
-takdir.soft env_daftar = ko("prod", "staging")
+takdir.soft env_daftar = ["prod", "staging"]
 tambah_array(env_daftar, "dev")
 takdir.soft pertama = ambil_array(env_daftar, 1)
 takdir.soft skor_bulat = bulatkan(ke_angka("98.6"))

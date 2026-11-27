@@ -197,7 +197,6 @@ const FULL_APP_TEMPLATES = {
 untuk array.statis
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Aplikasi SPA GUI terintegrasi: OTIM + SNUL + lib/gui.unll + .anu + .imah + .choe
 takdir.soft ui_dashboard = muat_otim("dashboard.otim")
 takdir.soft gaya_utama = muat_snul("gaya.snul")
@@ -227,7 +226,7 @@ siklus selama berjalan == 1 maka
         berjalan = 0
     putus
 putus
-pasrah(ui_dashboard)
+tampilkan_gui(ui_dashboard, gaya_utama, "UNUL GUI")
 pergi`,
 
   // 2. Raylib Modern Card GUI + Hash Auth + .imah
@@ -258,7 +257,7 @@ siklus selama hidup == 1 maka
         putus
     putus
 putus
-pasrah(ui_login)
+tampilkan_gui(ui_login, gaya_modern, "UNUL GUI")
 pergi`,
 
   // 3. Multi-Page TUI Router + pasrah(ui) + Hukum Tabu
@@ -281,7 +280,7 @@ siklus selama aplikasi_hidup == 1 maka
             lain jika respon_gerbang.aksi == "btn_keluar" atau respon_gerbang.aksi == "TUTUP_PAKSA" maka
                 aplikasi_hidup = 0
             putus
-            pasrah(ui_gerbang)
+            tampilkan_gui(ui_gerbang, gaya_global, "UNUL GUI")
         lain jika halaman_aktif == "dasbor" maka
             takdir.soft ui_dasbor = muat_otim("dasbor.otim")
             takdir.soft respon_dasbor = tampilkan_tui(ui_dasbor, gaya_global)
@@ -290,7 +289,7 @@ siklus selama aplikasi_hidup == 1 maka
             lain jika respon_dasbor.aksi == "btn_keluar" atau respon_dasbor.aksi == "TUTUP_PAKSA" maka
                 aplikasi_hidup = 0
             putus
-            pasrah(ui_dasbor)
+            tampilkan_gui(ui_dasbor, gaya_global, "UNUL GUI")
         putus
     tabu melanggar e maka
         ketik("Perisai Tabu menyelamatkan router TUI dari Kiamat.")
@@ -317,7 +316,7 @@ ekspor(ui_panel, "snapshot_dom.imah")
 ketik("Snapshot pohon DOM tersimpan ke snapshot_dom.imah.")
 takdir.soft respon = tampilkan_tui(ui_panel, gaya_panel)
 ketik("Aksi terakhir pengguna: " + respon.aksi)
-pasrah(ui_panel)
+tampilkan_gui(ui_panel, gaya_panel, "UNUL GUI")
 pergi`,
 
   // 5. Concurrent utas + buka_portal + .imah Snapshot Worker
@@ -327,7 +326,6 @@ untuk array.dinamis
 takdir.soft portal_hasil = buka_portal(1)
 
 ciptakan fungsi pekerja_arsip() maka
-    jeda(300)
     takdir.soft laporan = {}
     laporan.status = "SELESAI"
     laporan.baris = 240
@@ -495,7 +493,6 @@ pergi`,
 untuk array.statis
 untuk array.dinamis
 butuh .anu
-sowan gui
 ^^ Aplikasi penuh terintegrasi: OTIM + SNUL + utas/portal + HTTP + .imah + .choe + .anu
 takdir.soft ui_utama = muat_otim("dashboard.otim")
 takdir.soft gaya_utama = muat_snul("gaya.snul")
@@ -528,7 +525,7 @@ siklus selama aktif == 1 maka
         ketik("Catatan baru ditanam ke telemetry.imah.")
     putus
 putus
-pasrah(ui_utama)
+tampilkan_gui(ui_utama, gaya_utama, "UNUL GUI")
 pergi`,
 };
 

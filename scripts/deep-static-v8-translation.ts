@@ -203,7 +203,7 @@ print(kota[0], len(kota))`,
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft kota = ko("Bandung", "Solo")
+takdir.soft kota = ["Bandung", "Solo"]
 tambah_array(kota, "Malang")
 ketik(ambil_array(kota, 1) + " | Total=" + panjang(kota))
 pergi`,
@@ -520,11 +520,10 @@ takdir.soft percobaan = 1
 siklus selama percobaan <= 3 maka
     takdir.soft sukses = 0
     coba maka
-        takdir.soft resp = ubah("https://api.unul.local/cfg", "mode=prod")
+        takdir.soft resp = setor("https://api.unul.local/cfg", "mode=prod")
         ketik("OK #" + percobaan + " len=" + panjang(resp))
         sukses = 1
     tabu melanggar ralat maka
-        jeda(50)
     pasrah
     jika sukses == 1 maka
         henti
@@ -651,7 +650,7 @@ echo "CRITICAL_ALERTS=$COUNT"`,
     },
     unulCode: `datang
 untuk array.dinamis
-takdir.soft log_baris = ko("OK:200", "ERR:500", "WARN:429", "ERR:503")
+takdir.soft log_baris = ["OK:200", "ERR:500", "WARN:429", "ERR:503"]
 takdir.soft kritis = 0
 takdir.soft i = 1
 takdir.soft n = panjang(log_baris)
@@ -709,7 +708,7 @@ ciptakan fungsi rolling_sum(arr) maka
     pulang acc
 putus
 
-takdir.soft paket = ko(65, 66, 67, 68)
+takdir.soft paket = [65, 66, 67, 68]
 ketik("Checksum=" + rolling_sum(paket) + " | Hex=" + ke_hex(rolling_sum(paket)))
 pergi`,
     sourceRef: 'ai.wisatamasalalu.kaca.blog/engine#roadmap-llvm',

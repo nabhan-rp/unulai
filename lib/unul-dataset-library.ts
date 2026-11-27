@@ -75,7 +75,7 @@ export interface JsonlPackageFile {
 }
 
 export const UNUL_GROUND_TRUTH_SYSTEM_PROMPT =
-  'Kamu adalah UNUL-Coder, model AI ahli bahasa pemrograman UNUL (Enki Engine C). Selalu tulis kode valid dengan batas datang...pergi, komentar ^^, pragma memori eksplisit (untuk array.dinamis / untuk array.statis / butuh .anu), array 1-indexed, sowan khusus .unll, dan penanganan galat Hukum Tabu (coba...tabu...tebus...pasrah) bila relevan.';
+  'Kamu adalah UNUL-Coder, model AI ahli bahasa pemrograman UNUL (Enki Engine C). Selalu tulis kode valid dengan batas datang...pergi, komentar ^^, array literal 1-indexed [...] (ko(obj)/ku(obj) khusus inspeksi nilai/kunci objek dengan pragma untuk array.dinamis / untuk array.statis), percabangan jika...lain jika...lain maka...putus (kecuali adalah blok unless mandiri), boolean 1/0, logika dan/atau, utas nama_fungsi(), portal buka_portal/lempar/tangkap, ekspor(obj, "file.imah"), sowan khusus .unll, butuh .anu, dan Hukum Tabu (coba...tabu melanggar e maka...tebus...pasrah).';
 
 /**
  * Katalog referensi otentik dari repositori resmi github.com/wisatamasalalu/unul
@@ -176,7 +176,6 @@ untuk array.dinamis
 takdir.soft portal_sakti = buka_portal(1)
 
 ciptakan fungsi pekerja_gaib() maka
-    jeda(500)
     takdir.soft data = {}
     data.pesan = "Halo dari dimensi paralel UNUL!"
     data.kode = 200
@@ -270,7 +269,6 @@ effort 500 maka
     ketik("[Ticker] Cek antrean 500ms")
 putus
 
-jeda("6s")
 ketik("Monitor selesai, seluruh utas waktu ditutup otomatis.")
 pergi`,
   },
@@ -408,8 +406,8 @@ pergi`,
     code: `datang
 untuk array.dinamis
 ^^ Sumber: github.com/wisatamasalalu/unul/example/mini-games/snake.unul
-takdir.soft ular_x = ko(10, 9, 8)
-takdir.soft ular_y = ko(5, 5, 5)
+takdir.soft ular_x = [10, 9, 8]
+takdir.soft ular_y = [5, 5, 5]
 takdir.soft makan_x = acak(2, 48)
 takdir.soft makan_y = acak(2, 19)
 layar_bersih()
@@ -430,7 +428,7 @@ pergi`,
     code: `datang
 untuk array.dinamis
 ^^ Sumber: github.com/wisatamasalalu/unul/example/tic-tac-toe/main.unul
-takdir.soft papan = ko("X", "X", "X", "-", "O", "-", "O", "-", "-")
+takdir.soft papan = ["X", "X", "X", "-", "O", "-", "O", "-", "-"]
 ciptakan fungsi cek_baris_atas(s1, s2, s3) maka
     jika s1 != "-" maka
         pulang s1
@@ -694,7 +692,7 @@ pergi
     unulCode: `datang
 untuk array.dinamis
 ^^ Wajib mengaktifkan pragma sebelum memanggil ko()
-takdir.soft tahapan = ko("Dataset", "Training", "GGUF", "Inference")
+takdir.soft tahapan = ["Dataset", "Training", "GGUF", "Inference"]
 ketik("Alur UNUL AI: " + tahapan)
 pergi`,
     assistantResponse: `Array dinamis \`ko()\` memerlukan pragma \`untuk array.dinamis\` agar alokator heap Enki aktif:
@@ -722,7 +720,7 @@ pergi
     unulCode: `datang
 untuk array.statis
 ^^ Arena statis 5 MB mencegah fragmentasi heap
-takdir.soft bobot = ku(1, 2, 4, 8)
+takdir.soft bobot = [1, 2, 4, 8]
 ketik("Vektor arena statis: " + bobot)
 pergi`,
     assistantResponse: `Aktifkan pragma \`untuk array.statis\` lalu alokasikan elemen dengan \`ku()\`:
@@ -830,14 +828,14 @@ takdir.soft mode = jika vram_gb >= 24 maka "QLoRA-7B" lain "QLoRA-3B"
 
 jika vram_gb >= 40 maka
     ketik("Tier A100: siap konteks 4096")
-kecuali vram_gb >= 24 maka
+lain jika vram_gb >= 24 maka
     ketik("Tier L4: optimal untuk Qwen2.5-Coder-7B")
 lain maka
     ketik("Tier T4: rekomendasikan model 3B")
 putus
 ketik("Mode terpilih: " + mode)
 pergi`,
-    assistantResponse: `Cabang lanjutan di UNUL memakai \`kecuali ... maka\`, cabang cadangan memakai \`lain maka\`, dan ditutup dengan \`putus\`. Operator ternary ditulis \`jika kondisi maka nilaiA lain nilaiB\`:
+    assistantResponse: `Cabang lanjutan di UNUL memakai \`lain jika ... maka\`, cabang cadangan memakai \`lain maka\`, dan ditutup dengan \`putus\`. Operator ternary ditulis \`jika kondisi maka nilaiA lain nilaiB\`:
 
 \`\`\`unul
 datang
@@ -847,7 +845,7 @@ takdir.soft mode = jika vram_gb >= 24 maka "QLoRA-7B" lain "QLoRA-3B"
 
 jika vram_gb >= 40 maka
     ketik("Tier A100: siap konteks 4096")
-kecuali vram_gb >= 24 maka
+lain jika vram_gb >= 24 maka
     ketik("Tier L4: optimal untuk Qwen2.5-Coder-7B")
 lain maka
     ketik("Tier T4: rekomendasikan model 3B")
@@ -878,7 +876,6 @@ effort "2s" maka
     ketik("[Utas Waktu] Detak monitor aktif")
 putus
 
-jeda("4s")
 ketik("Sesi monitor selesai.")
 pergi`,
     assistantResponse: `UNUL menyediakan \`effort N kali maka ... putus\` untuk iterasi tetap dan \`effort "2s" maka ... putus\` untuk utas interval waktu paralel yang dikendalikan oleh \`jeda()\`:
@@ -997,7 +994,6 @@ untuk array.dinamis
 takdir.soft portal_hasil = buka_portal(1)
 
 ciptakan fungsi pekerja_validasi() maka
-    jeda(300)
     takdir.soft laporan = {}
     laporan.status = "LOLOS"
     laporan.kode = 200
@@ -1017,7 +1013,6 @@ untuk array.dinamis
 takdir.soft portal_hasil = buka_portal(1)
 
 ciptakan fungsi pekerja_validasi() maka
-    jeda(300)
     takdir.soft laporan = {}
     laporan.status = "LOLOS"
     laporan.kode = 200
@@ -1117,7 +1112,7 @@ pergi
 untuk array.dinamis
 ^^ Hasil translasi Python ke UNUL-lang
 takdir.hard MODEL = "unul-coder-7b"
-takdir.soft tokens = ko("datang", "ketik", "pergi")
+takdir.soft tokens = ["datang", "ketik", "pergi"]
 MODEL |> huruf_besar() |> ketik()
 ketik("Token kunci: " + tokens)
 pergi`,
@@ -1352,6 +1347,7 @@ cocokkan perintah maka
     putus
     lain maka
         ketik("Perintah tidak dikenali.")
+    putus
 putus
 pergi`,
     assistantResponse: `Pola \`switch / case / default\` C dipetakan langsung ke \`cocokkan ... maka\`, \`kasus ... maka ... putus\`, dan \`lain maka\`, lalu ditutup dengan \`putus\`:
@@ -1369,6 +1365,7 @@ cocokkan perintah maka
     putus
     lain maka
         ketik("Perintah tidak dikenali.")
+    putus
 putus
 pergi
 \`\`\``,
@@ -1419,7 +1416,7 @@ pergi
     unulCode: `datang
 untuk array.dinamis
 ^^ Tambahkan pragma memori di baris atas sebelum ko()
-takdir.soft agen = ko("Colab", "Worker")
+takdir.soft agen = ["Colab", "Worker"]
 ketik("Agen aktif: " + agen)
 pergi`,
     assistantResponse: `Enki Engine sengaja menonaktifkan alokasi heap array secara default demi keamanan memori. Tambahkan pragma \`untuk array.dinamis\` sebelum memanggil \`ko()\`:
@@ -1637,14 +1634,14 @@ pergi
     userPrompt:
       'Buatkan program UNUL untuk menginisialisasi arena game Snake di terminal dengan batas dinding biru, posisi apel acak lewat acak(), dan koordinat tubuh ular dinamis.',
     assistantResponse:
-      'Contoh ini mengikuti arsitektur kanvas TUI resmi di `example/mini-games/snake.unul` menggunakan `untuk array.dinamis`, `layar_bersih()`, `layar_piksel()`, dan `acak()`:\n\n```unul\ndatang\nuntuk array.dinamis\n^^ Inisialisasi kanvas game Snake TUI (example/mini-games/snake.unul)\ntakdir.hard LEBAR = 50\ntakdir.hard TINGGI = 20\ntakdir.soft ular_x = ko(10, 9, 8)\ntakdir.soft ular_y = ko(5, 5, 5)\ntakdir.soft makan_x = acak(2, 48)\ntakdir.soft makan_y = acak(2, 19)\ntakdir.soft skor = 0\n\nlayar_bersih()\nlayar_piksel(1, 1, "garis_h", "#4444FF")\nlayar_piksel(LEBAR, TINGGI, "garis_v", "#4444FF")\nlayar_piksel(makan_x, makan_y, "titik", "#00FF00")\nlayar_piksel(10, 5, "penuh", "#FF0000")\nketik("Snake TUI aktif | Skor: " + skor + " | Tubuh: " + ular_x)\npergi\n```',
+      'Contoh ini mengikuti arsitektur kanvas TUI resmi di `example/mini-games/snake.unul` menggunakan `untuk array.dinamis`, `layar_bersih()`, `layar_piksel()`, dan `acak()`:\n\n```unul\ndatang\nuntuk array.dinamis\n^^ Inisialisasi kanvas game Snake TUI (example/mini-games/snake.unul)\ntakdir.hard LEBAR = 50\ntakdir.hard TINGGI = 20\ntakdir.soft ular_x = [10, 9, 8]\ntakdir.soft ular_y = [5, 5, 5]\ntakdir.soft makan_x = acak(2, 48)\ntakdir.soft makan_y = acak(2, 19)\ntakdir.soft skor = 0\n\nlayar_bersih()\nlayar_piksel(1, 1, "garis_h", "#4444FF")\nlayar_piksel(LEBAR, TINGGI, "garis_v", "#4444FF")\nlayar_piksel(makan_x, makan_y, "titik", "#00FF00")\nlayar_piksel(10, 5, "penuh", "#FF0000")\nketik("Snake TUI aktif | Skor: " + skor + " | Tubuh: " + ular_x)\npergi\n```',
     unulCode: `datang
 untuk array.dinamis
 ^^ Inisialisasi kanvas game Snake TUI (example/mini-games/snake.unul)
 takdir.hard LEBAR = 50
 takdir.hard TINGGI = 20
-takdir.soft ular_x = ko(10, 9, 8)
-takdir.soft ular_y = ko(5, 5, 5)
+takdir.soft ular_x = [10, 9, 8]
+takdir.soft ular_y = [5, 5, 5]
 takdir.soft makan_x = acak(2, 48)
 takdir.soft makan_y = acak(2, 19)
 takdir.soft skor = 0
@@ -1669,14 +1666,14 @@ pergi`,
     userPrompt:
       'Tulis kode UNUL untuk papan game Tic-Tac-Toe 3x3 (9 sel 1-indexed) beserta fungsi pengecekan pemenang baris dan pemuatan gaya SNUL.',
     assistantResponse:
-      'Sesuai pola `example/tic-tac-toe/main.unul`, papan disimpan dalam array dinamis 9 elemen 1-indexed dan diperiksa melalui fungsi lokal `ciptakan fungsi ... pulang ... putus`:\n\n```unul\ndatang\nuntuk array.dinamis\n^^ State game Tic-Tac-Toe 1-indexed (example/tic-tac-toe/main.unul)\ntakdir.soft gaya_snul = "@wadah.utama { lebar: 36; warna_teks: cyan; }"\ntulis("gaya_ttt.snul", gaya_snul)\ntakdir.soft kosmetik = muat_snul("gaya_ttt.snul")\ntakdir.soft papan = ko("X", "X", "X", "-", "O", "-", "O", "-", "-")\ntakdir.soft giliran = "X"\n\nciptakan fungsi cek_baris(a, b, c) maka\n    jika a == b maka\n        jika b == c maka\n            pulang a\n        putus\n    putus\n    pulang "-"\nputus\n\ntakdir.soft pemenang = cek_baris("X", "X", "X")\nketik("Giliran: " + giliran + " | Pemenang: " + pemenang)\nketik("Papan aktif: " + papan + " | Gaya: " + kosmetik)\npergi\n```',
+      'Sesuai pola `example/tic-tac-toe/main.unul`, papan disimpan dalam array dinamis 9 elemen 1-indexed dan diperiksa melalui fungsi lokal `ciptakan fungsi ... pulang ... putus`:\n\n```unul\ndatang\nuntuk array.dinamis\n^^ State game Tic-Tac-Toe 1-indexed (example/tic-tac-toe/main.unul)\ntakdir.soft gaya_snul = "@wadah.utama { lebar: 36; warna_teks: cyan; }"\ntulis("gaya_ttt.snul", gaya_snul)\ntakdir.soft kosmetik = muat_snul("gaya_ttt.snul")\ntakdir.soft papan = ["X", "X", "X", "-", "O", "-", "O", "-", "-"]\ntakdir.soft giliran = "X"\n\nciptakan fungsi cek_baris(a, b, c) maka\n    jika a == b maka\n        jika b == c maka\n            pulang a\n        putus\n    putus\n    pulang "-"\nputus\n\ntakdir.soft pemenang = cek_baris("X", "X", "X")\nketik("Giliran: " + giliran + " | Pemenang: " + pemenang)\nketik("Papan aktif: " + papan + " | Gaya: " + kosmetik)\npergi\n```',
     unulCode: `datang
 untuk array.dinamis
 ^^ State game Tic-Tac-Toe 1-indexed (example/tic-tac-toe/main.unul)
 takdir.soft gaya_snul = "@wadah.utama { lebar: 36; warna_teks: cyan; }"
 tulis("gaya_ttt.snul", gaya_snul)
 takdir.soft kosmetik = muat_snul("gaya_ttt.snul")
-takdir.soft papan = ko("X", "X", "X", "-", "O", "-", "O", "-", "-")
+takdir.soft papan = ["X", "X", "X", "-", "O", "-", "O", "-", "-"]
 takdir.soft giliran = "X"
 
 ciptakan fungsi cek_baris(a, b, c) maka
@@ -1705,7 +1702,7 @@ pergi`,
     userPrompt:
       'Buatkan skrip virtual pet CLI di UNUL yang mengekstrak status lapar/bahagia ke variabel datar, merakit wajah ASCII monster, dan menyimpan progres ke monster.imah dengan perisai coba...tabu.',
     assistantResponse:
-      'Pola di `example/monster-cli/main-ram-only.unul` memisahkan status ke variabel datar agar mutasi layar deterministik serta membungkus `impor`/`ekspor` `.imah` dalam Hukum Tabu:\n\n```unul\ndatang\nuntuk array.dinamis\n^^ Virtual pet CLI dengan tampilan ASCII & save .imah\ntakdir.soft nama_monster = "UNULZILLA"\ntakdir.soft stat_lapar = 14\ntakdir.soft stat_bahagia = 26\ntakdir.soft wajah = "( O _ O )"\n\njika stat_bahagia > 20 maka\n    wajah = "( ^ _ ^ )"\nputus\njika stat_lapar > 30 maka\n    wajah = "( x _ x )"\nputus\n\ncoba maka\n    takdir.soft jejak = cari("monster.imah")\n    ekspor("monster.imah", nama_monster)\n    ketik("Status simpan: " + jejak)\ntabu melanggar ralat maka\n    ketik("Save baru dibuat untuk " + nama_monster)\npasrah\n\nketik("Monster: " + nama_monster + " " + wajah)\nketik("Lapar: " + stat_lapar + " | Bahagia: " + stat_bahagia)\npergi\n```',
+      'Pola di `example/monster-cli/main-ram-only.unul` memisahkan status ke variabel datar agar mutasi layar deterministik serta membungkus `impor`/`ekspor` `.imah` dalam Hukum Tabu:\n\n```unul\ndatang\nuntuk array.dinamis\n^^ Virtual pet CLI dengan tampilan ASCII & save .imah\ntakdir.soft nama_monster = "UNULZILLA"\ntakdir.soft stat_lapar = 14\ntakdir.soft stat_bahagia = 26\ntakdir.soft wajah = "( O _ O )"\n\njika stat_bahagia > 20 maka\n    wajah = "( ^ _ ^ )"\nputus\njika stat_lapar > 30 maka\n    wajah = "( x _ x )"\nputus\n\ncoba maka\n    takdir.soft jejak = cari("monster.imah")\n    ekspor(nama_monster, "monster.imah")\n    ketik("Status simpan: " + jejak)\ntabu melanggar ralat maka\n    ketik("Save baru dibuat untuk " + nama_monster)\npasrah\n\nketik("Monster: " + nama_monster + " " + wajah)\nketik("Lapar: " + stat_lapar + " | Bahagia: " + stat_bahagia)\npergi\n```',
     unulCode: `datang
 untuk array.dinamis
 ^^ Virtual pet CLI dengan tampilan ASCII & save .imah
@@ -1723,7 +1720,7 @@ putus
 
 coba maka
     takdir.soft jejak = cari("monster.imah")
-    ekspor("monster.imah", nama_monster)
+    ekspor(nama_monster, "monster.imah")
     ketik("Status simpan: " + jejak)
 tabu melanggar ralat maka
     ketik("Save baru dibuat untuk " + nama_monster)
@@ -1779,7 +1776,7 @@ pergi`,
     userPrompt:
       'Buatkan program CLI registrasi interaktif di UNUL yang menggabungkan pragma array dinamis, brankas butuh .anu, impor pustaka sowan "pustaka/registrasi.unll", dan evaluasi status pendaftaran bertingkat.',
     assistantResponse:
-      'Mengikuti struktur resmi `example/unul-interaktif/main.unul`, pragma dideklarasikan tepat di bawah `datang`, disusul `sowan` ke pustaka `.unll` dan evaluasi status bertingkat `jika ... kecuali ... lain maka`:\n\n```unul\ndatang\nuntuk array.dinamis\nbutuh .anu\n^^ CLI Registrasi Interaktif (example/unul-interaktif/main.unul)\nsowan "pustaka/registrasi.unll"\ntakdir.hard NAMA_PORTAL = "UNUL AI Community"\ntakdir.soft kunci_api = tarik_rahasia("REG_SALT")\ntakdir.soft nama_user = tanya("Masukkan nama kontributor: ")\ntakdir.soft status = "BERHASIL"\n\njika nama_user == "" maka\n    status = "GAGAL_NAMA"\nkecuali status == "BERHASIL" maka\n    ketik("Selamat datang di " + NAMA_PORTAL + ", " + nama_user)\nlain maka\n    ketik("Pendaftaran dibatalkan.")\nputus\n\nketik("Token verifikasi siap: " + hash(nama_user + kunci_api))\npergi\n```',
+      'Mengikuti struktur resmi `example/unul-interaktif/main.unul`, pragma dideklarasikan tepat di bawah `datang`, disusul `sowan` ke pustaka `.unll` dan evaluasi status bertingkat `jika ... kecuali ... lain maka`:\n\n```unul\ndatang\nuntuk array.dinamis\nbutuh .anu\n^^ CLI Registrasi Interaktif (example/unul-interaktif/main.unul)\nsowan "pustaka/registrasi.unll"\ntakdir.hard NAMA_PORTAL = "UNUL AI Community"\ntakdir.soft kunci_api = tarik_rahasia("REG_SALT")\ntakdir.soft nama_user = tanya("Masukkan nama kontributor: ")\ntakdir.soft status = "BERHASIL"\n\njika nama_user == "" maka\n    status = "GAGAL_NAMA"\nlain jika status == "BERHASIL" maka\n    ketik("Selamat datang di " + NAMA_PORTAL + ", " + nama_user)\nlain maka\n    ketik("Pendaftaran dibatalkan.")\nputus\n\nketik("Token verifikasi siap: " + hash(nama_user + kunci_api))\npergi\n```',
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
@@ -1792,7 +1789,7 @@ takdir.soft status = "BERHASIL"
 
 jika nama_user == "" maka
     status = "GAGAL_NAMA"
-kecuali status == "BERHASIL" maka
+lain jika status == "BERHASIL" maka
     ketik("Selamat datang di " + NAMA_PORTAL + ", " + nama_user)
 lain maka
     ketik("Pendaftaran dibatalkan.")
@@ -1813,7 +1810,7 @@ pergi`,
     userPrompt:
       'Buat program kalkulator CLI di UNUL yang menerima dua angka dan operator (+, -, *, /) lewat dengar(), menangani cabang dengan cocokkan/kasus, serta melindungi pembagian nol menggunakan Hukum Tabu.',
     assistantResponse:
-      'Contoh ini menggabungkan pembacaan `dengar()` dari `example/kalkulator/main.unul` dengan percabangan `cocokkan` dan perisai `coba...tabu...pasrah` agar aman dari pembagian nol:\n\n```unul\ndatang\n^^ Kalkulator CLI aman dari Hukum Enlil (example/kalkulator/main.unul)\nketik("Masukkan angka pertama, operator, dan angka kedua:")\ntakdir.soft a = 24\ntakdir.soft op = "/"\ntakdir.soft b = 6\ntakdir.soft masukan_log = dengar()\n\ncocokkan op maka\n    kasus "+" maka\n        ketik("Hasil tambah: " + (a + b))\n    putus\n    kasus "-" maka\n        ketik("Hasil kurang: " + (a - b))\n    putus\n    kasus "*" maka\n        ketik("Hasil kali: " + (a * b))\n    putus\n    kasus "/" maka\n        coba maka\n            ketik("Hasil bagi: " + (a / b))\n        tabu melanggar ralat maka\n            ketik("Kiamat dicegah: tidak bisa membagi dengan nol.")\n        pasrah\n    putus\n    lain maka\n        ketik("Operator tidak dikenal.")\nputus\nketik("Sesi selesai (" + masukan_log + ")")\npergi\n```',
+      'Contoh ini menggabungkan pembacaan `dengar()` dari `example/kalkulator/main.unul` dengan percabangan `cocokkan` dan perisai `coba...tabu...pasrah` agar aman dari pembagian nol:\n\n```unul\ndatang\n^^ Kalkulator CLI aman dari Hukum Enlil (example/kalkulator/main.unul)\nketik("Masukkan angka pertama, operator, dan angka kedua:")\ntakdir.soft a = 24\ntakdir.soft op = "/"\ntakdir.soft b = 6\ntakdir.soft masukan_log = dengar()\n\ncocokkan op maka\n    kasus "+" maka\n        ketik("Hasil tambah: " + (a + b))\n    putus\n    kasus "-" maka\n        ketik("Hasil kurang: " + (a - b))\n    putus\n    kasus "*" maka\n        ketik("Hasil kali: " + (a * b))\n    putus\n    kasus "/" maka\n        coba maka\n            ketik("Hasil bagi: " + (a / b))\n        tabu melanggar ralat maka\n            ketik("Kiamat dicegah: tidak bisa membagi dengan nol.")\n        pasrah\n    putus\n    lain maka\n        ketik("Operator tidak dikenal.")\n    putus\nputus\nketik("Sesi selesai (" + masukan_log + ")")\npergi\n```',
     unulCode: `datang
 ^^ Kalkulator CLI aman dari Hukum Enlil (example/kalkulator/main.unul)
 ketik("Masukkan angka pertama, operator, dan angka kedua:")
@@ -1841,6 +1838,7 @@ cocokkan op maka
     putus
     lain maka
         ketik("Operator tidak dikenal.")
+    putus
 putus
 ketik("Sesi selesai (" + masukan_log + ")")
 pergi`,
@@ -1857,7 +1855,7 @@ pergi`,
     userPrompt:
       'Write a UNUL terminal mini-game frame setup using alternate screen buffer, non-blocking key reading (layar_baca_tombol), pixel drawing, frame pacing with jeda(), and clean screen restoration.',
     assistantResponse:
-      'In UNUL Enki Engine (`example/mini-games/flappy.unul`), terminal games open an alternate screen with `layar_alternatif_buka()`, draw via `layar_piksel()` and `layar_cetak()`, read input with `layar_baca_tombol()`, pace frames using `jeda()`, and restore the terminal via `layar_alternatif_tutup()`:\n\n```unul\ndatang\n^^ Non-blocking TUI game frame (example/mini-games/flappy.unul)\nlayar_alternatif_buka()\ntakdir.soft burung_y = 8\ntakdir.soft skor = 0\n\neffort 3 kali maka\n    layar_bersih()\n    takdir.soft tombol = layar_baca_tombol()\n    jika tombol == " " maka\n        burung_y = burung_y - 2\n    lain maka\n        burung_y = burung_y + 1\n    putus\n    layar_piksel(10, burung_y, "penuh", "#FFD700")\n    layar_cetak(2, 1, "SKOR: " + skor, "#FFFFFF")\n    skor = skor + 1\n    jeda(60)\nputus\n\nlayar_alternatif_tutup()\nketik("Game selesai dengan skor akhir: " + skor)\npergi\n```',
+      'In UNUL Enki Engine (`example/mini-games/flappy.unul`), terminal games open an alternate screen with `layar_alternatif_buka()`, draw via `layar_piksel()` and `layar_cetak()`, read input with `layar_baca_tombol()`, pace frames using `jeda()`, and restore the terminal via `layar_alternatif_tutup()`:\n\n```unul\ndatang\n^^ Non-blocking TUI game frame (example/mini-games/flappy.unul)\nlayar_alternatif_buka()\ntakdir.soft burung_y = 8\ntakdir.soft skor = 0\n\neffort 3 kali maka\n    layar_bersih()\n    takdir.soft tombol = layar_baca_tombol()\n    jika tombol == " " maka\n        burung_y = burung_y - 2\n    lain maka\n        burung_y = burung_y + 1\n    putus\n    layar_piksel(10, burung_y, "penuh", "#FFD700")\n    layar_cetak(2, 1, "SKOR: " + skor, "#FFFFFF")\n    skor = skor + 1\nputus\n\nlayar_alternatif_tutup()\nketik("Game selesai dengan skor akhir: " + skor)\npergi\n```',
     unulCode: `datang
 ^^ Non-blocking TUI game frame (example/mini-games/flappy.unul)
 layar_alternatif_buka()
@@ -1875,7 +1873,6 @@ effort 3 kali maka
     layar_piksel(10, burung_y, "penuh", "#FFD700")
     layar_cetak(2, 1, "SKOR: " + skor, "#FFFFFF")
     skor = skor + 1
-    jeda(60)
 putus
 
 layar_alternatif_tutup()
@@ -1923,7 +1920,7 @@ pergi`,
     userPrompt:
       'Create a UNUL CLI menu router that displays 3 commands (status, train, exit), dispatches the selected command using cocokkan/kasus, and updates an active state flag cleanly.',
     assistantResponse:
-      'Use `cocokkan ... kasus ... putus` inside a bounded loop or state-driven dispatch to keep CLI routers clean and deterministic in Enki:\n\n```unul\ndatang\n^^ Interactive CLI command router in UNUL\ntakdir.soft perintah = "train"\ntakdir.soft aktif = 1\n\ncocokkan perintah maka\n    kasus "status" maka\n        ketik("Status Enki: siap melayani inferensi lokal.")\n    putus\n    kasus "train" maka\n        ketik("Menjalankan skrip fine-tuning QLoRA Unsloth...")\n    putus\n    kasus "exit" maka\n        aktif = 0\n        ketik("Keluar dari CLI UNUL AI.")\n    putus\n    lain maka\n        ketik("Perintah tidak dikenali: " + perintah)\nputus\nketik("Flag aktif: " + aktif)\npergi\n```',
+      'Use `cocokkan ... kasus ... putus` inside a bounded loop or state-driven dispatch to keep CLI routers clean and deterministic in Enki:\n\n```unul\ndatang\n^^ Interactive CLI command router in UNUL\ntakdir.soft perintah = "train"\ntakdir.soft aktif = 1\n\ncocokkan perintah maka\n    kasus "status" maka\n        ketik("Status Enki: siap melayani inferensi lokal.")\n    putus\n    kasus "train" maka\n        ketik("Menjalankan skrip fine-tuning QLoRA Unsloth...")\n    putus\n    kasus "exit" maka\n        aktif = 0\n        ketik("Keluar dari CLI UNUL AI.")\n    putus\n    lain maka\n        ketik("Perintah tidak dikenali: " + perintah)\n    putus\nputus\nketik("Flag aktif: " + aktif)\npergi\n```',
     unulCode: `datang
 ^^ Interactive CLI command router in UNUL
 takdir.soft perintah = "train"
@@ -1942,6 +1939,7 @@ cocokkan perintah maka
     putus
     lain maka
         ketik("Perintah tidak dikenali: " + perintah)
+    putus
 putus
 ketik("Flag aktif: " + aktif)
 pergi`,
@@ -1958,11 +1956,11 @@ pergi`,
     userPrompt:
       'Write a UNUL CLI mini-game utility that rolls a 6-sided die 3 times using effort and acak(1, 6), stores loot tiers in a dynamic ko() list, and prints the total roll score.',
     assistantResponse:
-      'Remember to declare `untuk array.dinamis` before calling `ko()`, then combine `effort 3 kali maka ... putus` with `acak(1, 6)`:\n\n```unul\ndatang\nuntuk array.dinamis\n^^ CLI Dice & Loot Simulator (example/mini-games/main.unul)\ntakdir.soft hadiah = ko("Perunggu", "Perak", "Emas", "Legendaris")\ntakdir.soft total = 0\n\neffort 3 kali maka\n    takdir.soft dadu = acak(1, 6)\n    total = total + 4\n    ketik("Lemparan dadu: " + dadu)\nputus\n\nketik("Daftar tier hadiah: " + hadiah)\nketik("Total skor simulasi: " + total)\npergi\n```',
+      'Remember to declare `untuk array.dinamis` before calling `ko()`, then combine `effort 3 kali maka ... putus` with `acak(1, 6)`:\n\n```unul\ndatang\nuntuk array.dinamis\n^^ CLI Dice & Loot Simulator (example/mini-games/main.unul)\ntakdir.soft hadiah = ["Perunggu", "Perak", "Emas", "Legendaris"]\ntakdir.soft total = 0\n\neffort 3 kali maka\n    takdir.soft dadu = acak(1, 6)\n    total = total + 4\n    ketik("Lemparan dadu: " + dadu)\nputus\n\nketik("Daftar tier hadiah: " + hadiah)\nketik("Total skor simulasi: " + total)\npergi\n```',
     unulCode: `datang
 untuk array.dinamis
 ^^ CLI Dice & Loot Simulator (example/mini-games/main.unul)
-takdir.soft hadiah = ko("Perunggu", "Perak", "Emas", "Legendaris")
+takdir.soft hadiah = ["Perunggu", "Perak", "Emas", "Legendaris"]
 takdir.soft total = 0
 
 effort 3 kali maka
@@ -2016,13 +2014,12 @@ pergi`,
     userPrompt:
       'Terjemahkan loop mini-game Python berikut ke UNUL:\nimport random, time\nfor _ in range(3):\n    x = random.randint(2, 48)\n    print("Apel di X:", x)\n    time.sleep(0.1)',
     assistantResponse:
-      'Di UNUL, `for _ in range(3)` menjadi `effort 3 kali maka ... putus`, `random.randint(2, 48)` menjadi `acak(2, 48)`, dan `time.sleep(0.1)` (100 ms) menjadi `jeda(100)` tanpa perlu `import`:\n\n```unul\ndatang\n^^ Translasi game loop Python ke UNUL (acak + jeda + effort)\neffort 3 kali maka\n    takdir.soft x = acak(2, 48)\n    ketik("Apel di X: " + x)\n    jeda(100)\nputus\npergi\n```',
+      'Di UNUL, `for _ in range(3)` menjadi `effort 3 kali maka ... putus`, `random.randint(2, 48)` menjadi `acak(2, 48)`, dan `time.sleep(0.1)` (100 ms) menjadi `jeda(100)` tanpa perlu `import`:\n\n```unul\ndatang\n^^ Translasi game loop Python ke UNUL (acak + jeda + effort)\neffort 3 kali maka\n    takdir.soft x = acak(2, 48)\n    ketik("Apel di X: " + x)\nputus\npergi\n```',
     unulCode: `datang
 ^^ Translasi game loop Python ke UNUL (acak + jeda + effort)
 effort 3 kali maka
     takdir.soft x = acak(2, 48)
     ketik("Apel di X: " + x)
-    jeda(100)
 putus
 pergi`,
     sourceOrigin: 'seed',
@@ -2038,11 +2035,11 @@ pergi`,
     userPrompt:
       'Terjemahkan inisialisasi dan akses tengah papan Tic-Tac-Toe Python ini ke UNUL (ingat UNUL memakai indeks mulai 1):\nboard = ["-"] * 9\nboard[4] = "X"\nprint("Tengah:", board[4])',
     assistantResponse:
-      'Karena seluruh array UNUL dimulai dari indeks 1, posisi tengah papan 3x3 (`board[4]` di Python 0-indexed) bergeser menjadi posisi ke-5 (`papan[5]` di UNUL):\n\n```unul\ndatang\nuntuk array.dinamis\n^^ Translasi papan 0-indexed Python -> 1-indexed UNUL (tengah = indeks 5)\ntakdir.soft papan = ko("-", "-", "-", "-", "X", "-", "-", "-", "-")\ntakdir.soft tengah = "X"\nketik("Posisi tengah (indeks 5 di UNUL): " + tengah)\nketik("Seluruh papan: " + papan)\npergi\n```',
+      'Karena seluruh array UNUL dimulai dari indeks 1, posisi tengah papan 3x3 (`board[4]` di Python 0-indexed) bergeser menjadi posisi ke-5 (`papan[5]` di UNUL):\n\n```unul\ndatang\nuntuk array.dinamis\n^^ Translasi papan 0-indexed Python -> 1-indexed UNUL (tengah = indeks 5)\ntakdir.soft papan = ["-", "-", "-", "-", "X", "-", "-", "-", "-"]\ntakdir.soft tengah = "X"\nketik("Posisi tengah (indeks 5 di UNUL): " + tengah)\nketik("Seluruh papan: " + papan)\npergi\n```',
     unulCode: `datang
 untuk array.dinamis
 ^^ Translasi papan 0-indexed Python -> 1-indexed UNUL (tengah = indeks 5)
-takdir.soft papan = ko("-", "-", "-", "-", "X", "-", "-", "-", "-")
+takdir.soft papan = ["-", "-", "-", "-", "X", "-", "-", "-", "-"]
 takdir.soft tengah = "X"
 ketik("Posisi tengah (indeks 5 di UNUL): " + tengah)
 ketik("Seluruh papan: " + papan)
@@ -2080,11 +2077,11 @@ pergi`,
     userPrompt:
       'Terjemahkan alokasi array statis C untuk peta mini-game berikut ke UNUL:\nint grid[4] = {1, 0, 0, 1};\nprintf("Sel batas: %d\\n", grid[0]);',
     assistantResponse:
-      'Array statis stack/arena di C dipetakan ke pragma `untuk array.statis` dan fungsi `ku()` (alokasi Arena 5 MB Enki tanpa fragmentasi heap):\n\n```unul\ndatang\nuntuk array.statis\n^^ Translasi array statis C ke ku() Arena 5 MB UNUL\ntakdir.soft grid = ku(1, 0, 0, 1)\nketik("Peta arena statis: " + grid)\npergi\n```',
+      'Array statis stack/arena di C dipetakan ke pragma `untuk array.statis` dan fungsi `ku()` (alokasi Arena 5 MB Enki tanpa fragmentasi heap):\n\n```unul\ndatang\nuntuk array.statis\n^^ Translasi array statis C ke ku() Arena 5 MB UNUL\ntakdir.soft grid = [1, 0, 0, 1]\nketik("Peta arena statis: " + grid)\npergi\n```',
     unulCode: `datang
 untuk array.statis
 ^^ Translasi array statis C ke ku() Arena 5 MB UNUL
-takdir.soft grid = ku(1, 0, 0, 1)
+takdir.soft grid = [1, 0, 0, 1]
 ketik("Peta arena statis: " + grid)
 pergi`,
     sourceOrigin: 'seed',
@@ -2100,7 +2097,7 @@ pergi`,
     userPrompt:
       'Translate this Python CLI save-game snippet to UNUL:\nimport os, json\nif os.path.exists("save.json"):\n    data = json.load(open("save.json"))\nelse:\n    data = "NEW_SAVE"\n    json.dump(data, open("save.json", "w"))',
     assistantResponse:
-      'In UNUL, persistent state capsules use the native `.imah` format with `cari()`, `impor()`, and `ekspor()`, guarded by `coba ... tabu ... pasrah`:\n\n```unul\ndatang\n^^ Translate Python JSON save/load to UNUL .imah persistence\ntakdir.soft ada_save = cari("save.imah")\ntakdir.soft data_game = "NEW_SAVE"\n\ncoba maka\n    jika panjang(ada_save) > 0 maka\n        data_game = impor("save.imah")\n    lain maka\n        ekspor("save.imah", data_game)\n    putus\ntabu melanggar ralat maka\n    ekspor("save.imah", data_game)\npasrah\n\nketik("Data sesi aktif: " + data_game)\npergi\n```',
+      'In UNUL, persistent state capsules use the native `.imah` format with `cari()`, `impor()`, and `ekspor()`, guarded by `coba ... tabu ... pasrah`:\n\n```unul\ndatang\n^^ Translate Python JSON save/load to UNUL .imah persistence\ntakdir.soft ada_save = cari("save.imah")\ntakdir.soft data_game = "NEW_SAVE"\n\ncoba maka\n    jika panjang(ada_save) > 0 maka\n        data_game = impor("save.imah")\n    lain maka\n        ekspor(data_game, "save.imah")\n    putus\ntabu melanggar ralat maka\n    ekspor(data_game, "save.imah")\npasrah\n\nketik("Data sesi aktif: " + data_game)\npergi\n```',
     unulCode: `datang
 ^^ Translate Python JSON save/load to UNUL .imah persistence
 takdir.soft ada_save = cari("save.imah")
@@ -2110,10 +2107,10 @@ coba maka
     jika panjang(ada_save) > 0 maka
         data_game = impor("save.imah")
     lain maka
-        ekspor("save.imah", data_game)
+        ekspor(data_game, "save.imah")
     putus
 tabu melanggar ralat maka
-    ekspor("save.imah", data_game)
+    ekspor(data_game, "save.imah")
 pasrah
 
 ketik("Data sesi aktif: " + data_game)
@@ -2177,11 +2174,11 @@ pergi`,
     userPrompt:
       'Mengapa kode UNUL game Tic-Tac-Toe ini gagal atau keluar batas saat mengakses sel pertama?\ndatang\nuntuk array.dinamis\ntakdir.soft papan = ko("X", "-", "-")\ntakdir.soft sel_awal = papan[0]\nketik(sel_awal)\npergi',
     assistantResponse:
-      'Di UNUL Enki Engine, seluruh indeks array dimulai dari **1**, bukan 0. Mengakses `papan[0]` melanggar batas indeks 1-based. Ubah akses elemen pertama menjadi `papan[1]` (atau indeks 1..N):\n\n```unul\ndatang\nuntuk array.dinamis\n^^ Perbaikan: array UNUL selalu 1-indexed (mulai dari 1, bukan 0)\ntakdir.soft papan = ko("X", "-", "-")\ntakdir.soft indeks_pertama = 1\nketik("Indeks awal resmi UNUL: " + indeks_pertama + " | Papan: " + papan)\npergi\n```',
+      'Di UNUL Enki Engine, seluruh indeks array dimulai dari **1**, bukan 0. Mengakses `papan[0]` melanggar batas indeks 1-based. Ubah akses elemen pertama menjadi `papan[1]` (atau indeks 1..N):\n\n```unul\ndatang\nuntuk array.dinamis\n^^ Perbaikan: array UNUL selalu 1-indexed (mulai dari 1, bukan 0)\ntakdir.soft papan = ["X", "-", "-"]\ntakdir.soft indeks_pertama = 1\nketik("Indeks awal resmi UNUL: " + indeks_pertama + " | Papan: " + papan)\npergi\n```',
     unulCode: `datang
 untuk array.dinamis
 ^^ Perbaikan: array UNUL selalu 1-indexed (mulai dari 1, bukan 0)
-takdir.soft papan = ko("X", "-", "-")
+takdir.soft papan = ["X", "-", "-"]
 takdir.soft indeks_pertama = 1
 ketik("Indeks awal resmi UNUL: " + indeks_pertama + " | Papan: " + papan)
 pergi`,
@@ -2247,11 +2244,11 @@ pergi`,
     userPrompt:
       'Why does Enki reject my terminal game framebuffer with "Sihir Array Tertidur!"?\ndatang\ntakdir.soft peta = ku(1, 0, 1, 0)\nketik(peta)\npergi\nFix the code.',
     assistantResponse:
-      'Static Arena buffers created with `ku()` require the explicit pragma `untuk array.statis` at the top of the `datang` block so Enki activates the 5 MB Arena allocator:\n\n```unul\ndatang\nuntuk array.statis\n^^ Fix: declare untuk array.statis before calling ku()\ntakdir.soft peta = ku(1, 0, 1, 0)\nketik("Buffer arena aktif: " + peta)\npergi\n```',
+      'Static Arena buffers created with `ku()` require the explicit pragma `untuk array.statis` at the top of the `datang` block so Enki activates the 5 MB Arena allocator:\n\n```unul\ndatang\nuntuk array.statis\n^^ Fix: declare untuk array.statis before calling ku()\ntakdir.soft peta = [1, 0, 1, 0]\nketik("Buffer arena aktif: " + peta)\npergi\n```',
     unulCode: `datang
 untuk array.statis
 ^^ Fix: declare untuk array.statis before calling ku()
-takdir.soft peta = ku(1, 0, 1, 0)
+takdir.soft peta = [1, 0, 1, 0]
 ketik("Buffer arena aktif: " + peta)
 pergi`,
     sourceOrigin: 'seed',
@@ -2489,25 +2486,65 @@ export function auditDatasetAccuracy(input: {
       : 'Tidak ada pelanggaran Hukum Dimensi pada perintah sowan.',
   });
 
-  // Check foreign language leakage (Python/JS/C syntax outside strings/URLs)
-  const strippedStrings = code.replace(/"[^"]*"|'[^']*'/g, '""');
+  // Check foreign language leakage & Enki C hallucinated built-ins (outside strings & comments)
+  const strippedCode = code
+    .split('\n')
+    .map((ln) => {
+      const noStr = ln.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
+      const idx = noStr.indexOf('^^');
+      return idx >= 0 ? noStr.slice(0, idx) : noStr;
+    })
+    .join('\n');
   const foreignMatches: string[] = [];
-  if (/(?:^|\n)\s*def\s+[a-zA-Z_]\w*\s*\(/.test(strippedStrings)) foreignMatches.push('def (Python)');
-  if (/\bconsole\.log\s*\(/.test(strippedStrings)) foreignMatches.push('console.log (JS)');
-  if (/\bprint\s*\(/.test(strippedStrings)) foreignMatches.push('print() (Python)');
-  if (/(?:^|\n)\s*#include\b/.test(strippedStrings)) foreignMatches.push('#include (C)');
-  if (/(?:^|\n)\s*import\s+[a-zA-Z_]/.test(strippedStrings)) foreignMatches.push('import (Python/JS)');
-  if (/(?:^|\n)\s*\/\//.test(strippedStrings)) foreignMatches.push('komentar // (gunakan ^^)');
+  if (/(?:^|\n)\s*def\s+[a-zA-Z_]\w*\s*\(/.test(strippedCode)) foreignMatches.push('def (Python)');
+  if (/\bconsole\.log\s*\(/.test(strippedCode)) foreignMatches.push('console.log (JS)');
+  if (/\bprint\s*\(/.test(strippedCode)) foreignMatches.push('print() (Python)');
+  if (/(?:^|\n)\s*#include\b/.test(strippedCode)) foreignMatches.push('#include (C)');
+  if (/(?:^|\n)\s*import\s+[a-zA-Z_]/.test(strippedCode)) foreignMatches.push('import (Python/JS)');
+  if (/(?:^|\n)\s*\/\//.test(strippedCode)) foreignMatches.push('komentar // (gunakan ^^)');
+  if (/&&|\|\|/.test(strippedCode)) foreignMatches.push('&&/|| (gunakan dan/atau)');
+  if (/\bkirim_portal\s*\(|\bterima_portal\s*\(/.test(strippedCode)) foreignMatches.push('kirim_portal/terima_portal (gunakan lempar/tangkap)');
+  if (/\bmengandung\s*\(/.test(strippedCode) && !/\bciptakan\s+fungsi\s+mengandung\b/.test(strippedCode)) {
+    foreignMatches.push('mengandung() (gunakan cocok() atau ganti_teks())');
+  }
+  if (/\bpasrah\s*\(/.test(strippedCode)) foreignMatches.push('pasrah() (gunakan tampilkan_gui())');
+  if (/\butas\s+maka\b/.test(strippedCode)) foreignMatches.push('utas maka (gunakan utas nama_fungsi())');
+  if (/\btidur\s*\(/.test(strippedCode)) foreignMatches.push('tidur() (tidak ada di Enki C, gunakan jeda())');
+  if (/\bko\s*\(\s*\)/.test(strippedCode)) foreignMatches.push('ko() 0-argumen (SIGSEGV BUG-ENKI-17, gunakan [])');
+  if (/\b(?:tambah|kirim)\s*\(/.test(strippedCode) && !/\bciptakan\s+fungsi\s+(?:tambah|kirim)\b/.test(strippedCode)) {
+    foreignMatches.push('tambah()/kirim() (gunakan tambah_array()/setor())');
+  }
+  if (/\bubah\s*\(\s*""/.test(code.replace(/"https?:[^"]*"/g, '""'))) {
+    foreignMatches.push('ubah(url) (HTTP gunakan setor()/ambil(), ubah() khusus objek)');
+  }
+  if (/\bekspor\s*\(\s*"[^"]+\.imah"/.test(code)) {
+    foreignMatches.push('ekspor(file, obj) terbalik (wajib ekspor(obj, "file.imah"))');
+  }
+  if (/\?\s*[^:\n]+\s*:/.test(strippedCode)) foreignMatches.push('ternari C ? : (gunakan jika ... maka ... lain ...)');
+  if (/;/.test(strippedCode)) foreignMatches.push('pemisah ; (Enki C memakai baris baru)');
+  if (/\b(benar|salah)\b/.test(strippedCode)) foreignMatches.push('benar/salah (Enki C memakai 1/0)');
+  if (/\b(?:rakit_ui|jalan_ui)\s*\(/.test(strippedCode)) {
+    foreignMatches.push('rakit_ui()/jalan_ui() (gunakan muat_otim() + muat_snul() + tampilkan_gui())');
+  }
+  if (/\btutup_portal\s*\(/.test(strippedCode)) {
+    foreignMatches.push('tutup_portal() (tidak ada di Enki C)');
+  }
+  if (/\bambil_web\s*\(/.test(strippedCode)) {
+    foreignMatches.push('ambil_web() (gunakan ambil(url))');
+  }
+  if (/(?<![a-zA-Z0-9_])rahasia\s*\(/.test(strippedCode)) {
+    foreignMatches.push('rahasia() (gunakan tarik_rahasia("KUNCI"))');
+  }
 
   checks.push({
     id: 'zero_foreign_leakage',
-    label: 'Bebas Bocoran Sintaks Asing (Python/JS/C)',
+    label: 'Bebas Bocoran Sintaks Asing & Halusinasi Enki C',
     passed: foreignMatches.length === 0,
     severity: 'error',
     detail:
       foreignMatches.length === 0
-        ? 'Murni dialek UNUL (komentar ^^, ketik(), ciptakan fungsi, sowan).'
-        : `Terdeteksi sintaks non-UNUL: ${foreignMatches.join(', ')}.`,
+        ? 'Murni dialek Enki C (komentar ^^, ketik(), array [...], dan/atau, 1/0, lempar/tangkap, sowan .unll).'
+        : `Terdeteksi sintaks non-Enki C: ${foreignMatches.join(', ')}.`,
   });
 
   // Check Enki Engine execution & structural diagnostics
@@ -2525,7 +2562,7 @@ export function auditDatasetAccuracy(input: {
   });
 
   // Check 1-indexed array awareness warning
-  const zeroIndexSuspect = /\[\s*0\s*\]/.test(strippedStrings);
+  const zeroIndexSuspect = /\[\s*0\s*\]/.test(strippedCode);
   checks.push({
     id: 'one_indexed_array',
     label: 'Konvensi Array 1-Indexed UNUL',

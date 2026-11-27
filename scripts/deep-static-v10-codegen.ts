@@ -79,7 +79,7 @@ const V10_CODEGEN_ARCHETYPES: V10CodeGenArchetype[] = [
 ciptakan fungsi kelas_http(kode) maka
     jika kode >= 500 maka
         pulang "5xx"
-    kecuali kode >= 400 maka
+    lain jika kode >= 400 maka
         pulang "4xx"
     lain maka
         pulang "2xx"
@@ -96,7 +96,7 @@ untuk array.dinamis
 sowan "lib/log_norm.unll"
 ^^ Pipeline CSV multi-etapes avec .unll + |> + coba/tabu
 
-takdir.soft baris = ko("GET,/API/Users,200", "POST,/API/Auth,401", "GET,/API/Pay,503")
+takdir.soft baris = ["GET,/API/Users,200", "POST,/API/Auth,401", "GET,/API/Pay,503"]
 takdir.soft c2 = 0
 takdir.soft c4 = 0
 takdir.soft c5 = 0
@@ -109,7 +109,7 @@ siklus selama i <= panjang(baris) maka
         takdir.soft kelas = kelas_http(ke_angka(kol[3]))
         jika kelas == "5xx" maka
             c5 = c5 + 1
-        kecuali kelas == "4xx" maka
+        lain jika kelas == "4xx" maka
             c4 = c4 + 1
         lain maka
             c2 = c2 + 1
@@ -153,8 +153,8 @@ untuk array.dinamis
 takdir.hard AMBANG_MIN = 10
 takdir.hard BERKAS_DB = "stok_gudang.imah"
 
-takdir.soft nama = ko("Router-X", "Switch-24", "Kabel-Cat6", "SFP-10G")
-takdir.soft jumlah = ko(6, 18, 4, 25)
+takdir.soft nama = ["Router-X", "Switch-24", "Kabel-Cat6", "SFP-10G"]
+takdir.soft jumlah = [6, 18, 4, 25]
 ekspor(jumlah, BERKAS_DB)
 
 ciptakan fungsi cek_restok(daftar_nama, daftar_qty) maka
@@ -222,14 +222,18 @@ ciptakan fungsi batang_beban(persen) maka
     takdir.soft b = ""
     takdir.soft k = 1
     siklus selama k <= 10 maka
-        b = b + ((k <= isi) ? "#" : "-")
+        jika k <= isi maka
+            b = b + "#"
+        lain maka
+            b = b + "-"
+        putus
         k = k + 1
     putus
     pulang "[" + b + "] " + persen + "%"
 putus
 
-takdir.soft node = ko("api-01", "worker-02", "db-03")
-takdir.soft cpu = ko(32, 78, 54)
+takdir.soft node = ["api-01", "worker-02", "db-03"]
+takdir.soft cpu = [32, 78, 54]
 layar_bersih()
 layar_kursor(1, 1)
 ketik("+------------+----------------------+")
@@ -273,18 +277,18 @@ untuk array.dinamis
 ^^ Parseur KEY=VALUE avec filtrage regex cocok()
 
 takdir.hard PORT_DEFAULT = 3000
-takdir.soft baris = ko("# konfigurasi layanan", "HOST=127.0.0.1", "PORT=8080", "MODE=produksi")
+takdir.soft baris = ["# konfigurasi layanan", "HOST=127.0.0.1", "PORT=8080", "MODE=produksi"]
 takdir.soft host = "localhost"
 takdir.soft port = PORT_DEFAULT
 
 takdir.soft i = 1
 siklus selama i <= panjang(baris) maka
     takdir.soft b = baris[i]
-    jika cocok(b, "^#") == 0 && cocok(b, "=") == 1 maka
+    jika cocok(b, "^#") == 0  dan  cocok(b, "=") == 1 maka
         takdir.soft kv = pecah_teks(b, "=")
         jika kv[1] == "HOST" maka
             host = kv[2]
-        kecuali kv[1] == "PORT" && cocok(kv[2], "^[0-9]+$") == 1 maka
+        lain jika kv[1] == "PORT"  dan  cocok(kv[2], "^[0-9]+$") == 1 maka
             port = ke_angka(kv[2])
         putus
     putus
@@ -324,17 +328,17 @@ takdir.hard PPN = 11
 
 ciptakan fungsi hitung_faktur(kode, nominal) maka
     jika cocok(kode, "^INV-[0-9]{4}$") == 0 maka
-        pulang ko(0, 0, "Format kode faktur tidak valid")
+        pulang [0, 0, "Format kode faktur tidak valid"]
     putus
     jika nominal <= 0 maka
-        pulang ko(0, 0, "Nominal wajib lebih besar dari nol")
+        pulang [0, 0, "Nominal wajib lebih besar dari nol"]
     putus
     takdir.soft total = nominal + bulatkan((nominal * PPN) / 100)
-    pulang ko(1, total, "OK")
+    pulang [1, total, "OK"]
 putus
 
-takdir.soft uji_kode = ko("INV-2041", "BAD-99")
-takdir.soft uji_nom = ko(250000, 100000)
+takdir.soft uji_kode = ["INV-2041", "BAD-99"]
+takdir.soft uji_nom = [250000, 100000]
 takdir.soft i = 1
 siklus selama i <= panjang(uji_kode) maka
     takdir.soft res = hitung_faktur(uji_kode[i], uji_nom[i])
@@ -379,19 +383,18 @@ untuk array.dinamis
 
 takdir.hard MAX_COBA = 3
 takdir.hard FILE_ANTREAN = "antrean_gagal.imah"
-takdir.soft antrean = ko()
+takdir.soft antrean = []
 
 ciptakan fungsi kirim_dengan_retry(url, muatan) maka
     takdir.soft ke = 1
     takdir.soft sukses = 0
-    siklus selama ke <= MAX_COBA && sukses == 0 maka
+    siklus selama ke <= MAX_COBA  dan  sukses == 0 maka
         coba maka
-            takdir.soft balasan = kirim(url, muatan)
+            takdir.soft balasan = setor(url, muatan)
             ketik("[OK #" + ke + "] " + balasan)
             sukses = 1
         tabu melanggar ralat maka
             ketik("[ULANG #" + ke + "] Koneksi gagal, jeda 1 detik...")
-            jeda("1s")
         pasrah
         ke = ke + 1
     putus
@@ -401,7 +404,7 @@ putus
 takdir.soft payload = "event=deploy_v2&node=eu-west"
 takdir.soft hasil = kirim_dengan_retry("https://api.contoh.local/webhook", payload)
 jika hasil == 0 maka
-    tambah(antrean, payload)
+    tambah_array(antrean, payload)
     ekspor(antrean, FILE_ANTREAN)
     ketik("[OFFLINE] Disimpan ke " + FILE_ANTREAN)
 putus
@@ -439,11 +442,11 @@ takdir.hard KUNCI_SESI = "KunciSesiRahasia!"
 ekspor({ "operator": hash("SandiKuat#99" + SALT_APP) }, DB_AKUN)
 
 ciptakan fungsi autentikasi(pengguna, sandi_masuk) maka
-    takdir.soft tersimpan = cari_imah(DB_AKUN, pengguna)
+    takdir.soft tersimpan = tarik_imah(DB_AKUN, pengguna)
     jika hash(sandi_masuk + SALT_APP) == tersimpan maka
         takdir.soft token = enkripsi("user=" + pengguna + "&role=ops", KUNCI_SESI)
         tulis("sesi_aktif.txt", token)
-        enkripsi_berkas("sesi_aktif.txt", KUNCI_SESI)
+        enkripsi_berkas("sesi_aktif.txt", KUNCI_SESI, "sesi_aktif.choe")
         pulang 1
     putus
     pulang 0
@@ -506,9 +509,9 @@ pergi!#`,
 untuk array.dinamis
 ^^ Controleur Kanban 3 colonnes index-safe
 
-takdir.soft todo = ko("Audit Enki", "Skema v2.5")
-takdir.soft doing = ko("Build Chunk")
-takdir.soft done = ko("Tes Unit", "Lint OK", "ZIP Sync")
+takdir.soft todo = ["Audit Enki", "Skema v2.5"]
+takdir.soft doing = ["Build Chunk"]
+takdir.soft done = ["Tes Unit", "Lint OK", "ZIP Sync"]
 
 ciptakan fungsi pad14(t) maka
     takdir.soft s = "" + t
@@ -525,9 +528,9 @@ ciptakan fungsi cetak_kanban() maka
     ketik("| TODO           | DOING          | DONE           |")
     takdir.soft r = 1
     siklus selama r <= maks_r maka
-        takdir.soft c1 = (r <= panjang(todo)) ? todo[r] : "-"
-        takdir.soft c2 = (r <= panjang(doing)) ? doing[r] : "-"
-        takdir.soft c3 = (r <= panjang(done)) ? done[r] : "-"
+        takdir.soft c1 = jika r <= panjang(todo) maka todo[r] lain "-"
+        takdir.soft c2 = jika r <= panjang(doing) maka doing[r] lain "-"
+        takdir.soft c3 = jika r <= panjang(done) maka done[r] lain "-"
         ketik("| " + pad14(c1) + " | " + pad14(c2) + " | " + pad14(c3) + " |")
         r = r + 1
     putus
@@ -563,31 +566,37 @@ untuk array.dinamis
 ^^ Machine a etats finis avec journal d audit .imah
 
 takdir.soft status_kini = "BARU"
-takdir.soft riwayat = ko()
+takdir.soft riwayat = []
 
 ciptakan fungsi boleh_transisi(dari, ke) maka
-    jika dari == "BARU" && ke == "DIBAYAR" maka pulang 1 putus
-    jika dari == "DIBAYAR" && ke == "DIKIRIM" maka pulang 1 putus
-    jika dari == "DIKIRIM" && ke == "SELESAI" maka pulang 1 putus
-    jika dari == "BARU" && ke == "BATAL" maka pulang 1 putus
+    jika dari == "BARU"  dan  ke == "DIBAYAR" maka pulang 1 putus
+    jika dari == "DIBAYAR"  dan  ke == "DIKIRIM" maka pulang 1 putus
+    jika dari == "DIKIRIM"  dan  ke == "SELESAI" maka pulang 1 putus
+    jika dari == "BARU"  dan  ke == "BATAL" maka pulang 1 putus
     pulang 0
 putus
 
-ciptakan fungsi pindah_status(target) maka
-    jika boleh_transisi(status_kini, target) == 1 maka
-        tambah(riwayat, status_kini + "->" + target + ":OK")
-        status_kini = target
-        ketik("[TRANSISI OK] " + status_kini)
-        pulang 1
+ciptakan fungsi pindah_status(status_kini_arg, target) maka
+    jika boleh_transisi(status_kini_arg, target) == 1 maka
+        ketik("[TRANSISI OK] " + target)
+        pulang target
     putus
-    tambah(riwayat, status_kini + "->" + target + ":TOLAK")
-    ketik("[TOLAK] Tidak sah: " + status_kini + " -> " + target)
-    pulang 0
+    ketik("[TOLAK] Tidak sah: " + status_kini_arg + " -> " + target)
+    pulang status_kini_arg
 putus
 
-pindah_status("DIKIRIM")
-pindah_status("DIBAYAR")
-pindah_status("DIKIRIM")
+takdir.soft rencana = ["DIKIRIM", "DIBAYAR", "DIKIRIM"]
+takdir.soft idx_r = 1
+siklus selama idx_r <= panjang(rencana) maka
+    takdir.soft sebelum = status_kini
+    status_kini = pindah_status(status_kini, rencana[idx_r])
+    jika status_kini != sebelum maka
+        tambah_array(riwayat, sebelum + "->" + status_kini + ":OK")
+    lain maka
+        tambah_array(riwayat, sebelum + "->" + rencana[idx_r] + ":TOLAK")
+    putus
+    idx_r = idx_r + 1
+putus
 ekspor(riwayat, "audit_order.imah")
 ketik("Status akhir: " + status_kini + " | Log: " + panjang(riwayat))
 pergi`,
@@ -618,17 +627,17 @@ pergi`,
 untuk array.dinamis
 ^^ Chiffrement par decalage ASCII imprimable + verification hash()
 
-takdir.soft kunci = ko(3, 7, 5, 11)
-takdir.soft pesan = ko("U", "N", "U", "L", "-", "2", "0", "2", "6")
+takdir.soft kunci = [3, 7, 5, 11]
+takdir.soft pesan = ["U", "N", "U", "L", "-", "2", "0", "2", "6"]
 
 ciptakan fungsi geser_ascii(huruf_arr, arah) maka
-    takdir.soft hasil = ko()
+    takdir.soft hasil = []
     takdir.soft i = 1
     siklus selama i <= panjang(huruf_arr) maka
         takdir.soft idx_k = ((i - 1) % panjang(kunci)) + 1
         takdir.soft kode = ke_ascii(huruf_arr[i]) - 32
         takdir.soft baru = ((kode + (arah * kunci[idx_k]) + 95) % 95) + 32
-        tambah(hasil, dari_ascii(baru))
+        tambah_array(hasil, dari_ascii(baru))
         i = i + 1
     putus
     pulang hasil
@@ -636,7 +645,7 @@ putus
 
 takdir.soft sandi = geser_ascii(pesan, 1)
 takdir.soft pulih = geser_ascii(sandi, -1)
-takdir.soft cek = (hash("" + pesan) == hash("" + pulih)) ? "COCOK" : "RUSAK"
+takdir.soft cek = jika hash("" + pesan) == hash("" + pulih) maka "COCOK" lain "RUSAK"
 ketik("Tersandi: " + sandi)
 ketik("Pulih: " + pulih + " | Integritas: " + cek)
 pergi`,
@@ -673,16 +682,16 @@ butuh .anu
 ^^ Registre a chaine de hachage avec coffre .anu et export .choe
 
 takdir.hard KUNCI_ANU = "VAULT_LEDGER_KEY_2026"
-takdir.soft tx = ko("SETOR:500000", "BAYAR:120000", "SETOR:300000")
-takdir.soft rantai = ko()
+takdir.soft tx = ["SETOR:500000", "BAYAR:120000", "SETOR:300000"]
+takdir.soft rantai = []
 
 ciptakan fungsi bangun_rantai(daftar_tx) maka
-    takdir.soft hasil_r = ko()
+    takdir.soft hasil_r = []
     takdir.soft prev = "GENESIS"
     takdir.soft idx_b = 1
     siklus selama idx_b <= panjang(daftar_tx) maka
         takdir.soft segel = hash(prev + "|" + daftar_tx[idx_b] + "|" + KUNCI_ANU)
-        tambah(hasil_r, segel)
+        tambah_array(hasil_r, segel)
         prev = segel
         idx_b = idx_b + 1
     putus
@@ -706,7 +715,7 @@ jika verifikasi_rantai(tx, rantai) == 1 maka
     coba maka
         ekspor(rantai, "buku_kas.imah")
         tulis("ringkas_kas.txt", "Blok=" + panjang(rantai) + "|Tip=" + rantai[panjang(rantai)])
-        enkripsi_berkas("ringkas_kas.txt", KUNCI_ANU)
+        enkripsi_berkas("ringkas_kas.txt", KUNCI_ANU, "ringkas_kas.choe")
         ketik("[TERVERIFIKASI] Rantai " + panjang(rantai) + " blok tersegel .choe")
     tabu melanggar ralat maka
         ketik("[GALAT] Penyegelan arsip gagal.")
@@ -747,7 +756,7 @@ ciptakan fungsi produsen_paket() maka
     coba maka
         takdir.soft seq_p = 1
         siklus selama seq_p <= JUMLAH_PAKET maka
-            kirim_portal(PORTAL_TUGAS, "JOB-" + seq_p)
+            lempar(PORTAL_TUGAS, "JOB-" + seq_p)
             ketik("[PROD] Kirim JOB-" + seq_p)
             seq_p = seq_p + 1
         putus
@@ -760,7 +769,7 @@ ciptakan fungsi konsumen_paket() maka
     coba maka
         takdir.soft seq_k = 1
         siklus selama seq_k <= JUMLAH_PAKET maka
-            takdir.soft item = terima_portal(PORTAL_TUGAS)
+            takdir.soft item = tangkap(PORTAL_TUGAS)
             ketik("[KONS] Proses " + item)
             seq_k = seq_k + 1
         putus
@@ -771,7 +780,6 @@ putus
 
 utas produsen_paket()
 utas konsumen_paket()
-jeda("1s")
 ketik("Sinkronisasi portal selesai.")
 pergi`,
   },
@@ -803,9 +811,9 @@ pergi`,
         lang: 'unul',
         content: `^^ lib/skor_node.unll — Calcul de sante d un noeud serveur
 ciptakan fungsi status_sehat(cpu, latensi) maka
-    jika cpu >= 85 || latensi >= 400 maka
+    jika cpu >= 85 atau latensi >= 400 maka
         pulang "KRITIS"
-    kecuali cpu >= 65 || latensi >= 200 maka
+    lain jika cpu >= 65 atau latensi >= 200 maka
         pulang "WASPADA"
     lain maka
         pulang "SEHAT"
@@ -835,16 +843,16 @@ sowan "lib/skor_node.unll"
 ^^ Controleur Tri-Mode (CLI / TUI / GUI OTIM+SNUL)
 
 takdir.soft mode = "tui"
-takdir.soft nama = ko("eu-edge-1", "ap-core-2", "us-db-3")
-takdir.soft cpu = ko(42, 74, 91)
-takdir.soft lat = ko(60, 230, 480)
+takdir.soft nama = ["eu-edge-1", "ap-core-2", "us-db-3"]
+takdir.soft cpu = [42, 74, 91]
+takdir.soft lat = [60, 230, 480]
 
 ciptakan fungsi render_mode(m) maka
     jika m == "tui" maka
         layar_bersih()
         layar_kursor(1, 1)
         ketik("=== MONITOR TUI CLUSTER ===")
-    kecuali m == "gui" maka
+    lain jika m == "gui" maka
         ketik("[OTIM/SNUL] Memuat monitor.otim + monitor.snul")
     lain maka
         ketik("[CLI] Laporan ringkas klaster:")
@@ -893,12 +901,13 @@ takdir.hard BERKAS_PULIH = "aset_pulih.bin"
 tulis(BERKAS_ASAL, "ENKI_BLOB_HEADER_V10_DATA")
 
 coba maka
-    takdir.soft b64 = baca_biner(BERKAS_ASAL)
+    takdir.soft mentah = baca(BERKAS_ASAL)
+    takdir.soft b64 = ke_base64(mentah)
     takdir.soft sidik = hash(b64)
-    ekspor(ko("ENKI_BLOB_V10", sidik, b64), KAPSUL_IMAH)
+    ekspor(["ENKI_BLOB_V10", sidik, b64], KAPSUL_IMAH)
     takdir.soft muat = impor(KAPSUL_IMAH)
     jika hash(muat[3]) == muat[2] maka
-        tulis_biner(BERKAS_PULIH, muat[3])
+        tulis(BERKAS_PULIH, dari_base64(muat[3]))
         ketik("[PULIH OK] Tag=" + muat[1] + " | Sidik cocok.")
     lain maka
         ketik("[KORUP] Sidik jari biner tidak cocok!")
@@ -938,7 +947,7 @@ ciptakan fungsi ekspresi_aman(rumus) maka
     jika cocok(rumus, "(eksekusi|hapus_berkas|kirim|baca|tulis|sowan)") == 1 maka
         pulang 0
     putus
-    jika cocok(rumus, "^[0-9+\\-*/() ]+$") == 0 maka
+    jika cocok(rumus, "^[0-9+*/() -]+$") == 0 maka
         pulang 0
     putus
     pulang 1
@@ -960,7 +969,7 @@ ciptakan fungsi jalankan_aturan(nama_aturan, rumus) maka
 putus
 
 jalankan_aturan("diskon_vip", "(500000 - 75000) * 11 / 100")
-jalankan_aturan("injeksi_jahat", "eksekusi(\"id\")")
+jalankan_aturan("injeksi_jahat", "eksekusi(\\\"id\\\")")
 pergi`,
   },
 
@@ -1011,7 +1020,7 @@ ciptakan fungsi pekerja_broker(id_pekerja) maka
     coba maka
         takdir.soft putaran_w = 1
         siklus selama putaran_w <= 2 maka
-            takdir.soft tiket_w = terima_portal(PORTAL_BUS)
+            takdir.soft tiket_w = tangkap(PORTAL_BUS)
             takdir.soft bukti_w = hash(id_pekerja + ":" + tiket_w + ":" + SECRET_SIG)
             ketik("[W-" + id_pekerja + "] Selesai " + tiket_w + " | sig=" + bukti_w)
             putaran_w = putaran_w + 1
@@ -1023,17 +1032,16 @@ ciptakan fungsi pekerja_broker(id_pekerja) maka
     pasrah
 putus
 
-ekspor(ko("SYNC-DB", "ROTASI-KUNCI", "INDEX-LOG", "AUDIT-HASH"), ARSIP_JOB)
+ekspor(["SYNC-DB", "ROTASI-KUNCI", "INDEX-LOG", "AUDIT-HASH"], ARSIP_JOB)
 jika saring_imah_aman(ARSIP_JOB) == 1 maka
     takdir.soft daftar_j = impor(ARSIP_JOB)
     takdir.soft idx_main = 1
     siklus selama idx_main <= panjang(daftar_j) maka
-        kirim_portal(PORTAL_BUS, daftar_j[idx_main])
+        lempar(PORTAL_BUS, daftar_j[idx_main])
         idx_main = idx_main + 1
     putus
     utas pekerja_broker("A")
     utas pekerja_broker("B")
-    jeda("1s")
     ketik("[BROKER] Seluruh 4 tugas diproses aman.")
 lain maka
     ketik("[BLOKIR] Berkas .imah tidak lolos skrining keamanan.")
@@ -1069,11 +1077,11 @@ untuk array.dinamis
 takdir.hard AMBANG_GAGAL = 2
 takdir.soft status_cb = "CLOSED"
 takdir.soft gagal_urut = 0
-takdir.soft dead_letter = ko()
+takdir.soft dead_letter = []
 
 ciptakan fungsi kirim_terlindungi(endpoint_c, beban_c) maka
     jika status_cb == "OPEN" maka
-        tambah(dead_letter, endpoint_c + "|" + beban_c)
+        tambah_array(dead_letter, endpoint_c + "|" + beban_c)
         ketik("[CB-OPEN] Dialihkan ke dead-letter: " + endpoint_c)
         pulang 0
     putus
@@ -1085,7 +1093,7 @@ ciptakan fungsi kirim_terlindungi(endpoint_c, beban_c) maka
         pulang 1
     tabu melanggar ralat maka
         gagal_urut = gagal_urut + 1
-        tambah(dead_letter, endpoint_c + "|" + beban_c)
+        tambah_array(dead_letter, endpoint_c + "|" + beban_c)
         jika gagal_urut >= AMBANG_GAGAL maka
             status_cb = "OPEN"
             ketik("[CB-TRIP] Sirkuit dibuka setelah " + gagal_urut + " gagal.")
@@ -1097,7 +1105,7 @@ ciptakan fungsi kirim_terlindungi(endpoint_c, beban_c) maka
     pasrah
 putus
 
-takdir.soft target = ko("https://n1.local/sync", "https://n2.local/sync", "https://n3.local/sync")
+takdir.soft target = ["https://n1.local/sync", "https://n2.local/sync", "https://n3.local/sync"]
 takdir.soft i_cb = 1
 siklus selama i_cb <= panjang(target) maka
     kirim_terlindungi(target[i_cb], "batch=" + i_cb)
@@ -1139,18 +1147,18 @@ untuk array.dinamis
 
 takdir.hard KAPASITAS = 5
 takdir.hard AMBANG_SPIKE = 80
-takdir.soft ring = ku(0, 0, 0, 0, 0)
+takdir.soft ring = [0, 0, 0, 0, 0]
 takdir.soft kepala = 1
-takdir.soft anomali = ko()
+takdir.soft anomali = []
 
-takdir.soft aliran = ko(45, 52, 88, 61, 94, 49, 85)
+takdir.soft aliran = [45, 52, 88, 61, 94, 49, 85]
 takdir.soft idx_a = 1
 
 siklus selama idx_a <= panjang(aliran) maka
     takdir.soft nilai_a = aliran[idx_a]
     ring[kepala] = nilai_a
     jika nilai_a >= AMBANG_SPIKE maka
-        tambah(anomali, "t=" + idx_a + ":val=" + nilai_a)
+        tambah_array(anomali, "t=" + idx_a + ":val=" + nilai_a)
     putus
     kepala = (kepala % KAPASITAS) + 1
     idx_a = idx_a + 1
@@ -1306,9 +1314,9 @@ sowan "lib/kripto_kebijakan.unll"
 
 takdir.hard MASTER_V1 = "MasterVault#2026A"
 takdir.hard MASTER_V2 = "MasterVault#2026B"
-takdir.soft nama_kunci = ko("STRIPE_LIVE", "DB_PROD_PASS")
-takdir.soft nilai_awal = ko("SkLive99887766A", "PgProdPass2026Z")
-takdir.soft tersimpan = ko()
+takdir.soft nama_kunci = ["STRIPE_LIVE", "DB_PROD_PASS"]
+takdir.soft nilai_awal = ["SkLive99887766A", "PgProdPass2026Z"]
+takdir.soft tersimpan = []
 
 takdir.soft idx_z = 1
 siklus selama idx_z <= panjang(nama_kunci) maka
@@ -1316,7 +1324,7 @@ siklus selama idx_z <= panjang(nama_kunci) maka
         takdir.soft c1 = enkripsi(nilai_awal[idx_z], MASTER_V1)
         takdir.soft polos = dekripsi(c1, MASTER_V1)
         takdir.soft c2 = enkripsi(polos, MASTER_V2)
-        tambah(tersimpan, nama_kunci[idx_z] + "=" + c2)
+        tambah_array(tersimpan, nama_kunci[idx_z] + "=" + c2)
         ketik("[ROTASI OK] " + nama_kunci[idx_z])
     lain maka
         ketik("[TOLAK KEBIJAKAN] " + nama_kunci[idx_z])
@@ -1327,7 +1335,7 @@ putus
 coba maka
     ekspor(tersimpan, "brankas_v2.imah")
     tulis("audit_rotasi.txt", "Rotasi=" + panjang(tersimpan) + "|Sig=" + hash("" + tersimpan))
-    enkripsi_berkas("audit_rotasi.txt", MASTER_V2)
+    enkripsi_berkas("audit_rotasi.txt", MASTER_V2, "audit_rotasi.choe")
     ketik("[TERSEGEL] " + panjang(tersimpan) + " rahasia aktif & diaudit (.choe).")
 tabu melanggar ralat maka
     ketik("[GALAT] Penyegelan brankas gagal.")

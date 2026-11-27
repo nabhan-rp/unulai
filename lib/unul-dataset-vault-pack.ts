@@ -2283,7 +2283,7 @@ pergi
     unulCode: `datang
 untuk array.dinamis
 ^^ ko() exige el pragma de memoria dinámica antes de exportar a .imah
-takdir.soft lote = ko("a", "b", "c")
+takdir.soft lote = ["a", "b", "c"]
 ekspor(lote, "lote.imah")
 takdir.soft copia = impor("lote.imah")
 ketik("Lote exportado y restaurado: " + copia)

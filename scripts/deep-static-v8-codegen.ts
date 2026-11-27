@@ -196,7 +196,7 @@ pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/dasar/array-1-indexed',
     unulCode: `datang
 untuk array.dinamis
-takdir.soft buah = ko("Apel", "Mangga", "Jeruk")
+takdir.soft buah = ["Apel", "Mangga", "Jeruk"]
 ketik("Buah pertama: " + ambil_array(buah, 1))
 ketik("Jumlah buah: " + panjang(buah))
 pergi`,
@@ -359,7 +359,7 @@ pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/contoh/daftar-belanja',
     unulCode: `datang
 untuk array.dinamis
-takdir.soft keranjang = ko("Beras", "Telur")
+takdir.soft keranjang = ["Beras", "Telur"]
 tambah_array(keranjang, "Minyak")
 tambah_array(keranjang, "Gula")
 
@@ -495,7 +495,6 @@ pergi`,
 takdir.soft t0 = waktu()
 takdir.soft detak = 1
 effort 3 kali maka
-    jeda(50)
     ketik("Detak #" + detak + " | Epoch=" + waktu())
     detak = detak + 1
 putus
@@ -572,7 +571,7 @@ ciptakan fungsi bagi_dua_bulat(n) maka
     pulang (n - (n % 2)) / 2
 putus
 
-takdir.soft data = ko(10, 20, 35, 50, 75, 90, 120)
+takdir.soft data = [10, 20, 35, 50, 75, 90, 120]
 takdir.soft target = 75
 takdir.soft kiri = 1
 takdir.soft kanan = panjang(data)
@@ -905,9 +904,9 @@ ciptakan fungsi audit_baris_sumber(teks_sumber) maka
         ketik("[TEMUAN BUG-ENKI-10] Ditemukan panggilan impor() — wajib validasi sumber .imah!")
         temuan = temuan + 1
     putus
-    takdir.soft tanpa_jeda_ms = ganti_teks(normal, "ms\")", "")
+    takdir.soft tanpa_jeda_ms = ganti_teks(normal, "ms\\\")", "")
     jika panjang(tanpa_jeda_ms) != panjang(normal) maka
-        ketik("[TEMUAN BUG-ENKI-18] Ditemukan jeda(\"..ms\") — ganti ke angka milidetik murni!")
+        ketik("[TEMUAN BUG-ENKI-18] Ditemukan jeda('..ms') — ganti ke angka milidetik murni!")
         temuan = temuan + 1
     putus
     takdir.soft tanpa_neg_biner = ganti_teks(normal, "potong_biner(", "")
@@ -918,7 +917,7 @@ ciptakan fungsi audit_baris_sumber(teks_sumber) maka
     pulang temuan
 putus
 
-tulis("target_audit.unul", "datang\njeda(\"20ms\")\ntakdir.soft d = impor(\"luar.imah\")\npergi")
+tulis("target_audit.unul", "datang\njeda(\\\"20ms\\\")\ntakdir.soft d = impor(\\\"luar.imah\\\")\npergi")
 takdir.soft kode = baca("target_audit.unul")
 takdir.soft total_risiko = audit_baris_sumber(kode)
 takdir.soft laporan = {
@@ -960,7 +959,7 @@ butuh .anu
 
 takdir.hard GENESIS = "0000_GENESIS_UNUL"
 takdir.soft kunci_segel = tarik_rahasia("LEDGER_MASTER_KEY")
-takdir.soft blok_tx = ko("TX1:50000:MASUK", "TX2:12500:KELUAR", "TX3:80000:MASUK")
+takdir.soft blok_tx = ["TX1:50000:MASUK", "TX2:12500:KELUAR", "TX3:80000:MASUK"]
 
 takdir.soft hash_sebelum = GENESIS
 takdir.soft log_ledger = ""
@@ -1030,7 +1029,6 @@ effort 3 kali maka
     ketik("  Frame #" + frame + " | Epoch: " + waktu())
     layar_kursor(4, 1)
     ketik("==========================================")
-    jeda(100)
     frame = frame + 1
 putus
 
@@ -1290,7 +1288,7 @@ coba maka
     tulis("devops_probe.txt", laporan)
     enkripsi_berkas("devops_probe.txt", kunci, "devops_probe_aman")
     takdir.soft muatan = "{\\"kernel\\":\\"" + kernel + "\\",\\"hash\\":\\"" + hash(laporan) + "\\"}"
-    takdir.soft res = ubah("https://hooks.internal.unul/v1/probe", muatan)
+    takdir.soft res = setor("https://hooks.internal.unul/v1/probe", muatan)
     ketik("[DEVOPS-OK] Tersegel .choe | Respon=" + panjang(res))
 tabu melanggar ralat maka
     ketik("[DEVOPS-CADANGAN] Webhook offline, arsip lokal devops_probe_aman.choe tetap aman.")
@@ -1635,8 +1633,8 @@ pergi`,
 untuk array.statis
 untuk array.dinamis
 
-takdir.hard BOBOT_ARENA = ku(1, 2, 4, 8)
-takdir.soft log_skor = ko(10, 20)
+takdir.hard BOBOT_ARENA = [1, 2, 4, 8]
+takdir.soft log_skor = [10, 20]
 tambah_array(log_skor, 40)
 
 ketik("Arena statis siap: " + BOBOT_ARENA)
@@ -1680,7 +1678,7 @@ lain maka
 putus
 
 ^^ Uji 2: Konvensi 1-indexed array
-takdir.soft arr = ko("satu", "dua")
+takdir.soft arr = ["satu", "dua"]
 jika ambil_array(arr, 1) == "satu" maka
     lulus = lulus + 1
 lain maka
