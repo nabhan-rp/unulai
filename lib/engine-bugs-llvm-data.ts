@@ -17,6 +17,8 @@ export interface EngineBugReport {
   subsystem: EngineSubsystem;
   severity: EngineBugSeverity;
   status: 'Terbuka — Butuh PR';
+  errorCode?: string;
+  isLocalSubmission?: boolean;
   discoverySource: string;
   filePath: string;
   lineRange: string;
@@ -556,12 +558,12 @@ export const LLVM_MIGRATION_PHASES: LlvmMigrationPhase[] = [
     id: 'phase-1-stabilize-c',
     order: 'Tahap 01',
     title: 'Stabilisasi Enki C sebagai Golden Reference',
-    subtitle: 'Perbaiki 24 bug inti & celah pentest sebelum menulis backend baru',
+    subtitle: 'Perbaiki 29 bug inti & celah pentest sebelum menulis backend baru',
     summary:
-      'Sebelum membangun backend LLVM, Enki C harus dijadikan oracle referensi yang perilakunya konsisten dan bebas undefined behavior. Jika perilaku C masih penuh bug diam-diam (seperti `bukan` yang selalu false, `sowan` use-after-free, atau `impor()` memotong array `.imah`), tim migrasi tidak punya patokan kebenaran.',
+      'Sebelum membangun backend LLVM, Enki C harus dijadikan oracle referensi yang perilakunya konsisten dan bebas undefined behavior. Jika perilaku C masih penuh bug diam-diam (seperti `bukan` yang selalu false, `sowan` use-after-free, `ubah()` silent no-op, atau `ekspor()` menulis `%g` yang memecahkan `impor()`), tim migrasi tidak punya patokan kebenaran.',
     deliverables: [
-      'Menutup 24 bug terverifikasi (BUG-ENKI-01 s.d. BUG-ENKI-24) dengan PR komunitas di github.com/wisatamasalalu/unul',
-      'Menyusun Golden Test Suite otomatis (input `.unul` → stdout + exit code eksak) dari contoh resmi & korpus 2.000 baris',
+      'Menutup 29 bug terverifikasi (BUG-ENKI-01 s.d. BUG-ENKI-29) dengan PR komunitas di github.com/wisatamasalalu/unul',
+      'Menyusun Golden Test Suite otomatis (input `.unul` → stdout + exit code eksak) dari contoh resmi & korpus 3.000 baris',
       'Membekukan spesifikasi formal tata bahasa UNUL (daftar token, prioritas operator, aturan 1-indexed, kontrak Kiamat)',
     ],
     unulAiRole:
@@ -684,6 +686,7 @@ export function filterEngineBugs(
     severity?: EngineBugSeverity | 'all';
     subsystem?: EngineSubsystem | 'all';
     query?: string;
+    errorCodeLookup?: Record<string, string>;
   }
 ): EngineBugReport[] {
   const q = (filters.query ?? '').trim().toLowerCase();
@@ -695,18 +698,25 @@ export function filterEngineBugs(
       return false;
     }
     if (!q) return true;
+    const mappedErrorCode = filters.errorCodeLookup?.[bug.id] ?? '';
     const haystack = [
       bug.id,
+      bug.errorCode ?? '',
+      mappedErrorCode,
       bug.title,
       bug.subsystem,
       bug.severity,
+      bug.status,
       bug.discoverySource,
       bug.filePath,
+      bug.lineRange,
       bug.summary,
       bug.verificationEvidence,
       bug.cRootCause,
       bug.unulRepro,
       bug.observedOutput,
+      bug.actualBehavior,
+      bug.expectedBehavior,
     ]
       .join(' ')
       .toLowerCase();

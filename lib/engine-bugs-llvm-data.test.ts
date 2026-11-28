@@ -10,12 +10,12 @@ import {
   summarizeBugMetrics,
 } from './engine-bugs-llvm-data';
 
-test('ENKI_ENGINE_BUGS catalogs 24 verified C engine bugs with complete community self-test guides', () => {
-  assert.equal(ENKI_ENGINE_BUGS.length, 24);
+test('ENKI_ENGINE_BUGS catalogs 29 verified C engine bugs with complete community self-test guides', () => {
+  assert.equal(ENKI_ENGINE_BUGS.length, 29);
   const ids = new Set(ENKI_ENGINE_BUGS.map((b) => b.id));
-  assert.equal(ids.size, 24);
+  assert.equal(ids.size, 29);
 
-  for (let i = 1; i <= 24; i++) {
+  for (let i = 1; i <= 29; i++) {
     const expectedId = `BUG-ENKI-${String(i).padStart(2, '0')}`;
     assert.ok(ids.has(expectedId), `Missing expected bug ID ${expectedId}`);
   }
@@ -35,21 +35,21 @@ test('ENKI_ENGINE_BUGS catalogs 24 verified C engine bugs with complete communit
   }
 
   const metrics = summarizeBugMetrics(ENKI_ENGINE_BUGS);
-  assert.equal(metrics.total, 24);
-  assert.equal(metrics.kritis, 11);
-  assert.equal(metrics.tinggi, 10);
+  assert.equal(metrics.total, 29);
+  assert.equal(metrics.kritis, 13);
+  assert.equal(metrics.tinggi, 13);
   assert.equal(metrics.sedang, 3);
-  assert.equal(metrics.kritis + metrics.tinggi + metrics.sedang, 24);
-  assert.ok(metrics.goodFirstIssueCount >= 10);
+  assert.equal(metrics.kritis + metrics.tinggi + metrics.sedang, 29);
+  assert.ok(metrics.goodFirstIssueCount >= 15);
 });
 
 test('filterEngineBugs filters accurately by severity, subsystem (including Keamanan), and keyword search', () => {
   const criticalOnly = filterEngineBugs(ENKI_ENGINE_BUGS, { severity: 'kritis' });
-  assert.equal(criticalOnly.length, 11);
+  assert.equal(criticalOnly.length, 13);
   assert.ok(criticalOnly.every((b) => b.severity === 'kritis'));
 
   const lexerOnly = filterEngineBugs(ENKI_ENGINE_BUGS, { subsystem: 'Lexer' });
-  assert.equal(lexerOnly.length, 2);
+  assert.equal(lexerOnly.length, 3);
 
   const securityOnly = filterEngineBugs(ENKI_ENGINE_BUGS, { subsystem: 'Keamanan' });
   assert.equal(securityOnly.length, 2);

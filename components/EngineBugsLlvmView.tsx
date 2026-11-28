@@ -1,18 +1,24 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  Bug,
   Check,
   Copy,
   ExternalLink,
   GitPullRequest,
+  Plus,
   RotateCcw,
   Search,
   Terminal,
+  Trash2,
+  X,
 } from 'lucide-react';
 import { NavLink } from './NavLink';
+import { BugStatusBadge, BugStatusTracker } from './BugStatusTracker';
+import { ReportNewBugModal } from './ReportNewBugModal';
 import {
   ENKI_ENGINE_BUGS,
   ENGINE_COMPARISON_ROWS,
@@ -21,9 +27,17 @@ import {
   buildGitHubNewIssueUrl,
   filterEngineBugs,
   summarizeBugMetrics,
+  type EngineBugReport,
   type EngineBugSeverity,
   type EngineSubsystem,
 } from '@/lib/engine-bugs-llvm-data';
+import {
+  createLocalBugReport,
+  getNextBugId,
+  type BugStatusRecord,
+  type BugTrackingStatus,
+  type NewBugReportInput,
+} from '@/lib/engine-bug-tracker';
 
 const SEVERITY_OPTIONS: Array<{ value: EngineBugSeverity | 'all'; label: string }> = [
   { value: 'all', label: 'Semua' },
@@ -76,26 +90,64 @@ function InlineCodeText({ text }: { text: string }) {
   );
 }
 
+const QUICK_ERROR_QUERIES = [
+  'SIGABRT',
+  'SIGSEGV',
+  'KIAMAT_LEX_SCIENTIFIC_EXP',
+  'ASAN_HEAP_USE_AFTER_FREE',
+  'ubah',
+];
+
 export function EngineBugsLlvmView() {
   const [severityFilter, setSeverityFilter] = useState<EngineBugSeverity | 'all'>('all');
   const [subsystemFilter, setSubsystemFilter] = useState<EngineSubsystem | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [localBugs, setLocalBugs] = useState<EngineBugReport[]>([]);
+  const [localStatusRecords, setLocalStatusRecords] = useState<BugStatusRecord[]>([]);
+  const [feedStatusMap, setFeedStatusMap] = useState<Record<string, BugStatusRecord>>({});
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const [selectedBugId, setSelectedBugId] = useState<string>(ENKI_ENGINE_BUGS[0].id);
   const [activePhaseId, setActivePhaseId] = useState<string>(LLVM_MIGRATION_PHASES[0].id);
   const [copiedBugId, setCopiedBugId] = useState<string | null>(null);
   const [copiedRunBugId, setCopiedRunBugId] = useState<string | null>(null);
   const [copiedReproBugId, setCopiedReproBugId] = useState<string | null>(null);
 
-  const metrics = useMemo(() => summarizeBugMetrics(ENKI_ENGINE_BUGS), []);
+  const allBugs = useMemo(() => [...localBugs, ...ENKI_ENGINE_BUGS], [localBugs]);
+
+  const errorCodeLookup = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const [id, rec] of Object.entries(feedStatusMap)) {
+      map[id] = rec.errorCode;
+    }
+    for (const rec of localStatusRecords) {
+      map[rec.id] = rec.errorCode;
+    }
+    return map;
+  }, [feedStatusMap, localStatusRecords]);
+
+  const statusLookup = useMemo(() => {
+    const map: Record<string, BugTrackingStatus> = {};
+    for (const [id, rec] of Object.entries(feedStatusMap)) {
+      map[id] = rec.status;
+    }
+    for (const rec of localStatusRecords) {
+      map[rec.id] = rec.status;
+    }
+    return map;
+  }, [feedStatusMap, localStatusRecords]);
+
+  const metrics = useMemo(() => summarizeBugMetrics(allBugs), [allBugs]);
+  const nextBugId = useMemo(() => getNextBugId(allBugs), [allBugs]);
 
   const filteredBugs = useMemo(
     () =>
-      filterEngineBugs(ENKI_ENGINE_BUGS, {
+      filterEngineBugs(allBugs, {
         severity: severityFilter,
         subsystem: subsystemFilter,
         query: searchQuery,
+        errorCodeLookup,
       }),
-    [severityFilter, subsystemFilter, searchQuery]
+    [allBugs, severityFilter, subsystemFilter, searchQuery, errorCodeLookup]
   );
 
   const activeBug = useMemo(() => {
@@ -108,8 +160,48 @@ export function EngineBugsLlvmView() {
     [activePhaseId]
   );
 
+  const handleFeedLoaded = useCallback((records: BugStatusRecord[]) => {
+    const nextMap: Record<string, BugStatusRecord> = {};
+    for (const rec of records) {
+      nextMap[rec.id] = rec;
+    }
+    setFeedStatusMap(nextMap);
+  }, []);
+
+  const handleSubmitNewBug = useCallback(
+    (input: NewBugReportInput) => {
+      const { report, statusRecord } = createLocalBugReport(input, allBugs);
+      setLocalBugs((prev) => [report, ...prev]);
+      setLocalStatusRecords((prev) => [statusRecord, ...prev]);
+      setSelectedBugId(report.id);
+      setSeverityFilter('all');
+      setSubsystemFilter('all');
+      setSearchQuery('');
+    },
+    [allBugs]
+  );
+
+  const handleUpdateLocalStatus = useCallback((bugId: string, nextStatus: BugTrackingStatus) => {
+    setLocalStatusRecords((prev) =>
+      prev.map((rec) => (rec.id === bugId ? { ...rec, status: nextStatus } : rec))
+    );
+  }, []);
+
+  const handleRemoveLocalBug = useCallback((bugId: string) => {
+    setLocalBugs((prev) => prev.filter((bug) => bug.id !== bugId));
+    setLocalStatusRecords((prev) => prev.filter((rec) => rec.id !== bugId));
+    setSelectedBugId((prev) => (prev === bugId ? ENKI_ENGINE_BUGS[0].id : prev));
+  }, []);
+
+  const handleSelectBugFromTracker = useCallback((bugId: string) => {
+    setSelectedBugId(bugId);
+    if (typeof document !== 'undefined') {
+      document.getElementById('daftar-bug-enki')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
   const handleCopyPrTemplate = async (bugId: string) => {
-    const bug = ENKI_ENGINE_BUGS.find((item) => item.id === bugId);
+    const bug = allBugs.find((item) => item.id === bugId);
     if (!bug || typeof navigator === 'undefined' || !navigator.clipboard) return;
     try {
       await navigator.clipboard.writeText(buildBugContributionMarkdown(bug));
@@ -173,7 +265,7 @@ export function EngineBugsLlvmView() {
                   Daftar Bug Engine C Enki &amp; Blueprint Upgrade ke LLVM
                 </h1>
                 <p className="max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                  Audit terbuka dan pengujian langsung (AddressSanitizer, UBSan, serta eksekusi 1.000
+                  Audit terbuka dan pengujian langsung (AddressSanitizer, UBSan, serta eksekusi 3.000
                   korpus UNUL) pada kode sumber C{' '}
                   <a
                     href="https://github.com/wisatamasalalu/unul"
@@ -188,27 +280,101 @@ export function EngineBugsLlvmView() {
                 </p>
               </div>
 
+              {/* Top Developer Search Bar (Keyword or Error Code) */}
+              <div className="space-y-2.5 pt-1">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <div className="relative flex-1">
+                    <label htmlFor="engine-top-search" className="sr-only">
+                      Cari bug berdasarkan kata kunci atau kode error
+                    </label>
+                    <Search
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="engine-top-search"
+                      data-testid="engine-top-search"
+                      type="search"
+                      aria-label="Cari bug berdasarkan kata kunci atau kode error"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Cari bug berdasarkan kata kunci, kode error (SIGABRT, SIGSEGV, KIAMAT), file C, atau ID..."
+                      className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-24 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-[#11151C] dark:text-slate-100"
+                    />
+                    <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1.5">
+                      {searchQuery.trim().length > 0 && (
+                        <button
+                          type="button"
+                          aria-label="Bersihkan pencarian"
+                          onClick={() => setSearchQuery('')}
+                          className="inline-flex h-6 w-6 items-center justify-center rounded text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      )}
+                      <span
+                        data-testid="top-search-match-count"
+                        className="font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400"
+                      >
+                        {filteredBugs.length}/{metrics.total}
+                      </span>
+                    </div>
+                  </div>
+                  {searchQuery.trim().length > 0 && (
+                    <a
+                      href="#daftar-bug-enki"
+                      className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-emerald-700/30 bg-emerald-50 px-4 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 whitespace-nowrap shrink-0 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
+                    >
+                      <span>Lihat {filteredBugs.length} Hasil</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                  <span>Filter cepat kode error:</span>
+                  {QUICK_ERROR_QUERIES.map((token) => (
+                    <button
+                      key={token}
+                      type="button"
+                      onClick={() => setSearchQuery(token)}
+                      className="font-mono text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-emerald-700 hover:decoration-emerald-600 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-emerald-400"
+                    >
+                      {token}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsReportModalOpen(true)}
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap shrink-0 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  <span>Report New Bug</span>
+                </button>
                 <a
                   href="#daftar-bug-enki"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                 >
-                  <GitPullRequest className="h-4 w-4" />
+                  <GitPullRequest className="h-4 w-4" aria-hidden="true" />
                   <span>Telusuri {metrics.total} Bug Terbuka</span>
                 </a>
                 <a
                   href="#roadmap-llvm"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0 dark:border-slate-800 dark:bg-[#11151C] dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  <span>Blueprint Engine C ke LLVM</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <span>Blueprint LLVM</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <NavLink
                   href="/ai-docs/engine-c-ke-llvm"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 whitespace-nowrap dark:border-slate-800 dark:bg-[#11151C] dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="inline-flex h-10 items-center gap-1.5 px-2 text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:text-emerald-400"
                 >
-                  <BookOpen className="h-4 w-4" />
-                  <span>Baca Dokumentasi Lengkap</span>
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  <span>Docs Lengkap</span>
                 </NavLink>
               </div>
             </div>
@@ -258,7 +424,7 @@ export function EngineBugsLlvmView() {
                 {metrics.total} Bug
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Terverifikasi dari audit C &amp; pentest 2.000 dataset UNUL
+                Terverifikasi dari audit C &amp; pentest 3.000 dataset UNUL
               </p>
             </div>
             <div>
@@ -289,7 +455,18 @@ export function EngineBugsLlvmView() {
         </div>
       </section>
 
-      {/* Section 1: Public Community Bug Tracker */}
+      {/* Section 1: Real-Time Bug Status Tracker (JSON Feed + Local Reports) */}
+      <BugStatusTracker
+        searchQuery={searchQuery}
+        localRecords={localStatusRecords}
+        selectedBugId={activeBug?.id ?? selectedBugId}
+        onSelectBug={handleSelectBugFromTracker}
+        onFeedLoaded={handleFeedLoaded}
+        onUpdateLocalStatus={handleUpdateLocalStatus}
+        onClearSearch={() => setSearchQuery('')}
+      />
+
+      {/* Section 2: Public Community Bug Tracker & Local Session List */}
       <section
         id="daftar-bug-enki"
         aria-label="Daftar bug Engine C Enki untuk kontributor komunitas"
@@ -299,7 +476,7 @@ export function EngineBugsLlvmView() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-2">
               <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                Bagian 01 · Pelacak Bug Terbuka Enki Engine C
+                02. Pelacak Bug Terbuka Enki Engine C
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
                 Bug Engine C yang Membuat Kode UNUL Sah Gagal
@@ -310,16 +487,104 @@ export function EngineBugsLlvmView() {
                 aktual vs seharusnya, lokasi baris C, workaround, serta template PR siap tempel ke GitHub.
               </p>
             </div>
-            <a
-              href="https://github.com/wisatamasalalu/unul/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap self-start lg:self-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
-            >
-              <span>Repositori Issues UNUL</span>
-              <ExternalLink className="h-4 w-4" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+              <button
+                type="button"
+                onClick={() => setIsReportModalOpen(true)}
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-emerald-700/30 bg-emerald-50 px-4 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 whitespace-nowrap dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
+              >
+                <Bug className="h-4 w-4" aria-hidden="true" />
+                <span>Report New Bug</span>
+              </button>
+              <a
+                href="https://github.com/wisatamasalalu/unul/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+              >
+                <span>Repositori Issues UNUL</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
+
+          {/* Local Developer Session Tracking List (Appears when user submits a new bug) */}
+          {localBugs.length > 0 && (
+            <div
+              data-testid="local-bug-tracking-list"
+              className="mt-7 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50/40 dark:border-emerald-900/60 dark:bg-emerald-950/20"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 px-5 py-3 dark:border-emerald-900/60">
+                <div>
+                  <h3 className="font-display text-sm font-bold text-slate-950 dark:text-white">
+                    Daftar Pelacakan Bug Lokal Sesi Ini ({localBugs.length})
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                    Disimpan pada state lokal developer dan langsung terhubung ke Bug Status Tracker
+                    serta panel inspeksi.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsReportModalOpen(true)}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-emerald-700/30 bg-white px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 whitespace-nowrap dark:border-emerald-500/40 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-slate-800"
+                >
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Tambah Laporan</span>
+                </button>
+              </div>
+              <ul className="divide-y divide-emerald-200/70 dark:divide-emerald-900/50">
+                {localBugs.map((bug) => {
+                  const localStatus = statusLookup[bug.id] ?? 'Verified';
+                  return (
+                    <li
+                      key={bug.id}
+                      className="flex flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
+                          <span className="font-mono font-semibold text-slate-950 tabular-nums dark:text-white">
+                            {bug.id}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono text-emerald-800 dark:text-emerald-300">
+                            {bug.errorCode}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span>{bug.subsystem}</span>
+                          <span aria-hidden="true">·</span>
+                          <span className={`font-semibold ${getSeverityTextClass(bug.severity)}`}>
+                            {getSeverityLabel(bug.severity)}
+                          </span>
+                        </div>
+                        <p className="text-sm font-semibold text-slate-950 dark:text-white">
+                          {bug.title}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <BugStatusBadge status={localStatus} />
+                        <button
+                          type="button"
+                          onClick={() => setSelectedBugId(bug.id)}
+                          className="inline-flex h-8 items-center rounded-md border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                        >
+                          Lihat Detail
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Hapus laporan lokal ${bug.id}`}
+                          onClick={() => handleRemoveLocalBug(bug.id)}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-300 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-rose-800 dark:hover:text-rose-400"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
 
           {/* Interactive Filter Toolbar */}
           <div className="mt-8 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 lg:flex-row lg:items-center lg:justify-between dark:border-slate-800 dark:bg-[#11151C]">
@@ -412,6 +677,8 @@ export function EngineBugsLlvmView() {
               >
                 {filteredBugs.map((bug) => {
                   const isSelected = activeBug?.id === bug.id;
+                  const mappedCode = bug.errorCode ?? errorCodeLookup[bug.id];
+                  const trackedStatus = statusLookup[bug.id];
                   return (
                     <button
                       key={bug.id}
@@ -435,7 +702,23 @@ export function EngineBugsLlvmView() {
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{bug.subsystem}</span>
-                        {bug.goodFirstIssue && (
+                        {trackedStatus && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-medium text-slate-700 dark:text-slate-300">
+                              {trackedStatus}
+                            </span>
+                          </>
+                        )}
+                        {bug.isLocalSubmission && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                              Lokal
+                            </span>
+                          </>
+                        )}
+                        {!bug.isLocalSubmission && bug.goodFirstIssue && (
                           <>
                             <span aria-hidden="true">·</span>
                             <span className="font-medium text-emerald-700 dark:text-emerald-400">
@@ -448,6 +731,7 @@ export function EngineBugsLlvmView() {
                         <InlineCodeText text={bug.title} />
                       </p>
                       <p className="mt-1 font-mono text-xs text-slate-500 truncate dark:text-slate-400">
+                        {mappedCode ? `${mappedCode} · ` : ''}
                         {bug.filePath} · {bug.lineRange}
                       </p>
                     </button>
@@ -463,7 +747,7 @@ export function EngineBugsLlvmView() {
                 >
                   <div className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-start sm:justify-between dark:border-slate-800">
                     <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
                         <span className="font-mono font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                           {activeBug.id}
                         </span>
@@ -473,8 +757,17 @@ export function EngineBugsLlvmView() {
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{activeBug.subsystem}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{activeBug.status}</span>
+                        {(activeBug.errorCode ?? errorCodeLookup[activeBug.id]) && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <code className="font-mono text-slate-700 dark:text-slate-300">
+                              {activeBug.errorCode ?? errorCodeLookup[activeBug.id]}
+                            </code>
+                          </>
+                        )}
+                        {statusLookup[activeBug.id] && (
+                          <BugStatusBadge status={statusLookup[activeBug.id]} />
+                        )}
                       </div>
                       <h3 className="font-display text-xl font-bold tracking-tight text-slate-950 dark:text-white">
                         <InlineCodeText text={activeBug.title} />
@@ -704,7 +997,7 @@ export function EngineBugsLlvmView() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl space-y-2">
               <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                Bagian 02 · Arsitektur Compiler Mandiri
+                03. Arsitektur Compiler Mandiri
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
                 Peta Jalan Upgrade Engine C Enki Menuju Backend LLVM
@@ -888,7 +1181,7 @@ export function EngineBugsLlvmView() {
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">
                 Setiap perbaikan bug Enki C langsung memperkokoh Golden Reference Suite bagi
-                migrasi LLVM sekaligus meningkatkan akurasi korpus 2.000 baris UNUL AI.
+                migrasi LLVM sekaligus meningkatkan akurasi korpus 3.000 baris UNUL AI.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -909,6 +1202,13 @@ export function EngineBugsLlvmView() {
           </div>
         </div>
       </section>
+
+      <ReportNewBugModal
+        isOpen={isReportModalOpen}
+        nextBugId={nextBugId}
+        onClose={() => setIsReportModalOpen(false)}
+        onSubmit={handleSubmitNewBug}
+      />
     </main>
   );
 }

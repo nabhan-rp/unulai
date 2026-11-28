@@ -923,7 +923,7 @@ export function DatasetDownloadBox({
           {/* Language Filter + Page Size (10/25/50/100) + Page Box Controls */}
           <div className="flex flex-col gap-2.5 border-b border-slate-800/90 bg-[#111620] px-4 py-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              {/* Language Filter (8 Languages: ID, EN, JA, ES, FR, DE, ZH, KO) */}
+              {/* Language Filter (12 Languages: ID, EN, JA, ES, FR, DE, ZH, KO, AR, JV, SU, HI) */}
               <div
                 role="tablist"
                 aria-label={lang === 'id' ? 'Filter bahasa pratinjau' : 'Filter preview language'}
@@ -940,6 +940,10 @@ export function DatasetDownloadBox({
                     { id: 'de', label: 'DE' },
                     { id: 'zh', label: 'ZH' },
                     { id: 'ko', label: 'KO' },
+                    { id: 'ar', label: 'AR' },
+                    { id: 'jv', label: 'JV' },
+                    { id: 'su', label: 'SU' },
+                    { id: 'hi', label: 'HI' },
                   ] as const
                 ).map((tab) => (
                   <button

@@ -3,7 +3,7 @@ import type { DatasetCategory, DatasetEntry } from '../lib/ai-pipeline';
 export interface DeepV5Spec {
   id: string;
   category: DatasetCategory;
-  lang: 'id' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'zh' | 'ko';
+  lang: 'id' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'zh' | 'ko' | 'ar' | 'jv' | 'su' | 'hi';
   title: string;
   sourceRef: string;
   userPrompt: string;
@@ -19,22 +19,21 @@ export function makeV5Entry(spec: DeepV5Spec): DatasetEntry {
     .map((f) => `**\`${f.filename}\`**\n\`\`\`${f.lang}\n${f.content.trim()}\n\`\`\``)
     .join('\n\n');
 
-  const mainLabel =
-    spec.lang === 'en'
-      ? '**`main.unul` (Enki C Verified UNUL Implementation)**'
-      : spec.lang === 'ja'
-        ? '**`main.unul`（Enki C 準拠 UNUL 実装本体）**'
-        : spec.lang === 'es'
-          ? '**`main.unul` (Implementación UNUL Verificada por Enki C)**'
-          : spec.lang === 'fr'
-            ? '**`main.unul` (Implémentation UNUL Vérifiée par Enki C)**'
-            : spec.lang === 'de'
-              ? '**`main.unul` (Enki-C-verifizierte UNUL-Implementierung)**'
-              : spec.lang === 'zh'
-                ? '**`main.unul`（通过 Enki C 验证的 UNUL 实现）**'
-                : spec.lang === 'ko'
-                  ? '**`main.unul` (Enki C 검증 UNUL 구현체)**'
-                  : '**`main.unul` (Implementasi UNUL Terverifikasi Enki C)**';
+  const mainLabelMap: Record<DeepV5Spec['lang'], string> = {
+    id: '**`main.unul` (Implementasi UNUL Terverifikasi Enki C)**',
+    en: '**`main.unul` (Enki C Verified UNUL Implementation)**',
+    ja: '**`main.unul`（Enki C 準拠 UNUL 実装本体）**',
+    es: '**`main.unul` (Implementación UNUL Verificada por Enki C)**',
+    fr: '**`main.unul` (Implémentation UNUL Vérifiée par Enki C)**',
+    de: '**`main.unul` (Enki-C-verifizierte UNUL-Implementierung)**',
+    zh: '**`main.unul`（通过 Enki C 验证的 UNUL 实现）**',
+    ko: '**`main.unul` (Enki C 검증 UNUL 구현체)**',
+    ar: '**`main.unul` (تطبيق UNUL الموثّق لمحرّك Enki C)**',
+    jv: '**`main.unul` (Implementasi UNUL Terverifikasi Mesin Enki C)**',
+    su: '**`main.unul` (Implementasi UNUL Kasahkeun ku Mesin Enki C)**',
+    hi: '**`main.unul` (Enki C सत्यापित UNUL कार्यान्वयन)**',
+  };
+  const mainLabel = mainLabelMap[spec.lang];
 
   const assistantResponse = spec.unulCode
     ? [

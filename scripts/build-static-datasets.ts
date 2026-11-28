@@ -40,6 +40,14 @@ import { DEEP_STATIC_V10_CODEGEN_ENTRIES } from './deep-static-v10-codegen';
 import { DEEP_STATIC_V10_TRANSLATION_ENTRIES } from './deep-static-v10-translation';
 import { DEEP_STATIC_V10_DEBUGGING_ENTRIES } from './deep-static-v10-debugging';
 import { DEEP_STATIC_V10_QA_ENTRIES } from './deep-static-v10-qa';
+import { DEEP_STATIC_V11_CODEGEN_ENTRIES } from './deep-static-v11-codegen';
+import { DEEP_STATIC_V11_TRANSLATION_ENTRIES } from './deep-static-v11-translation';
+import { DEEP_STATIC_V11_DEBUGGING_ENTRIES } from './deep-static-v11-debugging';
+import { DEEP_STATIC_V11_QA_ENTRIES } from './deep-static-v11-qa';
+import { DEEP_STATIC_V12_CODEGEN_ENTRIES } from './deep-static-v12-codegen';
+import { DEEP_STATIC_V12_TRANSLATION_ENTRIES } from './deep-static-v12-translation';
+import { DEEP_STATIC_V12_DEBUGGING_ENTRIES } from './deep-static-v12-debugging';
+import { DEEP_STATIC_V12_QA_ENTRIES } from './deep-static-v12-qa';
 
 const CHUNK_SIZE = 100;
 const PUBLIC_DATASETS_DIR = path.resolve(process.cwd(), 'public', 'datasets');
@@ -54,25 +62,25 @@ const CATEGORY_META: Record<
     label: 'Generasi Kode',
     bundleFile: '01_generasi_kode.jsonl',
     expectedInstant: 48,
-    expectedStatic: 752,
+    expectedStatic: 1152,
   },
   translation: {
     label: 'Translasi C/Python',
     bundleFile: '02_translasi_c_python.jsonl',
     expectedInstant: 30,
-    expectedStatic: 470,
+    expectedStatic: 720,
   },
   debugging: {
     label: 'Perbaikan Kiamat',
     bundleFile: '03_perbaikan_kiamat.jsonl',
     expectedInstant: 24,
-    expectedStatic: 376,
+    expectedStatic: 576,
   },
   qa: {
     label: 'Konsep & Arsitektur',
     bundleFile: '04_konsep_arsitektur.jsonl',
     expectedInstant: 18,
-    expectedStatic: 282,
+    expectedStatic: 432,
   },
 };
 
@@ -107,6 +115,10 @@ function countLanguages(entries: DatasetEntry[]): Record<DatasetPromptLanguage, 
     de: 0,
     zh: 0,
     ko: 0,
+    ar: 0,
+    jv: 0,
+    su: 0,
+    hi: 0,
   };
   for (const entry of entries) {
     counts[detectDatasetEntryLanguage(entry)] += 1;
@@ -142,6 +154,14 @@ function main() {
     ...DEEP_STATIC_V10_TRANSLATION_ENTRIES,
     ...DEEP_STATIC_V10_DEBUGGING_ENTRIES,
     ...DEEP_STATIC_V10_QA_ENTRIES,
+    ...DEEP_STATIC_V11_CODEGEN_ENTRIES,
+    ...DEEP_STATIC_V11_TRANSLATION_ENTRIES,
+    ...DEEP_STATIC_V11_DEBUGGING_ENTRIES,
+    ...DEEP_STATIC_V11_QA_ENTRIES,
+    ...DEEP_STATIC_V12_CODEGEN_ENTRIES,
+    ...DEEP_STATIC_V12_TRANSLATION_ENTRIES,
+    ...DEEP_STATIC_V12_DEBUGGING_ENTRIES,
+    ...DEEP_STATIC_V12_QA_ENTRIES,
   ];
   const allEntries: DatasetEntry[] = [...instantEntries, ...staticEntries];
 
@@ -166,8 +186,8 @@ function main() {
   if (instantEntries.length !== 120) {
     throw new Error(`Expected 120 instant TS rows, got ${instantEntries.length}`);
   }
-  if (staticEntries.length !== 1880) {
-    throw new Error(`Expected 1880 static chunk rows, got ${staticEntries.length}`);
+  if (staticEntries.length !== 2880) {
+    throw new Error(`Expected 2880 static chunk rows, got ${staticEntries.length}`);
   }
 
   const failures: string[] = [];
@@ -283,15 +303,15 @@ function main() {
 
   // 6. Write manifest.json
   const manifest: StaticDatasetManifest = {
-    version: '2.5.0',
-    generatedAt: '2026-11-26',
+    version: '2.7.0',
+    generatedAt: '2026-11-28',
     chunkSize: CHUNK_SIZE,
     instantRowCount: instantEntries.length,
     staticRowCount: staticEntries.length,
     totalRowCount: allEntries.length,
     allZipPath: '/datasets/bundles/unul-dataset-all.zip',
     allZipSizeBytes: fullZipBytes.byteLength,
-    languages: ['id', 'en', 'ja', 'es', 'fr', 'de', 'zh', 'ko'],
+    languages: ['id', 'en', 'ja', 'es', 'fr', 'de', 'zh', 'ko', 'ar', 'jv', 'su', 'hi'],
     categories: categoriesManifest,
   };
 
@@ -303,7 +323,7 @@ function main() {
   console.log(`  Manifest: public/datasets/manifest.json`);
   console.log(`  All ZIP:  public/datasets/bundles/unul-dataset-all.zip (${(fullZipBytes.byteLength / 1024).toFixed(1)} KB)`);
   console.log(
-    `  Static languages: ID=${staticLangTotals.id}, EN=${staticLangTotals.en}, JA=${staticLangTotals.ja}, ES=${staticLangTotals.es}, FR=${staticLangTotals.fr}, DE=${staticLangTotals.de}, ZH=${staticLangTotals.zh}, KO=${staticLangTotals.ko}`
+    `  Static languages: ID=${staticLangTotals.id}, EN=${staticLangTotals.en}, JA=${staticLangTotals.ja}, ES=${staticLangTotals.es}, FR=${staticLangTotals.fr}, DE=${staticLangTotals.de}, ZH=${staticLangTotals.zh}, KO=${staticLangTotals.ko}, AR=${staticLangTotals.ar}, JV=${staticLangTotals.jv}, SU=${staticLangTotals.su}, HI=${staticLangTotals.hi}`
   );
   for (const cat of categoryOrder) {
     const cm = categoriesManifest[cat];

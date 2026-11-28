@@ -841,6 +841,14 @@ export function runUnulSnippet(source: string, fileName = 'main.unul'): UnulRunR
       continue;
     }
     if (/^tabu(?:\s+[\s\S]+)?$/.test(line)) {
+      const catchVarMatch = line.match(/^tabu\s+melanggar\s+([a-zA-Z_][a-zA-Z0-9_]*)\b/);
+      if (catchVarMatch) {
+        variables[catchVarMatch[1]] = {
+          value: '<kiamat>',
+          immutable: false,
+          type: 'ENKI_TEKS',
+        };
+      }
       mode = mode === 'coba_skip' ? 'tabu_active' : 'tabu_skip';
       continue;
     }

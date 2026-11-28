@@ -1373,8 +1373,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
       en: 'Enki C Bugs & LLVM',
     },
     description: {
-      id: 'Dokumentasi teknis khusus developer inti dan kontributor tingkat lanjut: daftar 24 bug terverifikasi pada Engine C Enki (8 audit awal + 16 hasil pentest & ASan/UBSan 2.000 dataset) serta strategi migrasi bertahap menuju compiler AOT dan ORC JIT berbasis LLVM.',
-      en: 'Advanced engineering documentation for core contributors: 24 empirically verified bugs in the Enki C engine (8 static-audit + 16 ASan/UBSan & 2,000-corpus pentest findings) and the staged migration blueprint toward a standalone LLVM AOT/JIT compiler.',
+      id: 'Dokumentasi teknis khusus developer inti dan kontributor tingkat lanjut: daftar 29 bug terverifikasi pada Engine C Enki (8 audit awal + 21 hasil pentest & ASan/UBSan 3.000 dataset) serta strategi migrasi bertahap menuju compiler AOT dan ORC JIT berbasis LLVM.',
+      en: 'Advanced engineering documentation for core contributors: 29 empirically verified bugs in the Enki C engine (8 static-audit + 21 ASan/UBSan & 3,000-corpus pentest findings) and the staged migration blueprint toward a standalone LLVM AOT/JIT compiler.',
     },
     readMinutes: 9,
     audience: {
@@ -1428,13 +1428,13 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
       {
         id: 'ringkasan-bug-enki-c',
         heading: {
-          id: '24 Bug Terverifikasi pada Enki Engine C (Prioritas PR Komunitas)',
-          en: '24 Verified Bugs in Enki Engine C (Community PR Priorities)',
+          id: '29 Bug Terverifikasi pada Enki Engine C (Prioritas PR Komunitas)',
+          en: '29 Verified Bugs in Enki Engine C (Community PR Priorities)',
         },
         paragraphs: [
           {
-            id: 'Audit sumber C sekaligus pentest langsung menggunakan AddressSanitizer, UBSan, dan korpus 2.000 dataset UNUL pada github.com/wisatamasalalu/unul mengungkap 24 bug nyata — mencakup crash memori (heap-use-after-free, invalid free arena, futex EINVAL, stack overflow), celah keamanan (.imah RCE & bypass .anu), hingga bug parser & interpreter. Setiap bug dilengkapi bukti uji, perintah run, dan output error aktual di halaman /engine agar bisa direproduksi mandiri oleh komunitas.',
-            en: 'Combining C source auditing with live AddressSanitizer/UBSan fuzzing across 2,000 UNUL datasets on github.com/wisatamasalalu/unul surfaced 24 verified bugs — spanning memory safety crashes (heap-use-after-free, arena invalid-free, unaligned futex EINVAL, stack overflow), security flaws (.imah RCE & .anu privacy bypass), and parser/interpreter defects. Every entry includes reproducible CLI run commands and exact terminal crash logs on /engine.',
+            id: 'Audit sumber C sekaligus pentest langsung menggunakan AddressSanitizer, UBSan, dan korpus 3.000 dataset UNUL pada github.com/wisatamasalalu/unul mengungkap 29 bug nyata — mencakup crash memori (heap-use-after-free, invalid free arena, futex EINVAL, stack overflow), celah keamanan (.imah RCE & bypass .anu), hingga bug lexer, parser & interpreter. Setiap bug dilengkapi bukti uji, perintah run, dan output error aktual di halaman /engine agar bisa direproduksi mandiri oleh komunitas.',
+            en: 'Combining C source auditing with live AddressSanitizer/UBSan fuzzing across 3,000 UNUL datasets on github.com/wisatamasalalu/unul surfaced 29 verified bugs — spanning memory safety crashes (heap-use-after-free, arena invalid-free, unaligned futex EINVAL, stack overflow), security flaws (.imah RCE & .anu privacy bypass), and lexer/parser/interpreter defects. Every entry includes reproducible CLI run commands and exact terminal crash logs on /engine.',
           },
         ],
         table: {
@@ -1636,6 +1636,46 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
                 en: 'Unescaped `{...}` interpolation in `proses_sisipan_teks()` fatally crashes template literals and corrupts regex quantifiers.',
               },
             ],
+            [
+              { id: 'BUG-ENKI-25 · Kritis', en: 'BUG-ENKI-25 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:248 & src/core_c/enki_lexer.c:150', en: 'src/core_c/enki_interpreter.c:248 & src/core_c/enki_lexer.c:150' },
+              {
+                id: '`ekspor()` menulis angka >= 1.000.000 sebagai notasi ilmiah `%g` (`2.775e+06`), lalu `impor()` crash karena Lexer tidak mendukung eksponen.',
+                en: '`ekspor()` emits numbers >= 1,000,000 in `%g` scientific notation (`2.775e+06`), causing `impor()` to crash because the lexer lacks exponent parsing.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-26 · Kritis', en: 'BUG-ENKI-26 · Critical' },
+              { id: 'src/core_c/enki_interpreter.c:1160–1186, 2302–2351', en: 'src/core_c/enki_interpreter.c:1160–1186, 2302–2351' },
+              {
+                id: '`ubah(obj, kunci, nilai)` hanya memperbarui `kavling->objek` tanpa menyinkronkan shadow Mini-RAM `kavling->anak_anak` -> silent no-op 100%.',
+                en: '`ubah(obj, key, val)` mutates `kavling->objek` without syncing shadow Mini-RAM `kavling->anak_anak` -> 100% silent no-op.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-27 · Tinggi', en: 'BUG-ENKI-27 · High' },
+              { id: 'src/core_c/enki_interpreter.c:356–412', en: 'src/core_c/enki_interpreter.c:356–412' },
+              {
+                id: '`pemicu_kiamat_presisi()` mencetak banner `🚨 KIAMAT SINTAKSIS` & menulis `unul.diary` sebelum mengecek `dalam_mode_coba == 1`.',
+                en: '`pemicu_kiamat_presisi()` prints `🚨 KIAMAT SINTAKSIS` to stdout and writes `unul.diary` before checking `dalam_mode_coba == 1`.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-28 · Tinggi', en: 'BUG-ENKI-28 · High' },
+              { id: 'src/core_c/enki_interpreter.c:1096–1110, 1972–1997', en: 'src/core_c/enki_interpreter.c:1096–1110, 1972–1997' },
+              {
+                id: '3 cacat konversi angka: `ke_biner(-5)` kosong `"0b"`, `ke_desimal("3.14")` memotong pecahan (`strtol`), & `ke_angka("08")` gagal oktal.',
+                en: '3 numeric conversion bugs: `ke_biner(-5)` returns empty `"0b"`, `ke_desimal("3.14")` truncates via `strtol`, & `ke_angka("08")` triggers legacy octal.',
+              },
+            ],
+            [
+              { id: 'BUG-ENKI-29 · Tinggi', en: 'BUG-ENKI-29 · High' },
+              { id: 'src/core_c/enki_interpreter.c:76–81', en: 'src/core_c/enki_interpreter.c:76–81' },
+              {
+                id: '`objek_ke_string()` diam-diam menghapus `ENKI_ARRAY`, `ENKI_OBJEK`, dan `ENKI_BLOB` menjadi `""` saat konkatenasi `+`.',
+                en: '`objek_ke_string()` silently drops `ENKI_ARRAY`, `ENKI_OBJEK`, and `ENKI_BLOB` to `""` during `+` string concatenation.',
+              },
+            ],
           ],
         },
       },
@@ -1653,8 +1693,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
         ],
         bullets: [
           {
-            id: 'Tahap 01 — Golden Oracle: Perbaiki 24 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 2.000+ kasus uji sebagai patokan output.',
-            en: 'Phase 01 — Golden Oracle: Patch the 24 Enki C bugs above, enable ASan/UBSan, and lock 2,000+ test cases as expected stdout/exit baselines.',
+            id: 'Tahap 01 — Golden Oracle: Perbaiki 29 bug Enki C di atas, aktifkan AddressSanitizer/UBSan, dan kunci 3.000+ kasus uji sebagai patokan output.',
+            en: 'Phase 01 — Golden Oracle: Patch the 29 Enki C bugs above, enable ASan/UBSan, and lock 3,000+ test cases as expected stdout/exit baselines.',
           },
           {
             id: 'Tahap 02 — Frontend HIR Terpisah: Bangun Lexer UTF-8 dinamis, Pratt Parser (presedensi benar untuk bukan/dan/atau), serta Semantic Checker untuk takdir.hard dan pragma memori.',
@@ -1725,7 +1765,7 @@ entry:
         href: '/engine',
       },
       {
-        label: { id: 'Kembali ke Pabrik Dataset 2.000 Baris', en: 'Back to 2,000-Row Dataset Factory' },
+        label: { id: 'Kembali ke Pabrik Dataset 3.000 Baris', en: 'Back to 3,000-Row Dataset Factory' },
         href: '/datasets',
       },
       {

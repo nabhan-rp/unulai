@@ -3,13 +3,30 @@ import { buildZipArchive, type ZipInputFile } from './zip-builder';
 import type { DatasetCategory, DatasetEntry } from './ai-pipeline';
 import { VAULT_CRYPTO_IMAH_DATASET_ENTRIES } from './unul-dataset-vault-pack';
 
-export type DatasetPromptLanguage = 'id' | 'en' | 'ja' | 'es' | 'fr' | 'de' | 'zh' | 'ko';
+export type DatasetPromptLanguage =
+  | 'id'
+  | 'en'
+  | 'ja'
+  | 'es'
+  | 'fr'
+  | 'de'
+  | 'zh'
+  | 'ko'
+  | 'ar'
+  | 'jv'
+  | 'su'
+  | 'hi';
 
 export function detectDatasetEntryLanguage(
   entry: Pick<DatasetEntry, 'title' | 'userPrompt'>
 ): DatasetPromptLanguage {
   const title = entry.title.trim();
   // Prefix tags take highest precedence so [ZH] Hanzi never collides with [JA] Kanji
+  // and Latin regional languages ([JV], [SU]) never collide with [ID]
+  if (title.startsWith('[AR]')) return 'ar';
+  if (title.startsWith('[JV]')) return 'jv';
+  if (title.startsWith('[SU]')) return 'su';
+  if (title.startsWith('[HI]')) return 'hi';
   if (title.startsWith('[FR]')) return 'fr';
   if (title.startsWith('[DE]')) return 'de';
   if (title.startsWith('[ZH]')) return 'zh';
@@ -19,6 +36,12 @@ export function detectDatasetEntryLanguage(
   if (title.startsWith('[EN]')) return 'en';
 
   // Script-based fallback for untagged entries
+  if (/[\u0600-\u06ff]/.test(entry.userPrompt)) {
+    return 'ar';
+  }
+  if (/[\u0900-\u097f]/.test(entry.userPrompt)) {
+    return 'hi';
+  }
   if (/[\u3040-\u30ff]/.test(entry.userPrompt)) {
     return 'ja';
   }
