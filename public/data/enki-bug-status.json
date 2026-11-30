@@ -1,11 +1,12 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "engineRepo": "github.com/wisatamasalalu/unul",
-  "updatedAt": "2026-11-28T12:45:00Z",
+  "updatedAt": "2026-11-30T08:00:00Z",
   "bugs": [
     {
       "id": "BUG-ENKI-01",
       "title": "Operator bukan (NOT) & Kondisi Boolean Tunggal Selalu False",
+      "category": "Runtime Crash",
       "subsystem": "Interpreter",
       "severity": "kritis",
       "status": "Fixing",
@@ -18,6 +19,7 @@
     {
       "id": "BUG-ENKI-02",
       "title": "Operator // (Floor Division) & : Tidak Ditokenisasi Lexer",
+      "category": "Lexer Error",
       "subsystem": "Lexer",
       "severity": "tinggi",
       "status": "Closed",
@@ -30,6 +32,7 @@
     {
       "id": "BUG-ENKI-03",
       "title": "bukan di Tengah Kondisi (dan bukan) Gagal Parse & Tanpa Prioritas",
+      "category": "Parser Error",
       "subsystem": "Parser",
       "severity": "tinggi",
       "status": "Verified",
@@ -42,6 +45,7 @@
     {
       "id": "BUG-ENKI-04",
       "title": "Race Condition, Pointer Tidak Aligned, & Crash free() Arena 5 MB",
+      "category": "Memory Leak",
       "subsystem": "Memori",
       "severity": "kritis",
       "status": "Fixing",
@@ -54,6 +58,7 @@
     {
       "id": "BUG-ENKI-05",
       "title": "Stack Buffer Overflow pada String Literal > 4 KB & strcpy Scheduler",
+      "category": "Memory Leak",
       "subsystem": "Lexer",
       "severity": "kritis",
       "status": "Fixing",
@@ -66,6 +71,7 @@
     {
       "id": "BUG-ENKI-06",
       "title": "Thread utas Kehilangan Sub-Dimensi (anak_anak) & Scope Induk",
+      "category": "Concurrency",
       "subsystem": "Concurrency",
       "severity": "tinggi",
       "status": "Verified",
@@ -78,6 +84,7 @@
     {
       "id": "BUG-ENKI-07",
       "title": "Overflow 32-Bit pada usleep() untuk jadwal > ~71 Menit",
+      "category": "Concurrency",
       "subsystem": "Concurrency",
       "severity": "sedang",
       "status": "Closed",
@@ -90,6 +97,7 @@
     {
       "id": "BUG-ENKI-08",
       "title": "HTTP Body Kosong Tanpa Null-Terminator & ftell() == -1 pada baca()",
+      "category": "Optimization",
       "subsystem": "Jaringan & FS",
       "severity": "sedang",
       "status": "Closed",
@@ -102,6 +110,7 @@
     {
       "id": "BUG-ENKI-09",
       "title": "Heap-Use-After-Free di Setiap Pemanggilan sowan",
+      "category": "Memory Leak",
       "subsystem": "Memori",
       "severity": "kritis",
       "status": "Fixing",
@@ -114,6 +123,7 @@
     {
       "id": "BUG-ENKI-10",
       "title": "Eksekusi Perintah Sembarang & Pemotongan Array pada impor()/cari_imah()",
+      "category": "Security",
       "subsystem": "Keamanan",
       "severity": "kritis",
       "status": "Fixing",
@@ -126,6 +136,7 @@
     {
       "id": "BUG-ENKI-11",
       "title": "Kebocoran Total Brankas .anu Tanpa Pragma butuh .anu",
+      "category": "Security",
       "subsystem": "Keamanan",
       "severity": "kritis",
       "status": "Verified",
@@ -138,6 +149,7 @@
     {
       "id": "BUG-ENKI-12",
       "title": "Stack Buffer Overflow pada ganti_teks() (buffer_hasil[8192])",
+      "category": "Memory Leak",
       "subsystem": "Memori",
       "severity": "kritis",
       "status": "Closed",
@@ -150,6 +162,7 @@
     {
       "id": "BUG-ENKI-13",
       "title": "Heap-Use-After-Free pada Alias ENKI_PORTAL Saat Salinan Ditimpa",
+      "category": "Memory Leak",
       "subsystem": "Concurrency",
       "severity": "kritis",
       "status": "Verified",
@@ -162,6 +175,7 @@
     {
       "id": "BUG-ENKI-14",
       "title": "Integer Wrap-Around di potong_biner() Menembus Batas Memori",
+      "category": "Runtime Crash",
       "subsystem": "Memori",
       "severity": "kritis",
       "status": "Closed",
@@ -174,6 +188,7 @@
     {
       "id": "BUG-ENKI-15",
       "title": "Blok coba ... tabu ... pasrah Gagal Menangkap Kiamat dari Fungsi",
+      "category": "Runtime Crash",
       "subsystem": "Interpreter",
       "severity": "tinggi",
       "status": "Fixing",
@@ -186,6 +201,7 @@
     {
       "id": "BUG-ENKI-16",
       "title": "Bypass Imutabilitas takdir.hard Lewat Deklarasi Ulang takdir.soft",
+      "category": "Security",
       "subsystem": "Interpreter",
       "severity": "tinggi",
       "status": "Verified",
@@ -198,6 +214,7 @@
     {
       "id": "BUG-ENKI-17",
       "title": "5 Fungsi Bawaan Langsung Segfault Tanpa Argumen",
+      "category": "Runtime Crash",
       "subsystem": "Interpreter",
       "severity": "tinggi",
       "status": "Fixing",
@@ -210,6 +227,7 @@
     {
       "id": "BUG-ENKI-18",
       "title": "Satuan jeda(\"20ms\") 1.000x Lebih Lama, Scope tambah_array(), & strtok()",
+      "category": "Optimization",
       "subsystem": "Interpreter",
       "severity": "sedang",
       "status": "Verified",
@@ -222,6 +240,7 @@
     {
       "id": "BUG-ENKI-19",
       "title": "ku() Hardcode mode_dinamis = 0 -> Crash SIGABRT di Arena 5 MB",
+      "category": "Memory Leak",
       "subsystem": "Memori",
       "severity": "kritis",
       "status": "Verified",
@@ -234,6 +253,7 @@
     {
       "id": "BUG-ENKI-20",
       "title": "buka_portal() Alokasi pthread_mutex_t Tanpa Alignment -> SIGABRT",
+      "category": "Concurrency",
       "subsystem": "Concurrency",
       "severity": "kritis",
       "status": "Verified",
@@ -246,6 +266,7 @@
     {
       "id": "BUG-ENKI-21",
       "title": "sihir_semayamkan_imah() Abaikan ENKI_KOSONG -> Korupsi Berkas .imah",
+      "category": "Runtime Crash",
       "subsystem": "Jaringan & FS",
       "severity": "tinggi",
       "status": "Verified",
@@ -258,6 +279,7 @@
     {
       "id": "BUG-ENKI-22",
       "title": "Postfix .properti & [indeks] Setelah Panggilan Fungsi Rusak",
+      "category": "Parser Error",
       "subsystem": "Parser",
       "severity": "tinggi",
       "status": "Verified",
@@ -270,6 +292,7 @@
     {
       "id": "BUG-ENKI-23",
       "title": "Operator Perbandingan Ditolak dalam Kurung & Ekspresi Nilai",
+      "category": "Parser Error",
       "subsystem": "Parser",
       "severity": "tinggi",
       "status": "Verified",
@@ -282,6 +305,7 @@
     {
       "id": "BUG-ENKI-24",
       "title": "Interpolasi Teks {...} Tanpa Guard Crash Template & Korup Regex",
+      "category": "Runtime Crash",
       "subsystem": "Interpreter",
       "severity": "tinggi",
       "status": "Verified",
@@ -294,6 +318,7 @@
     {
       "id": "BUG-ENKI-25",
       "title": "ekspor() Menulis Angka >= 1.000.000 dengan %g -> impor() Kiamat",
+      "category": "Lexer Error",
       "subsystem": "Lexer",
       "severity": "kritis",
       "status": "Verified",
@@ -306,6 +331,7 @@
     {
       "id": "BUG-ENKI-26",
       "title": "ubah(obj, kunci, nilai) 100% Silent No-Op Akibat Cache anak_anak Basi",
+      "category": "Optimization",
       "subsystem": "Interpreter",
       "severity": "kritis",
       "status": "Verified",
@@ -318,6 +344,7 @@
     {
       "id": "BUG-ENKI-27",
       "title": "pemicu_kiamat_presisi() Cetak Banner & Tulis unul.diary di dalam coba",
+      "category": "Optimization",
       "subsystem": "Interpreter",
       "severity": "tinggi",
       "status": "Verified",
@@ -330,6 +357,7 @@
     {
       "id": "BUG-ENKI-28",
       "title": "3 Cacat Transmutasi Angka: ke_biner(-5), ke_desimal(\"3.14\"), ke_angka(\"08\")",
+      "category": "Runtime Crash",
       "subsystem": "Interpreter",
       "severity": "tinggi",
       "status": "Verified",
@@ -342,6 +370,7 @@
     {
       "id": "BUG-ENKI-29",
       "title": "objek_ke_string() Menghapus ENKI_ARRAY, ENKI_OBJEK, & ENKI_BLOB pada +",
+      "category": "Runtime Crash",
       "subsystem": "Interpreter",
       "severity": "tinggi",
       "status": "Verified",

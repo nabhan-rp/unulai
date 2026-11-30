@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -9,6 +9,7 @@ import {
   Copy,
   ExternalLink,
   GitPullRequest,
+  MessageSquare,
   Plus,
   RotateCcw,
   Search,
@@ -16,9 +17,11 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { getClientBasePath, withBasePath } from '@/lib/deploy-config';
 import { NavLink } from './NavLink';
 import { BugStatusBadge, BugStatusTracker } from './BugStatusTracker';
-import { ReportNewBugModal } from './ReportNewBugModal';
+import { EngineBugTrendChart } from './EngineBugTrendChart';
+import { ReportNewBugModal, type BugModalMode } from './ReportNewBugModal';
 import {
   ENKI_ENGINE_BUGS,
   ENGINE_COMPARISON_ROWS,
@@ -32,11 +35,15 @@ import {
   type EngineSubsystem,
 } from '@/lib/engine-bugs-llvm-data';
 import {
-  createLocalBugReport,
+  BUG_STATUS_FEED_PATH,
+  buildAllTrendRollups,
   getNextBugId,
+  parseBugStatusFeed,
+  type BugAttachmentRecord,
   type BugStatusRecord,
   type BugTrackingStatus,
-  type NewBugReportInput,
+  type BugTrendRollups,
+  type CloudflareInfraStatus,
 } from '@/lib/engine-bug-tracker';
 
 const SEVERITY_OPTIONS: Array<{ value: EngineBugSeverity | 'all'; label: string }> = [
@@ -98,46 +105,173 @@ const QUICK_ERROR_QUERIES = [
   'ubah',
 ];
 
+interface EngineApiSnapshot {
+  version: string;
+  updatedAt: string;
+  bugs: BugStatusRecord[];
+  customReports: EngineBugReport[];
+  attachmentsByBug?: Record<string, BugAttachmentRecord[]>;
+  trends: BugTrendRollups;
+  infra: CloudflareInfraStatus;
+}
+
 export function EngineBugsLlvmView() {
   const [severityFilter, setSeverityFilter] = useState<EngineBugSeverity | 'all'>('all');
   const [subsystemFilter, setSubsystemFilter] = useState<EngineSubsystem | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [localBugs, setLocalBugs] = useState<EngineBugReport[]>([]);
-  const [localStatusRecords, setLocalStatusRecords] = useState<BugStatusRecord[]>([]);
-  const [feedStatusMap, setFeedStatusMap] = useState<Record<string, BugStatusRecord>>({});
-  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+
+  // Persisted Cloudflare D1 / KV / R2 Snapshot State
+  const [statusRecords, setStatusRecords] = useState<BugStatusRecord[]>([]);
+  const [communityReports, setCommunityReports] = useState<EngineBugReport[]>([]);
+  const [trends, setTrends] = useState<BugTrendRollups | null>(null);
+  const [infraStatus, setInfraStatus] = useState<CloudflareInfraStatus | null>(null);
+  const [snapshotUpdatedAt, setSnapshotUpdatedAt] = useState<string | null>(null);
+  const [isLoadingSnapshot, setIsLoadingSnapshot] = useState(true);
+  const [snapshotError, setSnapshotError] = useState<string | null>(null);
+  const [updatingBugId, setUpdatingBugId] = useState<string | null>(null);
+
+  // Unified Report / Discussion Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<BugModalMode>('create');
+  const [discussionBugId, setDiscussionBugId] = useState<string | null>(null);
+
   const [selectedBugId, setSelectedBugId] = useState<string>(ENKI_ENGINE_BUGS[0].id);
   const [activePhaseId, setActivePhaseId] = useState<string>(LLVM_MIGRATION_PHASES[0].id);
   const [copiedBugId, setCopiedBugId] = useState<string | null>(null);
   const [copiedRunBugId, setCopiedRunBugId] = useState<string | null>(null);
   const [copiedReproBugId, setCopiedReproBugId] = useState<string | null>(null);
 
-  const allBugs = useMemo(() => [...localBugs, ...ENKI_ENGINE_BUGS], [localBugs]);
+  const applySnapshot = useCallback((data: EngineApiSnapshot) => {
+    setStatusRecords(Array.isArray(data.bugs) ? data.bugs : []);
+    setCommunityReports(Array.isArray(data.customReports) ? data.customReports : []);
+    setTrends(data.trends ?? null);
+    setInfraStatus(data.infra ?? null);
+    setSnapshotUpdatedAt(data.updatedAt ?? null);
+    setSnapshotError(null);
+  }, []);
+
+  const fetchEngineSnapshot = useCallback(
+    async (options?: { refresh?: boolean; signal?: AbortSignal }) => {
+      const basePath = getClientBasePath();
+      const apiUrl = withBasePath(
+        options?.refresh ? '/api/engine/bugs?refresh=1' : '/api/engine/bugs',
+        basePath
+      );
+
+      try {
+        const res = await fetch(apiUrl, { cache: 'no-store', signal: options?.signal });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const json = (await res.json()) as EngineApiSnapshot;
+        if (!Array.isArray(json.bugs)) {
+          throw new Error('Payload API tidak valid.');
+        }
+        return json;
+      } catch (apiErr) {
+        if (options?.signal?.aborted) throw apiErr;
+        // Graceful fallback to static JSON feed on static-only deployments (e.g. GitHub Pages)
+        const staticUrl = withBasePath(BUG_STATUS_FEED_PATH, basePath);
+        const staticRes = await fetch(staticUrl, { cache: 'no-store', signal: options?.signal });
+        if (!staticRes.ok) {
+          throw new Error(
+            apiErr instanceof Error ? apiErr.message : 'Gagal memuat data bug Enki Engine.'
+          );
+        }
+        const feed = parseBugStatusFeed(await staticRes.json());
+        return {
+          version: feed.version,
+          updatedAt: feed.updatedAt,
+          bugs: feed.bugs,
+          customReports: [],
+          trends: buildAllTrendRollups([], feed.bugs, new Date()),
+          infra: {
+            d1: 'fallback',
+            kv: 'fallback',
+            r2: 'fallback',
+            turnstile: 'test',
+            cacheHit: false,
+          },
+        } satisfies EngineApiSnapshot;
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+
+    fetchEngineSnapshot({ signal: controller.signal })
+      .then((data) => {
+        if (!active) return;
+        applySnapshot(data);
+      })
+      .catch((err) => {
+        if (!active || controller.signal.aborted) return;
+        setSnapshotError(
+          err instanceof Error ? err.message : 'Gagal memuat status bug Enki Engine.'
+        );
+      })
+      .finally(() => {
+        if (active) setIsLoadingSnapshot(false);
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [fetchEngineSnapshot, applySnapshot]);
+
+  const handleRefreshSnapshot = useCallback(async () => {
+    setIsLoadingSnapshot(true);
+    setSnapshotError(null);
+    try {
+      const data = await fetchEngineSnapshot({ refresh: true });
+      applySnapshot(data);
+    } catch (err) {
+      setSnapshotError(
+        err instanceof Error ? err.message : 'Gagal menyegarkan data bug Enki Engine.'
+      );
+    } finally {
+      setIsLoadingSnapshot(false);
+    }
+  }, [fetchEngineSnapshot, applySnapshot]);
+
+  const allBugs = useMemo(() => {
+    const existingIds = new Set(communityReports.map((r) => r.id));
+    return [...communityReports, ...ENKI_ENGINE_BUGS.filter((b) => !existingIds.has(b.id))];
+  }, [communityReports]);
+
+  const statusRecordMap = useMemo(() => {
+    const map: Record<string, BugStatusRecord> = {};
+    for (const rec of statusRecords) {
+      map[rec.id] = rec;
+    }
+    return map;
+  }, [statusRecords]);
 
   const errorCodeLookup = useMemo(() => {
     const map: Record<string, string> = {};
-    for (const [id, rec] of Object.entries(feedStatusMap)) {
-      map[id] = rec.errorCode;
-    }
-    for (const rec of localStatusRecords) {
+    for (const rec of statusRecords) {
       map[rec.id] = rec.errorCode;
     }
     return map;
-  }, [feedStatusMap, localStatusRecords]);
+  }, [statusRecords]);
 
   const statusLookup = useMemo(() => {
     const map: Record<string, BugTrackingStatus> = {};
-    for (const [id, rec] of Object.entries(feedStatusMap)) {
-      map[id] = rec.status;
-    }
-    for (const rec of localStatusRecords) {
+    for (const rec of statusRecords) {
       map[rec.id] = rec.status;
     }
     return map;
-  }, [feedStatusMap, localStatusRecords]);
+  }, [statusRecords]);
 
   const metrics = useMemo(() => summarizeBugMetrics(allBugs), [allBugs]);
-  const nextBugId = useMemo(() => getNextBugId(allBugs), [allBugs]);
+  const nextBugId = useMemo(
+    () => getNextBugId(statusRecords.length > 0 ? statusRecords : allBugs),
+    [statusRecords, allBugs]
+  );
 
   const filteredBugs = useMemo(
     () =>
@@ -155,42 +289,102 @@ export function EngineBugsLlvmView() {
     return filteredBugs.find((bug) => bug.id === selectedBugId) ?? filteredBugs[0];
   }, [filteredBugs, selectedBugId]);
 
+  const activeDiscussionBug = useMemo(() => {
+    if (!discussionBugId) return null;
+    return statusRecordMap[discussionBugId] ?? null;
+  }, [discussionBugId, statusRecordMap]);
+
   const activePhase = useMemo(
     () => LLVM_MIGRATION_PHASES.find((phase) => phase.id === activePhaseId) ?? LLVM_MIGRATION_PHASES[0],
     [activePhaseId]
   );
 
-  const handleFeedLoaded = useCallback((records: BugStatusRecord[]) => {
-    const nextMap: Record<string, BugStatusRecord> = {};
-    for (const rec of records) {
-      nextMap[rec.id] = rec;
-    }
-    setFeedStatusMap(nextMap);
+  const openCreateBugModal = useCallback(() => {
+    setModalMode('create');
+    setDiscussionBugId(null);
+    setIsModalOpen(true);
   }, []);
 
-  const handleSubmitNewBug = useCallback(
-    (input: NewBugReportInput) => {
-      const { report, statusRecord } = createLocalBugReport(input, allBugs);
-      setLocalBugs((prev) => [report, ...prev]);
-      setLocalStatusRecords((prev) => [statusRecord, ...prev]);
-      setSelectedBugId(report.id);
+  const openDiscussionModal = useCallback((bugId: string) => {
+    setDiscussionBugId(bugId);
+    setModalMode('discuss');
+    setIsModalOpen(true);
+  }, []);
+
+  const handleBugCreated = useCallback(
+    async ({ bugId }: { bugId: string }) => {
+      try {
+        const fresh = await fetchEngineSnapshot({ refresh: true });
+        applySnapshot(fresh);
+      } catch {
+        // Keep current view if refresh fails transiently
+      }
+      setSelectedBugId(bugId);
       setSeverityFilter('all');
       setSubsystemFilter('all');
       setSearchQuery('');
     },
-    [allBugs]
+    [fetchEngineSnapshot, applySnapshot]
   );
 
-  const handleUpdateLocalStatus = useCallback((bugId: string, nextStatus: BugTrackingStatus) => {
-    setLocalStatusRecords((prev) =>
-      prev.map((rec) => (rec.id === bugId ? { ...rec, status: nextStatus } : rec))
-    );
-  }, []);
+  const handleUpdateBugStatus = useCallback(
+    async (bugId: string, nextStatus: BugTrackingStatus) => {
+      setUpdatingBugId(bugId);
+      // Optimistic update so dropdown responds immediately
+      setStatusRecords((prev) =>
+        prev.map((rec) => (rec.id === bugId ? { ...rec, status: nextStatus } : rec))
+      );
+      try {
+        const url = withBasePath(
+          `/api/engine/bugs/${encodeURIComponent(bugId)}`,
+          getClientBasePath()
+        );
+        const res = await fetch(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: nextStatus }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { snapshot?: EngineApiSnapshot };
+          if (data.snapshot) {
+            applySnapshot(data.snapshot);
+          }
+        }
+      } catch {
+        // Keep optimistic UI state on transient offline failure
+      } finally {
+        setUpdatingBugId(null);
+      }
+    },
+    [applySnapshot]
+  );
 
-  const handleRemoveLocalBug = useCallback((bugId: string) => {
-    setLocalBugs((prev) => prev.filter((bug) => bug.id !== bugId));
-    setLocalStatusRecords((prev) => prev.filter((rec) => rec.id !== bugId));
-    setSelectedBugId((prev) => (prev === bugId ? ENKI_ENGINE_BUGS[0].id : prev));
+  const handleRemoveCommunityBug = useCallback(
+    async (bugId: string) => {
+      try {
+        const url = withBasePath(
+          `/api/engine/bugs/${encodeURIComponent(bugId)}`,
+          getClientBasePath()
+        );
+        const res = await fetch(url, { method: 'DELETE' });
+        if (res.ok) {
+          const data = (await res.json()) as { snapshot?: EngineApiSnapshot };
+          if (data.snapshot) {
+            applySnapshot(data.snapshot);
+          }
+          setSelectedBugId((prev) => (prev === bugId ? ENKI_ENGINE_BUGS[0].id : prev));
+        }
+      } catch {
+        // Non-fatal delete error
+      }
+    },
+    [applySnapshot]
+  );
+
+  const handleCommentPosted = useCallback((bugId: string, commentCount: number) => {
+    setStatusRecords((prev) =>
+      prev.map((rec) => (rec.id === bugId ? { ...rec, commentCount } : rec))
+    );
   }, []);
 
   const handleSelectBugFromTracker = useCallback((bugId: string) => {
@@ -349,7 +543,7 @@ export function EngineBugsLlvmView() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setIsReportModalOpen(true)}
+                  onClick={openCreateBugModal}
                   className="inline-flex h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap shrink-0 dark:bg-emerald-600 dark:hover:bg-emerald-500"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
@@ -455,18 +649,27 @@ export function EngineBugsLlvmView() {
         </div>
       </section>
 
-      {/* Section 1: Real-Time Bug Status Tracker (JSON Feed + Local Reports) */}
+      {/* Section 1: 30-Day / Weekly / Monthly Recharts Stability Distribution */}
+      <EngineBugTrendChart trends={trends} isLoading={isLoadingSnapshot} />
+
+      {/* Section 2: Real-Time Bug Status Tracker (Cloudflare D1 + KV + R2 + Category Filter) */}
       <BugStatusTracker
+        records={statusRecords}
+        isLoading={isLoadingSnapshot}
+        errorMessage={snapshotError}
+        updatedAt={snapshotUpdatedAt}
+        infraStatus={infraStatus}
         searchQuery={searchQuery}
-        localRecords={localStatusRecords}
         selectedBugId={activeBug?.id ?? selectedBugId}
+        updatingBugId={updatingBugId}
         onSelectBug={handleSelectBugFromTracker}
-        onFeedLoaded={handleFeedLoaded}
-        onUpdateLocalStatus={handleUpdateLocalStatus}
+        onOpenDiscussion={openDiscussionModal}
+        onUpdateStatus={(bugId, nextStatus) => void handleUpdateBugStatus(bugId, nextStatus)}
+        onRefresh={() => void handleRefreshSnapshot()}
         onClearSearch={() => setSearchQuery('')}
       />
 
-      {/* Section 2: Public Community Bug Tracker & Local Session List */}
+      {/* Section 3: Public Community Bug Tracker & Cloudflare D1 Persisted Submissions */}
       <section
         id="daftar-bug-enki"
         aria-label="Daftar bug Engine C Enki untuk kontributor komunitas"
@@ -476,7 +679,7 @@ export function EngineBugsLlvmView() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-2">
               <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                02. Pelacak Bug Terbuka Enki Engine C
+                03. Pelacak Bug Terbuka Enki Engine C
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
                 Bug Engine C yang Membuat Kode UNUL Sah Gagal
@@ -484,13 +687,13 @@ export function EngineBugsLlvmView() {
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Pilih salah satu dari {metrics.total} laporan bug untuk melihat bukti uji empiris,
                 langkah reproduksi mandiri lengkap dengan perintah terminal, perbandingan output error
-                aktual vs seharusnya, lokasi baris C, workaround, serta template PR siap tempel ke GitHub.
+                aktual vs seharusnya, lokasi baris C, diskusi komunitas, serta template PR siap tempel ke GitHub.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
               <button
                 type="button"
-                onClick={() => setIsReportModalOpen(true)}
+                onClick={openCreateBugModal}
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-emerald-700/30 bg-emerald-50 px-4 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 whitespace-nowrap dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
               >
                 <Bug className="h-4 w-4" aria-hidden="true" />
@@ -508,8 +711,8 @@ export function EngineBugsLlvmView() {
             </div>
           </div>
 
-          {/* Local Developer Session Tracking List (Appears when user submits a new bug) */}
-          {localBugs.length > 0 && (
+          {/* Persisted Community Reports List (Backed by Cloudflare D1 + KV + R2) */}
+          {communityReports.length > 0 && (
             <div
               data-testid="local-bug-tracking-list"
               className="mt-7 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50/40 dark:border-emerald-900/60 dark:bg-emerald-950/20"
@@ -517,16 +720,16 @@ export function EngineBugsLlvmView() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 px-5 py-3 dark:border-emerald-900/60">
                 <div>
                   <h3 className="font-display text-sm font-bold text-slate-950 dark:text-white">
-                    Daftar Pelacakan Bug Lokal Sesi Ini ({localBugs.length})
+                    Laporan Bug Komunitas Tersimpan ({communityReports.length})
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
-                    Disimpan pada state lokal developer dan langsung terhubung ke Bug Status Tracker
-                    serta panel inspeksi.
+                    Tersimpan persisten di backend Cloudflare D1 (dengan cache KV &amp; lampiran R2)
+                    dan tetap bertahan saat halaman dimuat ulang.
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setIsReportModalOpen(true)}
+                  onClick={openCreateBugModal}
                   className="inline-flex h-8 items-center gap-1.5 rounded-md border border-emerald-700/30 bg-white px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-50 whitespace-nowrap dark:border-emerald-500/40 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-slate-800"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -534,8 +737,10 @@ export function EngineBugsLlvmView() {
                 </button>
               </div>
               <ul className="divide-y divide-emerald-200/70 dark:divide-emerald-900/50">
-                {localBugs.map((bug) => {
-                  const localStatus = statusLookup[bug.id] ?? 'Verified';
+                {communityReports.map((bug) => {
+                  const rec = statusRecordMap[bug.id];
+                  const bugStatus = rec?.status ?? 'Verified';
+                  const commentCount = rec?.commentCount ?? 0;
                   return (
                     <li
                       key={bug.id}
@@ -550,8 +755,14 @@ export function EngineBugsLlvmView() {
                           <span className="font-mono text-emerald-800 dark:text-emerald-300">
                             {bug.errorCode}
                           </span>
-                          <span aria-hidden="true">·</span>
-                          <span>{bug.subsystem}</span>
+                          {rec?.category && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="font-medium text-slate-700 dark:text-slate-300">
+                                {rec.category}
+                              </span>
+                            </>
+                          )}
                           <span aria-hidden="true">·</span>
                           <span className={`font-semibold ${getSeverityTextClass(bug.severity)}`}>
                             {getSeverityLabel(bug.severity)}
@@ -562,7 +773,15 @@ export function EngineBugsLlvmView() {
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        <BugStatusBadge status={localStatus} />
+                        <BugStatusBadge status={bugStatus} />
+                        <button
+                          type="button"
+                          onClick={() => openDiscussionModal(bug.id)}
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                        >
+                          <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Diskusi ({commentCount})</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => setSelectedBugId(bug.id)}
@@ -572,8 +791,8 @@ export function EngineBugsLlvmView() {
                         </button>
                         <button
                           type="button"
-                          aria-label={`Hapus laporan lokal ${bug.id}`}
-                          onClick={() => handleRemoveLocalBug(bug.id)}
+                          aria-label={`Hapus laporan komunitas ${bug.id}`}
+                          onClick={() => void handleRemoveCommunityBug(bug.id)}
                           className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-300 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-rose-800 dark:hover:text-rose-400"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -795,6 +1014,16 @@ export function EngineBugsLlvmView() {
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <button
                         type="button"
+                        onClick={() => openDiscussionModal(activeBug.id)}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-700/30 bg-emerald-50 px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 whitespace-nowrap dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
+                      >
+                        <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>
+                          Diskusi ({statusRecordMap[activeBug.id]?.commentCount ?? 0})
+                        </span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => handleCopyPrTemplate(activeBug.id)}
                         className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                       >
@@ -997,7 +1226,7 @@ export function EngineBugsLlvmView() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl space-y-2">
               <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                03. Arsitektur Compiler Mandiri
+                04. Arsitektur Compiler Mandiri
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
                 Peta Jalan Upgrade Engine C Enki Menuju Backend LLVM
@@ -1204,10 +1433,14 @@ export function EngineBugsLlvmView() {
       </section>
 
       <ReportNewBugModal
-        isOpen={isReportModalOpen}
+        isOpen={isModalOpen}
+        mode={modalMode}
         nextBugId={nextBugId}
-        onClose={() => setIsReportModalOpen(false)}
-        onSubmit={handleSubmitNewBug}
+        activeDiscussionBug={activeDiscussionBug}
+        onClose={() => setIsModalOpen(false)}
+        onBugCreated={handleBugCreated}
+        onCommentPosted={handleCommentPosted}
+        onStatusUpdated={handleUpdateBugStatus}
       />
     </main>
   );

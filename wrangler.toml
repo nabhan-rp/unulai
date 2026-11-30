@@ -1,0 +1,22 @@
+# Cloudflare Pages / Workers configuration for UNUL AI Enki Engine Bug Management
+# Run schema migration locally or remotely with:
+#   npx wrangler d1 migrations apply enki-bugs-db --remote
+
+name = "unulai"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+[[d1_databases]]
+binding = "ENKI_DB"
+database_name = "enki-bugs-db"
+database_id = "0c0adf97-98e4-4c95-b706-a2fa4f1f43ab"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "ENKI_KV"
+id = "320d99128ac644e08de33f2a427d5cdc"
+
+[[r2_buckets]]
+binding = "ENKI_R2"
+bucket_name = "enki-bug-artifacts"
