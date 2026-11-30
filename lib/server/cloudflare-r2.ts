@@ -2,27 +2,35 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { getRuntimeCloudflareEnv, getServerSecret } from './cloudflare-env';
 
-interface R2Config {
+interface R2S3Config {
   bucketName: string;
   endpoint: string;
   accessKeyId: string;
   secretAccessKey: string;
 }
 
-function getR2Config(): R2Config | null {
-  const bucketName = (process.env.CLOUDFLARE_R2_BUCKET_NAME ?? '').trim();
-  const endpoint = (process.env.CLOUDFLARE_R2_ENDPOINT ?? '').trim().replace(/\/+$/, '');
-  const accessKeyId = (process.env.CLOUDFLARE_R2_ACCESS_KEY_ID ?? '').trim();
-  const secretAccessKey = (process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY ?? '').trim();
+async function getR2S3Config(): Promise<R2S3Config | null> {
+  const [bucketName, endpointRaw, accessKeyId, secretAccessKey] = await Promise.all([
+    getServerSecret('CLOUDFLARE_R2_BUCKET_NAME'),
+    getServerSecret('CLOUDFLARE_R2_ENDPOINT'),
+    getServerSecret('CLOUDFLARE_R2_ACCESS_KEY_ID'),
+    getServerSecret('CLOUDFLARE_R2_SECRET_ACCESS_KEY'),
+  ]);
+  const endpoint = endpointRaw.replace(/\/+$/, '');
   if (!bucketName || !endpoint || !accessKeyId || !secretAccessKey) {
     return null;
   }
   return { bucketName, endpoint, accessKeyId, secretAccessKey };
 }
 
-export function isCloudflareR2Configured(): boolean {
-  return getR2Config() !== null;
+export async function isCloudflareR2Available(): Promise<boolean> {
+  const cfEnv = await getRuntimeCloudflareEnv();
+  if (cfEnv?.ENKI_R2 && typeof cfEnv.ENKI_R2.put === 'function') {
+    return true;
+  }
+  return (await getR2S3Config()) !== null;
 }
 
 function getLocalR2BaseDir(): string {
@@ -58,7 +66,7 @@ function encodeS3Path(key: string): string {
  * Signs an S3-compatible request for Cloudflare R2 using AWS Signature Version 4.
  */
 function signR2Request(params: {
-  cfg: R2Config;
+  cfg: R2S3Config;
   method: 'GET' | 'PUT' | 'DELETE';
   objectKey: string;
   payload: Buffer;
@@ -136,7 +144,17 @@ export async function r2PutObject(
   body: Buffer,
   contentType: string
 ): Promise<'live' | 'fallback'> {
-  const cfg = getR2Config();
+  // 1. Native Cloudflare Workers R2 Binding
+  const cfEnv = await getRuntimeCloudflareEnv();
+  if (cfEnv?.ENKI_R2 && typeof cfEnv.ENKI_R2.put === 'function') {
+    await cfEnv.ENKI_R2.put(objectKey, new Uint8Array(body), {
+      httpMetadata: { contentType },
+    });
+    return 'live';
+  }
+
+  // 2. Cloudflare R2 S3-compatible API
+  const cfg = await getR2S3Config();
   if (cfg) {
     const signed = signR2Request({
       cfg,
@@ -156,6 +174,7 @@ export async function r2PutObject(
     return 'live';
   }
 
+  // 3. Confined local temp directory fallback
   const targetPath = resolveConfinedLocalPath(objectKey);
   await fs.mkdir(path.dirname(targetPath), { recursive: true });
   await fs.writeFile(targetPath, body);
@@ -163,7 +182,17 @@ export async function r2PutObject(
 }
 
 export async function r2GetObject(objectKey: string): Promise<Buffer | null> {
-  const cfg = getR2Config();
+  // 1. Native Cloudflare Workers R2 Binding
+  const cfEnv = await getRuntimeCloudflareEnv();
+  if (cfEnv?.ENKI_R2 && typeof cfEnv.ENKI_R2.get === 'function') {
+    const obj = await cfEnv.ENKI_R2.get(objectKey);
+    if (!obj) return null;
+    const buf = await obj.arrayBuffer();
+    return Buffer.from(buf);
+  }
+
+  // 2. Cloudflare R2 S3-compatible API
+  const cfg = await getR2S3Config();
   if (cfg) {
     const signed = signR2Request({
       cfg,
@@ -184,6 +213,7 @@ export async function r2GetObject(objectKey: string): Promise<Buffer | null> {
     return Buffer.from(arrayBuf);
   }
 
+  // 3. Confined local temp directory fallback
   try {
     const targetPath = resolveConfinedLocalPath(objectKey);
     return await fs.readFile(targetPath);

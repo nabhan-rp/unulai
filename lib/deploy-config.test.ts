@@ -26,6 +26,9 @@ test('auto-detects Vercel, Netlify, Cloudflare, and standalone modes', () => {
   assert.equal(resolveDeployConfig({ VERCEL: '1' }).aiEnabled, true);
   assert.equal(resolveDeployConfig({ NETLIFY: 'true' }).target, 'netlify');
   assert.equal(resolveDeployConfig({ CF_PAGES: '1' }).target, 'cloudflare');
+  assert.equal(resolveDeployConfig({ WORKERS_CI: '1' }).target, 'cloudflare');
+  assert.equal(resolveDeployConfig({ WORKERS_CI: '1' }).isStaticExport, false);
+  assert.equal(resolveDeployConfig({ WORKERS_CI: '1' }).aiEnabled, true);
   assert.equal(resolveDeployConfig({}).target, 'standalone');
   assert.equal(resolveDeployConfig({}).isStaticExport, false);
 });

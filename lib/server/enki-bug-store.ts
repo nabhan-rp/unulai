@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import baselineBugFeedJson from '../../public/data/enki-bug-status.json';
 import { ENKI_ENGINE_BUGS, type EngineBugReport } from '../engine-bugs-llvm-data';
 import {
   buildAllTrendRollups,
@@ -21,9 +22,9 @@ import {
   type CloudflareInfraStatus,
   type NewBugReportInput,
 } from '../engine-bug-tracker';
-import { d1Query, ensureD1Schema, isCloudflareD1Configured } from './cloudflare-d1';
-import { isCloudflareKvConfigured, kvDeleteKey, kvGetJson, kvPutJson } from './cloudflare-kv';
-import { isCloudflareR2Configured } from './cloudflare-r2';
+import { d1Query, ensureD1Schema, isCloudflareD1Available } from './cloudflare-d1';
+import { isCloudflareKvAvailable, kvDeleteKey, kvGetJson, kvPutJson } from './cloudflare-kv';
+import { isCloudflareR2Available } from './cloudflare-r2';
 import { getTurnstileRuntimeMode } from './cloudflare-turnstile';
 
 const KV_SNAPSHOT_KEY = 'enki:bugs:snapshot:v2';
@@ -164,11 +165,9 @@ function buildSeedComments(now: Date): BugCommentRecord[] {
   ];
 }
 
-async function loadBaselineFeedBugs(): Promise<BugStatusRecord[]> {
+function loadBaselineFeedBugs(): BugStatusRecord[] {
   try {
-    const feedPath = path.resolve(process.cwd(), 'public', 'data', 'enki-bug-status.json');
-    const raw = await fs.readFile(feedPath, 'utf8');
-    return parseBugStatusFeed(JSON.parse(raw)).bugs;
+    return parseBugStatusFeed(baselineBugFeedJson).bugs;
   } catch {
     return ENKI_ENGINE_BUGS.map((bug) => ({
       id: bug.id,
@@ -196,7 +195,7 @@ async function loadBaselineFeedBugs(): Promise<BugStatusRecord[]> {
 
 async function createInitialFallbackState(): Promise<StoredDbState> {
   const now = new Date();
-  const baseBugs = await loadBaselineFeedBugs();
+  const baseBugs = loadBaselineFeedBugs();
   const comments = buildSeedComments(now);
   const events = buildSeedStatusEvents(baseBugs, now);
 
@@ -300,12 +299,18 @@ async function ensureD1Seeded(): Promise<void> {
   }
 }
 
-function buildInfraStatus(cacheHit: boolean): CloudflareInfraStatus {
+async function buildInfraStatus(cacheHit: boolean): Promise<CloudflareInfraStatus> {
+  const [d1Live, kvLive, r2Live, turnstileMode] = await Promise.all([
+    isCloudflareD1Available(),
+    isCloudflareKvAvailable(),
+    isCloudflareR2Available(),
+    getTurnstileRuntimeMode(),
+  ]);
   return {
-    d1: isCloudflareD1Configured() ? 'live' : 'fallback',
-    kv: isCloudflareKvConfigured() ? 'live' : 'fallback',
-    r2: isCloudflareR2Configured() ? 'live' : 'fallback',
-    turnstile: getTurnstileRuntimeMode(),
+    d1: d1Live ? 'live' : 'fallback',
+    kv: kvLive ? 'live' : 'fallback',
+    r2: r2Live ? 'live' : 'fallback',
+    turnstile: turnstileMode,
     cacheHit,
   };
 }
@@ -387,7 +392,7 @@ export async function getEngineBugsSnapshot(options?: {
     if (cached && Array.isArray(cached.bugs)) {
       return {
         ...cached,
-        infra: buildInfraStatus(true),
+        infra: await buildInfraStatus(true),
       };
     }
   }
@@ -397,7 +402,7 @@ export async function getEngineBugsSnapshot(options?: {
   let events: BugStatusEventRecord[];
   let attachments: BugAttachmentRecord[];
 
-  if (isCloudflareD1Configured()) {
+  if (await isCloudflareD1Available()) {
     await ensureD1Seeded();
     const [bugRows, commentCountRows, attachmentRows, eventRows] = await Promise.all([
       d1Query<Record<string, unknown>>(
@@ -519,7 +524,7 @@ export async function getEngineBugsSnapshot(options?: {
 
   return {
     ...snapshotBody,
-    infra: buildInfraStatus(false),
+    infra: await buildInfraStatus(false),
   };
 }
 
@@ -555,7 +560,7 @@ export async function createBugReportRecord(
     recordedAt: nowIso,
   };
 
-  if (isCloudflareD1Configured()) {
+  if (await isCloudflareD1Available()) {
     await ensureD1Seeded();
     await d1Query(
       `INSERT INTO enki_bugs
@@ -653,7 +658,7 @@ export async function updateBugTrackingStatus(
     recordedAt: nowIso,
   };
 
-  if (isCloudflareD1Configured()) {
+  if (await isCloudflareD1Available()) {
     await ensureD1Seeded();
     const existing = await d1Query<{ id: string }>('SELECT id FROM enki_bugs WHERE id = ?', [bugId]);
     if (existing.length === 0) {
@@ -692,7 +697,7 @@ export async function updateBugTrackingStatus(
 }
 
 export async function deleteCommunityBugRecord(bugId: string): Promise<EngineBugsSnapshotPayload> {
-  if (isCloudflareD1Configured()) {
+  if (await isCloudflareD1Available()) {
     await ensureD1Seeded();
     const rows = await d1Query<{ is_community_submission: number }>(
       'SELECT is_community_submission FROM enki_bugs WHERE id = ?',
@@ -733,7 +738,7 @@ export async function getBugCommentsAndAttachments(bugId: string): Promise<{
   comments: BugCommentRecord[];
   attachments: BugAttachmentRecord[];
 }> {
-  if (isCloudflareD1Configured()) {
+  if (await isCloudflareD1Available()) {
     await ensureD1Seeded();
     const [commentRows, attachmentRows] = await Promise.all([
       d1Query<Record<string, unknown>>(
@@ -805,7 +810,7 @@ export async function addBugCommentRecord(params: {
     createdAt: nowIso,
   };
 
-  if (isCloudflareD1Configured()) {
+  if (await isCloudflareD1Available()) {
     await ensureD1Seeded();
     const exists = await d1Query<{ id: string }>('SELECT id FROM enki_bugs WHERE id = ?', [
       params.bugId,
@@ -863,7 +868,7 @@ export async function addBugCommentRecord(params: {
 }
 
 export async function saveBugAttachmentMetadata(record: BugAttachmentRecord): Promise<void> {
-  if (isCloudflareD1Configured()) {
+  if (await isCloudflareD1Available()) {
     await ensureD1Seeded();
     await d1Query(
       `INSERT INTO enki_bug_attachments (id, bug_id, comment_id, object_key, filename, content_type, size_bytes, uploaded_by, created_at)
@@ -889,7 +894,7 @@ export async function saveBugAttachmentMetadata(record: BugAttachmentRecord): Pr
 }
 
 export async function findBugAttachmentById(id: string): Promise<BugAttachmentRecord | null> {
-  if (isCloudflareD1Configured()) {
+  if (await isCloudflareD1Available()) {
     await ensureD1Seeded();
     const rows = await d1Query<Record<string, unknown>>(
       'SELECT * FROM enki_bug_attachments WHERE id = ? LIMIT 1',

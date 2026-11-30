@@ -1,11 +1,15 @@
-# Cloudflare Pages / Workers configuration for UNUL AI Enki Engine Bug Management
-# Run schema migration locally or remotely with:
+# Cloudflare Workers + OpenNext configuration for UNUL AI (unulai)
+# Apply D1 SQL migrations remotely if desired:
 #   npx wrangler d1 migrations apply enki-bugs-db --remote
 
 name = "unulai"
+main = ".open-next/worker.js"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".vercel/output/static"
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
 
 [[d1_databases]]
 binding = "ENKI_DB"

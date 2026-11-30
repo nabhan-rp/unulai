@@ -1,3 +1,5 @@
+import { getServerSecret } from './cloudflare-env';
+
 export interface TurnstileVerificationResult {
   success: boolean;
   mode: 'live' | 'test';
@@ -7,9 +9,11 @@ export interface TurnstileVerificationResult {
 const CLOUDFLARE_TEST_SECRET_ALWAYS_PASS = '1x0000000000000000000000000000000AA';
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
-export function getTurnstileRuntimeMode(): 'live' | 'test' {
-  const secret = (process.env.TURNSTILE_SECRET_KEY ?? '').trim();
-  const siteKey = (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+export async function getTurnstileRuntimeMode(): Promise<'live' | 'test'> {
+  const [secret, siteKey] = await Promise.all([
+    getServerSecret('TURNSTILE_SECRET_KEY'),
+    getServerSecret('NEXT_PUBLIC_TURNSTILE_SITE_KEY'),
+  ]);
   if (secret && siteKey) {
     return 'live';
   }
@@ -20,7 +24,7 @@ export async function verifyTurnstileToken(
   token: unknown,
   remoteIp?: string | null
 ): Promise<TurnstileVerificationResult> {
-  const mode = getTurnstileRuntimeMode();
+  const mode = await getTurnstileRuntimeMode();
   const cleanToken = typeof token === 'string' ? token.trim() : '';
 
   if (!cleanToken) {
@@ -33,7 +37,7 @@ export async function verifyTurnstileToken(
 
   const secretKey =
     mode === 'live'
-      ? (process.env.TURNSTILE_SECRET_KEY ?? '').trim()
+      ? await getServerSecret('TURNSTILE_SECRET_KEY')
       : CLOUDFLARE_TEST_SECRET_ALWAYS_PASS;
 
   try {
@@ -69,8 +73,6 @@ export async function verifyTurnstileToken(
       return { success: true, mode };
     }
 
-    // In test/sandbox mode, allow Cloudflare's documented dummy token or local sandbox token
-    // if the client could not load the external Turnstile script (e.g. restricted sandbox).
     if (
       mode === 'test' &&
       (cleanToken === 'XXXX.DUMMY.TOKEN.XXXX' || cleanToken === 'sandbox-turnstile-verified')
@@ -85,8 +87,6 @@ export async function verifyTurnstileToken(
       errorMessage: `Verifikasi Cloudflare Turnstile gagal (${codes}). Silakan ulangi verifikasi.`,
     };
   } catch {
-    // Only allow graceful fallback when running in test mode without production keys
-    // AND the client explicitly passed a non-empty test/sandbox token.
     if (
       mode === 'test' &&
       (cleanToken === 'XXXX.DUMMY.TOKEN.XXXX' || cleanToken === 'sandbox-turnstile-verified')

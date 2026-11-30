@@ -1,4 +1,6 @@
-interface D1Config {
+import { getRuntimeCloudflareEnv, getServerSecret } from './cloudflare-env';
+
+interface D1RestConfig {
   accountId: string;
   apiToken: string;
   databaseId: string;
@@ -17,29 +19,49 @@ interface D1ApiResponse {
   }>;
 }
 
-function getD1Config(): D1Config | null {
-  const accountId = (process.env.CLOUDFLARE_ACCOUNT_ID ?? '').trim();
-  const apiToken = (process.env.CLOUDFLARE_API_TOKEN ?? '').trim();
-  const databaseId = (process.env.CLOUDFLARE_D1_DATABASE_ID ?? '').trim();
+async function getD1RestConfig(): Promise<D1RestConfig | null> {
+  const [accountId, apiToken, databaseId] = await Promise.all([
+    getServerSecret('CLOUDFLARE_ACCOUNT_ID'),
+    getServerSecret('CLOUDFLARE_API_TOKEN'),
+    getServerSecret('CLOUDFLARE_D1_DATABASE_ID'),
+  ]);
   if (!accountId || !apiToken || !databaseId) {
     return null;
   }
   return { accountId, apiToken, databaseId };
 }
 
-export function isCloudflareD1Configured(): boolean {
-  return getD1Config() !== null;
+export async function isCloudflareD1Available(): Promise<boolean> {
+  const cfEnv = await getRuntimeCloudflareEnv();
+  if (cfEnv?.ENKI_DB && typeof cfEnv.ENKI_DB.prepare === 'function') {
+    return true;
+  }
+  return (await getD1RestConfig()) !== null;
 }
 
 /**
- * Executes a strictly parameterized SQL statement against Cloudflare D1 REST API.
- * Never concatenate untrusted user input into `sql`; always pass values via `params`.
+ * Executes a strictly parameterized SQL statement against Cloudflare D1.
+ * Priority 1: Native Workers binding `env.ENKI_DB` via @opennextjs/cloudflare.
+ * Priority 2: Cloudflare D1 REST API (for external Node.js / Cloud Run / Vercel hosts).
  */
 export async function d1Query<T extends Record<string, unknown> = D1QueryResultRow>(
   sql: string,
   params: Array<string | number | null> = []
 ): Promise<T[]> {
-  const cfg = getD1Config();
+  // 1. Native Cloudflare Workers D1 Binding (zero-latency, no API token required)
+  const cfEnv = await getRuntimeCloudflareEnv();
+  if (cfEnv?.ENKI_DB && typeof cfEnv.ENKI_DB.prepare === 'function') {
+    const stmt = cfEnv.ENKI_DB.prepare(sql);
+    const bound = params.length > 0 ? stmt.bind(...params) : stmt;
+    const outcome = await bound.all<T>();
+    if (!outcome.success) {
+      throw new Error(`Cloudflare D1 binding error: ${outcome.error ?? 'query gagal'}`);
+    }
+    return outcome.results ?? [];
+  }
+
+  // 2. Cloudflare D1 REST API Fallback
+  const cfg = await getD1RestConfig();
   if (!cfg) {
     throw new Error('Cloudflare D1 belum dikonfigurasi pada environment server.');
   }
@@ -123,7 +145,7 @@ const SCHEMA_STATEMENTS: readonly string[] = [
 let d1Initialized = false;
 
 export async function ensureD1Schema(): Promise<void> {
-  if (d1Initialized || !isCloudflareD1Configured()) return;
+  if (d1Initialized || !(await isCloudflareD1Available())) return;
   for (const stmt of SCHEMA_STATEMENTS) {
     await d1Query(stmt, []);
   }

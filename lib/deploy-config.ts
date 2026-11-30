@@ -41,7 +41,12 @@ export function resolveDeployConfig(
       target = 'vercel';
     } else if (env.NETLIFY === 'true') {
       target = 'netlify';
-    } else if (env.CF_PAGES === '1' || env.CF_PAGES === 'true') {
+    } else if (
+      env.WORKERS_CI === '1' ||
+      env.WORKERS_CI === 'true' ||
+      env.CF_PAGES === '1' ||
+      env.CF_PAGES === 'true'
+    ) {
       target = 'cloudflare';
     } else if (env.GITHUB_ACTIONS === 'true') {
       target = 'github-pages';
