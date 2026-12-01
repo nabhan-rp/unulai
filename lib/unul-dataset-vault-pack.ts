@@ -614,8 +614,9 @@ pergi
       'Show how to load system identity and API token secrets from a .anu vault file in UNUL using both direct global vault bindings and tarik_rahasia(), without hardcoding any credentials.',
     unulCode: `datang
 butuh .anu
-^^ Official .anu vault pattern from tests/c/tes_anu.unul
+^^ Enki C isolates .anu keys under internal _ANU_ prefix; fetch via tarik_rahasia()
 ketik("Initializing secure runtime from .anu vault...")
+takdir.hard NAMA_SISTEM = tarik_rahasia("NAMA_SISTEM")
 ketik("System Profile: " + NAMA_SISTEM)
 takdir.soft token_api = tarik_rahasia("TOKEN_API")
 jika panjang(token_api) > 0 maka
@@ -624,13 +625,14 @@ lain maka
     ketik("Warning: TOKEN_API is empty inside .anu file.")
 putus
 pergi`,
-    assistantResponse: `Declaring \`butuh .anu\` right after \`datang\` instructs the Enki Engine to inject immutable secrets from the local \`.anu\` file (accessible via global uppercase constants or \`tarik_rahasia()\`) so secrets never appear in source control:
+    assistantResponse: `Declaring \`butuh .anu\` right after \`datang\` unlocks the local \`.anu\` secret vault. Because Enki Engine C isolates vault keys internally under an \`_ANU_\` prefix (preventing accidental bare-variable collisions), fetch each secret via \`tarik_rahasia()\`—and bind read-only system profiles to an immutable \`takdir.hard\` global constant when needed:
 
 \`\`\`unul
 datang
 butuh .anu
-^^ Official .anu vault pattern from tests/c/tes_anu.unul
+^^ Enki C isolates .anu keys under internal _ANU_ prefix; fetch via tarik_rahasia()
 ketik("Initializing secure runtime from .anu vault...")
+takdir.hard NAMA_SISTEM = tarik_rahasia("NAMA_SISTEM")
 ketik("System Profile: " + NAMA_SISTEM)
 takdir.soft token_api = tarik_rahasia("TOKEN_API")
 jika panjang(token_api) > 0 maka
@@ -642,7 +644,7 @@ pergi
 \`\`\``,
     sourceOrigin: 'seed',
     status: 'verified',
-    compilerSummary: 'Passed Enki verification (butuh .anu + global binding + tarik_rahasia).',
+    compilerSummary: 'Passed Enki verification (butuh .anu + takdir.hard binding + tarik_rahasia).',
     createdAt: '2026-11-25',
   },
 
@@ -672,10 +674,10 @@ takdir.soft sistem_tokyo = {
 ekspor(sistem_tokyo, "tokyo_snapshot.imah")
 takdir.soft pulih = impor("tokyo_snapshot.imah")
 ^^ UNUL の配列は 1 始まりインデックス
-ketik("Server ke-2: " + pulih.server[2])
-ketik("Salinan ke-1: " + pulih.arsip.cadangan.salinan[1])
+ketik("2番目のサーバー: " + pulih.server[2])
+ketik("1番目の複製先: " + pulih.arsip.cadangan.salinan[1])
 takdir.soft daftar_kunci = ku(pulih.arsip.cadangan)
-ketik("Kunci cadangan: " + daftar_kunci)
+ketik("バックアップキー一覧: " + daftar_kunci)
 pergi`,
     assistantResponse: `UNUL の構文はインドネシア語キーワード（\`datang...pergi\`, \`takdir.soft\`, \`ekspor\`, \`impor\`）で記述します。配列は **1始まり** であり、\`ku()\` を使うには \`untuk array.statis\` プラグマが必要です。
 
@@ -698,10 +700,10 @@ takdir.soft sistem_tokyo = {
 ekspor(sistem_tokyo, "tokyo_snapshot.imah")
 takdir.soft pulih = impor("tokyo_snapshot.imah")
 ^^ UNUL の配列は 1 始まりインデックス
-ketik("Server ke-2: " + pulih.server[2])
-ketik("Salinan ke-1: " + pulih.arsip.cadangan.salinan[1])
+ketik("2番目のサーバー: " + pulih.server[2])
+ketik("1番目の複製先: " + pulih.arsip.cadangan.salinan[1])
 takdir.soft daftar_kunci = ku(pulih.arsip.cadangan)
-ketik("Kunci cadangan: " + daftar_kunci)
+ketik("バックアップキー一覧: " + daftar_kunci)
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -720,7 +722,7 @@ pergi
 untuk array.dinamis
 ^^ バイナリデータのBase64変換と .imah 格納 (ritual_imah_biner.unul 準拠)
 takdir.soft gambar_mentah = baca_biner("ikon.png")
-ketik("Ukuran asli: " + panjang(gambar_mentah) + " byte")
+ketik("元のサイズ: " + panjang(gambar_mentah) + " バイト")
 takdir.soft teks_b64 = ke_base64(gambar_mentah)
 takdir.soft paket_media = {
     "nama": "ikon_aplikasi",
@@ -731,7 +733,7 @@ ekspor(paket_media, "media_jp.imah")
 takdir.soft muat_ulang = impor("media_jp.imah")
 takdir.soft hasil_biner = dari_base64(muat_ulang.isi_base64)
 tulis_biner("ikon_pulih.png", hasil_biner)
-ketik("Restorasi ikon_pulih.png berhasil.")
+ketik("ikon_pulih.png の復元が完了しました。")
 pergi`,
     assistantResponse: `バイナリ資産を \`.imah\` に安全に格納するには、\`baca_biner()\` → \`ke_base64()\` → \`ekspor()\` の順で保存し、復元時は \`impor()\` → \`dari_base64()\` → \`tulis_biner()\` を実行します。
 
@@ -740,7 +742,7 @@ datang
 untuk array.dinamis
 ^^ バイナリデータのBase64変換と .imah 格納 (ritual_imah_biner.unul 準拠)
 takdir.soft gambar_mentah = baca_biner("ikon.png")
-ketik("Ukuran asli: " + panjang(gambar_mentah) + " byte")
+ketik("元のサイズ: " + panjang(gambar_mentah) + " バイト")
 takdir.soft teks_b64 = ke_base64(gambar_mentah)
 takdir.soft paket_media = {
     "nama": "ikon_aplikasi",
@@ -751,7 +753,7 @@ ekspor(paket_media, "media_jp.imah")
 takdir.soft muat_ulang = impor("media_jp.imah")
 takdir.soft hasil_biner = dari_base64(muat_ulang.isi_base64)
 tulis_biner("ikon_pulih.png", hasil_biner)
-ketik("Restorasi ikon_pulih.png berhasil.")
+ketik("ikon_pulih.png の復元が完了しました。")
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -768,28 +770,28 @@ pergi
       'UNULの bisik() でパスワードを非表示入力し、CSVファイルを .choe 形式へ暗号化して、同じ鍵で元のCSVへ復号検証するスクリプトを書いてください。',
     unulCode: `datang
 ^^ .choe 対称暗号化と復号の標準パターン (tes_kripto.unul 準拠)
-takdir.soft kunci_rahasia = bisik("Kunci Enkripsi: ")
-ketik("Menyegel catatan.csv ke format .choe...")
+takdir.soft kunci_rahasia = bisik("暗号化キー: ")
+ketik("catatan.csv を .choe 形式に暗号化しています...")
 enkripsi_berkas("catatan.csv", kunci_rahasia, "catatan_rahasia")
-ketik("File catatan_rahasia.choe tercipta.")
+ketik("catatan_rahasia.choe を作成しました。")
 
-ketik("Memulihkan kembali ke catatan_pulih.csv...")
+ketik("catatan_pulih.csv へ復号しています...")
 enkripsi_berkas("catatan_rahasia.choe", kunci_rahasia, "catatan_pulih.csv")
-ketik("Dekripsi selesai dengan sukses.")
+ketik("復号が正常に完了しました。")
 pergi`,
     assistantResponse: `\`bisik()\` は端末へのエコーを隠してパスフレーズを受け取り、\`enkripsi_berkas()\` は拡張子無しの出力先に自動で \`.choe\` を付与します。同じ鍵で再実行すると元ファイルを復元できます。
 
 \`\`\`unul
 datang
 ^^ .choe 対称暗号化と復号の標準パターン (tes_kripto.unul 準拠)
-takdir.soft kunci_rahasia = bisik("Kunci Enkripsi: ")
-ketik("Menyegel catatan.csv ke format .choe...")
+takdir.soft kunci_rahasia = bisik("暗号化キー: ")
+ketik("catatan.csv を .choe 形式に暗号化しています...")
 enkripsi_berkas("catatan.csv", kunci_rahasia, "catatan_rahasia")
-ketik("File catatan_rahasia.choe tercipta.")
+ketik("catatan_rahasia.choe を作成しました。")
 
-ketik("Memulihkan kembali ke catatan_pulih.csv...")
+ketik("catatan_pulih.csv へ復号しています...")
 enkripsi_berkas("catatan_rahasia.choe", kunci_rahasia, "catatan_pulih.csv")
-ketik("Dekripsi selesai dengan sukses.")
+ketik("復号が正常に完了しました。")
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -808,19 +810,19 @@ pergi
 butuh .anu
 ^^ .anu 金庫のソルトと cari_imah() による省メモリ認証
 takdir.soft garam = tarik_rahasia("GARAM_SANDI")
-takdir.soft akun = tanya("ID Pengguna: ")
-takdir.soft sandi = bisik("Kata Sandi: ")
+takdir.soft akun = tanya("ユーザーID: ")
+takdir.soft sandi = bisik("パスワード: ")
 takdir.soft hash_uji = hash(sandi + garam)
 
 takdir.soft hasil = cari_imah("anggota.imah", "username", akun)
 jika hasil != kosong maka
     jika hasil.password == hash_uji maka
-        ketik("Login berhasil: " + hasil.username)
+        ketik("ログイン成功: " + hasil.username)
     lain maka
-        ketik("Login ditolak: sandi tidak cocok.")
+        ketik("ログイン拒否: パスワードが一致しません。")
     putus
 lain maka
-    ketik("Login ditolak: pengguna tidak terdaftar.")
+    ketik("ログイン拒否: ユーザーが見つかりません。")
 putus
 pergi`,
     assistantResponse: `\`butuh .anu\` によりソルトをソースコードから分離し、\`cari_imah()\` を使うことで巨大な \`.imah\` 全体をRAMに読み込まずに対象ユーザーのみを照合できます。
@@ -830,19 +832,19 @@ datang
 butuh .anu
 ^^ .anu 金庫のソルトと cari_imah() による省メモリ認証
 takdir.soft garam = tarik_rahasia("GARAM_SANDI")
-takdir.soft akun = tanya("ID Pengguna: ")
-takdir.soft sandi = bisik("Kata Sandi: ")
+takdir.soft akun = tanya("ユーザーID: ")
+takdir.soft sandi = bisik("パスワード: ")
 takdir.soft hash_uji = hash(sandi + garam)
 
 takdir.soft hasil = cari_imah("anggota.imah", "username", akun)
 jika hasil != kosong maka
     jika hasil.password == hash_uji maka
-        ketik("Login berhasil: " + hasil.username)
+        ketik("ログイン成功: " + hasil.username)
     lain maka
-        ketik("Login ditolak: sandi tidak cocok.")
+        ketik("ログイン拒否: パスワードが一致しません。")
     putus
 lain maka
-    ketik("Login ditolak: pengguna tidak terdaftar.")
+    ketik("ログイン拒否: ユーザーが見つかりません。")
 putus
 pergi
 \`\`\``,
@@ -870,18 +872,18 @@ jika panjang(cek) > 0 maka
         takdir.soft cfg = impor("config.imah")
         tema = cfg.tema
         batas_log = cfg.batas_log
-        ketik("Konfigurasi dimuat dari config.imah.")
+        ketik("config.imah から設定を読み込みました。")
     tabu melanggar ralat maka
-        ketik("Berkas config.imah rusak, memakai pengaturan baku.")
+        ketik("config.imah が破損しているため既定値を使用します。")
     tebus maka
-        ketik("Tahap pemuatan konfigurasi selesai.")
+        ketik("設定の読み込み処理が完了しました。")
     pasrah
 lain maka
     takdir.soft baku = {"tema": tema, "batas_log": batas_log}
     ekspor(baku, "config.imah")
-    ketik("Berkas config.imah baru berhasil dibuat.")
+    ketik("新しい config.imah を作成しました。")
 putus
-ketik("Tema aktif: " + tema + " | Batas log: " + batas_log)
+ketik("有効なテーマ: " + tema + " | ログ上限: " + batas_log)
 pergi`,
     assistantResponse: `\`cari()\` で存在確認したうえで \`coba ... tabu ... tebus ... pasrah\` で \`impor()\` を囲むことで、破損した \`.imah\` ファイルによる Kiamat 停止を確実に防げます。
 
@@ -898,18 +900,18 @@ jika panjang(cek) > 0 maka
         takdir.soft cfg = impor("config.imah")
         tema = cfg.tema
         batas_log = cfg.batas_log
-        ketik("Konfigurasi dimuat dari config.imah.")
+        ketik("config.imah から設定を読み込みました。")
     tabu melanggar ralat maka
-        ketik("Berkas config.imah rusak, memakai pengaturan baku.")
+        ketik("config.imah が破損しているため既定値を使用します。")
     tebus maka
-        ketik("Tahap pemuatan konfigurasi selesai.")
+        ketik("設定の読み込み処理が完了しました。")
     pasrah
 lain maka
     takdir.soft baku = {"tema": tema, "batas_log": batas_log}
     ekspor(baku, "config.imah")
-    ketik("Berkas config.imah baru berhasil dibuat.")
+    ketik("新しい config.imah を作成しました。")
 putus
-ketik("Tema aktif: " + tema + " | Batas log: " + batas_log)
+ketik("有効なテーマ: " + tema + " | ログ上限: " + batas_log)
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -929,16 +931,17 @@ untuk array.dinamis
 butuh .anu
 ^^ .imah スナップショット生成から .choe 暗号化までの自動連携
 takdir.soft kunci_utama = tarik_rahasia("KUNCI_MUTLAK")
+takdir.soft nama_sistem = tarik_rahasia("NAMA_SISTEM")
 takdir.soft laporan = {
-    "sistem": NAMA_SISTEM,
+    "sistem": nama_sistem,
     "modul": ["db-imah", "kripto-choe", "brankas-anu"],
     "status": "siap"
 }
 ekspor(laporan, "laporan_harian.imah")
 enkripsi_berkas("laporan_harian.imah", kunci_utama, "laporan_harian_segel")
-ketik("Backup terenkripsi laporan_harian_segel.choe selesai dibuat.")
+ketik("暗号化バックアップ laporan_harian_segel.choe を作成しました。")
 pergi`,
-    assistantResponse: `\`butuh .anu\` で秘密鍵とシステム名を安全に読み込み、\`ekspor()\` の出力をそのまま \`enkripsi_berkas()\` へ渡すことで暗号化済みバックアップを生成できます。
+    assistantResponse: `\`butuh .anu\` と \`tarik_rahasia()\` で秘密鍵とシステム名を安全に読み込み、\`ekspor()\` の出力をそのまま \`enkripsi_berkas()\` へ渡すことで暗号化済みバックアップを生成できます。
 
 \`\`\`unul
 datang
@@ -946,14 +949,15 @@ untuk array.dinamis
 butuh .anu
 ^^ .imah スナップショット生成から .choe 暗号化までの自動連携
 takdir.soft kunci_utama = tarik_rahasia("KUNCI_MUTLAK")
+takdir.soft nama_sistem = tarik_rahasia("NAMA_SISTEM")
 takdir.soft laporan = {
-    "sistem": NAMA_SISTEM,
+    "sistem": nama_sistem,
     "modul": ["db-imah", "kripto-choe", "brankas-anu"],
     "status": "siap"
 }
 ekspor(laporan, "laporan_harian.imah")
 enkripsi_berkas("laporan_harian.imah", kunci_utama, "laporan_harian_segel")
-ketik("Backup terenkripsi laporan_harian_segel.choe selesai dibuat.")
+ketik("暗号化バックアップ laporan_harian_segel.choe を作成しました。")
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -1245,8 +1249,9 @@ untuk array.dinamis
 butuh .anu
 ^^ Bóveda .anu + exportación .imah + sellado .choe
 takdir.soft llave_maestra = tarik_rahasia("KUNCI_MUTLAK")
+takdir.soft nombre_sistema = tarik_rahasia("NAMA_SISTEM")
 takdir.soft catalogo = {
-    "sistema": NAMA_SISTEM,
+    "sistema": nombre_sistema,
     "servicios": ["auth", "vault", "backup"],
     "version": 2
 }
@@ -1254,7 +1259,7 @@ ekspor(catalogo, "respaldo.imah")
 enkripsi_berkas("respaldo.imah", llave_maestra, "respaldo_seguro")
 ketik("Respaldo cifrado respaldo_seguro.choe listo.")
 pergi`,
-    assistantResponse: `Al declarar \`butuh .anu\` en la cabecera, Enki habilita tanto los enlaces globales como \`tarik_rahasia()\` para cifrar el archivo \`.imah\` recién exportado en un contenedor \`.choe\`:
+    assistantResponse: `Al declarar \`butuh .anu\` en la cabecera, Enki desbloquea la bóveda para leer secretos mediante \`tarik_rahasia()\` y cifrar el archivo \`.imah\` recién exportado en un contenedor \`.choe\`:
 
 \`\`\`unul
 datang
@@ -1262,8 +1267,9 @@ untuk array.dinamis
 butuh .anu
 ^^ Bóveda .anu + exportación .imah + sellado .choe
 takdir.soft llave_maestra = tarik_rahasia("KUNCI_MUTLAK")
+takdir.soft nombre_sistema = tarik_rahasia("NAMA_SISTEM")
 takdir.soft catalogo = {
-    "sistema": NAMA_SISTEM,
+    "sistema": nombre_sistema,
     "servicios": ["auth", "vault", "backup"],
     "version": 2
 }
@@ -1333,19 +1339,21 @@ pergi
     unulCode: `datang
 butuh .anu
 ^^ Translasi load_dotenv() + os.getenv() ke butuh .anu & tarik_rahasia()
-ketik("Sistem: " + NAMA_SISTEM)
+takdir.soft nama_sistem = tarik_rahasia("NAMA_SISTEM")
+ketik("Sistem: " + nama_sistem)
 takdir.soft token = tarik_rahasia("TOKEN_API")
-ketik("Panjang token: " + panjang(token))
+ketik("Token siap: " + panjang(token))
 pergi`,
-    assistantResponse: `Pragma \`butuh .anu\` menggantikan \`load_dotenv()\`, sedangkan variabel lingkungan dapat dibaca langsung sebagai konstanta atau lewat \`tarik_rahasia()\`:
+    assistantResponse: `Pragma \`butuh .anu\` menggantikan \`load_dotenv()\`, sedangkan setiap nilai variabel lingkungan dari berkas \`.anu\` diambil secara aman lewat \`tarik_rahasia()\`:
 
 \`\`\`unul
 datang
 butuh .anu
 ^^ Translasi load_dotenv() + os.getenv() ke butuh .anu & tarik_rahasia()
-ketik("Sistem: " + NAMA_SISTEM)
+takdir.soft nama_sistem = tarik_rahasia("NAMA_SISTEM")
+ketik("Sistem: " + nama_sistem)
 takdir.soft token = tarik_rahasia("TOKEN_API")
-ketik("Panjang token: " + panjang(token))
+ketik("Token siap: " + panjang(token))
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -1576,8 +1584,9 @@ pergi
 butuh .anu
 ^^ Translating Node.js dotenv/process.env to UNUL .anu vault
 takdir.soft kunci_arsip = tarik_rahasia("KUNCI_ARSIP")
+takdir.soft nama_sistem = tarik_rahasia("NAMA_SISTEM")
 jika panjang(kunci_arsip) > 0 maka
-    ketik("Vault key KUNCI_ARSIP ready for " + NAMA_SISTEM)
+    ketik("Vault key KUNCI_ARSIP ready for " + nama_sistem)
 lain maka
     ketik("Missing KUNCI_ARSIP in .anu vault.")
 putus
@@ -1589,8 +1598,9 @@ datang
 butuh .anu
 ^^ Translating Node.js dotenv/process.env to UNUL .anu vault
 takdir.soft kunci_arsip = tarik_rahasia("KUNCI_ARSIP")
+takdir.soft nama_sistem = tarik_rahasia("NAMA_SISTEM")
 jika panjang(kunci_arsip) > 0 maka
-    ketik("Vault key KUNCI_ARSIP ready for " + NAMA_SISTEM)
+    ketik("Vault key KUNCI_ARSIP ready for " + nama_sistem)
 lain maka
     ketik("Missing KUNCI_ARSIP in .anu vault.")
 putus
@@ -1620,7 +1630,7 @@ takdir.soft profil = {
 ekspor(profil, "kenji.imah")
 takdir.soft hasil = impor("kenji.imah")
 ^^ Python の [0] は UNUL では [1]
-ketik("Keahlian pertama: " + hasil.keahlian[1])
+ketik("先頭のスキル: " + hasil.keahlian[1])
 pergi`,
     assistantResponse: `Python の \`json.dump\` / \`json.load\` は UNUL の \`ekspor()\` / \`impor()\` に対応します。配列の先頭インデックスが **0ではなく1** になる点に注意してください。
 
@@ -1635,7 +1645,7 @@ takdir.soft profil = {
 ekspor(profil, "kenji.imah")
 takdir.soft hasil = impor("kenji.imah")
 ^^ Python の [0] は UNUL では [1]
-ketik("Keahlian pertama: " + hasil.keahlian[1])
+ketik("先頭のスキル: " + hasil.keahlian[1])
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -1653,19 +1663,21 @@ pergi
     unulCode: `datang
 butuh .anu
 ^^ python-dotenv から UNUL の butuh .anu への変換
+takdir.soft nama_sistem = tarik_rahasia("NAMA_SISTEM")
 takdir.soft token = tarik_rahasia("TOKEN_API")
-ketik("Sistem aktif: " + NAMA_SISTEM)
-ketik("Panjang token: " + panjang(token))
+ketik("稼働システム: " + nama_sistem)
+ketik("トークン長: " + panjang(token))
 pergi`,
-    assistantResponse: `UNUL では \`butuh .anu\` を先頭に宣言するだけで \`.anu\` 金庫が読み込まれ、\`tarik_rahasia()\` または定数名で安全に参照できます。
+    assistantResponse: `UNUL では \`butuh .anu\` を先頭に宣言するだけで \`.anu\` 金庫が読み込まれ、\`tarik_rahasia()\` で各秘密値を安全に取得できます。
 
 \`\`\`unul
 datang
 butuh .anu
 ^^ python-dotenv から UNUL の butuh .anu への変換
+takdir.soft nama_sistem = tarik_rahasia("NAMA_SISTEM")
 takdir.soft token = tarik_rahasia("TOKEN_API")
-ketik("Sistem aktif: " + NAMA_SISTEM)
-ketik("Panjang token: " + panjang(token))
+ketik("稼働システム: " + nama_sistem)
+ketik("トークン長: " + panjang(token))
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -1684,19 +1696,19 @@ pergi
 butuh .anu
 ^^ getpass + hashlib から UNUL 認証フローへの変換
 takdir.soft garam = tarik_rahasia("GARAM_SANDI")
-takdir.soft nama = tanya("Username: ")
-takdir.soft sandi = bisik("Password: ")
+takdir.soft nama = tanya("ユーザー名: ")
+takdir.soft sandi = bisik("パスワード: ")
 takdir.soft sidik = hash(sandi + garam)
 takdir.soft data_user = cari_imah("penduduk.imah", "username", nama)
 
 jika data_user != kosong maka
     jika data_user.password == sidik maka
-        ketik("Akses diterima: " + data_user.username)
+        ketik("アクセス許可: " + data_user.username)
     lain maka
-        ketik("Sandi tidak cocok.")
+        ketik("パスワードが一致しません。")
     putus
 lain maka
-    ketik("Pengguna tidak ditemukan.")
+    ketik("ユーザーが見つかりません。")
 putus
 pergi`,
     assistantResponse: `\`getpass\` は \`bisik()\`、\`hashlib\` は \`hash()\`、DB検索は \`cari_imah()\` に置き換えられます。
@@ -1706,19 +1718,19 @@ datang
 butuh .anu
 ^^ getpass + hashlib から UNUL 認証フローへの変換
 takdir.soft garam = tarik_rahasia("GARAM_SANDI")
-takdir.soft nama = tanya("Username: ")
-takdir.soft sandi = bisik("Password: ")
+takdir.soft nama = tanya("ユーザー名: ")
+takdir.soft sandi = bisik("パスワード: ")
 takdir.soft sidik = hash(sandi + garam)
 takdir.soft data_user = cari_imah("penduduk.imah", "username", nama)
 
 jika data_user != kosong maka
     jika data_user.password == sidik maka
-        ketik("Akses diterima: " + data_user.username)
+        ketik("アクセス許可: " + data_user.username)
     lain maka
-        ketik("Sandi tidak cocok.")
+        ketik("パスワードが一致しません。")
     putus
 lain maka
-    ketik("Pengguna tidak ditemukan.")
+    ketik("ユーザーが見つかりません。")
 putus
 pergi
 \`\`\``,
@@ -1736,22 +1748,22 @@ pergi
       'C言語でループ処理してファイルをXOR暗号化・復号する処理を、UNUL の enkripsi_berkas() (.choe) を使った簡潔なコードへ変換してください。',
     unulCode: `datang
 ^^ C の手動 XOR ループを UNUL 標準の enkripsi_berkas() へ変換
-takdir.soft kunci = bisik("Masukkan Kunci: ")
+takdir.soft kunci = bisik("暗号化キーを入力: ")
 enkripsi_berkas("data_sensor.csv", kunci, "data_sensor_segel")
-ketik("Tersegel sebagai data_sensor_segel.choe")
+ketik("data_sensor_segel.choe として暗号化しました。")
 enkripsi_berkas("data_sensor_segel.choe", kunci, "data_sensor_pulih.csv")
-ketik("Dipulihkan sebagai data_sensor_pulih.csv")
+ketik("data_sensor_pulih.csv として復号しました。")
 pergi`,
     assistantResponse: `Enki C には対称 XOR 暗号化関数 \`enkripsi_berkas()\` が組み込まれているため、C のファイルポインタや手動バイトループを書かずに \`.choe\` の暗号化と復号を行えます。
 
 \`\`\`unul
 datang
 ^^ C の手動 XOR ループを UNUL 標準の enkripsi_berkas() へ変換
-takdir.soft kunci = bisik("Masukkan Kunci: ")
+takdir.soft kunci = bisik("暗号化キーを入力: ")
 enkripsi_berkas("data_sensor.csv", kunci, "data_sensor_segel")
-ketik("Tersegel sebagai data_sensor_segel.choe")
+ketik("data_sensor_segel.choe として暗号化しました。")
 enkripsi_berkas("data_sensor_segel.choe", kunci, "data_sensor_pulih.csv")
-ketik("Dipulihkan sebagai data_sensor_pulih.csv")
+ketik("data_sensor_pulih.csv として復号しました。")
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -1826,9 +1838,10 @@ pergi
 butuh .anu
 ^^ Traducción de dotenv + getpass a butuh .anu + bisik()
 takdir.soft sal = tarik_rahasia("GARAM_SANDI")
+takdir.soft nombre_sistema = tarik_rahasia("NAMA_SISTEM")
 takdir.soft clave_usuario = bisik("Clave: ")
 takdir.soft firma = hash(clave_usuario + sal)
-ketik("Firma generada para " + NAMA_SISTEM + ": " + firma)
+ketik("Firma generada para " + nombre_sistema + ": " + firma)
 pergi`,
     assistantResponse: `Usa \`butuh .anu\` junto con \`tarik_rahasia()\` para cargar variables secretas y \`bisik()\` para leer contraseñas ocultas en consola:
 
@@ -1837,9 +1850,10 @@ datang
 butuh .anu
 ^^ Traducción de dotenv + getpass a butuh .anu + bisik()
 takdir.soft sal = tarik_rahasia("GARAM_SANDI")
+takdir.soft nombre_sistema = tarik_rahasia("NAMA_SISTEM")
 takdir.soft clave_usuario = bisik("Clave: ")
 takdir.soft firma = hash(clave_usuario + sal)
-ketik("Firma generada para " + NAMA_SISTEM + ": " + firma)
+ketik("Firma generada para " + nombre_sistema + ": " + firma)
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -2104,7 +2118,7 @@ pergi
 butuh .anu
 ^^ .anu 金庫を使う場合は先頭に butuh .anu が必須
 takdir.soft kunci = tarik_rahasia("KUNCI_MUTLAK")
-ketik("Kunci berhasil diambil dari brankas .anu.")
+ketik(".anu 金庫から秘密鍵を正常に取得しました。")
 pergi`,
     assistantResponse: `\`.anu\` 金庫はデフォルトでロックされているため、\`datang\` の直後に \`butuh .anu\` を宣言する必要があります。
 
@@ -2113,7 +2127,7 @@ datang
 butuh .anu
 ^^ .anu 金庫を使う場合は先頭に butuh .anu が必須
 takdir.soft kunci = tarik_rahasia("KUNCI_MUTLAK")
-ketik("Kunci berhasil diambil dari brankas .anu.")
+ketik(".anu 金庫から秘密鍵を正常に取得しました。")
 pergi
 \`\`\``,
     sourceOrigin: 'seed',
@@ -2135,12 +2149,12 @@ takdir.soft ada = cari("simpan.imah")
 jika panjang(ada) > 0 maka
     coba maka
         takdir.soft db = impor("simpan.imah")
-        ketik("Item pertama: " + db.daftar[1])
+        ketik("先頭アイテム: " + db.daftar[1])
     tabu melanggar err maka
-        ketik("Berkas simpan.imah gagal dibaca.")
+        ketik("simpan.imah の読み込みに失敗しました。")
     pasrah
 lain maka
-    ketik("Berkas simpan.imah tidak ditemukan.")
+    ketik("simpan.imah が見つかりません。")
 putus
 pergi`,
     assistantResponse: `\`untuk array.dinamis\` の追加、\`cari()\` と \`coba ... tabu ... pasrah\` による例外保護、そして配列インデックス \`[0]\` → \`[1]\` の3点を修正します。
@@ -2153,12 +2167,12 @@ takdir.soft ada = cari("simpan.imah")
 jika panjang(ada) > 0 maka
     coba maka
         takdir.soft db = impor("simpan.imah")
-        ketik("Item pertama: " + db.daftar[1])
+        ketik("先頭アイテム: " + db.daftar[1])
     tabu melanggar err maka
-        ketik("Berkas simpan.imah gagal dibaca.")
+        ketik("simpan.imah の読み込みに失敗しました。")
     pasrah
 lain maka
-    ketik("Berkas simpan.imah tidak ditemukan.")
+    ketik("simpan.imah が見つかりません。")
 putus
 pergi
 \`\`\``,
@@ -2176,14 +2190,14 @@ pergi
       'UNULの暗号化スクリプトで tanya() を使ってパスワードが画面に丸見えになり、復号時に .choe 拡張子を付け忘れてファイルが見つかりません。修正版を書いてください。',
     unulCode: `datang
 ^^ パスワード入力は bisik() を使用し、復号時は .choe 拡張子を明示
-takdir.soft kunci = bisik("Masukkan Kunci Rahasia: ")
+takdir.soft kunci = bisik("秘密鍵を入力: ")
 enkripsi_berkas("dokumen.csv", kunci, "dokumen_segel")
 ^^ 出力先が拡張子なしのため Enki が自動で dokumen_segel.choe を生成
 coba maka
     enkripsi_berkas("dokumen_segel.choe", kunci, "dokumen_pulih.csv")
-    ketik("Dokumen berhasil dipulihkan dengan aman.")
+    ketik("ドキュメントを安全に復号しました。")
 tabu melanggar ralat maka
-    ketik("Gagal membuka segel .choe.")
+    ketik(".choe ファイルの復号に失敗しました。")
 pasrah
 pergi`,
     assistantResponse: `秘密鍵入力を \`tanya()\` から非表示入力の \`bisik()\` へ変更し、復号元のファイル名に自動付与された \`.choe\` 拡張子（\`dokumen_segel.choe\`）を明示して \`coba/tabu/pasrah\` で保護します。
@@ -2191,14 +2205,14 @@ pergi`,
 \`\`\`unul
 datang
 ^^ パスワード入力は bisik() を使用し、復号時は .choe 拡張子を明示
-takdir.soft kunci = bisik("Masukkan Kunci Rahasia: ")
+takdir.soft kunci = bisik("秘密鍵を入力: ")
 enkripsi_berkas("dokumen.csv", kunci, "dokumen_segel")
 ^^ 出力先が拡張子なしのため Enki が自動で dokumen_segel.choe を生成
 coba maka
     enkripsi_berkas("dokumen_segel.choe", kunci, "dokumen_pulih.csv")
-    ketik("Dokumen berhasil dipulihkan dengan aman.")
+    ketik("ドキュメントを安全に復号しました。")
 tabu melanggar ralat maka
-    ketik("Gagal membuka segel .choe.")
+    ketik(".choe ファイルの復号に失敗しました。")
 pasrah
 pergi
 \`\`\``,
@@ -2282,19 +2296,19 @@ pergi
       'El siguiente código falla con "Sihir Array Tertidur!" al preparar un lote para exportarlo a .imah:\n\ndatang\ntakdir.soft lote = ko("a", "b", "c")\nekspor(lote, "lote.imah")\npergi\n\nArréglalo correctamente.',
     unulCode: `datang
 untuk array.dinamis
-^^ ko() exige el pragma de memoria dinámica antes de exportar a .imah
+^^ Activa memoria dinámica y usa literal de arreglo [...] en lugar de ko() variádico
 takdir.soft lote = ["a", "b", "c"]
 ekspor(lote, "lote.imah")
 takdir.soft copia = impor("lote.imah")
 ketik("Lote exportado y restaurado: " + copia)
 pergi`,
-    assistantResponse: `Cualquier uso de \`ko()\` exige activar el asignador dinámico en el encabezado mediante \`untuk array.dinamis\`:
+    assistantResponse: `Hay dos correcciones clave en Enki Engine C: (1) añadir el pragma \`untuk array.dinamis\` en el encabezado para habilitar el asignador dinámico, y (2) declarar el lote con el literal de arreglo \`["a", "b", "c"]\` en lugar de \`ko("a", "b", "c")\`, ya que \`ko(obj)\` inspecciona los valores de un objeto o arreglo existente en vez de construir arreglos a partir de múltiples argumentos:
 
 \`\`\`unul
 datang
 untuk array.dinamis
-^^ ko() exige el pragma de memoria dinámica antes de exportar a .imah
-takdir.soft lote = ko("a", "b", "c")
+^^ Activa memoria dinámica y usa literal de arreglo [...] en lugar de ko() variádico
+takdir.soft lote = ["a", "b", "c"]
 ekspor(lote, "lote.imah")
 takdir.soft copia = impor("lote.imah")
 ketik("Lote exportado y restaurado: " + copia)
@@ -2302,7 +2316,7 @@ pergi
 \`\`\``,
     sourceOrigin: 'seed',
     status: 'verified',
-    compilerSummary: 'Verificación Enki superada (pragma untuk array.dinamis añadido).',
+    compilerSummary: 'Verificación Enki superada (pragma untuk array.dinamis + literal de arreglo [...]).',
     createdAt: '2026-11-25',
   },
 
@@ -2423,7 +2437,7 @@ pergi
     userPrompt:
       '¿Por qué UNUL usa bisik() junto a enkripsi_berkas() y cómo opera la extensión automática .choe al cifrar y descifrar archivos?',
     assistantResponse:
-      'En UNUL, `bisik("Prompt")` captura contraseñas sin mostrarlas en pantalla, evitando fugas visuales que ocurrirían con `tanya()`. Al invocar `enkripsi_berkas(origen, clave, destino)`, si `destino` no incluye extensión, el motor Enki añade `.choe` automáticamente (por ejemplo, `"respaldo"` produce `respaldo.choe`). Gracias al cifrado simétrico XOR en flujo, volver a llamar `enkripsi_berkas("respaldo.choe", clave, "respaldo_pulih.csv")` con la misma clave descifra y recupera el archivo original.',
+      'En UNUL, `bisik("Prompt")` captura contraseñas sin mostrarlas en pantalla, evitando fugas visuales que ocurrirían con `tanya()`. Al invocar `enkripsi_berkas(origen, clave, destino)`, si `destino` no incluye extensión, el motor Enki añade `.choe` automáticamente (por ejemplo, `"respaldo"` produce `respaldo.choe`). Gracias al cifrado simétrico XOR en flujo, volver a llamar `enkripsi_berkas("respaldo.choe", clave, "respaldo_recuperado.csv")` con la misma clave descifra y recupera el archivo original.',
     sourceOrigin: 'seed',
     status: 'conceptual',
     compilerSummary: 'Pregunta conceptual basada en tests/c/tes_kripto.unul.',
