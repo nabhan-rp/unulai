@@ -9,6 +9,7 @@ interface V9DebugArchetype {
   brokenUnul: string;
   diagnosis: Record<V9Lang, string>;
   fixedUnul: string;
+  extraFiles?: Array<{ filename: string; lang: string; content: string }>;
   sourceRef: string;
 }
 
@@ -283,9 +284,18 @@ pergi`,
       id: 'Perintah `sowan` hanya diizinkan memuat pustaka berekstensi `.unll` (tanpa blok `datang...pergi`), bukan berkas program `.unul`.',
       en: '`sowan` strictly loads `.unll` library modules (without `datang...pergi`), never `.unul` program files.',
     },
+    extraFiles: [
+      {
+        filename: 'helper_cli.unll',
+        lang: 'unul',
+        content: `ciptakan fungsi versi_cli() maka
+    pulang "helper_cli v1"
+putus`,
+      },
+    ],
     fixedUnul: `datang
 sowan "helper_cli.unll"
-ketik("Pustaka .unll berhasil dimuat.")
+ketik("Pustaka .unll berhasil dimuat: " + versi_cli())
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/debug/menengah-sowan-ext',
   },
@@ -307,7 +317,7 @@ pergi`,
     fixedUnul: `datang
 takdir.hard DB = "baru_pertama.imah"
 takdir.soft cfg = { "tema": "terang" }
-jika cari(DB) maka
+jika panjang(cari(DB)) > 0 maka
     coba
         cfg = impor(DB)
     tabu melanggar galat maka
@@ -359,7 +369,7 @@ pergi`,
     },
     fixedUnul: `datang
 takdir.soft isi = ""
-jika cari("opsional_tidak_ada.log") maka
+jika panjang(cari("opsional_tidak_ada.log")) > 0 maka
     coba
         isi = baca("opsional_tidak_ada.log")
     tabu melanggar galat maka
@@ -415,7 +425,7 @@ pergi`,
     },
     fixedUnul: `datang
 tulis("harian.log", "Baris 1\n")
-takdir.soft lama = jika cari("harian.log") maka baca("harian.log") lain ""
+takdir.soft lama = jika panjang(cari("harian.log")) > 0 maka baca("harian.log") lain ""
 tulis("harian.log", lama + "Baris 2\n")
 ketik(baca("harian.log"))
 pergi`,
@@ -710,7 +720,7 @@ pergi`,
     fixedUnul: `datang
 untuk array.dinamis
 ciptakan fungsi bangun_log(awal, tambahan) maka
-    takdir.soft hasil = ko(awal)
+    takdir.soft hasil = [awal]
     tambah_array(hasil, tambahan)
     pulang hasil
 putus
@@ -1136,6 +1146,29 @@ pergi`,
   },
 ];
 
+const V9_DBG_EN_MAP: Array<[string, string]> = [
+  ['Belum ada data skor untuk dirata-rata.', 'No score data available to average.'],
+  ['Pustaka .unll berhasil dimuat', '.unll library loaded successfully'],
+  ["Kunci 'tamu' tidak ditemukan di akun.imah.", "Key 'tamu' not found in akun.imah."],
+  ['Dekripsi gagal: ', 'Decryption failed: '],
+  ['Hash sandi admin tersimpan aman.', 'Admin password hash saved securely.'],
+  ['Respon diterima: ', 'Response received: '],
+  [
+    '[TOLAK] Pola eksekusi terdeteksi di berkas .imah!',
+    '[REJECTED] Execution pattern detected in .imah file!',
+  ],
+];
+
+function localizeV9DbgEn(code: string): string {
+  let out = code;
+  for (const [idStr, enStr] of V9_DBG_EN_MAP) {
+    if (out.includes(idStr)) {
+      out = out.split(idStr).join(enStr);
+    }
+  }
+  return out;
+}
+
 function buildV9DebuggingEntries(): DatasetEntry[] {
   const entries: DatasetEntry[] = [];
   const langs: V9Lang[] = ['id', 'en'];
@@ -1154,6 +1187,9 @@ function buildV9DebuggingEntries(): DatasetEntry[] {
           ? `Temukan bug pada kode UNUL tingkat menengah berikut, jelaskan penyebabnya, lalu berikan versi perbaikan yang lolos Enki:\n\n\`\`\`unul\n${arch.brokenUnul.trim()}\n\`\`\``
           : `Identify the bug in the following intermediate UNUL snippet, explain its root cause, and provide the Enki-valid fix:\n\n\`\`\`unul\n${arch.brokenUnul.trim()}\n\`\`\``;
 
+      const rawFixed = arch.fixedUnul.trim();
+      const localizedFixed = lang === 'en' ? localizeV9DbgEn(rawFixed) : rawFixed;
+
       entries.push(
         makeV5Entry({
           id,
@@ -1162,7 +1198,8 @@ function buildV9DebuggingEntries(): DatasetEntry[] {
           title,
           userPrompt,
           intro: arch.diagnosis[lang],
-          unulCode: arch.fixedUnul.trim(),
+          extraFiles: arch.extraFiles,
+          unulCode: localizedFixed,
           sourceRef: arch.sourceRef,
           summary: `V9 Menengah Debugging (${arch.domain}) terverifikasi Enki C [${lang.toUpperCase()}].`,
         })

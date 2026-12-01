@@ -833,7 +833,7 @@ pergi`,
       es: 'Cliente HTTP Resiliente con coba/tabu/tebus Dentro de la Función (BUG-ENKI-15)',
     },
     prompt: {
-      id: 'Buat fungsi klien HTTP UNUL (ambil & ubah) yang menempatkan blok coba/tabu/tebus langsung di dalam fungsi agar Kiamat tertangkap walau BUG-ENKI-15 belum di-patch.',
+      id: 'Buat fungsi klien HTTP UNUL (ambil & setor) yang menempatkan blok coba/tabu/tebus langsung di dalam fungsi agar Kiamat tertangkap walau BUG-ENKI-15 belum di-patch.',
       en: 'Build an UNUL HTTP client function placing coba/tabu/tebus directly inside the function body so Kiamat is caught despite BUG-ENKI-15.',
       ja: 'BUG-ENKI-15未修正環境でもKiamatを確実に捕捉するため、関数内部に coba/tabu/tebus を配置したUNUL HTTP関数を書いてください。',
       es: 'Crea una función cliente HTTP en UNUL colocando coba/tabu/tebus dentro de la propia función para sortear BUG-ENKI-15.',
@@ -849,7 +849,7 @@ pergi`,
 ciptakan fungsi sinkron_status(url_target, payload) maka
     takdir.soft hasil = "FALLBACK_OFFLINE"
     coba maka
-        takdir.soft resp = ubah(url_target, payload)
+        takdir.soft resp = setor(url_target, payload)
         jika panjang(resp) > 0 maka
             hasil = resp
         putus
@@ -1258,16 +1258,16 @@ pergi`,
     tier: 'kompleks_ekstrem',
     tierLabel: { id: 'Kompleks Ekstrem', en: 'Extreme Complex', ja: '超高度', es: 'Complejo Extremo' },
     title: {
-      id: 'Orkestrator DevOps UNUL: Audit Host, Enkripsi .choe, & Webhook ubah()',
-      en: 'UNUL DevOps Orchestrator: Host Probe, .choe Sealing, & Webhook ubah()',
-      ja: 'UNUL DevOpsオーケストレーター：ホスト検査・.choe封印・ubah()通知',
-      es: 'Orquestador DevOps UNUL: Sonda OS, Sellado .choe y Webhook ubah()',
+      id: 'Orkestrator DevOps UNUL: Audit Host, Enkripsi .choe, & Webhook setor()',
+      en: 'UNUL DevOps Orchestrator: Host Probe, .choe Sealing, & Webhook setor()',
+      ja: 'UNUL DevOpsオーケストレーター：ホスト検査・.choe封印・setor()通知',
+      es: 'Orquestador DevOps UNUL: Sonda OS, Sellado .choe y Webhook setor()',
     },
     prompt: {
-      id: 'Bangun agen DevOps UNUL lengkap yang mengumpulkan kernel OS dengan eksekusi(), menyegel laporan dengan enkripsi_berkas() (.choe), mengirim status melalui ubah(), dan membersihkan sesi di tebus.',
-      en: 'Build an end-to-end UNUL DevOps agent collecting OS kernel info via eksekusi(), sealing reports into .choe with enkripsi_berkas(), pushing status via ubah(), and cleaning up in tebus.',
-      ja: 'eksekusi()でのOS情報取得、.choe暗号化、ubah()通知、tebus後処理を統合したUNUL DevOpsエージェントを書いてください。',
-      es: 'Construye un agente DevOps en UNUL que consulte el kernel con eksekusi(), selle reportes .choe, notifique con ubah() y limpie en tebus.',
+      id: 'Bangun agen DevOps UNUL lengkap yang mengumpulkan kernel OS dengan eksekusi(), menyegel laporan dengan enkripsi_berkas() (.choe), mengirim status melalui setor(), dan membersihkan sesi di tebus.',
+      en: 'Build an end-to-end UNUL DevOps agent collecting OS kernel info via eksekusi(), sealing reports into .choe with enkripsi_berkas(), pushing status via setor(), and cleaning up in tebus.',
+      ja: 'eksekusi()でのOS情報取得、.choe暗号化、setor()通知、tebus後処理を統合したUNUL DevOpsエージェントを書いてください。',
+      es: 'Construye un agente DevOps en UNUL que consulte el kernel con eksekusi(), selle reportes .choe, notifique con setor() y limpie en tebus.',
     },
     intro: {
       id: 'Semua tahapan penting dibungkus `coba ... tabu ... tebus ... pasrah` dengan kunci rahasia diambil dari `.anu` agar siap dipakai pada skrip otomasi produksi.',
@@ -1712,6 +1712,140 @@ pergi`,
 
 const LANGS: Lang[] = ['id', 'en', 'ja', 'es'];
 
+const V8_CODEGEN_STR_MAP: Array<[string, Record<Exclude<Lang, 'id'>, string>]> = [
+  [
+    'Gagal mengakses berkas catatan.txt',
+    {
+      en: 'Failed to access catatan.txt',
+      ja: 'catatan.txt へのアクセスに失敗しました',
+      es: 'Error al acceder al archivo catatan.txt',
+    },
+  ],
+  [
+    'Isi catatan: ',
+    {
+      en: 'Note content: ',
+      ja: 'メモ内容: ',
+      es: 'Contenido de la nota: ',
+    },
+  ],
+  [
+    '[TOLAK] Offset atau panjang negatif ditolak sebelum C cast.',
+    {
+      en: '[REJECTED] Negative offset or length blocked before C cast.',
+      ja: '[拒否] 負のオフセットまたは長さをCキャスト前に遮断しました。',
+      es: '[RECHAZADO] Desplazamiento o longitud negativa bloqueada antes del cast en C.',
+    },
+  ],
+  [
+    'Ukuran potongan aman: ',
+    {
+      en: 'Safe slice size: ',
+      ja: '安全な切り出しサイズ: ',
+      es: 'Tamaño de corte seguro: ',
+    },
+  ],
+  [
+    '[AKSES] Diizinkan untuk peran: ',
+    {
+      en: '[ACCESS] Allowed for role: ',
+      ja: '[アクセス] 権限を許可: ',
+      es: '[ACCESO] Permitido para el rol: ',
+    },
+  ],
+  [
+    '[AKSES] Ditolak.',
+    {
+      en: '[ACCESS] Denied.',
+      ja: '[アクセス] 拒否されました。',
+      es: '[ACCESO] Denegado.',
+    },
+  ],
+  [
+    '[TABU-LOKAL] Jaringan gagal, kembali ke mode cadangan.',
+    {
+      en: '[LOCAL-TABU] Network failed, falling back to offline mode.',
+      ja: '[ローカルTABU] 通信に失敗したためオフライン待機へ切替。',
+      es: '[TABU-LOCAL] Error de red, activando modo de respaldo.',
+    },
+  ],
+  [
+    '[TEBUS] Sesi sinkronisasi selesai dibersihkan.',
+    {
+      en: '[TEBUS] Sync session cleanup complete.',
+      ja: '[TEBUS] 同期セッションの後処理が完了しました。',
+      es: '[TEBUS] Limpieza de sesión de sincronización completada.',
+    },
+  ],
+  [
+    'Status akhir: ',
+    {
+      en: 'Final status: ',
+      ja: '最終ステータス: ',
+      es: 'Estado final: ',
+    },
+  ],
+  [
+    '[LEDGER-RALAT] Gagal menyegel arsip .choe.',
+    {
+      en: '[LEDGER-ERR] Failed to seal .choe archive.',
+      ja: '[LEDGER-ERR] .choe アーカイブの封印に失敗しました。',
+      es: '[LEDGER-ERR] Error al sellar el archivo .choe.',
+    },
+  ],
+  [
+    '[LEDGER-TEBUS] Siklus audit ledger selesai.',
+    {
+      en: '[LEDGER-TEBUS] Ledger audit cycle finished.',
+      ja: '[LEDGER-TEBUS] 台帳監査サイクルが完了しました。',
+      es: '[LEDGER-TEBUS] Ciclo de auditoría del libro completado.',
+    },
+  ],
+  [
+    '[TUI-OK] Snapshot tersimpan ke tui_telemetry.imah',
+    {
+      en: '[TUI-OK] Snapshot saved to tui_telemetry.imah',
+      ja: '[TUI-OK] スナップショットを tui_telemetry.imah に保存しました',
+      es: '[TUI-OK] Instantánea guardada en tui_telemetry.imah',
+    },
+  ],
+  [
+    '[DEVOPS-OK] Tersegel .choe | Respon=',
+    {
+      en: '[DEVOPS-OK] Sealed .choe | RespLen=',
+      ja: '[DEVOPS-OK] .choe 封印完了 | 応答長=',
+      es: '[DEVOPS-OK] Sellado .choe | Resp=',
+    },
+  ],
+  [
+    '[DEVOPS-CADANGAN] Webhook offline, arsip lokal devops_probe_aman.choe tetap aman.',
+    {
+      en: '[DEVOPS-FALLBACK] Webhook offline, local devops_probe_aman.choe remains safe.',
+      ja: '[DEVOPS-待避] Webhook不通のためローカルの devops_probe_aman.choe を保持。',
+      es: '[DEVOPS-RESPALDO] Webhook sin conexión, el archivo local devops_probe_aman.choe está seguro.',
+    },
+  ],
+  [
+    '[DEVOPS-TEBUS] Pembersihan agen selesai pada epoch ',
+    {
+      en: '[DEVOPS-TEBUS] Agent cleanup finished at epoch ',
+      ja: '[DEVOPS-TEBUS] エージェント終了処理完了 epoch ',
+      es: '[DEVOPS-TEBUS] Limpieza del agente finalizada en epoch ',
+    },
+  ],
+];
+
+function localizeV8CodeGen(code: string, lang: Lang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [idStr, map] of V8_CODEGEN_STR_MAP) {
+    if (out.includes(idStr)) {
+      out = out.split(idStr).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V8_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
   let seq = 1;
@@ -1727,7 +1861,7 @@ export const DEEP_STATIC_V8_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
           userPrompt: arch.prompt[lang],
           intro: arch.intro[lang],
           extraFiles: arch.extraFiles,
-          unulCode: arch.unulCode,
+          unulCode: localizeV8CodeGen(arch.unulCode, lang),
           summary: `V8 CodeGen (${arch.tier}) terverifikasi Enki Engine 0-error [${lang.toUpperCase()}].`,
         })
       );

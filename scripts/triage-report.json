@@ -1,22 +1,22 @@
 {
   "summary": {
-    "generatedAt": "2026-12-01T22:41:34.357Z",
-    "durationSeconds": 17.24,
+    "generatedAt": "2026-12-01T23:09:16.546Z",
+    "durationSeconds": 16.94,
     "enkiBinary": "Native Enki Engine C (github.com/wisatamasalalu/unul)",
     "totalSourceFiles": 34,
     "totalRowsScanned": 2880,
     "totalExecutableRows": 2448,
     "totalConceptualQaRows": 432,
-    "totalEnkiPassed": 2428,
-    "totalEnkiFailed": 20,
-    "totalProblematicRows": 337,
-    "totalCleanRows": 2543,
+    "totalEnkiPassed": 2440,
+    "totalEnkiFailed": 8,
+    "totalProblematicRows": 221,
+    "totalCleanRows": 2659,
     "defects": {
       "directAnuAccess": 0,
-      "variadicKoKu": 12,
+      "variadicKoKu": 0,
       "codeBlockMismatch": 0,
-      "indonesianLeakInNonId": 283,
-      "safeUnulViolations": 46
+      "indonesianLeakInNonId": 213,
+      "safeUnulViolations": 8
     }
   },
   "byVersion": [
@@ -170,15 +170,15 @@
       ],
       "totalRows": 400,
       "executableRows": 340,
-      "enkiPassed": 332,
-      "enkiFailed": 8,
-      "totalProblematicRows": 53,
+      "enkiPassed": 340,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
       "defects": {
         "directAnuAccess": 0,
-        "variadicKoKu": 12,
+        "variadicKoKu": 0,
         "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 39,
-        "safeUnulViolations": 4
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0
       }
     },
     {
@@ -193,15 +193,15 @@
       ],
       "totalRows": 400,
       "executableRows": 340,
-      "enkiPassed": 336,
-      "enkiFailed": 4,
-      "totalProblematicRows": 63,
+      "enkiPassed": 340,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
       "defects": {
         "directAnuAccess": 0,
         "variadicKoKu": 0,
         "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 31,
-        "safeUnulViolations": 34
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0
       }
     },
     {
@@ -426,108 +426,6 @@
       ]
     },
     {
-      "version": "v8",
-      "file": "scripts/deep-static-v8-debugging.ts",
-      "totalRows": 80,
-      "executableRows": 80,
-      "conceptualQaRows": 0,
-      "enkiPassed": 72,
-      "enkiFailed": 8,
-      "totalProblematicRows": 28,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 12,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 15,
-        "safeUnulViolations": 0,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 0,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-v8-dbg-001",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 4:1] KIAMAT SINTAKSIS: Pustaka 'modul_uji.unll' tidak ditemukan di al)"
-          ]
-        },
-        {
-          "id": "static-v8-dbg-002",
-          "lang": "en",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 4:1] KIAMAT SINTAKSIS: Pustaka 'modul_uji.unll' tidak ditemukan di al)"
-          ]
-        },
-        {
-          "id": "static-v8-dbg-003",
-          "lang": "ja",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 4:1] KIAMAT SINTAKSIS: Pustaka 'modul_uji.unll' tidak ditemukan di al)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v9",
-      "file": "scripts/deep-static-v9-codegen-a.ts",
-      "totalRows": 96,
-      "executableRows": 96,
-      "conceptualQaRows": 0,
-      "enkiPassed": 96,
-      "enkiFailed": 0,
-      "totalProblematicRows": 24,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 12,
-        "safeUnulViolations": 14,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 14,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 2,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-v9-cg-011-id",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "safe_unul(single_cond:cocok(nilai, pola),brace_quantifier_in_string:{2,})"
-          ]
-        },
-        {
-          "id": "static-v9-cg-012-en",
-          "lang": "en",
-          "category": "code_gen",
-          "issues": [
-            "safe_unul(single_cond:cocok(nilai, pola),brace_quantifier_in_string:{2,})"
-          ]
-        },
-        {
-          "id": "static-v9-cg-034-en",
-          "lang": "en",
-          "category": "code_gen",
-          "issues": [
-            "id_leak(code_output_id_leak:gagal)"
-          ]
-        }
-      ]
-    },
-    {
       "version": "v11",
       "file": "scripts/deep-static-v11-translation.ts",
       "totalRows": 100,
@@ -572,57 +470,6 @@
           "id": "static-v11-tr-040-es",
           "lang": "es",
           "category": "translation",
-          "issues": [
-            "id_leak(code_output_id_leak:gagal)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v8",
-      "file": "scripts/deep-static-v8-codegen.ts",
-      "totalRows": 160,
-      "executableRows": 160,
-      "conceptualQaRows": 0,
-      "enkiPassed": 160,
-      "enkiFailed": 0,
-      "totalProblematicRows": 22,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 21,
-        "safeUnulViolations": 4,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 0,
-          "fn_ubah": 4,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-v8-cg-046",
-          "lang": "en",
-          "category": "code_gen",
-          "issues": [
-            "id_leak(code_output_id_leak:gagal)"
-          ]
-        },
-        {
-          "id": "static-v8-cg-047",
-          "lang": "ja",
-          "category": "code_gen",
-          "issues": [
-            "id_leak(code_output_id_leak:gagal)"
-          ]
-        },
-        {
-          "id": "static-v8-cg-048",
-          "lang": "es",
-          "category": "code_gen",
           "issues": [
             "id_leak(code_output_id_leak:gagal)"
           ]
@@ -676,109 +523,6 @@
           "category": "translation",
           "issues": [
             "id_leak(code_output_id_leak:gagal)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v9",
-      "file": "scripts/deep-static-v9-translation.ts",
-      "totalRows": 100,
-      "executableRows": 100,
-      "conceptualQaRows": 0,
-      "enkiPassed": 98,
-      "enkiFailed": 2,
-      "totalProblematicRows": 15,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 9,
-        "safeUnulViolations": 6,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 6,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-v9-tr-025-id",
-          "lang": "id",
-          "category": "translation",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 2:1] KIAMAT SINTAKSIS: Pustaka 'format.unll' tidak ditemukan di alam )"
-          ]
-        },
-        {
-          "id": "static-v9-tr-026-en",
-          "lang": "en",
-          "category": "translation",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 2:1] KIAMAT SINTAKSIS: Pustaka 'format.unll' tidak ditemukan di alam )"
-          ]
-        },
-        {
-          "id": "static-v9-tr-010-en",
-          "lang": "en",
-          "category": "translation",
-          "issues": [
-            "id_leak(code_output_id_leak:rusak)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v9",
-      "file": "scripts/deep-static-v9-debugging.ts",
-      "totalRows": 80,
-      "executableRows": 80,
-      "conceptualQaRows": 0,
-      "enkiPassed": 78,
-      "enkiFailed": 2,
-      "totalProblematicRows": 14,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 7,
-        "safeUnulViolations": 6,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 6,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-v9-dbg-017-id",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 2:1] KIAMAT SINTAKSIS: Pustaka 'helper_cli.unll' tidak ditemukan di a)"
-          ]
-        },
-        {
-          "id": "static-v9-dbg-018-en",
-          "lang": "en",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 2:1] KIAMAT SINTAKSIS: Pustaka 'helper_cli.unll' tidak ditemukan di a)",
-            "id_leak(code_output_id_leak:berhasil)"
-          ]
-        },
-        {
-          "id": "static-v9-dbg-012-en",
-          "lang": "en",
-          "category": "debugging",
-          "issues": [
-            "id_leak(code_output_id_leak:belum ada)"
           ]
         }
       ]
@@ -986,109 +730,6 @@
           "category": "translation",
           "issues": [
             "id_leak(code_output_id_leak:diterima)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v9",
-      "file": "scripts/deep-static-v9-codegen-b.ts",
-      "totalRows": 64,
-      "executableRows": 64,
-      "conceptualQaRows": 0,
-      "enkiPassed": 64,
-      "enkiFailed": 0,
-      "totalProblematicRows": 10,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 3,
-        "safeUnulViolations": 8,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 6,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 2,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-v9-cg-099-id",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "safe_unul(single_cond:valid_nama(nama)  dan  valid_umur(umur) )"
-          ]
-        },
-        {
-          "id": "static-v9-cg-100-en",
-          "lang": "en",
-          "category": "code_gen",
-          "issues": [
-            "id_leak(code_output_id_leak:gagal)",
-            "safe_unul(single_cond:valid_nama(nama)  dan  valid_umur(umur) )"
-          ]
-        },
-        {
-          "id": "static-v9-cg-125-id",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "safe_unul(single_cond:r1.ok)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v8",
-      "file": "scripts/deep-static-v8-translation.ts",
-      "totalRows": 100,
-      "executableRows": 100,
-      "conceptualQaRows": 0,
-      "enkiPassed": 100,
-      "enkiFailed": 0,
-      "totalProblematicRows": 3,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 3,
-        "safeUnulViolations": 0,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 0,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-v8-tr-026",
-          "lang": "en",
-          "category": "translation",
-          "issues": [
-            "id_leak(code_output_id_leak:gagal)"
-          ]
-        },
-        {
-          "id": "static-v8-tr-027",
-          "lang": "ja",
-          "category": "translation",
-          "issues": [
-            "id_leak(code_output_id_leak:gagal)"
-          ]
-        },
-        {
-          "id": "static-v8-tr-028",
-          "lang": "es",
-          "category": "translation",
-          "issues": [
-            "id_leak(code_output_id_leak:gagal)"
           ]
         }
       ]
@@ -1513,11 +1154,167 @@
     },
     {
       "version": "v8",
+      "file": "scripts/deep-static-v8-codegen.ts",
+      "totalRows": 160,
+      "executableRows": 160,
+      "conceptualQaRows": 0,
+      "enkiPassed": 160,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v8",
+      "file": "scripts/deep-static-v8-debugging.ts",
+      "totalRows": 80,
+      "executableRows": 80,
+      "conceptualQaRows": 0,
+      "enkiPassed": 80,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v8",
       "file": "scripts/deep-static-v8-qa.ts",
       "totalRows": 60,
       "executableRows": 0,
       "conceptualQaRows": 60,
       "enkiPassed": 0,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v8",
+      "file": "scripts/deep-static-v8-translation.ts",
+      "totalRows": 100,
+      "executableRows": 100,
+      "conceptualQaRows": 0,
+      "enkiPassed": 100,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v9",
+      "file": "scripts/deep-static-v9-codegen-a.ts",
+      "totalRows": 96,
+      "executableRows": 96,
+      "conceptualQaRows": 0,
+      "enkiPassed": 96,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v9",
+      "file": "scripts/deep-static-v9-codegen-b.ts",
+      "totalRows": 64,
+      "executableRows": 64,
+      "conceptualQaRows": 0,
+      "enkiPassed": 64,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v9",
+      "file": "scripts/deep-static-v9-debugging.ts",
+      "totalRows": 80,
+      "executableRows": 80,
+      "conceptualQaRows": 0,
+      "enkiPassed": 80,
       "enkiFailed": 0,
       "totalProblematicRows": 0,
       "defects": {
@@ -1544,6 +1341,32 @@
       "executableRows": 0,
       "conceptualQaRows": 60,
       "enkiPassed": 0,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v9",
+      "file": "scripts/deep-static-v9-translation.ts",
+      "totalRows": 100,
+      "executableRows": 100,
+      "conceptualQaRows": 0,
+      "enkiPassed": 100,
       "enkiFailed": 0,
       "totalProblematicRows": 0,
       "defects": {

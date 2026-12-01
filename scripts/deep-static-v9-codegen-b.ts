@@ -72,7 +72,7 @@ takdir.soft nama = "Bintang Saputra"
 takdir.soft umur = 23
 takdir.soft email = "bintang@unul.dev"
 
-jika valid_nama(nama)  dan  valid_umur(umur)  dan  valid_email(email) maka
+jika valid_nama(nama) == 1  dan  valid_umur(umur) == 1  dan  valid_email(email) == 1 maka
     ketik("[LOLOS] Formulir valid untuk " + nama)
 lain maka
     ketik("[GAGAL] Periksa kembali isian formulir Anda.")
@@ -91,7 +91,7 @@ ciptakan fungsi valid_umur(u) maka
     jika u >= 17 dan u <= 100 maka pulang 1 putus
     pulang 0
 putus
-ciptakan fungsi valid_email(e) maka pulang cocok(e, "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") putus`,
+ciptakan fungsi valid_email(e) maka pulang cocok(e, "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z][a-zA-Z]+$") putus`,
       },
     ],
   },
@@ -215,7 +215,7 @@ pergi`,
 ^^ Wrapper baca_aman() dengan nilai default terjamin
 
 ciptakan fungsi baca_aman(jalur, nilai_default) maka
-    jika cari(jalur) == 0 maka pulang nilai_default putus
+    jika panjang(cari(jalur)) == 0 maka pulang nilai_default putus
     coba
         takdir.soft isi = baca(jalur)
         jika panjang(isi) == 0 maka pulang nilai_default putus
@@ -557,7 +557,7 @@ putus
 
 takdir.soft r1 = bagi_terukur(120, 4)
 takdir.soft r2 = bagi_terukur(120, 0)
-jika r1.ok maka ketik("r1 => " + r1.nilai) putus
+jika r1.ok == 1 maka ketik("r1 => " + r1.nilai) putus
 jika r2.ok == 0 maka ketik("r2 ditangani: " + r2.pesan) putus
 pergi`,
   },
@@ -831,7 +831,7 @@ pergi`,
 
 ciptakan fungsi proses_daftar(nama, email) maka
     jika panjang(nama) < 3 maka pulang "GALAT: Nama minimal 3 kar." putus
-    jika cocok(email, "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") == 0 maka
+    jika cocok(email, "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z][a-zA-Z]+$") == 0 maka
         pulang "GALAT: Email tidak valid."
     putus
     ekspor({ "nama": nama, "email": email, "waktu": waktu() }, "anggota_baru.imah")
@@ -1035,7 +1035,7 @@ ciptakan fungsi hitung_cicilan(pokok, bunga_thn, tenor) maka
 putus
 
 takdir.soft h = hitung_cicilan(12000000, 6, 12)
-jika h.ok maka ketik("Angsuran/bln: Rp" + h.bulanan + " | Total: Rp" + h.total) putus
+jika h.ok == 1 maka ketik("Angsuran/bln: Rp" + h.bulanan + " | Total: Rp" + h.total) putus
 pergi`,
     extraFiles: [
       {

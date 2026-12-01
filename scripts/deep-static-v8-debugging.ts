@@ -12,6 +12,7 @@ interface V8DebugBugSpec {
   diagnosisAndPentest: Record<Lang, string>;
   patchFilename: string;
   cPatchCode: string;
+  extraUnllFiles?: Array<{ filename: string; lang: string; content: string }>;
   fixedUnul: string;
   sourceRef: string;
 }
@@ -52,11 +53,20 @@ char path_salinan[512];
 snprintf(path_salinan, sizeof(path_salinan), "%s", obj_path->nilai.teks);
 hancurkan_objek(obj_path);
 /* Gunakan path_salinan yang aman di seluruh fungsi sowan & daftarkan AST ke registry */`,
+    extraUnllFiles: [
+      {
+        filename: 'modul_uji.unll',
+        lang: 'unul',
+        content: `ciptakan fungsi info_modul() maka
+    pulang "modul_uji v1"
+putus`,
+      },
+    ],
     fixedUnul: `datang
 untuk array.dinamis
 ^^ Workaround aman sebelum patch C BUG-ENKI-09: validasi path .unll & hindari pemanggilan sowan berulang di dalam loop
 sowan "modul_uji.unll"
-ketik("[BUG09-OK] Modul .unll dimuat satu kali di awal program.")
+ketik("[BUG09-OK] Modul .unll dimuat satu kali di awal program: " + info_modul())
 pergi`,
     sourceRef: 'ai.wisatamasalalu.kaca.blog/engine#BUG-ENKI-09',
   },
@@ -534,7 +544,7 @@ pergi`,
     },
     brokenUnul: `datang
 untuk array.dinamis
-takdir.soft daftar = ko("awal")
+takdir.soft daftar = ["awal"]
 ciptakan fungsi dorong() maka
     ^^ BUG-ENKI-18: tambah_array tidak mencari daftar di ram->induk!
     tambah_array(daftar, "baru")
@@ -562,7 +572,7 @@ while (dlen > 0) {
 }`,
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft daftar = ko("awal")
+takdir.soft daftar = ["awal"]
 tambah_array(daftar, "baru")
 ketik("[BUG18B-AMAN] Panjang=" + panjang(daftar) + " | Ke-2=" + ambil_array(daftar, 2))
 pergi`,
@@ -676,7 +686,7 @@ pergi`,
     brokenUnul: `datang
 untuk array.statis
 ^^ Pada Enki C tanpa patch, UBSan melaporkan misaligned EnkiObject di kolam_statis!
-takdir.soft a = ku(10, 20, 30)
+takdir.soft a = [10, 20, 30]
 ketik(a)
 pergi`,
     diagnosisAndPentest: {
@@ -712,7 +722,7 @@ void enki_bebaskan(void* ptr) {
     fixedUnul: `datang
 untuk array.dinamis
 ^^ Workaround UNUL di lingkungan multi-utas: pakai array dinamis tunggal daripada berpindah mode arena di tengah eksekusi
-takdir.soft a = ko(10, 20, 30)
+takdir.soft a = [10, 20, 30]
 ketik("[BUG04-AMAN] Elemen pertama=" + ambil_array(a, 1))
 pergi`,
     sourceRef: 'ai.wisatamasalalu.kaca.blog/engine#BUG-ENKI-04',
@@ -907,19 +917,20 @@ takdir.soft nilai = ko(100, 0)
 ketik(nilai[0] / nilai[1])
 pergi`,
     diagnosisAndPentest: {
-      id: 'Kode pemula ini melanggar 3 aturan UNUL sekaligus: belum menulis `untuk array.dinamis`, memakai indeks berbasis-0 `[0]` (seharusnya indeks 1 dan 2 via `ambil_array()`), serta membagi dengan nol tanpa `coba/tabu/pasrah`.',
-      en: 'This beginner snippet violates 3 UNUL rules: missing `untuk array.dinamis`, 0-based `[0]` instead of 1-based `ambil_array(..., 1)`, and unguarded division by zero.',
-      ja: '`untuk array.dinamis` の欠落、0始まり `[0]` の誤用、`coba/tabu` 無しのゼロ除算の3点を修正します。',
-      es: 'Corrige 3 errores: añade `untuk array.dinamis`, cambia `[0]` a índices base-1 con `ambil_array()` y protege la división con `coba/tabu/pasrah`.',
+      id: 'Kode pemula ini melanggar 4 aturan UNUL sekaligus: belum menulis `untuk array.dinamis`, memakai `ko(100, 0)` variadik alih-alih literal `[100, 0]` (`ko()` di Enki C adalah fungsi inspeksi objek/array, bukan konstruktor variadik), memakai indeks berbasis-0 `[0]` (seharusnya indeks 1 dan 2 via `ambil_array()`), serta membagi dengan nol tanpa `coba/tabu/pasrah`.',
+      en: 'This beginner snippet violates 4 UNUL rules: missing `untuk array.dinamis`, variadic `ko(100, 0)` instead of array literal `[100, 0]` (`ko()` in Enki C inspects an object/array rather than constructing variadic arrays), 0-based `[0]` instead of 1-based `ambil_array(..., 1)`, and unguarded division by zero.',
+      ja: '`untuk array.dinamis` の欠落、配列リテラル `[100, 0]` の代わりに検査関数 `ko(100, 0)` を誤用している点、0始まり `[0]` の誤用、`coba/tabu` 無しのゼロ除算の4点を修正します。',
+      es: 'Corrige 4 errores: añade `untuk array.dinamis`, sustituye `ko(100, 0)` por el literal `[100, 0]` (`ko()` inspecciona objetos/arreglos, no construye arreglos variádicos), cambia `[0]` a índices base-1 con `ambil_array()` y protege la división con `coba/tabu/pasrah`.',
     },
     patchFilename: 'aturan_array_enlil.txt',
     cPatchCode: `Aturan Emas Pemula UNUL:
-- Array ko() wajib pragma 'untuk array.dinamis' di awal program.
+- Deklarasikan pragma 'untuk array.dinamis' di awal program lalu buat array dengan literal '[...]'.
+- Fungsi 'ko()'/'ku()' adalah utilitas inspeksi nilai objek/array (1 argumen), bukan konstruktor variadik.
 - Elemen pertama array selalu indeks 1: ambil_array(nilai, 1).
 - Lindungi pembagian berisiko nol memakai 'coba maka ... tabu melanggar ralat maka ... pasrah'.`,
     fixedUnul: `datang
 untuk array.dinamis
-takdir.soft nilai = ko(100, 0)
+takdir.soft nilai = [100, 0]
 takdir.soft pembilang = ambil_array(nilai, 1)
 takdir.soft penyebut = ambil_array(nilai, 2)
 
@@ -934,6 +945,60 @@ pergi`,
 ];
 
 const LANGS: Lang[] = ['id', 'en', 'ja', 'es'];
+
+const V8_DEBUG_STR_MAP: Array<[string, Record<Exclude<Lang, 'id'>, string>]> = [
+  [
+    '[TOLAK] Terdeteksi pola eksekusi mencurigakan di berkas .imah!',
+    {
+      en: '[REJECTED] Suspicious execution pattern detected in .imah file!',
+      ja: '[拒否] .imah ファイル内に不審な実行パターンを検出しました！',
+      es: '[RECHAZADO] ¡Se detectó un patrón de ejecución sospechoso en el archivo .imah!',
+    },
+  ],
+  [
+    '[IMAH-KV-OK] Data tersimpan tanpa terpotong.',
+    {
+      en: '[IMAH-KV-OK] Data saved without truncation.',
+      ja: '[IMAH-KV-OK] 欠落なくデータを保存しました。',
+      es: '[IMAH-KV-OK] Datos guardados sin truncamiento.',
+    },
+  ],
+  [
+    '[BUG04-AMAN] Elemen pertama=',
+    {
+      en: '[BUG04-SAFE] First element=',
+      ja: '[BUG04-安全] 先頭要素=',
+      es: '[BUG04-SEGURO] Primer elemento=',
+    },
+  ],
+  [
+    '[BUG06-AMAN] Port diterima=',
+    {
+      en: '[BUG06-SAFE] Port received=',
+      ja: '[BUG06-安全] 受信ポート=',
+      es: '[BUG06-SEGURO] Puerto recibido=',
+    },
+  ],
+  [
+    '[BUG08-TABU] Gagal membaca berkas.',
+    {
+      en: '[BUG08-TABU] Failed to read file.',
+      ja: '[BUG08-TABU] ファイルの読み込みに失敗しました。',
+      es: '[BUG08-TABU] Error al leer el archivo.',
+    },
+  ],
+];
+
+function localizeV8Debug(code: string, lang: Lang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [idStr, map] of V8_DEBUG_STR_MAP) {
+    if (out.includes(idStr)) {
+      out = out.split(idStr).join(map[lang]);
+    }
+  }
+  return out;
+}
 
 export const DEEP_STATIC_V8_DEBUGGING_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
@@ -964,8 +1029,9 @@ export const DEEP_STATIC_V8_DEBUGGING_ENTRIES: DatasetEntry[] = (() => {
               lang: spec.patchFilename.endsWith('.c') ? 'c' : 'text',
               content: spec.cPatchCode,
             },
+            ...(spec.extraUnllFiles ?? []),
           ],
-          unulCode: spec.fixedUnul,
+          unulCode: localizeV8Debug(spec.fixedUnul, lang),
           summary: `V8 Debugging & Patch C (${spec.bugTag}) terverifikasi Enki Engine 0-error [${lang.toUpperCase()}].`,
         })
       );

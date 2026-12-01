@@ -504,16 +504,16 @@ for attempt in range(1, 4):
     except Exception:
         time.sleep(0.05)`,
     title: {
-      id: 'Translasi Retry HTTP PUT Python ke ubah() + jeda(50) + coba/tabu UNUL',
-      en: 'Translating Python Retrying HTTP PUT to UNUL ubah() + jeda(50) + coba/tabu',
-      ja: 'Pythonリトライ付きHTTP PUTのUNUL ubah()・jeda(50)・coba/tabu変換',
-      es: 'Traducción de HTTP PUT con Reintentos Python a ubah() + jeda(50) UNUL',
+      id: 'Translasi Retry HTTP PUT Python ke setor() + jeda(50) + coba/tabu UNUL',
+      en: 'Translating Python Retrying HTTP PUT to UNUL setor() + jeda(50) + coba/tabu',
+      ja: 'Pythonリトライ付きHTTP PUTのUNUL setor()・jeda(50)・coba/tabu変換',
+      es: 'Traducción de HTTP PUT con Reintentos Python a setor() + jeda(50) UNUL',
     },
     mappingNote: {
-      id: '`requests.put` menjadi `ubah()`, `time.sleep(0.05)` menjadi `jeda(50)` (angka ms murni, anti BUG-ENKI-18), dan `break` menjadi `henti`.',
-      en: '`requests.put` maps to `ubah()`, `time.sleep(0.05)` maps to integer `jeda(50)` (avoiding BUG-ENKI-18), and `break` maps to `henti`.',
-      ja: '`requests.put` は `ubah()`、`time.sleep(0.05)` は数値 `jeda(50)`（BUG-ENKI-18回避）、`break` は `henti` になります。',
-      es: '`requests.put` pasa a `ubah()`, `time.sleep(0.05)` a `jeda(50)` entero (sin BUG-ENKI-18) y `break` a `henti`.',
+      id: '`requests.put` dipetakan ke pengiriman HTTP `setor()`, `time.sleep(0.05)` menjadi `jeda(50)` (angka ms murni, anti BUG-ENKI-18), dan `break` menjadi `henti`.',
+      en: '`requests.put` maps to HTTP `setor()`, `time.sleep(0.05)` maps to integer `jeda(50)` (avoiding BUG-ENKI-18), and `break` maps to `henti`.',
+      ja: '`requests.put` はHTTP送信の `setor()`、`time.sleep(0.05)` は数値 `jeda(50)`（BUG-ENKI-18回避）、`break` は `henti` になります。',
+      es: '`requests.put` pasa a `setor()`, `time.sleep(0.05)` a `jeda(50)` entero (sin BUG-ENKI-18) y `break` a `henti`.',
     },
     unulCode: `datang
 takdir.soft percobaan = 1
@@ -1018,6 +1018,28 @@ pergi`,
 
 const LANGS: Lang[] = ['id', 'en', 'ja', 'es'];
 
+const V8_TR_STR_MAP: Array<[string, Record<Exclude<Lang, 'id'>, string>]> = [
+  [
+    'Gagal membaca versi.txt',
+    {
+      en: 'Failed to read versi.txt',
+      ja: 'versi.txt の読み込みに失敗しました',
+      es: 'Error al leer versi.txt',
+    },
+  ],
+];
+
+function localizeV8Translation(code: string, lang: Lang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [idStr, map] of V8_TR_STR_MAP) {
+    if (out.includes(idStr)) {
+      out = out.split(idStr).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V8_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
   let seq = 1;
@@ -1042,7 +1064,7 @@ export const DEEP_STATIC_V8_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
           userPrompt: prompt,
           intro: arch.mappingNote[lang],
           extraFiles: arch.extraFiles,
-          unulCode: arch.unulCode,
+          unulCode: localizeV8Translation(arch.unulCode, lang),
           summary: `V8 Translasi (${arch.level}) terverifikasi Enki Engine 0-error [${lang.toUpperCase()}].`,
         })
       );

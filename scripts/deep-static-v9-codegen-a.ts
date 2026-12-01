@@ -43,6 +43,40 @@ export const V9_DOMAIN_LABELS: Record<V9DomainKey, Record<V9Lang, string>> = {
   },
 };
 
+const V9_CODEGEN_EN_MAP: Array<[string, string]> = [
+  ['Gagal memuat catatan: ', 'Failed to load notes: '],
+  [' tidak ditemukan.', ' not found.'],
+  ['Tersimpan (', 'Saved ('],
+  ['Digabungkan: ', 'Merged: '],
+  [' berkas.', ' files.'],
+  ['Gagal membagi tagihan: ', 'Failed to split bill: '],
+  ['Progres tersimpan di pomodoro.imah.', 'Progress saved to pomodoro.imah.'],
+  ['Byte diterima: ', 'Bytes received: '],
+  ['[GAGAL] Periksa kembali isian formulir Anda.', '[FAILED] Please review your form inputs.'],
+  ['[GAGAL] ', '[FAILED] '],
+  ['[GAGAL ', '[FAILED '],
+  ["[SUKSES] Akun '", "[SUCCESS] Account '"],
+  ["' tersimpan aman.", "' saved securely."],
+  ['Masukkan sandi baru: ', 'Enter new password: '],
+  ['[TERSEGEL] ', '[SEALED] '],
+  ['[GALAT] Hasil dekripsi tidak cocok.', '[ERROR] Decrypted result does not match.'],
+  ['[PERINGATAN] Opsi tidak valid: ', '[WARNING] Invalid option: '],
+  [
+    '| PENGGUNA AKTIF   |  | TRANSAKSI HARI   |  | LATENSI P95      |',
+    '| ACTIVE USERS     |  | DAILY ORDERS     |  | P95 LATENCY      |',
+  ],
+];
+
+function localizeV9CodeGenEn(code: string): string {
+  let out = code;
+  for (const [idStr, enStr] of V9_CODEGEN_EN_MAP) {
+    if (out.includes(idStr)) {
+      out = out.split(idStr).join(enStr);
+    }
+  }
+  return out;
+}
+
 export function compileV9CodeGenArchetypes(
   archetypes: V9CodeGenArchetype[],
   startSeq: number
@@ -58,6 +92,8 @@ export function compileV9CodeGenArchetypes(
 
       const label = V9_DOMAIN_LABELS[arch.domain][lang];
       const title = `[${label}] ${arch.title[lang]}`;
+      const rawCode = arch.unulCode.trim();
+      const localizedCode = lang === 'en' ? localizeV9CodeGenEn(rawCode) : rawCode;
 
       entries.push(
         makeV5Entry({
@@ -68,7 +104,7 @@ export function compileV9CodeGenArchetypes(
           userPrompt: arch.prompt[lang],
           intro: arch.intro[lang],
           extraFiles: arch.extraFiles,
-          unulCode: arch.unulCode.trim(),
+          unulCode: localizedCode,
           sourceRef: arch.sourceRef,
           summary: `V9 Menengah CodeGen (${arch.domain}) terverifikasi Enki C [${lang.toUpperCase()}].`,
         })
@@ -331,12 +367,12 @@ pergi`,
     unulCode: `datang
 ^^ Validator pola string memakai fungsi bawaan cocok()
 
-takdir.hard POLA_EMAIL = "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
-takdir.hard POLA_KODEPOS = "^[0-9]{5}$"
-takdir.hard POLA_SKU = "^SKU-[A-Z]{3}-[0-9]{4}$"
+takdir.hard POLA_EMAIL = "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z][a-zA-Z]+$"
+takdir.hard POLA_KODEPOS = "^[0-9][0-9][0-9][0-9][0-9]$"
+takdir.hard POLA_SKU = "^SKU-[A-Z][A-Z][A-Z]-[0-9][0-9][0-9][0-9]$"
 
 ciptakan fungsi lapor_cek(label, nilai, pola) maka
-    jika cocok(nilai, pola) maka
+    jika cocok(nilai, pola) == 1 maka
         ketik("[VALID] " + label + " -> " + nilai)
         pulang 1
     lain maka
@@ -346,10 +382,10 @@ ciptakan fungsi lapor_cek(label, nilai, pola) maka
 putus
 
 takdir.soft valid = 0
-jika lapor_cek("Email", "tim.dev@unul.id", POLA_EMAIL) maka valid = valid + 1 putus
-jika lapor_cek("KodePos", "40132", POLA_KODEPOS) maka valid = valid + 1 putus
-jika lapor_cek("SKU-1", "SKU-KBD-2048", POLA_SKU) maka valid = valid + 1 putus
-jika lapor_cek("SKU-2", "sku-99", POLA_SKU) maka valid = valid + 1 putus
+jika lapor_cek("Email", "tim.dev@unul.id", POLA_EMAIL) == 1 maka valid = valid + 1 putus
+jika lapor_cek("KodePos", "40132", POLA_KODEPOS) == 1 maka valid = valid + 1 putus
+jika lapor_cek("SKU-1", "SKU-KBD-2048", POLA_SKU) == 1 maka valid = valid + 1 putus
+jika lapor_cek("SKU-2", "sku-99", POLA_SKU) == 1 maka valid = valid + 1 putus
 ketik("Ringkasan: " + valid + "/4 lolos.")
 pergi`,
   },
@@ -1013,7 +1049,7 @@ takdir.soft termuat = 0
 
 takdir.soft i = 1
 siklus selama i <= panjang(sumber) maka
-    jika cari(sumber[i]) maka
+    jika panjang(cari(sumber[i])) > 0 maka
         gabungan = gabungan + baca(sumber[i])
         termuat = termuat + 1
     lain maka
@@ -1052,7 +1088,7 @@ takdir.soft tingkat = ["Tinggi", "Rendah", "Tinggi", "Sedang"]
 takdir.soft i = 1
 takdir.soft mendesak = 0
 siklus selama i <= panjang(tugas) maka
-    jika apakah_mendesak(tingkat[i]) maka
+    jika apakah_mendesak(tingkat[i]) == 1 maka
         mendesak = mendesak + 1
         ketik(label_prioritas(tingkat[i]) + " " + tugas[i])
     putus
@@ -1103,7 +1139,7 @@ takdir.hard SUMBER = "app_config.imah"
 takdir.hard CADANGAN = "app_config.bak.imah"
 
 ekspor({ "aplikasi": "PortalUNUL", "port": 3000, "mode": "produksi" }, SUMBER)
-jika cari(SUMBER) maka
+jika panjang(cari(SUMBER)) > 0 maka
     takdir.soft asli = baca(SUMBER)
     tulis(CADANGAN, asli)
     jika hash(asli) == hash(baca(CADANGAN)) maka
@@ -1440,7 +1476,7 @@ putus
 
 takdir.hard BERKAS = "counter_faktur.imah"
 takdir.soft nomor = 0
-jika cari(BERKAS) maka
+jika panjang(cari(BERKAS)) > 0 maka
     coba
         takdir.soft data_lama = impor(BERKAS)
         nomor = data_lama.terakhir
@@ -1670,7 +1706,7 @@ takdir.soft kunci = bisik("Kunci penyegelan .choe (min 6 kar): ")
 jika panjang(kunci) >= 6 maka
     coba
         enkripsi_berkas(ASLI, kunci, ASLI + ".choe")
-        jika cari(ASLI + ".choe") maka ketik("[TERSEGEL] " + ASLI + ".choe") putus
+        jika panjang(cari(ASLI + ".choe")) > 0 maka ketik("[TERSEGEL] " + ASLI + ".choe") putus
     tabu melanggar galat maka
         ketik("[GALAT] " + galat)
     pasrah
@@ -1703,7 +1739,7 @@ tulis("dokumen_klien.txt", "Kontrak Layanan Tahunan UNUL Cloud")
 enkripsi_berkas("dokumen_klien.txt", KUNCI, "dokumen_klien.txt.choe")
 
 takdir.soft target = "dokumen_klien.txt.choe"
-jika cocok(target, "\\.choe$")  dan  cari(target) maka
+jika cocok(target, "\\.choe$") == 1  dan  panjang(cari(target)) > 0 maka
     coba
         dekripsi_berkas(target, KUNCI, "pulih.txt")
         ketik("[TERBUKA] " + baca("pulih.txt"))

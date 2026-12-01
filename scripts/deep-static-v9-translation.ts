@@ -11,6 +11,7 @@ interface V9TranslationArchetype {
   title: Record<V9Lang, string>;
   mappingNote: Record<V9Lang, string>;
   unulCode: string;
+  extraFiles?: Array<{ filename: string; lang: string; content: string }>;
   sourceRef: string;
 }
 
@@ -394,7 +395,7 @@ else:
       en: '`os.path.exists()` maps to `cari()`, file read to `baca()`, and file write to `tulis()`.',
     },
     unulCode: `datang
-jika cari("notes.txt") maka
+jika panjang(cari("notes.txt")) > 0 maka
     ketik(baca("notes.txt"))
 lain maka
     tulis("notes.txt", "Catatan awal\n")
@@ -418,9 +419,18 @@ console.log(formatRupiah(45000));`,
       id: '`import` dari berkas `.js` dipetakan ke `sowan "format.unll"` — ingat bahwa `sowan` hanya boleh memuat ekstensi `.unll`, bukan `.unul`.',
       en: 'JS ES module imports map to `sowan "format.unll"` — note that `sowan` strictly loads `.unll` libraries.',
     },
+    extraFiles: [
+      {
+        filename: 'format.unll',
+        lang: 'unul',
+        content: `ciptakan fungsi format_rupiah(nominal) maka
+    pulang "Rp" + nominal
+putus`,
+      },
+    ],
     unulCode: `datang
 sowan "format.unll"
-ketik("Harga: Rp" + 45000)
+ketik("Harga: " + format_rupiah(45000))
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/translasi/menengah-sowan-unll',
   },
@@ -443,7 +453,7 @@ open("job.log", "w").write(old + entry)`,
     },
     unulCode: `datang
 takdir.soft entri = "[" + waktu() + "] Job selesai\n"
-takdir.soft lama = jika cari("job.log") maka baca("job.log") lain ""
+takdir.soft lama = jika panjang(cari("job.log")) > 0 maka baca("job.log") lain ""
 tulis("job.log", lama + entri)
 ketik("Log diperbarui.")
 pergi`,
@@ -1397,7 +1407,7 @@ untuk array.dinamis
 takdir.soft logs = ["INFO:ok", "ERR:disk", "WARN:mem"]
 takdir.soft i = 1
 siklus selama i <= panjang(logs) maka
-    jika cocok(logs[i], "^ERR") maka ketik(">> " + logs[i]) putus
+    jika cocok(logs[i], "^ERR") == 1 maka ketik(">> " + logs[i]) putus
     i = i + 1
 putus
 pergi`,
@@ -1460,6 +1470,32 @@ pergi`,
   },
 ];
 
+const V9_TR_EN_MAP: Array<[string, string]> = [
+  ['Kasur Rusak', 'Never Odd Or Even'],
+  ['Berkas notes.txt baru dibuat.', 'Created new notes.txt file.'],
+  ['Log diperbarui.', 'Log updated.'],
+  ['Gagal membaca berkas: ', 'Failed to read file: '],
+  [' tersimpan', ' saved'],
+  ['Laporan tersimpan: ', 'Report saved: '],
+  ['Lanjutkan migrasi? (y/n): ', 'Continue migration? (y/n): '],
+  ['Migrasi dijalankan.', 'Migration executed.'],
+  ['Migrasi dijalankan', 'Migration executed'],
+  ['Migrasi dibatalkan.', 'Migration canceled.'],
+  ['Dibatalkan', 'Canceled'],
+  ['Gagal POST: ', 'POST failed: '],
+  ['Gagal PUT: ', 'PUT failed: '],
+];
+
+function localizeV9TrEn(text: string): string {
+  let out = text;
+  for (const [idStr, enStr] of V9_TR_EN_MAP) {
+    if (out.includes(idStr)) {
+      out = out.split(idStr).join(enStr);
+    }
+  }
+  return out;
+}
+
 function buildV9TranslationEntries(): DatasetEntry[] {
   const entries: DatasetEntry[] = [];
   const langs: V9Lang[] = ['id', 'en'];
@@ -1472,11 +1508,13 @@ function buildV9TranslationEntries(): DatasetEntry[] {
 
       const label = V9_DOMAIN_LABELS[arch.domain][lang];
       const title = `[${label}] ${arch.title[lang]}`;
+      const srcCode = lang === 'en' ? localizeV9TrEn(arch.sourceCode.trim()) : arch.sourceCode.trim();
+      const targetCode = lang === 'en' ? localizeV9TrEn(arch.unulCode.trim()) : arch.unulCode.trim();
 
       const userPrompt =
         lang === 'id'
-          ? `Terjemahkan kode ${arch.sourceLabel} tingkat menengah berikut ke bahasa UNUL yang idiomatik dan lolos Enki:\n\n\`\`\`${arch.sourceFence}\n${arch.sourceCode.trim()}\n\`\`\``
-          : `Translate the following intermediate ${arch.sourceLabel} snippet into clean, idiomatic Enki-valid UNUL:\n\n\`\`\`${arch.sourceFence}\n${arch.sourceCode.trim()}\n\`\`\``;
+          ? `Terjemahkan kode ${arch.sourceLabel} tingkat menengah berikut ke bahasa UNUL yang idiomatik dan lolos Enki:\n\n\`\`\`${arch.sourceFence}\n${srcCode}\n\`\`\``
+          : `Translate the following intermediate ${arch.sourceLabel} snippet into clean, idiomatic Enki-valid UNUL:\n\n\`\`\`${arch.sourceFence}\n${srcCode}\n\`\`\``;
 
       entries.push(
         makeV5Entry({
@@ -1486,7 +1524,8 @@ function buildV9TranslationEntries(): DatasetEntry[] {
           title,
           userPrompt,
           intro: arch.mappingNote[lang],
-          unulCode: arch.unulCode.trim(),
+          extraFiles: arch.extraFiles,
+          unulCode: targetCode,
           sourceRef: arch.sourceRef,
           summary: `V9 Menengah Translasi (${arch.domain}) terverifikasi Enki C [${lang.toUpperCase()}].`,
         })

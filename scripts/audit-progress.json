@@ -411,6 +411,87 @@
         "v3: Menyelaraskan 2 kondisi tunggal single_cond menjadi pembanding eksplisit == 1 (static-304, static-314) dan melengkapi extraFiles (.otim/.snul serta lib/rak_spasial.unll) + pasrah(ui) pada seluruh 8 baris debugging (static-327..334).",
         "v4: Menyelaraskan 3 kondisi tunggal single_cond menjadi pembanding eksplisit == 1 (static-343, static-359, static-367) dan melengkapi extraFiles (.otim/.snul serta lib/gcode_parse.unll, lib/nutrisi_calc.unll, lib/denda_buku.unll, lib/lufs_meter.unll) + pasrah(ui) pada seluruh 12 baris debugging (static-380..391)."
       ]
+    },
+    {
+      "batch": "batch-R4",
+      "versions": [
+        "v8",
+        "v9"
+      ],
+      "auditedAt": "2026-12-01",
+      "status": "completed",
+      "files": [
+        "scripts/deep-static-v8-codegen.ts",
+        "scripts/deep-static-v8-translation.ts",
+        "scripts/deep-static-v8-debugging.ts",
+        "scripts/deep-static-v9-codegen-a.ts",
+        "scripts/deep-static-v9-codegen-b.ts",
+        "scripts/deep-static-v9-translation.ts",
+        "scripts/deep-static-v9-debugging.ts"
+      ],
+      "skippedCleanFiles": [
+        "scripts/deep-static-v8-qa.ts",
+        "scripts/deep-static-v9-qa.ts"
+      ],
+      "totalRows": 800,
+      "executableRows": 680,
+      "conceptualQaRows": 120,
+      "before": {
+        "v8": {
+          "totalRows": 400,
+          "enkiPassed": 332,
+          "enkiFailed": 8,
+          "totalProblematicRows": 53,
+          "directAnuAccess": 0,
+          "variadicKoKu": 12,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 39,
+          "safeUnulViolations": 4
+        },
+        "v9": {
+          "totalRows": 400,
+          "enkiPassed": 336,
+          "enkiFailed": 4,
+          "totalProblematicRows": 63,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 31,
+          "safeUnulViolations": 34
+        }
+      },
+      "after": {
+        "v8": {
+          "totalRows": 400,
+          "enkiPassed": 340,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        },
+        "v9": {
+          "totalRows": 400,
+          "enkiPassed": 340,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        }
+      },
+      "keyFixes": [
+        "v8: Mengganti 4 pelanggaran Safe UNUL fn_ubah (ubah() -> setor()) pada v8-codegen (t3_08_http_resilient_coba_lokal) serta menyelaraskan judul/prompt pada t4_08_orkestrator_devops_hibrida & v8-translation (tr_15_py_retry_http_put).",
+        "v8: Menghabiskan seluruh 12 pemakaian ko()/ku() variadik terakhir di repo (v8-debugging: dbg_v8_12, dbg_v8_15, dbg_v8_20 -> literal [...]), memperbaiki 4 gagal Enki C pada dbg_v8_20, melengkapi extraUnllFiles (modul_uji.unll) untuk memperbaiki 4 gagal Enki C pada dbg_v8_01_bug09_sowan_uaf, serta menyelaraskan narasi aturan_array_enlil.txt.",
+        "v8: Melokalisasi seluruh 39 kebocoran teks keluaran Indonesia pada baris non-ID (EN/JA/ES) via localizeV8CodeGen (21), localizeV8Translation (3), dan localizeV8Debug (15).",
+        "v9: Memperbaiki seluruh 4 gagal Enki C dengan menambahkan extraFiles format.unll pada v9-translation (tr_d2_03_js_module_import) dan helper_cli.unll pada v9-debugging (dbg_d2_01_sowan_wrong_ext), sekaligus membetulkan pengecekan cari() pada d4_06_wrapper_io_aman.",
+        "v9: Menghabiskan seluruh 34 pelanggaran Safe UNUL — memperluas 4 brace_quantifier_in_string ({2,}/{5}/{3}/{4} -> pola eksplisit di d1_06, d4_02, d5_06) dan menuliskan pembanding eksplisit untuk 32 single_cond (panjang(cari(...)) > 0 sesuai return string sihir_cari() Enki C serta == 1 untuk predikat/cocok()).",
+        "v9: Melokalisasi seluruh 31 kebocoran teks keluaran Indonesia pada baris EN via localizeV9CodeGenEn (15 di codegen-a & codegen-b), localizeV9TrEn (9 di sourceCode & unulCode v9-translation), dan localizeV9DbgEn (7 di v9-debugging)."
+      ]
     }
   ]
 }
