@@ -10,6 +10,7 @@ interface DebugCaseSpec {
   brokenCode: string;
   diagnosis: Record<Lang, string>;
   fixedCode: string;
+  extraFiles?: Array<{ filename: string; lang: string; content: string }>;
 }
 
 // 20 distinct Enki C Kiamat & BUG-ENKI-01..08 debugging archetypes x 4 languages = 80 rows!
@@ -29,16 +30,16 @@ jeda("2h")
 ketik("Sinkronisasi 2 jam selesai")
 pergi`,
     diagnosis: {
-      id: 'Di `enki_scheduler.c`, konversi durasi ke mikrodetik `usleep()` bertipe 32-bit meluap di atas ~71,5 menit. Solusinya pecah tidur menjadi potongan pendek (`jeda("30s")` atau `"50ms"` di simulasi) dikombinasikan dengan pengecekan `waktu()` + `henti`.',
-      en: 'In `enki_scheduler.c`, converting durations above ~71.5 minutes to microseconds overflows 32-bit `usleep()`. Fix it by chunking into short `jeda()` slices guarded by epoch `waktu()` and `henti`.',
-      ja: '`enki_scheduler.c` の32ビット `usleep()` は約71.5分を超えるとオーバーフローします。短い `jeda()` の分割ループと `waktu()`・`henti` で安全に制御します。',
-      es: 'En `enki_scheduler.c`, `usleep()` de 32 bits se desborda pasados ~71,5 minutos. La solución divide la espera en fragmentos cortos de `jeda()` controlados con `waktu()` y `henti`.',
+      id: 'Di `enki_scheduler.c`, konversi durasi ke mikrodetik `usleep()` bertipe 32-bit meluap di atas ~71,5 menit (dan string `"20ms"` terdeteksi sebagai detik oleh pengecekan `"s"`). Solusinya pecah tidur menjadi potongan milidetik numerik `jeda(20)` (atau `jeda("30s")` untuk produksi) dikombinasikan dengan pengecekan `waktu()` + `henti`.',
+      en: 'In `enki_scheduler.c`, converting durations above ~71.5 minutes to microseconds overflows 32-bit `usleep()` (and string `"20ms"` matches `"s"` as seconds). Fix it by chunking into short numeric millisecond slices (`jeda(20)`) guarded by epoch `waktu()` and `henti`.',
+      ja: '`enki_scheduler.c` の32ビット `usleep()` は約71.5分を超えるとオーバーフローし、文字列 `"20ms"` も `"s"` 判定で秒扱いになります。数値ミリ秒の `jeda(20)` 分割ループと `waktu()`・`henti` で安全に制御します。',
+      es: 'En `enki_scheduler.c`, `usleep()` de 32 bits se desborda tras ~71,5 minutos (y `"20ms"` coincide con `"s"` como segundos). La solución divide la espera en fragmentos numéricos en milisegundos `jeda(20)` controlados con `waktu()` y `henti`.',
     },
     fixedCode: `datang
 takdir.soft t_mulai = waktu()
 takdir.soft potongan = 0
 siklus selama potongan < 3 maka
-    jeda("20ms")
+    jeda(20)
     potongan = potongan + 1
     jika potongan >= 3 maka
         henti
@@ -124,39 +125,50 @@ pergi`,
       ja: 'Enkiの次元法により `sowan` は `.unll` ライブラリ専用です。モジュールは `.unll` に変更し、ソース文字列読込には `baca()` を用います。',
       es: 'La Ley Dimensional de Enki restringe `sowan` exclusivamente a bibliotecas `.unll`. Cambia la biblioteca a `.unll` o usa `baca()` para leer texto de un `.unul`.',
     },
+    extraFiles: [
+      {
+        filename: 'lib/helper_game.unll',
+        lang: 'unul',
+        content: `^^ lib/helper_game.unll — Pustaka pembantu skor game UNUL
+ciptakan fungsi hitung_bonus(poin) maka
+    pulang poin * 2
+putus`,
+      },
+    ],
     fixedCode: `datang
 sowan "lib/helper_game.unll"
 takdir.soft cuplikan = baca("catatan_skrip.unul")
-ketik("[SOWAN-OK] Pustaka .unll aktif | PanjangBaca=" + panjang(cuplikan))
+takdir.soft bonus = hitung_bonus(25)
+ketik("[SOWAN-OK] Bonus=" + bonus + " | Len=" + panjang(cuplikan))
 pergi`,
   },
   {
     key: 'dbg_05_pragma_ko_ku_missing',
     codeTag: 'ARRAY-PRAGMA-06',
     title: {
-      id: 'Perbaikan Kiamat Sihir Array Tertidur Saat Memakai ko() dan ku()',
-      en: 'Fixing Sleeping Array Magic Kiamat When Calling ko() and ku()',
-      ja: 'ko()・ku()使用時の配列プラグマ欠落Kiamat修正',
-      es: 'Corrección de Kiamat de Magia de Arreglos Dormida en ko() y ku()',
+      id: 'Perbaikan Kiamat Sihir Array Tertidur & Pemakaian Literal [...] serta ko(obj)',
+      en: 'Fixing Sleeping Array Magic Kiamat, Literal [...] Arrays, and ko(obj)',
+      ja: '配列プラグマ欠落Kiamatとリテラル[...]・ko(obj)の修正',
+      es: 'Corrección de Kiamat de Arreglos Dormidos, Literales [...] y ko(obj)',
     },
     brokenCode: `datang
 takdir.soft dinamis = ko("A", "B")
-takdir.soft statis = ku(1, 2, 3)
+tambah_array(dinamis, "C")
 ketik(ambil_array(dinamis, 1))
 pergi`,
     diagnosis: {
-      id: 'Memanggil `ko()` tanpa `untuk array.dinamis` dan `ku()` tanpa `untuk array.statis` memicu Kiamat `Sihir Array Tertidur`. Deklarasikan kedua pragma memori tepat setelah `datang`.',
-      en: 'Calling `ko()` without `untuk array.dinamis` or `ku()` without `untuk array.statis` trips `Sihir Array Tertidur`. Declare both pragmas right after `datang`.',
-      ja: '`ko()` には `untuk array.dinamis`、`ku()` には `untuk array.statis` が必須です。`datang` 直後に両プラグマを宣言します。',
-      es: 'Usar `ko()` sin `untuk array.dinamis` o `ku()` sin `untuk array.statis` dispara `Sihir Array Tertidur`. Declara ambos pragmas justo después de `datang`.',
+      id: 'Di Enki C, array dibuat dengan literal `[...]` (bukan `ko("A", "B")` variadik yang mengembalikan kosong sehingga `tambah_array()` memicu Kiamat `Gagal Menambah!`), dan operasi array dinamis wajib didahului pragma `untuk array.dinamis`. Fungsi `ko(obj)` sendiri digunakan dengan 1 argumen untuk mengekstrak daftar nilai objek.',
+      en: 'In Enki C, arrays are constructed with literal `[...]` (not variadic `ko("A", "B")`, which returns empty and causes `tambah_array()` to fail with `Gagal Menambah!`), and dynamic array mutations require `untuk array.dinamis`. Use single-argument `ko(obj)` strictly to inspect object values.',
+      ja: 'Enki Cでは配列生成に `[...]` リテラルを使用し（可変長 `ko("A", "B")` は空を返し `tambah_array()` が失敗します）、動的配列操作には `untuk array.dinamis` プラグマが必須です。`ko(obj)` は1引数でオブジェクトの値を検査します。',
+      es: 'En Enki C, los arreglos se crean con el literal `[...]` (no con `ko("A", "B")` variádico, que devuelve vacío y hace fallar `tambah_array()`), y las operaciones dinámicas requieren `untuk array.dinamis`. Usa `ko(obj)` con 1 argumento para inspeccionar valores.',
     },
     fixedCode: `datang
 untuk array.dinamis
-untuk array.statis
-takdir.soft dinamis = ko("A", "B")
+takdir.soft dinamis = ["A", "B"]
 tambah_array(dinamis, "C")
-takdir.soft statis = ku(1, 2, 3)
-ketik("[ARRAY-OK] Pertama=" + ambil_array(dinamis, 1) + " | Arena=" + statis)
+takdir.soft profil = { "pertama": ambil_array(dinamis, 1), "total": panjang(dinamis) }
+takdir.soft nilai_profil = ko(profil)
+ketik("[ARRAY-OK] First=" + ambil_array(dinamis, 1) + " | Values=" + nilai_profil)
 pergi`,
   },
   {
@@ -507,7 +519,7 @@ pergi`,
     },
     brokenCode: `datang
 untuk array.dinamis
-takdir.soft rute = ko("utara", "selatan")
+takdir.soft rute = ["utara", "selatan"]
 takdir.soft pertama = ambil_array(rute, 0)
 ketik(pertama)
 pergi`,
@@ -519,11 +531,11 @@ pergi`,
     },
     fixedCode: `datang
 untuk array.dinamis
-takdir.soft rute = ko("utara", "selatan")
+takdir.soft rute = ["utara", "selatan"]
 tambah_array(rute, "timur")
 takdir.soft jumlah = panjang(rute)
 takdir.soft pertama = ambil_array(rute, 1)
-ketik("[1-INDEX-OK] Pertama=" + pertama + " | Total=" + jumlah)
+ketik("[1-INDEX-OK] First=" + pertama + " | Total=" + jumlah)
 pergi`,
   },
   {
@@ -759,22 +771,22 @@ const V7_QA_TOPICS: QaTopicSpec[] = [
   {
     key: 'qa_06_http_rest_ambil_setor_ubah',
     title: {
-      id: 'Siklus Penuh HTTP REST di enki_network.c: ambil() GET, setor() POST & ubah() PUT',
-      en: 'Complete HTTP REST Cycle in enki_network.c: ambil() GET, setor() POST & ubah() PUT',
-      ja: 'enki_network.cの完全HTTP REST設計（ambil・setor・ubah PUT）',
-      es: 'Ciclo HTTP REST Completo en enki_network.c: ambil(), setor() y ubah() PUT',
+      id: 'HTTP REST di enki_network.c: ambil() GET, setor() POST & Perbedaannya dari ubah()',
+      en: 'HTTP REST in enki_network.c: ambil() GET, setor() POST & Distinction from ubah()',
+      ja: 'enki_network.cのHTTP REST設計（ambil・setorとubahの違い）',
+      es: 'HTTP REST en enki_network.c: ambil(), setor() y Diferencia frente a ubah()',
     },
     prompt: {
-      id: 'Apa perbedaan peran ambil(), setor(), dan ubah() pada enki_network.c (libcurl), serta bagaimana pola dead-letter queue (.imah) untuk ketahanan jaringan?',
-      en: 'What distinguishes ambil(), setor(), and ubah() in enki_network.c (libcurl), and how do you build a resilient .imah dead-letter queue around them?',
-      ja: '`enki_network.c`（libcurl）の `ambil()`・`setor()`・`ubah()` の違いと、ネットワーク障害に強い `.imah` デッドレターキューの実装パターンを教えてください。',
-      es: '¿Qué diferencia a ambil(), setor() y ubah() en enki_network.c (libcurl), y cómo diseñar una cola dead-letter en .imah para tolerancia a fallos?',
+      id: 'Apa perbedaan peran ambil(), setor(), dan ubah() di Enki Engine C, serta bagaimana pola dead-letter queue (.imah) untuk ketahanan jaringan?',
+      en: 'What distinguishes ambil(), setor(), and ubah() in Enki Engine C, and how do you build a resilient .imah dead-letter queue around HTTP calls?',
+      ja: 'Enki Engine Cにおける `ambil()`・`setor()`・`ubah()` の役割の違いと、ネットワーク障害に強い `.imah` デッドレターキューの実装パターンを教えてください。',
+      es: '¿Qué diferencia a ambil(), setor() y ubah() en Enki Engine C, y cómo diseñar una cola dead-letter en .imah para tolerancia a fallos?',
     },
     answer: {
-      id: '`enki_network.c` memetakan tiga kata kerja REST langsung ke libcurl: `ambil(url)` untuk HTTP `GET`, `setor(url, payload, header?)` untuk HTTP `POST`, dan `ubah(url, payload, header?)` untuk HTTP `PUT` (pembaruan state idempoten). Pola tangguh di produksi: jalankan `ubah()`/`setor()` di dalam `coba ... tabu ... tebus ... pasrah`; jika jaringan memicu Kiamat, blok `tabu` mencatat payload & epoch `waktu()` ke berkas `.imah` via `tanam_imah()` agar daemon `jadwal` dapat mengirim ulang secara otomatis.',
-      en: '`enki_network.c` maps three REST verbs onto libcurl: `ambil()` for HTTP `GET`, `setor()` for HTTP `POST`, and `ubah()` for idempotent HTTP `PUT`. For production resilience, execute `ubah()`/`setor()` inside `coba ... tabu ... tebus ... pasrah`; on failure, the `tabu` branch persists the payload and `waktu()` epoch via `tanam_imah()` so a `jadwal` daemon can retry automatically.',
-      ja: '`enki_network.c` はlibcurl上で `ambil()`（GET）・`setor()`（POST）・`ubah()`（冪等PUT）を提供します。本番耐性パターンでは `coba/tabu/tebus/pasrah` 内で通信し、失敗時に `tabu` 節から `tanam_imah()` で時刻 `waktu()` 付き未送信記録を `.imah` へ退避し、`jadwal` デーモンで再送します。',
-      es: '`enki_network.c` enlaza tres verbos REST a libcurl: `ambil()` (GET), `setor()` (POST) y `ubah()` (PUT idempotente). Para resiliencia, envuelve la llamada en `coba/tabu/tebus/pasrah` y registra el fallo con `tanam_imah()` y `waktu()` en `.imah` para reintento posterior desde un daemon `jadwal`.',
+      id: 'Di Enki Engine C, `enki_network.c` (libcurl) menyediakan `ambil(url)` untuk HTTP `GET` dan `setor(url, payload, header?)` untuk pengiriman HTTP `POST`, sedangkan `ubah(obj, kunci, nilai)` adalah fungsi mutasi objek di RAM (bukan HTTP PUT; untuk pembaruan state lokal yang aman dianjurkan mutasi properti langsung `obj.kunci = nilai`). Pola tangguh di produksi: jalankan `ambil()`/`setor()` di dalam `coba ... tabu ... tebus ... pasrah`; jika jaringan memicu Kiamat, blok `tabu` mencatat payload & epoch `waktu()` ke berkas `.imah` via `tanam_imah()` agar daemon `jadwal` dapat mengirim ulang otomatis.',
+      en: 'In Enki Engine C, `enki_network.c` (libcurl) provides `ambil(url)` for HTTP `GET` and `setor(url, payload, header?)` for HTTP `POST`, whereas `ubah(obj, key, val)` is an in-RAM object mutation helper (not HTTP PUT; direct property assignment `obj.key = val` is preferred for safe state updates). For production resilience, run `ambil()`/`setor()` inside `coba ... tabu ... tebus ... pasrah`; on failure, the `tabu` branch persists the payload and `waktu()` epoch via `tanam_imah()` so a `jadwal` daemon can retry automatically.',
+      ja: 'Enki Engine Cでは `enki_network.c`（libcurl）が `ambil()`（HTTP GET）と `setor()`（HTTP POST）を提供し、`ubah()` はHTTP PUTではなくRAM上のオブジェクト更新関数です（安全な状態更新には `obj.kunci = nilai` の直接代入を推奨）。本番耐性パターンでは `coba/tabu/tebus/pasrah` 内で通信し、失敗時に `tabu` 節から `tanam_imah()` で時刻 `waktu()` 付き未送信記録を `.imah` へ退避し、`jadwal` デーモンで再送します。',
+      es: 'En Enki Engine C, `enki_network.c` (libcurl) ofrece `ambil()` (HTTP GET) y `setor()` (HTTP POST), mientras `ubah()` muta objetos en RAM (no es HTTP PUT; para mutaciones seguras se prefiere `obj.clave = valor`). Para resiliencia, envuelve `ambil()`/`setor()` en `coba/tabu/tebus/pasrah` y registra fallos con `tanam_imah()` y `waktu()` en `.imah` para reintento con `jadwal`.',
     },
   },
   {
@@ -822,22 +834,22 @@ const V7_QA_TOPICS: QaTopicSpec[] = [
   {
     key: 'qa_09_array_1based_arena_vs_heap',
     title: {
-      id: 'Perbedaan Memori ko() (Heap) vs ku() (Arena 5 MB) & Indeks Berbasis-1 ambil_array()',
-      en: 'Memory Model: ko() (Heap) vs ku() (5 MB Arena) & 1-Based ambil_array()',
-      ja: 'ko()（ヒープ）対 ku()（5MBアリーナ）と1始まり配列ambil_array()',
-      es: 'Modelo de Memoria: ko() (Heap) vs ku() (Arena 5 MB) y ambil_array() Base-1',
+      id: 'Model Memori Array [...] (Heap vs Arena 5 MB), Inspeksi ko()/ku() & Indeks Berbasis-1',
+      en: 'Array Memory Model [...] (Heap vs 5 MB Arena), ko()/ku() Inspection & 1-Based Indexing',
+      ja: '配列リテラル[...]のメモリモデル（ヒープ対5MBアリーナ）とko()/ku()検査',
+      es: 'Modelo de Memoria de Arreglos [...] (Heap vs Arena 5 MB), ko()/ku() e Índice Base-1',
     },
     prompt: {
-      id: 'Mengapa UNUL memisahkan pragma untuk array.dinamis (ko) dan untuk array.statis (ku), serta bagaimana aturan indeks ambil_array() dan tambah_array()?',
-      en: 'Why does UNUL separate untuk array.dinamis (ko) from untuk array.statis (ku), and how do ambil_array() and tambah_array() handle 1-based indexing?',
-      ja: 'なぜUNULは `untuk array.dinamis`（`ko`）と `untuk array.statis`（`ku`）を分離し、`ambil_array()`・`tambah_array()` はどのように動作しますか？',
-      es: '¿Por qué UNUL separa untuk array.dinamis (ko) de untuk array.statis (ku), y cómo operan ambil_array() y tambah_array() con índices base-1?',
+      id: 'Mengapa UNUL memisahkan pragma untuk array.dinamis dan untuk array.statis, apa peran ko(obj)/ku(obj), serta bagaimana aturan indeks ambil_array() dan tambah_array()?',
+      en: 'Why does UNUL separate untuk array.dinamis from untuk array.statis, what is the role of ko(obj)/ku(obj), and how do ambil_array() and tambah_array() handle 1-based indexing?',
+      ja: 'なぜUNULは `untuk array.dinamis` と `untuk array.statis` を分離し、`ko(obj)`・`ku(obj)`・`ambil_array()`・`tambah_array()` はどのように動作しますか？',
+      es: '¿Por qué UNUL separa untuk array.dinamis de untuk array.statis, qué hacen ko(obj)/ku(obj), y cómo operan ambil_array() y tambah_array() con índices base-1?',
     },
     answer: {
-      id: '`ko()` mengalokasikan array dinamis di Heap (`malloc`/`realloc`) yang dapat tumbuh lewat `tambah_array(arr, val)` setelah pragma `untuk array.dinamis`. Sebaliknya, `ku()` mengalokasikan memori di Kolam Arena Statis 5 MB (`untuk array.statis`) berkecepatan tinggi tanpa fragmentasi heap—ideal untuk matriks piksel, pola sequencer, dan lookup table berukuran tetap. Kedua jenis array memakai indeks berbasis-1 pada `ambil_array(arr, 1)` untuk konsistensi dengan notasi manusia.',
-      en: '`ko()` allocates growable dynamic arrays on the Heap (`untuk array.dinamis`) supporting `tambah_array()`. Conversely, `ku()` allocates inside Enki 5 MB Static Arena (`untuk array.statis`) with zero heap fragmentation—ideal for pixel matrices, sequencer steps, and fixed lookup tables. Both use 1-based indexing in `ambil_array(arr, 1)`.',
-      ja: '`ko()` はヒープ上に拡張可能な動的配列を確保し（`untuk array.dinamis`）、`tambah_array()` で要素追加できます。`ku()` は5MB静的アリーナ（`untuk array.statis`）へ高速配置され、ピクセル格子やシーケンサーパターンに最適です。どちらも `ambil_array(arr, 1)` の1始まりインデックスを使います。',
-      es: '`ko()` reserva arreglos dinámicos extensibles en el Heap (`untuk array.dinamis`) con `tambah_array()`. En cambio, `ku()` usa la Arena Estática de 5 MB (`untuk array.statis`) sin fragmentación, ideal para matrices de píxeles y tablas fijas. Ambos utilizan indexación base-1 en `ambil_array(arr, 1)`.',
+      id: 'Di Enki C, semua array dibuat menggunakan literal `[...]` (bukan pemanggilan variadik). Pragma `untuk array.dinamis` mengalokasikan array/objek di Heap (`malloc`/`realloc`) sehingga mendukung pertumbuhan lewat `tambah_array(arr, val)` dan inspeksi nilai `ko(obj)`; sedangkan `untuk array.statis` menempatkan struktur tetap di Kolam Arena Statis 5 MB tanpa fragmentasi heap serta menyediakan inspeksi kunci `ku(obj)` (jangan campur `ku()` dengan `untuk array.dinamis` dalam satu skrip). Indeks `ambil_array(arr, 1)` selalu berbasis-1.',
+      en: 'In Enki C, arrays are always created with literal `[...]` syntax (never variadic constructor calls). The `untuk array.dinamis` pragma allocates growable structures on the Heap (`malloc`/`realloc`) enabling `tambah_array(arr, val)` and `ko(obj)` value inspection; `untuk array.statis` allocates fixed structures inside the 5 MB Static Arena and enables `ku(obj)` key inspection (avoid mixing `ku()` with `untuk array.dinamis`). `ambil_array(arr, 1)` always uses 1-based indexing.',
+      ja: 'Enki Cでは配列は常に `[...]` リテラルで生成します。`untuk array.dinamis` はヒープ上に確保して `tambah_array()` や値検査 `ko(obj)` を有効化し、`untuk array.statis` は5MB静的アリーナ上でキー検査 `ku(obj)` を高速実行します（同一スクリプト内で `ku()` と `untuk array.dinamis` は混在させません）。`ambil_array(arr, 1)` は常に1始まりです。',
+      es: 'En Enki C los arreglos siempre se crean con el literal `[...]`. El pragma `untuk array.dinamis` reserva memoria en el Heap habilitando `tambah_array()` e inspección de valores `ko(obj)`, mientras `untuk array.statis` usa la Arena Estática de 5 MB y la inspección de claves `ku(obj)` (sin mezclar `ku()` con `untuk array.dinamis`). `ambil_array(arr, 1)` siempre es base-1.',
     },
   },
   {
@@ -968,6 +980,104 @@ const V7_QA_TOPICS: QaTopicSpec[] = [
   },
 ];
 
+const DEBUG_CODE_L10N: Record<string, { en: string; ja: string; es: string }> = {
+  '[TABU] Pembagi nol tertangkap aman oleh Perisai Enlil.': {
+    en: '[TABU] Division by zero safely caught by Enlil Shield.',
+    ja: '[TABU] ゼロ除算をエンリル保護シールドで安全に捕捉しました。',
+    es: '[TABU] División por cero capturada de forma segura por el Escudo Enlil.',
+  },
+  '[TEBUS] Pembersihan aritmetika selesai.': {
+    en: '[TEBUS] Arithmetic cleanup completed.',
+    ja: '[TEBUS] 演算クリーンアップが完了しました。',
+    es: '[TEBUS] Limpieza aritmética finalizada.',
+  },
+  'Nilai A': { en: 'Grade A', ja: '評価 A', es: 'Nota A' },
+  'Nilai B': { en: 'Grade B', ja: '評価 B', es: 'Nota B' },
+  'Nilai C': { en: 'Grade C', ja: '評価 C', es: 'Nota C' },
+  '[OK] Menjalankan mesin Enki': {
+    en: '[OK] Running Enki engine',
+    ja: '[OK] Enkiエンジンを起動します',
+    es: '[OK] Ejecutando motor Enki',
+  },
+  '[INFO] Perintah cadangan': {
+    en: '[INFO] Fallback command',
+    ja: '[INFO] フォールバックコマンド',
+    es: '[INFO] Comando de respaldo',
+  },
+  '[TABU] Berkas konfigurasi belum tersedia.': {
+    en: '[TABU] Configuration file not available yet.',
+    ja: '[TABU] 設定ファイルがまだ存在しません。',
+    es: '[TABU] Archivo de configuración aún no disponible.',
+  },
+  '[TEBUS] Pegangan berkas ditutup rapi.': {
+    en: '[TEBUS] File handle closed cleanly.',
+    ja: '[TEBUS] ファイルハンドルを正常に閉じました。',
+    es: '[TEBUS] Descriptor de archivo cerrado limpiamente.',
+  },
+  'Saldo terverifikasi: ': {
+    en: 'Verified balance: ',
+    ja: '検証済み残高: ',
+    es: 'Saldo verificado: ',
+  },
+  '[TABU] Kiamat kanvas tertangkap.': {
+    en: '[TABU] Canvas fault intercepted.',
+    ja: '[TABU] キャンバス例外を捕捉しました。',
+    es: '[TABU] Fallo de lienzo interceptado.',
+  },
+  '[TEBUS] Buffer terminal normal dipulihkan.': {
+    en: '[TEBUS] Normal terminal buffer restored.',
+    ja: '[TEBUS] 通常端末バッファを復元しました。',
+    es: '[TEBUS] Búfer normal de terminal restaurado.',
+  },
+  'Rumus: ': { en: 'Formula: ', ja: '計算式: ', es: 'Fórmula: ' },
+  '[TOLAK] Ekspresi berbahaya diblokir.': {
+    en: '[DENY] Dangerous expression blocked.',
+    ja: '[拒否] 危険な式をブロックしました。',
+    es: '[BLOQUEO] Expresión peligrosa bloqueada.',
+  },
+  '[TABU] Evaluasi gagal aman.': {
+    en: '[TABU] Evaluation safely aborted.',
+    ja: '[TABU] 動的評価を安全に中断しました。',
+    es: '[TABU] Evaluación detenida con seguridad.',
+  },
+  '[TEBUS] Sandbox evaluasi ditutup.': {
+    en: '[TEBUS] Evaluation sandbox closed.',
+    ja: '[TEBUS] 評価サンドボックスを閉じました。',
+    es: '[TEBUS] Sandbox de evaluación cerrado.',
+  },
+  '[TABU] Round-trip .choe gagal.': {
+    en: '[TABU] .choe round-trip failed.',
+    ja: '[TABU] .choe往復検証に失敗しました。',
+    es: '[TABU] Fallo en el ciclo completo .choe.',
+  },
+  '[TEBUS] Berkas arsip ditutup.': {
+    en: '[TEBUS] Archive handle closed.',
+    ja: '[TEBUS] アーカイブハンドルを閉じました。',
+    es: '[TEBUS] Archivo cerrado correctamente.',
+  },
+  '[TABU] HTTP setor tertunda (': {
+    en: '[TABU] HTTP setor deferred (',
+    ja: '[TABU] HTTP setor保留 (',
+    es: '[TABU] HTTP setor diferido (',
+  },
+  '); masuk antrean .imah.': {
+    en: '); queued in .imah.',
+    ja: '); .imahキューへ退避。',
+    es: '); encolado en .imah.',
+  },
+};
+
+function localizeDebugFixedCode(code: string, lang: Lang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [idStr, l10n] of Object.entries(DEBUG_CODE_L10N)) {
+    if (out.includes(idStr)) {
+      out = out.split(idStr).join(l10n[lang]);
+    }
+  }
+  return out;
+}
+
 function buildV7DebuggingAndQaEntries(): DatasetEntry[] {
   const entries: DatasetEntry[] = [];
   const langs: Lang[] = ['id', 'en', 'ja', 'es'];
@@ -986,7 +1096,8 @@ function buildV7DebuggingAndQaEntries(): DatasetEntry[] {
           sourceRef: 'github.com/wisatamasalalu/unul',
           userPrompt: buildDebugPrompt(spec, lang),
           intro: spec.diagnosis[lang],
-          unulCode: spec.fixedCode,
+          extraFiles: spec.extraFiles,
+          unulCode: localizeDebugFixedCode(spec.fixedCode, lang),
           summary: `Lolos audit Enki C (0 galat) — V7 Debugging ${spec.codeTag} (${lang.toUpperCase()}).`,
         })
       );

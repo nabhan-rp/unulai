@@ -61,12 +61,12 @@ set -euo pipefail
 KERNEL=$(uname -sr)
 EPOCH=$(date +%s)
 LINE=$(head -n 1 | tr '[:upper:]' '[:lower:]')
-curl -sS -X PUT "https://api.internal.unul/v1/${bp.key}/${idx}" -d "{\\"kernel\\":\\"$KERNEL\\",\\"ts\\":$EPOCH}"`,
+curl -sS -X POST "https://api.internal.unul/v1/${bp.key}/${idx}" -d "{\\"kernel\\":\\"$KERNEL\\",\\"ts\\":$EPOCH}"`,
     mappingNote: {
-      id: 'Subshell Bash `$(uname -sr)` diterjemahkan ke `eksekusi("uname -sr")`, pipa `tr` ke `dengar() |> huruf_kecil()`, `date +%s` ke `waktu()`, dan `curl -X PUT` ke `ubah()` di dalam `coba/tabu/tebus/pasrah`.',
-      en: 'Bash command substitution `$(uname -sr)` maps to `eksekusi("uname -sr")`, `tr` piping maps to `dengar() |> huruf_kecil()`, `date +%s` becomes `waktu()`, and `curl -X PUT` becomes `ubah()` inside `coba/tabu/tebus/pasrah`.',
-      ja: 'Bashのコマンド置換 `$(uname -sr)` を `eksekusi("uname -sr")` に、`tr` パイプを `dengar() |> huruf_kecil()` に、`date +%s` を `waktu()` に、`curl -X PUT` を `ubah()` に置き換えます。',
-      es: 'La sustitución Bash `$(uname -sr)` pasa a `eksekusi("uname -sr")`, la tubería `tr` a `dengar() |> huruf_kecil()`, `date +%s` a `waktu()` y `curl -X PUT` a `ubah()` protegido con `coba/tabu/tebus/pasrah`.',
+      id: 'Subshell Bash `$(uname -sr)` diterjemahkan ke `eksekusi("uname -sr")`, pipa `tr` ke `dengar() |> huruf_kecil()`, `date +%s` ke `waktu()`, dan `curl -X POST` ke `setor()` di dalam `coba/tabu/tebus/pasrah`.',
+      en: 'Bash command substitution `$(uname -sr)` maps to `eksekusi("uname -sr")`, `tr` piping maps to `dengar() |> huruf_kecil()`, `date +%s` becomes `waktu()`, and `curl -X POST` becomes `setor()` inside `coba/tabu/tebus/pasrah`.',
+      ja: 'Bashのコマンド置換 `$(uname -sr)` を `eksekusi("uname -sr")` に、`tr` パイプを `dengar() |> huruf_kecil()` に、`date +%s` を `waktu()` に、`curl -X POST` を `setor()` に置き換えます。',
+      es: 'La sustitución Bash `$(uname -sr)` pasa a `eksekusi("uname -sr")`, la tubería `tr` a `dengar() |> huruf_kecil()`, `date +%s` a `waktu()` y `curl -X POST` a `setor()` protegido con `coba/tabu/tebus/pasrah`.',
     },
   },
   {
@@ -140,6 +140,22 @@ pergi`;
   }
 
   if (src.sourceLang === 'python') {
+    const pyTabu =
+      lang === 'en'
+        ? '[TABU] Failed to store Python translation result.'
+        : lang === 'ja'
+          ? '[TABU] Python翻訳結果の保存に失敗しました。'
+          : lang === 'es'
+            ? '[TABU] Error al guardar el resultado de la traducción Python.'
+            : '[TABU] Gagal menyimpan hasil translasi Python.';
+    const pyTebus =
+      lang === 'en'
+        ? '[TEBUS] RAM cipher buffer cleared.'
+        : lang === 'ja'
+          ? '[TEBUS] RAM暗号バッファを消去しました。'
+          : lang === 'es'
+            ? '[TEBUS] Búfer criptográfico en RAM limpiado.'
+            : '[TEBUS] Buffer sandi RAM dibersihkan.';
     return `datang
 ${header}
 butuh .anu
@@ -159,9 +175,9 @@ coba
     tanam_imah("${bp.dbFile}", "translasi_py.sidik", sidik)
     ekspor({ "rev": balik, "b64": b64, "epoch": cap }, "${bp.dbFile}")
 tabu
-    ketik("[TABU] Gagal menyimpan hasil translasi Python.")
+    ketik("${pyTabu}")
 tebus
-    ketik("[TEBUS] Buffer sandi RAM dibersihkan.")
+    ketik("${pyTebus}")
 pasrah
 
 ketik("[PY->UNUL] rev=" + balik + " | b64=" + b64 + " | dec=" + pulih_b64 + " | ram=" + buka_ram)
@@ -169,6 +185,22 @@ pergi`;
   }
 
   if (src.sourceLang === 'bash') {
+    const bashTabu =
+      lang === 'en'
+        ? '[TABU] HTTP POST setor() request deferred.'
+        : lang === 'ja'
+          ? '[TABU] HTTP POST setor() 送信が保留されました。'
+          : lang === 'es'
+            ? '[TABU] Solicitud HTTP POST setor() diferida.'
+            : '[TABU] Permintaan HTTP POST setor() tertahan.';
+    const bashTebus =
+      lang === 'en'
+        ? '[TEBUS] Stdin pipe & curl finished cleanly.'
+        : lang === 'ja'
+          ? '[TEBUS] 標準入力パイプとcurlが正常終了しました。'
+          : lang === 'es'
+            ? '[TEBUS] Tubería stdin y curl finalizados limpiamente.'
+            : '[TEBUS] Pipa stdin & curl selesai bersih.';
     return `datang
 ${header}
 sowan "${bp.unllFile}"
@@ -179,21 +211,21 @@ takdir.soft baris_in = dengar()
 takdir.soft baris_kecil = baris_in |> huruf_kecil()
 takdir.soft target = "https://api.internal.unul/v1/${bp.key}/${idx}"
 takdir.soft payload = "{\\"kernel\\":\\"" + kernel + "\\",\\"ts\\":" + epoch + "}"
-takdir.soft res_put = ""
+takdir.soft res_post = ""
 
 coba
-    res_put = setor(target, payload)
-    tanam_imah("${bp.dbFile}", "bash_put.epoch", epoch)
+    res_post = setor(target, payload)
+    tanam_imah("${bp.dbFile}", "bash_post.epoch", epoch)
 tabu
-    ketik("[TABU] Permintaan HTTP POST setor() tertahan.")
+    ketik("${bashTabu}")
 tebus
-    ketik("[TEBUS] Pipa stdin & curl selesai bersih.")
+    ketik("${bashTebus}")
 pasrah
 
 takdir.soft ui = muat_otim("${bp.otimFile}")
 takdir.soft gaya = muat_snul("${bp.snulFile}")
 tampilkan_tui(ui, gaya)
-ketik("[BASH->UNUL] baris=" + baris_kecil + " | PUT=" + res_put)
+ketik("[BASH->UNUL] line=" + baris_kecil + " | POST=" + res_post)
 pergi`;
   }
 
@@ -223,6 +255,22 @@ pergi`;
   }
 
   // javascript
+  const jsTabu =
+    lang === 'en'
+      ? '[TABU] Writing ENKI_BLOB binary failed.'
+      : lang === 'ja'
+        ? '[TABU] ENKI_BLOBバイナリ書込に失敗しました。'
+        : lang === 'es'
+          ? '[TABU] Error al escribir ENKI_BLOB binario.'
+          : '[TABU] Penulisan ENKI_BLOB gagal.';
+  const jsTebus =
+    lang === 'en'
+      ? '[TEBUS] Binary buffer released.'
+      : lang === 'ja'
+        ? '[TEBUS] バイナリバッファを解放しました。'
+        : lang === 'es'
+          ? '[TEBUS] Búfer binario liberado.'
+          : '[TEBUS] Buffer biner dibebaskan.';
   return `datang
 ${header}
 untuk array.dinamis
@@ -242,9 +290,9 @@ coba
     tulis_biner("${bp.key}_out.bin", gabungan)
     tanam_imah("${bp.dbFile}", "js_blob.env", pertama)
 tabu
-    ketik("[TABU] Penulisan ENKI_BLOB gagal.")
+    ketik("${jsTabu}")
 tebus
-    ketik("[TEBUS] Buffer biner dibebaskan.")
+    ketik("${jsTebus}")
 pasrah
 
 ketik("[JS->UNUL] total=" + total_byte + " | env=" + pertama + " | parts=" + bagian + " | round=" + skor_bulat)
@@ -295,12 +343,14 @@ function buildV7TranslationEntries(): DatasetEntry[] {
             ]
           : [{ filename: bp.unllFile, lang: 'unul', content: bp.unllCode }];
 
+      const titlePrefix =
+        lang === 'en' ? 'Translate' : lang === 'ja' ? '翻訳' : lang === 'es' ? 'Traducción' : 'Translasi';
       entries.push(
         makeV5Entry({
           id: `static-${nextId++}`,
           category: 'translation',
           lang,
-          title: `Translasi ${src.sourceLabel} -> UNUL: ${domainName}`,
+          title: `${titlePrefix} ${src.sourceLabel} -> UNUL: ${domainName}`,
           sourceRef: 'github.com/wisatamasalalu/unul',
           userPrompt: buildTranslationPrompt(bp, src, globalIdx, lang),
           intro: src.mappingNote[lang],

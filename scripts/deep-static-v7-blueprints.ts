@@ -76,7 +76,7 @@ putus
 ciptakan fungsi status_pahlawan(nyawa_hp) maka
     jika nyawa_hp <= 0 maka
         pulang "GUGUR"
-    kecuali nyawa_hp <= 25 maka
+    lain jika nyawa_hp <= 25 maka
         pulang "KRITIS"
     lain maka
         pulang "SIAGA"
@@ -105,7 +105,7 @@ pergi!#`,
 untuk array.dinamis
 sowan "lib/gua_enki.unll"
 
-takdir.soft inventaris = ko("Obor", "Pedang Perunggu")
+takdir.soft inventaris = ["Obor", "Pedang Perunggu"]
 tambah_array(inventaris, "Ramuan Hijau")
 takdir.soft senjata = ambil_array(inventaris, 2)
 takdir.soft nyawa = 85
@@ -141,13 +141,12 @@ ketik("[GUA-ENKI] Status=" + kondisi + " | Senjata=" + senjata + " | Emas=" + ar
 pergi`,
     fullAppCode: `datang
 untuk array.dinamis
-untuk array.statis
 butuh .anu
 sowan "lib/gua_enki.unll"
 
 takdir.hard SEGEL = tarik_rahasia("SEGEL_SKOR_GUA")
-takdir.soft peta_baris = ku(1, 0, 0, 2, 1)
-takdir.soft inventaris = ko("Obor", "Belati Enki")
+takdir.soft peta_baris = [1, 0, 0, 2, 1]
+takdir.soft inventaris = ["Obor", "Belati Enki"]
 tambah_array(inventaris, "Relik Kuno")
 takdir.soft nyawa = 72
 takdir.soft lantai = 3
@@ -252,7 +251,7 @@ pergi!#`,
 untuk array.dinamis
 sowan "lib/bioma_conway.unll"
 
-takdir.soft koloni = ko(1, 0, 1, 1, 0)
+takdir.soft koloni = [1, 0, 1, 1, 0]
 tambah_array(koloni, 1)
 takdir.soft populasi = 0
 takdir.soft gen = 1
@@ -271,7 +270,7 @@ siklus selama gen <= 5 maka
     layar_kursor(gen * 3, 4)
     layar_cetak("#")
     layar_piksel(gen * 3, 5, "penuh", "#34D399")
-    jeda("60ms")
+    jeda(60)
     gen = gen + 1
 putus
 layar_alternatif_tutup()
@@ -282,13 +281,12 @@ ketik("[CONWAY] Populasi=" + populasi + " | Rasio=" + rasio + "%")
 pergi`,
     fullAppCode: `datang
 untuk array.dinamis
-untuk array.statis
 butuh .anu
 sowan "lib/bioma_conway.unll"
 
 takdir.hard KUNCI_SIM = tarik_rahasia("KUNCI_BIOMA_SIM")
-takdir.soft pola_glider = ku(0, 1, 0, 0, 0, 1, 1, 1, 1)
-takdir.soft riwayat = ko("Gen-1", "Gen-2")
+takdir.soft pola_glider = [0, 1, 0, 0, 0, 1, 1, 1, 1]
+takdir.soft riwayat = ["Gen-1", "Gen-2"]
 tambah_array(riwayat, "Gen-3")
 takdir.soft tetangga = acak(2, 4)
 takdir.soft sel_berikut = generasi_sel(1, tetangga)
@@ -340,7 +338,7 @@ pergi`,
     choeFile: 'rekaman_pola.choe',
     envKey: 'KUNCI_STUDIO_CHIP',
     featuredApis: [
-      'ku',
+      'ambil_array',
       'bulatkan',
       'jeda',
       'layar_alternatif_buka',
@@ -370,6 +368,7 @@ ciptakan fungsi nama_nada_step(kode) maka
         putus
         lain maka
             pulang "G4-HIHAT"
+        putus
     putus
 putus`,
     otimCode: `#!datang
@@ -392,10 +391,10 @@ pergi!#`,
 @jalur_step { latar: #190C26FF; ruang_dalam: 12; }
 @btn_ekspor_seq { latar: #C026D3FF; warna: #FFFFFFFF; ruang_dalam: 10; }`,
     coreCode: `datang
-untuk array.statis
+untuk array.dinamis
 sowan "lib/sequencer_step.unll"
 
-takdir.soft pola_ketukan = ku(1, 0, 3, 0, 2, 0, 3, 1)
+takdir.soft pola_ketukan = [1, 0, 3, 0, 2, 0, 3, 1]
 takdir.soft bpm = 128
 takdir.soft jeda_ms = interval_step_ms(bpm)
 takdir.soft stempel = waktu()
@@ -409,7 +408,7 @@ effort 4 kali maka
     layar_kursor(langkah * 5, 3)
     layar_cetak(nada)
     layar_piksel(langkah * 5, 5, "penuh", "#E879F9")
-    jeda("50ms")
+    jeda(50)
     langkah = langkah + 1
 putus
 layar_alternatif_tutup()
@@ -419,14 +418,13 @@ tanam_imah("sequencer.imah", "pola.stempel", stempel)
 ketik("[SEQ] BPM=" + bpm + " | StepMs=" + jeda_ms + " | HexBPM=" + ke_hex(bpm) + " | Pola=" + pola_ketukan)
 pergi`,
     fullAppCode: `datang
-untuk array.statis
 untuk array.dinamis
 butuh .anu
 sowan "lib/sequencer_step.unll"
 
 takdir.hard KUNCI_STUDIO = tarik_rahasia("KUNCI_STUDIO_CHIP")
-takdir.soft pola_arena = ku(1, 3, 2, 3, 1, 2, 3, 1)
-takdir.soft trek = ko("Bassline", "Lead-8bit")
+takdir.soft pola_arena = [1, 3, 2, 3, 1, 2, 3, 1]
+takdir.soft trek = ["Bassline", "Lead-8bit"]
 tambah_array(trek, "Percussion")
 takdir.soft bpm = 140
 takdir.soft step_ms = interval_step_ms(bpm)
@@ -485,10 +483,10 @@ pergi`,
       'layar_baca_tombol',
       'acak',
       'bulatkan',
-      'ku',
-      'ko',
       'ambil_array',
       'tambah_array',
+      'tanam_imah',
+      'tarik_imah',
     ],
     unllCode: `^^ lib/menara_boid.unll — Penghitung vektor kawanan boid & kerusakan menara
 ciptakan fungsi skor_gelombang(musuh_tumbang, sisa_benteng) maka
@@ -498,7 +496,7 @@ putus
 ciptakan fungsi status_benteng(nyawa_benteng) maka
     jika nyawa_benteng <= 0 maka
         pulang "RUNTUH"
-    kecuali nyawa_benteng < 40 maka
+    lain jika nyawa_benteng < 40 maka
         pulang "TERANCAM"
     lain maka
         pulang "KOKOH"
@@ -527,7 +525,7 @@ pergi!#`,
 untuk array.dinamis
 sowan "lib/menara_boid.unll"
 
-takdir.soft menara = ko("Busur-01", "Meriam-02")
+takdir.soft menara = ["Busur-01", "Meriam-02"]
 tambah_array(menara, "Tesla-03")
 takdir.soft aktif = ambil_array(menara, 3)
 takdir.soft benteng = 76
@@ -552,13 +550,12 @@ ketik("[MENARA] Aktif=" + aktif + " | Status=" + status + " | Skor=" + skor)
 pergi`,
     fullAppCode: `datang
 untuk array.dinamis
-untuk array.statis
 butuh .anu
 sowan "lib/menara_boid.unll"
 
 takdir.hard KUNCI_TD = tarik_rahasia("KUNCI_MENARA_TD")
-takdir.soft koordinat_jalur = ku(2, 6, 10, 14, 18)
-takdir.soft menara = ko("Panah-Utara", "Artileri-Timur")
+takdir.soft koordinat_jalur = [2, 6, 10, 14, 18]
+takdir.soft menara = ["Panah-Utara", "Artileri-Timur"]
 tambah_array(menara, "Menara-Kilat")
 takdir.soft benteng = 82
 takdir.soft musuh = 14
@@ -1076,7 +1073,7 @@ pergi`,
 ciptakan fungsi klasifikasi_disk(persen_pakai) maka
     jika persen_pakai >= 90 maka
         pulang "KRITIS-BERSIHKAN-LOG"
-    kecuali persen_pakai >= 75 maka
+    lain jika persen_pakai >= 75 maka
         pulang "WASPADA-PANTAU"
     lain maka
         pulang "SEHAT"
@@ -1129,7 +1126,7 @@ takdir.soft kernel = eksekusi("uname -sr")
 takdir.soft kapasitas = eksekusi("df -h /")
 takdir.soft angka_disk = bulatkan(ke_angka("78.4"))
 takdir.soft status = klasifikasi_disk(angka_disk)
-takdir.soft layanan = ko("sshd", "nginx", "enki-worker")
+takdir.soft layanan = ["sshd", "nginx", "enki-worker"]
 takdir.soft utama = ambil_array(layanan, 3)
 takdir.soft epoch = waktu()
 
@@ -1155,14 +1152,14 @@ pergi`,
   {
     key: 'daemon_rest_put',
     pillar: 'os_devops_rest',
-    pillarLabelId: 'Daemon Cron jadwal & HTTP REST Penuh',
-    pillarLabelEn: 'Cron jadwal Daemon & Full HTTP REST (GET/POST/PUT)',
-    pillarLabelJa: '定期jadwalデーモン＆完全HTTP REST（GET/POST/PUT）',
-    pillarLabelEs: 'Daemon Cron jadwal y HTTP REST Completo (GET/POST/PUT)',
-    nameId: 'Daemon Sinkronisasi Konfigurasi REST Penuh (GET/POST/PUT)',
-    nameEn: 'Full REST Config Sync Daemon (ambil / setor / ubah PUT)',
-    nameJa: '完全REST設定同期デーモン（ambil/setor/ubah PUT）',
-    nameEs: 'Daemon de Sincronización REST Completo (GET/POST/PUT)',
+    pillarLabelId: 'Daemon Cron jadwal & Sinkronisasi HTTP REST',
+    pillarLabelEn: 'Cron jadwal Daemon & HTTP REST Sync (GET/POST)',
+    pillarLabelJa: '定期jadwalデーモン＆HTTP REST同期（GET/POST）',
+    pillarLabelEs: 'Daemon Cron jadwal y Sincronización HTTP REST (GET/POST)',
+    nameId: 'Daemon Sinkronisasi Konfigurasi REST (ambil / setor & Mutasi State)',
+    nameEn: 'REST Config Sync Daemon (ambil / setor & Safe State Mutation)',
+    nameJa: 'REST設定同期デーモン（ambil/setor・安全状態更新）',
+    nameEs: 'Daemon de Sincronización REST (ambil / setor y Mutación Segura)',
     unllFile: 'lib/rest_sync.unll',
     otimFile: 'rest_sync.otim',
     snulFile: 'rest_sync.snul',
@@ -1173,7 +1170,6 @@ pergi`,
       'jadwal',
       'ambil',
       'setor',
-      'ubah',
       'waktu',
       'cocok',
       'tanam_imah',
@@ -1189,14 +1185,14 @@ ciptakan fungsi validasi_url_https(url_target) maka
 putus`,
     otimCode: `#!datang
 <wadah id="rst_akar" arah="kolom">
-    <judul id="rst_judul">DAEMON REST SYNC — JADWAL + AMBIL / SETOR / UBAH (PUT)</judul>
+    <judul id="rst_judul">DAEMON REST SYNC — JADWAL + AMBIL / SETOR</judul>
     <wadah id="rst_hud" arah="baris">
         <teks id="rst_url">ENDPOINT: SIAGA</teks>
         <teks id="rst_sync">SINKRON TERAKHIR: 0</teks>
     </wadah>
     <wadah_dinamis id="antrean_rest"></wadah_dinamis>
     <wadah id="rst_aksi" arah="baris">
-        <tombol id="btn_put">KIRIM PUT UBAH()</tombol>
+        <tombol id="btn_put">KIRIM SETOR()</tombol>
         <tombol id="btn_dlq">SIMPAN DLQ .IMAH</tombol>
     </wadah>
 </wadah>
@@ -1207,22 +1203,25 @@ pergi!#`,
 @antrean_rest { latar: #0F172AFF; ruang_dalam: 12; }
 @btn_dlq { latar: #2563EBFF; warna: #FFFFFFFF; ruang_dalam: 10; }`,
     coreCode: `datang
+untuk array.dinamis
 sowan "lib/rest_sync.unll"
 
 takdir.hard URL_CFG = "https://api.internal.unul/v1/config/node-01"
 takdir.soft cek_tls = validasi_url_https(URL_CFG)
+takdir.soft status_lokal = { "node": "node-01", "epoch": 0 }
 takdir.soft putaran = 0
 
 jadwal "15s" maka
     putaran = putaran + 1
     takdir.soft sekarang = waktu()
+    status_lokal.epoch = sekarang
     coba
         takdir.soft kondisi = ambil(URL_CFG)
         takdir.soft payload = "{\\"node\\":\\"node-01\\",\\"epoch\\":" + sekarang + "}"
         takdir.soft res_post = setor(URL_CFG + "/events", payload)
-        takdir.soft res_put = ubah(URL_CFG, payload)
+        takdir.soft res_sync = setor(URL_CFG + "/sync", payload)
         tanam_imah("rest_sync.imah", "sync.terakhir", sekarang)
-        ketik("[REST-DAEMON] GET=" + kondisi + " | POST=" + res_post + " | PUT=" + res_put)
+        ketik("[REST-DAEMON] GET=" + kondisi + " | POST=" + res_post + " | SYNC=" + res_sync)
     tabu
         tanam_imah("rest_sync.imah", "dlq.gagal_epoch", sekarang)
         ketik("[DLQ] Gagal menghubungi endpoint, masuk antrean .imah.")
@@ -1231,9 +1230,10 @@ jadwal "15s" maka
         henti
     putus
 putus
-ketik("[REST] TLS=" + cek_tls)
+ketik("[REST] TLS=" + cek_tls + " | Node=" + status_lokal.node)
 pergi`,
     fullAppCode: `datang
+untuk array.dinamis
 butuh .anu
 sowan "lib/rest_sync.unll"
 
@@ -1241,19 +1241,21 @@ takdir.hard API_KEY = tarik_rahasia("KUNCI_API_REST")
 takdir.hard ENDPOINT = "https://api.internal.unul/v1/cluster/state"
 takdir.soft status_tls = validasi_url_https(ENDPOINT)
 takdir.soft cap = waktu()
+takdir.soft state_cluster = { "cluster": "enki-a", "ts": 0 }
+state_cluster.ts = cap
 takdir.soft muatan = "{\\"cluster\\":\\"enki-a\\",\\"ts\\":" + cap + "}"
 takdir.soft hasil_get = ""
-takdir.soft hasil_put = ""
+takdir.soft hasil_sync = ""
 
 coba
     hasil_get = ambil(ENDPOINT)
     setor(ENDPOINT + "/audit", muatan)
-    hasil_put = ubah(ENDPOINT, muatan)
+    hasil_sync = setor(ENDPOINT + "/sync", muatan)
     tanam_imah("rest_sync.imah", "cluster.epoch", cap)
-    ekspor({ "tls": status_tls, "epoch": cap, "put": hasil_put }, "rest_sync.imah")
+    ekspor({ "tls": status_tls, "epoch": cap, "sync": hasil_sync }, "rest_sync.imah")
     enkripsi_berkas("rest_sync.imah", API_KEY, "dlq_rest.choe")
 tabu
-    ketik("[TABU] Sinkronisasi HTTP PUT tertahan; DLQ tetap aman.")
+    ketik("[TABU] Sinkronisasi HTTP setor() tertahan; DLQ tetap aman.")
 tebus
     ketik("[TEBUS] Koneksi libcurl ditutup rapi.")
 pasrah
@@ -1261,10 +1263,10 @@ pasrah
 takdir.soft ui = muat_otim("rest_sync.otim")
 takdir.soft gaya = muat_snul("rest_sync.snul")
 retas_memori_dom(ui, "rst_url", "TLS: " + status_tls)
-retas_memori_dom(ui, "rst_sync", "PUT EPOCH: " + cap)
+retas_memori_dom(ui, "rst_sync", "SYNC EPOCH: " + state_cluster.ts)
 tampilkan_tui(ui, gaya)
-tampilkan_gui(ui, gaya, "Daemon Sinkronisasi REST Penuh")
-ketik("[CLI-REST] GET=" + hasil_get + " | PUT=" + hasil_put)
+tampilkan_gui(ui, gaya, "Daemon Sinkronisasi REST")
+ketik("[CLI-REST] GET=" + hasil_get + " | SYNC=" + hasil_sync)
 pergi`,
   },
   {
@@ -1323,6 +1325,7 @@ pergi!#`,
 @log_tls { latar: #0E1F1DFF; ruang_dalam: 12; }
 @btn_segel_tls { latar: #0D9488FF; warna: #FFFFFFFF; ruang_dalam: 10; }`,
     coreCode: `datang
+untuk array.dinamis
 butuh .anu
 sowan "lib/tls_backup.unll"
 
@@ -1353,6 +1356,7 @@ takdir.soft cek_db = tarik_imah("tls_backup.imah", "rotasi.status")
 ketik("[TLS-BACKUP] Portal=" + laporan + " | Keputusan=" + cek_db)
 pergi`,
     fullAppCode: `datang
+untuk array.dinamis
 butuh .anu
 sowan "lib/tls_backup.unll"
 
@@ -1361,7 +1365,7 @@ takdir.soft saluran = buka_portal(8)
 
 ciptakan fungsi pekerja_rotasi() maka
     takdir.soft host = eksekusi("hostname")
-    jeda("40ms")
+    jeda(40)
     lempar(saluran, "ROTASI-SELESAI@" + host)
 putus
 
@@ -1410,7 +1414,7 @@ pergi`,
       'waktu',
       'ke_angka',
       'bulatkan',
-      'ubah',
+      'setor',
       'buka_portal',
       'lempar',
       'tangkap',
@@ -1431,7 +1435,7 @@ putus
 ciptakan fungsi status_circuit(gagal_beruntun) maka
     jika gagal_beruntun >= 5 maka
         pulang "TERBUKA-BLOKIR"
-    kecuali gagal_beruntun >= 3 maka
+    lain jika gagal_beruntun >= 3 maka
         pulang "SETENGAH-TERBUKA"
     lain maka
         pulang "TERTUTUP-NORMAL"
@@ -1457,6 +1461,7 @@ pergi!#`,
 @metrik_gateway { latar: #191022FF; ruang_dalam: 12; }
 @btn_simpan_rl { latar: #7C3AEDFF; warna: #FFFFFFFF; ruang_dalam: 10; }`,
     coreCode: `datang
+untuk array.dinamis
 sowan "lib/ratelimiter.unll"
 
 takdir.soft kini = waktu()
@@ -1474,9 +1479,10 @@ utas lapor_gateway()
 takdir.soft konfirmasi = tangkap(antrean)
 tanam_imah("ratelimiter.imah", "bucket.token", token_kini)
 tanam_imah("ratelimiter.imah", "circuit.state", state_cb)
-ketik("[RATE-LIMIT] Epoch=" + kini + " | Token=" + token_kini + " | CB=" + state_cb + " | PUT=" + konfirmasi)
+ketik("[RATE-LIMIT] Epoch=" + kini + " | Token=" + token_kini + " | CB=" + state_cb + " | POST=" + konfirmasi)
 pergi`,
     fullAppCode: `datang
+untuk array.dinamis
 butuh .anu
 sowan "lib/ratelimiter.unll"
 
@@ -1661,7 +1667,7 @@ pergi`,
 ciptakan fungsi tingkat_log(baris_kecil) maka
     jika cocok(baris_kecil, "fatal|kiamat|error") == "1" maka
         pulang "INSIDEN-TINGGI"
-    kecuali cocok(baris_kecil, "warn|lambat") == "1" maka
+    lain jika cocok(baris_kecil, "warn|lambat") == "1" maka
         pulang "PERINGATAN"
     lain maka
         pulang "INFO"
@@ -1694,7 +1700,7 @@ takdir.soft mentah = dengar()
 takdir.soft bersih = mentah |> huruf_kecil()
 takdir.soft disensor = ganti_teks(bersih, "password=", "password=***")
 takdir.soft potongan = pecah_teks("2026-11-26|ERROR|db_timeout", "|")
-takdir.soft antrean = ko("init")
+takdir.soft antrean = ["init"]
 tambah_array(antrean, disensor)
 takdir.soft contoh = ambil_array(antrean, 2)
 takdir.soft level = tingkat_log("error: timeout pada node utama")
@@ -1721,7 +1727,7 @@ takdir.hard KUNCI_ETL = tarik_rahasia("KUNCI_ETL_PIPE")
 takdir.soft baris_in = dengar()
 takdir.soft norm = baris_in |> huruf_kecil()
 takdir.soft aman = ganti_teks(norm, "secret=", "secret=REDACTED")
-takdir.soft daftar = ko("boot-ok")
+takdir.soft daftar = ["boot-ok"]
 tambah_array(daftar, aman)
 takdir.soft item = ambil_array(daftar, 2)
 takdir.soft level = tingkat_log("warn: latensi portal tinggi")
@@ -1784,6 +1790,7 @@ ciptakan fungsi port_bawaan_profil(profil) maka
         putus
         lain maka
             pulang 3000
+        putus
     putus
 putus`,
     otimCode: `#!datang
@@ -1878,7 +1885,6 @@ pergi`,
       'ambil_array',
       'tambah_array',
       'ko',
-      'ku',
       'bulatkan',
       'tanam_imah',
       'tarik_imah',
@@ -1911,40 +1917,42 @@ pergi!#`,
 @btn_simpan_prf { latar: #E11D48FF; warna: #FFFFFFFF; ruang_dalam: 10; }`,
     coreCode: `datang
 untuk array.dinamis
-untuk array.statis
 sowan "lib/profiler_enki.unll"
 
 takdir.soft mulai = waktu()
-takdir.soft arena_tetap = ku(12, 15, 11, 18)
-takdir.soft daftar_heap = ko("lexer", "parser")
+takdir.soft arena_tetap = [12, 15, 11, 18]
+takdir.soft daftar_heap = ["lexer", "parser"]
 tambah_array(daftar_heap, "interpreter")
 takdir.soft tahap = ambil_array(daftar_heap, 3)
 takdir.soft n_tahap = panjang(daftar_heap)
 takdir.soft rata_ms = rata_rata_sampel(56, 4)
+takdir.soft ringkasan = { "tahap": tahap, "rata_ms": rata_ms }
+takdir.soft nilai_ringkasan = ko(ringkasan)
 takdir.soft selesai = waktu()
 
 debug(arena_tetap)
-debug(daftar_heap)
+debug(nilai_ringkasan)
 tanam_imah("profiler_enki.imah", "profil.rata_ms", rata_ms)
 takdir.soft arsip = tarik_imah("profiler_enki.imah", "profil.rata_ms")
 ketik("[PROFILER] Tahap=" + tahap + " | Len=" + n_tahap + " | Rata=" + arsip + "ms | T=" + mulai + "->" + selesai)
 pergi`,
     fullAppCode: `datang
 untuk array.dinamis
-untuk array.statis
 butuh .anu
 sowan "lib/profiler_enki.unll"
 
 takdir.hard KUNCI_PRF = tarik_rahasia("KUNCI_PROFILER")
 takdir.soft t0 = waktu()
-takdir.soft latensi_arena = ku(9, 14, 12, 13)
-takdir.soft modul = ko("enki_lexer", "enki_parser")
+takdir.soft latensi_arena = [9, 14, 12, 13]
+takdir.soft modul = ["enki_lexer", "enki_parser"]
 tambah_array(modul, "enki_scheduler")
 takdir.soft aktif = ambil_array(modul, 3)
 takdir.soft rata = rata_rata_sampel(48, 4)
+takdir.soft meta_profil = { "modul": aktif, "rata": rata }
+takdir.soft inspeksi = ko(meta_profil)
 
 debug(latensi_arena)
-debug(modul)
+debug(inspeksi)
 
 coba
     tanam_imah("profiler_enki.imah", "profil.modul", aktif)
@@ -2032,7 +2040,7 @@ takdir.soft t_mulai = waktu()
 takdir.soft langkah = 0
 
 siklus selama langkah < 3 maka
-    jeda("20ms")
+    jeda(20)
     langkah = langkah + 1
     jika langkah >= 3 maka
         henti
@@ -2053,7 +2061,7 @@ takdir.soft total_chunk = jumlah_potongan_30s(target)
 takdir.soft epoch_awal = waktu()
 
 jadwal "10s" maka
-    jeda("15ms")
+    jeda(15)
     henti
 putus
 
@@ -2094,23 +2102,23 @@ pergi`,
     choeFile: 'arena_audit.choe',
     envKey: 'KUNCI_ARENA_GUARD',
     featuredApis: [
-      'ku',
-      'ko',
       'baca_biner',
       'potong_biner',
       'panjang_biner',
       'debug',
       'ambil_array',
       'tambah_array',
+      'tanam_imah',
+      'tarik_imah',
     ],
     unllCode: `^^ lib/arena_guard.unll — Penjaga batas literal < 4096 byte & kapasitas Arena 5 MB
 ciptakan fungsi pilih_alokasi_aman(ukuran_byte) maka
     jika ukuran_byte > 3800 maka
         pulang "GUNAKAN-STREAM-BINER-POTONG"
-    kecuali ukuran_byte > 512 maka
-        pulang "GUNAKAN-HEAP-KO"
+    lain jika ukuran_byte > 512 maka
+        pulang "GUNAKAN-HEAP-DINAMIS"
     lain maka
-        pulang "AMAN-ARENA-KU"
+        pulang "AMAN-ARENA-STATIS"
     putus
 putus`,
     otimCode: `#!datang
@@ -2133,7 +2141,6 @@ pergi!#`,
 @peta_memori { latar: #1C1019FF; ruang_dalam: 12; }
 @btn_simpan_arn { latar: #E11D48FF; warna: #FFFFFFFF; ruang_dalam: 10; }`,
     coreCode: `datang
-untuk array.statis
 untuk array.dinamis
 sowan "lib/arena_guard.unll"
 
@@ -2142,8 +2149,8 @@ takdir.soft berkas = baca_biner("korpus_besar.bin")
 takdir.soft total = panjang_biner(berkas)
 takdir.soft potongan_aman = potong_biner(berkas, 0, 2048)
 takdir.soft strategi = pilih_alokasi_aman(4200)
-takdir.soft ringkas_arena = ku(64, 128, 256)
-takdir.soft daftar_chunk = ko("chunk-001")
+takdir.soft ringkas_arena = [64, 128, 256]
+takdir.soft daftar_chunk = ["chunk-001"]
 tambah_array(daftar_chunk, "chunk-002")
 
 debug(ringkas_arena)
@@ -2151,7 +2158,6 @@ tanam_imah("arena_guard.imah", "memori.strategi", strategi)
 ketik("[ARENA-GUARD] Strategi=" + strategi + " | Total=" + total + " | Chunk1=" + ambil_array(daftar_chunk, 1) + " | Slice=" + potongan_aman)
 pergi`,
     fullAppCode: `datang
-untuk array.statis
 untuk array.dinamis
 butuh .anu
 sowan "lib/arena_guard.unll"
@@ -2161,8 +2167,8 @@ takdir.soft blob = baca_biner("payload_besar.bin")
 takdir.soft ukuran = panjang_biner(blob)
 takdir.soft blok_2kb = potong_biner(blob, 0, 2048)
 takdir.soft strategi = pilih_alokasi_aman(4500)
-takdir.soft tabel_ku = ku(10, 20, 30, 40)
-takdir.soft antrean_ko = ko("segmen-A")
+takdir.soft tabel_ku = [10, 20, 30, 40]
+takdir.soft antrean_ko = ["segmen-A"]
 tambah_array(antrean_ko, "segmen-B")
 debug(tabel_ku)
 

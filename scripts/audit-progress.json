@@ -191,5 +191,50 @@
     "seed-108": "Melokalisasi prompt bisik() dan pesan dekripsi Indonesia ke bahasa Jepang agar konsisten dengan prompt [JA].",
     "seed-111": "Menyelaraskan unulCode/assistantResponse dari ko(\"a\",\"b\",\"c\") ke literal [\"a\",\"b\",\"c\"] dan meluruskan penjelasan Spanyol.",
     "seed-119": "Memperbaiki nama berkas campur bahasa \"respaldo_pulih.csv\" menjadi \"respaldo_recuperado.csv\" pada penjelasan bahasa Spanyol."
-  }
+  },
+  "staticAuditBatches": [
+    {
+      "batch": "batch-R1",
+      "version": "v7",
+      "auditedAt": "2026-12-01",
+      "status": "completed",
+      "files": [
+        "scripts/deep-static-v7-blueprints.ts",
+        "scripts/deep-static-v7-codegen.ts",
+        "scripts/deep-static-v7-translation.ts",
+        "scripts/deep-static-v7-debugging-qa.ts"
+      ],
+      "rowRange": "static-601 .. static-1000",
+      "totalRows": 400,
+      "executableRows": 340,
+      "conceptualQaRows": 60,
+      "before": {
+        "enkiPassed": 194,
+        "enkiFailed": 146,
+        "totalProblematicRows": 213,
+        "directAnuAccess": 0,
+        "variadicKoKu": 68,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 105,
+        "safeUnulViolations": 44
+      },
+      "after": {
+        "enkiPassed": 340,
+        "enkiFailed": 0,
+        "totalProblematicRows": 0,
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0
+      },
+      "keyFixes": [
+        "Menutup 8 pustaka .unll yang gagal KIAMAT SINTAKSIS (mengganti kecuali->lain jika pada 6 berkas .unll dan menambahkan penutup putus blok lain pada cocokkan di lib/sequencer_step.unll & lib/template_dsl.unll).",
+        "Mengganti seluruh 68 konstruktor variadik ko()/ku() menjadi literal array [...] serta menghilangkan seluruh 36 kolisi ku() + untuk array.dinamis.",
+        "Mengganti seluruh 8 pemanggilan ubah() pada daemon_rest_put menjadi setor() HTTP POST + mutasi properti langsung objek, serta menyelaraskan penjelasan QA/translasi (qa_06, qa_09, Bash mappingNote).",
+        "Memperbaiki TIMEOUT pada jeda(\"20ms\")/jeda(\"40ms\")/jeda(\"50ms\")/jeda(\"60ms\") menjadi milidetik numerik jeda(20/40/50/60) dan menambahkan pragma untuk array.dinamis pada skrip buka_portal()+utas agar alokasi mutex bebas galat futex.",
+        "Menambahkan extraFiles lib/helper_game.unll pada dbg_04_sowan_unul_rejected (static-864/884/904/924) dan melokalisasi seluruh 105 string cetakan/prompt bahasa Indonesia di baris EN/JA/ES."
+      ]
+    }
+  ]
 }
