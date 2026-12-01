@@ -506,7 +506,7 @@ putus
 utas tugas_utas_latar()
 
 takdir.soft pesan_portal = tangkap(portal_pkt)
-jika cocok(sampel_log, "ERR_TIMEOUT") maka
+jika cocok(sampel_log, "ERR_TIMEOUT") == 1 maka
     ketik("[TUI-SNUL RADAR] Anomali terdeteksi (" + pesan_portal + ") -> " + insiden[1])
 putus
 
@@ -997,7 +997,7 @@ putus
 utas tugas_utas_latar()
 
 takdir.soft recibido = tangkap(canal)
-jika cocok(traza, "ALERT_DDOS") maka
+jika cocok(traza, "ALERT_DDOS") == 1 maka
     ketik("[TUI-SNUL RADAR] " + eventos[1] + " | Portal=" + recibido)
 putus
 
@@ -1556,6 +1556,10 @@ pergi`,
       'Aplikasi terminal bursa Raylib+TUI+.imah berikut memicu Kiamat sekaligus bocor memori GUI karena mengakses `pulih[0]` ke `retas_memori_dom()`, lupa `coba/tabu` saat `impor()`, dan tidak memanggil `pasrah(ui)` sebelum `pergi`. Perbaiki kodenya.',
     intro:
       'Tiga cacat kritis diperbaiki sekaligus: (1) indeks array UNUL selalu 1-indexed (`pulih[1]`), (2) `impor()` dibungkus `coba ... tabu ... pasrah` untuk mencegah Kiamat saat berkas `.imah` belum ada, dan (3) pointer DOM Raylib dibebaskan via `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'bursa.otim', lang: 'xml', content: OTIM_BURSA },
+      { filename: 'bursa.snul', lang: 'css', content: SNUL_BURSA },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -1578,6 +1582,7 @@ takdir.soft tema = muat_snul("bursa.snul")
 retas_memori_dom(ui, "kanvas_lilin", baris_aktif)
 ketik("[RAYLIB-GUI] Aman dengan tema " + tema)
 tampilkan_gui(ui, tema, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Perbaikan bug indeks 0 impor() + coba/tabu + pasrah(ui) lolos audit Enki.',
   }),
@@ -1591,6 +1596,11 @@ pergi`,
       'Kode peta panas gudang Raylib+TUI+.imah ini gagal kompilasi Enki dengan pesan "Peringatan Dimensi" (karena `sowan "lib/rak_spasial.unul"`) dan "Sihir Array Tertidur" (karena `ku()` tanpa pragma `untuk array.statis`). Berikan perbaikan lengkapnya.',
     intro:
       'Compiler Enki mewajibkan pustaka `sowan` berekstensi `.unll` (bukan `.unul`) dan mewajibkan deklarasi eksplisit `untuk array.statis` sebelum alokasi Arena 5 MB `ku()`:',
+    extraFiles: [
+      { filename: 'gudang.otim', lang: 'xml', content: OTIM_GUDANG },
+      { filename: 'gudang.snul', lang: 'css', content: SNUL_GUDANG },
+      { filename: 'lib/rak_spasial.unll', lang: 'unul', content: UNLL_GUDANG },
+    ],
     unulCode: `datang
 untuk array.statis
 untuk array.dinamis
@@ -1615,6 +1625,7 @@ takdir.soft snul = muat_snul("gudang.snul")
 retas_memori_dom(ui, "zona_a", "ZONA-A: " + beban_zona[1] + "%")
 ketik("[RAYLIB-GUI] Sinkron (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Perbaikan sowan .unll + pragma untuk array.statis pada aplikasi gudang lulus Enki.',
   }),
@@ -1628,6 +1639,10 @@ pergi`,
       'Our UNUL medical ECG Raylib+TUI+.imah app triggers both a locked `.anu` vault error and "Hukum Takdir Dilanggar" because it tries to reassign `takdir.hard status` when switching from TUI to GUI mode and omits `butuh .anu`. Fix it cleanly.',
     intro:
       'Declare `butuh .anu` in the header before accessing vault-protected encryption workflows, keep immutable keys as `takdir.hard`, and store mutable runtime display states in `takdir.soft`:',
+    extraFiles: [
+      { filename: 'medis.otim', lang: 'xml', content: OTIM_MEDIS },
+      { filename: 'medis.snul', lang: 'css', content: SNUL_MEDIS },
+    ],
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
@@ -1654,6 +1669,7 @@ takdir.soft snul = muat_snul("medis.snul")
 retas_memori_dom(ui, "gelombang_ecg", rekam[1])
 ketik("[RAYLIB-GUI] Active (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Fixed missing butuh .anu & takdir.hard mutation in medical Raylib+TUI app.',
   }),
@@ -1667,6 +1683,10 @@ pergi`,
       'A UNUL packet radar terminal app fails when calling `muat_otim("radar.otim")` without `sowan gui`, and its background `utas` thread writes directly to `.imah` while the main thread reads it. Refactor it with `sowan gui` and `buka_portal()`.',
     intro:
       'Load the Raylib bridge with `sowan gui`, funnel thread results through `buka_portal()`/`terima_portal()`, and let the main thread serialize `.imah` writes deterministically:',
+    extraFiles: [
+      { filename: 'radar.otim', lang: 'xml', content: OTIM_RADAR },
+      { filename: 'radar.snul', lang: 'css', content: SNUL_RADAR },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -1695,6 +1715,7 @@ takdir.soft tema = muat_snul("radar.snul")
 retas_memori_dom(ui, "histogram_latensi", daftar[1])
 ketik("[RAYLIB-GUI] Rendered (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Fixed missing sowan gui and serialized utas .imah writes via buka_portal().',
   }),
@@ -1708,6 +1729,10 @@ pergi`,
       '16ステップシーケンサ端末（Raylib GUI + SNUL TUI + .imah）が `untuk array.dinamis` 欠落、`effort` ブロックの `putus` 漏れ、および `pasrah(ui)` 忘れでKiamatエラーを出します。正しく修正してください。',
     intro:
       '動的配列プラグマ `untuk array.dinamis` を先頭に明記し、すべての `effort`/`coba` ブロックを `putus` で閉じ、最後に `pasrah(ui)` でRaylib DOMメモリを解放します：',
+    extraFiles: [
+      { filename: 'synth.otim', lang: 'xml', content: OTIM_SYNTH },
+      { filename: 'synth.snul', lang: 'css', content: SNUL_SYNTH },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -1731,6 +1756,7 @@ takdir.soft tema = muat_snul("synth.snul")
 retas_memori_dom(ui, "matriks_langkah", pola[1])
 ketik("[RAYLIB-GUI] 正常描画 (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Japanese Kiamat fix for missing pragma, putus, and pasrah(ui) verified by Enki.',
   }),
@@ -1744,6 +1770,10 @@ pergi`,
       'ドローンHUD端末アプリで `wp_alt[0]` 参照による境界外エラーと、初回起動時に `blackbox.imah` が存在せず `impor()` が落ちる問題を `coba/tabu` と1始まり添字で修正してください。',
     intro:
       'UNULのアリーナ配列 `ku()` は1始まり（`wp_alt[1]`）です。初回起動時に `.imah` が不在でも `cari()` と `coba/tabu` で安全に初期データベースを生成します：',
+    extraFiles: [
+      { filename: 'drone.otim', lang: 'xml', content: OTIM_DRONE },
+      { filename: 'drone.snul', lang: 'css', content: SNUL_DRONE },
+    ],
     unulCode: `datang
 untuk array.statis
 untuk array.dinamis
@@ -1766,6 +1796,7 @@ takdir.soft snul = muat_snul("drone.snul")
 retas_memori_dom(ui, "alt_drone", "ALT: " + wp_alt[1] + " m")
 ketik("[RAYLIB-GUI] HUD回復 (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Japanese drone HUD 1-indexed + .imah cold-start fix verified by Enki.',
   }),
@@ -1779,6 +1810,10 @@ pergi`,
       'Este programa UNUL de microgrid (Raylib GUI + TUI SNUL + .imah) falla en Enki porque usa comentarios `//`, palabra clave `return` en lugar de `pulang`, y olvida `pasrah(ui)` al cerrar Raylib. Corrígelo respetando la sintaxis pura UNUL.',
     intro:
       'Reemplazamos comentarios `//` por `^^`, `return` por `pulang` dentro de `ciptakan fungsi`, protegemos el acceso `.imah` con `coba/tabu` y liberamos la ventana con `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'energi.otim', lang: 'xml', content: OTIM_ENERGI },
+      { filename: 'energi.snul', lang: 'css', content: SNUL_ENERGI },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -1806,6 +1841,7 @@ retas_memori_dom(ui, "daya_pv", "PV: 60 kW")
 retas_memori_dom(ui, "grafik_beban", catatan[1])
 ketik("[RAYLIB-GUI] Activo (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Spanish solar console foreign-syntax + pasrah(ui) Kiamat fix verified by Enki.',
   }),
@@ -1819,6 +1855,10 @@ pergi`,
       'Nuestra consola terminal de releases (Raylib GUI + TUI SNUL + .imah) lanza Kiamat al evaluar el modo de salida con `cocokkan` sin cerrar cada rama `kasus` con `putus` y al invocar `ko()` sin `untuk array.dinamis`. Corrige el código.',
     intro:
       'En UNUL cada bloque `kasus` dentro de `cocokkan ... maka` debe terminar con `putus`, y el bloque `cocokkan` mismo también se cierra con `putus`, junto al pragma `untuk array.dinamis` en la cabecera:',
+    extraFiles: [
+      { filename: 'rilis.otim', lang: 'xml', content: OTIM_RILIS },
+      { filename: 'rilis.snul', lang: 'css', content: SNUL_RILIS },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -1838,6 +1878,7 @@ cocokkan modo maka
         retas_memori_dom(ui, "daftar_artifak", artifak[1])
         ketik("[RAYLIB-GUI] " + snul)
         tampilkan_gui(ui, snul, "UNUL GUI")
+        pasrah(ui)
     putus
     lain maka
         ketik(artifak[1])

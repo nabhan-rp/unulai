@@ -1,22 +1,22 @@
 {
   "summary": {
-    "generatedAt": "2026-12-01T22:17:03.639Z",
-    "durationSeconds": 16.77,
+    "generatedAt": "2026-12-01T22:41:34.357Z",
+    "durationSeconds": 17.24,
     "enkiBinary": "Native Enki Engine C (github.com/wisatamasalalu/unul)",
     "totalSourceFiles": 34,
     "totalRowsScanned": 2880,
     "totalExecutableRows": 2448,
     "totalConceptualQaRows": 432,
-    "totalEnkiPassed": 2397,
-    "totalEnkiFailed": 51,
-    "totalProblematicRows": 375,
-    "totalCleanRows": 2505,
+    "totalEnkiPassed": 2428,
+    "totalEnkiFailed": 20,
+    "totalProblematicRows": 337,
+    "totalCleanRows": 2543,
     "defects": {
       "directAnuAccess": 0,
       "variadicKoKu": 12,
       "codeBlockMismatch": 0,
-      "indonesianLeakInNonId": 284,
-      "safeUnulViolations": 53
+      "indonesianLeakInNonId": 283,
+      "safeUnulViolations": 46
     }
   },
   "byVersion": [
@@ -48,15 +48,15 @@
       ],
       "totalRows": 60,
       "executableRows": 51,
-      "enkiPassed": 40,
-      "enkiFailed": 11,
-      "totalProblematicRows": 13,
+      "enkiPassed": 51,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
       "defects": {
         "directAnuAccess": 0,
         "variadicKoKu": 0,
         "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 1,
-        "safeUnulViolations": 2
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0
       }
     },
     {
@@ -67,15 +67,15 @@
       ],
       "totalRows": 40,
       "executableRows": 34,
-      "enkiPassed": 26,
-      "enkiFailed": 8,
-      "totalProblematicRows": 10,
+      "enkiPassed": 34,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
       "defects": {
         "directAnuAccess": 0,
         "variadicKoKu": 0,
         "codeBlockMismatch": 0,
         "indonesianLeakInNonId": 0,
-        "safeUnulViolations": 2
+        "safeUnulViolations": 0
       }
     },
     {
@@ -86,15 +86,15 @@
       ],
       "totalRows": 60,
       "executableRows": 51,
-      "enkiPassed": 39,
-      "enkiFailed": 12,
-      "totalProblematicRows": 15,
+      "enkiPassed": 51,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
       "defects": {
         "directAnuAccess": 0,
         "variadicKoKu": 0,
         "codeBlockMismatch": 0,
         "indonesianLeakInNonId": 0,
-        "safeUnulViolations": 3
+        "safeUnulViolations": 0
       }
     },
     {
@@ -681,57 +681,6 @@
       ]
     },
     {
-      "version": "v4",
-      "file": "scripts/deep-static-v4-cli-tui-gui-imah.ts",
-      "totalRows": 60,
-      "executableRows": 51,
-      "conceptualQaRows": 9,
-      "enkiPassed": 39,
-      "enkiFailed": 12,
-      "totalProblematicRows": 15,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 0,
-        "safeUnulViolations": 3,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 3,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-380",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 19:18] KIAMAT SINTAKSIS: Kiamat File Visual)"
-          ]
-        },
-        {
-          "id": "static-381",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 3:1] KIAMAT SINTAKSIS: Pustaka 'lib/gcode_parse.unll' tidak ditemukan)"
-          ]
-        },
-        {
-          "id": "static-382",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 22:18] KIAMAT SINTAKSIS: Kiamat File Visual)"
-          ]
-        }
-      ]
-    },
-    {
       "version": "v9",
       "file": "scripts/deep-static-v9-translation.ts",
       "totalRows": 100,
@@ -830,57 +779,6 @@
           "category": "debugging",
           "issues": [
             "id_leak(code_output_id_leak:belum ada)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v2",
-      "file": "scripts/deep-static-v2-triinterface.ts",
-      "totalRows": 60,
-      "executableRows": 51,
-      "conceptualQaRows": 9,
-      "enkiPassed": 40,
-      "enkiFailed": 11,
-      "totalProblematicRows": 13,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 1,
-        "safeUnulViolations": 2,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 0,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 2,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-249",
-          "lang": "en",
-          "category": "code_gen",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 36:57] KIAMAT SINTAKSIS: Induk Array/Objek Gaib!)"
-          ]
-        },
-        {
-          "id": "static-280",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 5:22] KIAMAT SINTAKSIS: Kiamat File Visual)"
-          ]
-        },
-        {
-          "id": "static-281",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 8:35] KIAMAT SINTAKSIS: Kehancuran Dimensi!)"
           ]
         }
       ]
@@ -1088,57 +986,6 @@
           "category": "translation",
           "issues": [
             "id_leak(code_output_id_leak:diterima)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v3",
-      "file": "scripts/deep-static-v3-raylib-tui-imah.ts",
-      "totalRows": 40,
-      "executableRows": 34,
-      "conceptualQaRows": 6,
-      "enkiPassed": 26,
-      "enkiFailed": 8,
-      "totalProblematicRows": 10,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 0,
-        "safeUnulViolations": 2,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 2,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-327",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 18:18] KIAMAT SINTAKSIS: Kiamat File Visual)"
-          ]
-        },
-        {
-          "id": "static-328",
-          "lang": "id",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 4:1] KIAMAT SINTAKSIS: Pustaka 'lib/rak_spasial.unll' tidak ditemukan)"
-          ]
-        },
-        {
-          "id": "static-329",
-          "lang": "en",
-          "category": "debugging",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 22:18] KIAMAT SINTAKSIS: Kiamat File Visual)"
           ]
         }
       ]
@@ -1357,6 +1204,84 @@
       "executableRows": 0,
       "conceptualQaRows": 90,
       "enkiPassed": 0,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v2",
+      "file": "scripts/deep-static-v2-triinterface.ts",
+      "totalRows": 60,
+      "executableRows": 51,
+      "conceptualQaRows": 9,
+      "enkiPassed": 51,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v3",
+      "file": "scripts/deep-static-v3-raylib-tui-imah.ts",
+      "totalRows": 40,
+      "executableRows": 34,
+      "conceptualQaRows": 6,
+      "enkiPassed": 34,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v4",
+      "file": "scripts/deep-static-v4-cli-tui-gui-imah.ts",
+      "totalRows": 60,
+      "executableRows": 51,
+      "conceptualQaRows": 9,
+      "enkiPassed": 51,
       "enkiFailed": 0,
       "totalProblematicRows": 0,
       "defects": {

@@ -826,7 +826,7 @@ utas eval_worker(eval_portal, "codegen_suite", 48)
 utas eval_worker(eval_portal, "kiamat_suite", 24)
 takdir.soft res_a = tangkap(eval_portal)
 takdir.soft res_b = tangkap(eval_portal)
-takdir.soft results = ko(res_a, res_b)
+takdir.soft results = [res_a, res_b]
 
 cocokkan mode maka
     kasus "CLI" maka
@@ -968,11 +968,11 @@ butuh .anu
 ^^ SOC Regex Log Anomaly Hunter: CLI + TUI + GUI (OTIM/SNUL)
 takdir.soft mode = "GUI"
 takdir.soft log_line = "AUTH_FAIL ip=192.168.10.44 attempts=19"
-takdir.soft is_alert = cocok(log_line, "^AUTH_FAIL.*attempts=[0-9]{2}$")
+takdir.soft is_alert = cocok(log_line, "^AUTH_FAIL.*attempts=[0-9][0-9]$")
 takdir.soft soc_portal = buka_portal(2)
 
 ciptakan fungsi alert_worker(p_portal, flagged, line_txt) maka
-    jika flagged == "1" maka
+    jika flagged == 1 maka
         lempar(p_portal, "CRITICAL_INCIDENT:" + line_txt)
     lain maka
         lempar(p_portal, "NORMAL_EVENT")
@@ -981,7 +981,7 @@ putus
 
 utas alert_worker(soc_portal, is_alert, log_line)
 takdir.soft verdict = tangkap(soc_portal)
-takdir.soft incidents = ko(verdict)
+takdir.soft incidents = [verdict]
 
 cocokkan mode maka
     kasus "CLI" maka
@@ -1646,11 +1646,11 @@ butuh .anu
 ^^ Consola SOC Regex Tri-Modo (CLI + TUI + GUI OTIM/SNUL + .choe)
 takdir.soft modo = "GUI"
 takdir.soft linea = "DENIED_SSH host=edge-02 tries=24"
-takdir.soft detectado = cocok(linea, "^DENIED_SSH.*tries=[0-9]{2}$")
+takdir.soft detectado = cocok(linea, "^DENIED_SSH.*tries=[0-9][0-9]$")
 takdir.soft canal_soc = buka_portal(2)
 
 ciptakan fungsi despachar_soc(p_canal, alerta, raw) maka
-    jika alerta == "1" maka
+    jika alerta == 1 maka
         lempar(p_canal, "INCIDENTE_ALTO:" + raw)
     lain maka
         lempar(p_canal, "TRAFICO_NORMAL")
@@ -1659,7 +1659,7 @@ putus
 
 utas despachar_soc(canal_soc, detectado, linea)
 takdir.soft estado = tangkap(canal_soc)
-takdir.soft registros = ko(estado)
+takdir.soft registros = [estado]
 
 cocokkan modo maka
     kasus "CLI" maka
@@ -2421,19 +2421,25 @@ pergi`,
       'Aplikasi Tri-Mode saya macet saat berpindah dari layar TUI ke GUI karena mengakses `daftar[0]` dan lupa memanggil `pasrah(ui_tui)` sebelum memuat `ui_gui`. Bagaimana kode perbaikannya di UNUL?',
     intro:
       'Di Enki Engine, array dan anak DOM OTIM bersifat **1-indexed** (`daftar[1]`, bukan `daftar[0]`), dan setiap pohon UI lama wajib dibebaskan dengan `pasrah(ui_lama)` sebelum mengalokasikan pohon UI baru:',
+    extraFiles: [
+      { filename: 'kasir.otim', lang: 'xml', content: OTIM_POS_KASIR },
+      { filename: 'kasir.snul', lang: 'css', content: SNUL_POS_KASIR },
+    ],
     unulCode: `datang
 untuk array.dinamis
 ^^ Perbaikan: gunakan indeks 1-indexed [1] dan bebaskan ui_tui via pasrah()
 takdir.soft daftar = ["Item Pertama", "Item Kedua"]
+takdir.soft gaya_gui = muat_snul("kasir.snul")
 takdir.soft ui_tui = muat_otim("kasir.otim")
 retas_memori_dom(ui_tui, "stat_omzet", daftar[1])
-tampilkan_gui(ui_tui, gaya_gui, "UNUL GUI")
+tampilkan_gui(ui_tui, gaya_gui, "UNUL TUI")
+pasrah(ui_tui)
 
 takdir.soft ui_gui = muat_otim("kasir.otim")
-takdir.soft gaya_gui = muat_snul("kasir.snul")
 retas_memori_dom(ui_gui, "stat_omzet", daftar[2])
 ketik("Transisi TUI -> GUI aman (" + gaya_gui + ") | " + daftar[2])
 tampilkan_gui(ui_gui, gaya_gui, "UNUL GUI")
+pasrah(ui_gui)
 pergi`,
     summary: 'Perbaikan lolos Enki (1-indexed array + pembebasan memori pasrah(ui) valid).',
   },
@@ -2447,6 +2453,10 @@ pergi`,
       'Jendela GUI OTIM dan TUI saya membeku selamanya di baris `tangkap(portal)` ketika pekerja `utas` mengalami error pembagian nol sebelum sempat memanggil `lempar()`. Perbaiki pola konkurensinya.',
     intro:
       'Karena `tangkap(portal)` bersifat blocking, setiap fungsi `utas` wajib dibungkus `coba ... tabu ... pasrah` agar tetap memanggil `lempar(portal, "ERR")` bahkan saat terjadi Kiamat runtime:',
+    extraFiles: [
+      { filename: 'ops.otim', lang: 'xml', content: OTIM_OPS_MONITOR },
+      { filename: 'ops.snul', lang: 'css', content: SNUL_OPS_MONITOR },
+    ],
     unulCode: `datang
 untuk array.dinamis
 ^^ Perbaikan anti-deadlock: selalu lempar() pesan fallback di blok tabu
@@ -2466,8 +2476,9 @@ takdir.soft status = tangkap(portal_aman)
 takdir.soft ui = muat_otim("ops.otim")
 retas_memori_dom(ui, "node_lat", status)
 ketik("UI tidak membeku -> " + status)
-takdir.soft gaya_snul = muat_snul("gaya.snul")
+takdir.soft gaya_snul = muat_snul("ops.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Perbaikan lolos Enki (Anti-deadlock utas/portal dengan coba/tabu fallback lempar).',
   },
@@ -2481,6 +2492,9 @@ pergi`,
       'Kode router CLI/TUI/GUI saya gagal kompilasi dengan 2 galat sekaligus: `Pustaka "lib/router.unul" DITOLAK! PERINGATAN DIMENSI` dan `Sihir Array Tertidur!` saat memanggil `ko()`. Tolong perbaiki.',
     intro:
       'Hukum Dimensi mewajibkan `sowan` hanya mengimpor modul pustaka berekstensi `.unll`, dan pemanggilan `ko()` wajib didahului pragma `untuk array.dinamis` di bagian atas blok `datang`:',
+    extraFiles: [
+      { filename: 'lib/tri_router.unll', lang: 'unul', content: UNLL_ROUTER_TRI },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/tri_router.unll"
@@ -2537,6 +2551,10 @@ pergi`,
       'My Tri-Mode CLI/TUI/GUI vault launcher throws "Brankas .anu Terkunci!" on `tarik_rahasia()` and "Hukum Takdir Dilanggar!" when switching `takdir.hard ACTIVE_MODE = "CLI"` to `"GUI"`. Fix both issues.',
     intro:
       'Unlock `.anu` explicitly using `butuh .anu`, keep immutable constants in `takdir.hard`, and declare runtime-mutable mode flags with `takdir.soft`:',
+    extraFiles: [
+      { filename: 'brankas.otim', lang: 'xml', content: OTIM_VAULT_GATE },
+      { filename: 'brankas.snul', lang: 'css', content: SNUL_VAULT_GATE },
+    ],
     unulCode: `datang
 butuh .anu
 ^^ Fix: declare butuh .anu and use takdir.soft for mutable runtime mode
@@ -2548,8 +2566,9 @@ takdir.soft master = tarik_rahasia("VAULT_KEY")
 takdir.soft ui = muat_otim("brankas.otim")
 retas_memori_dom(ui, "judul_vault", APP_NAME + " (" + active_mode + ")")
 ketik("Vault unlocked safely | Digest: " + hash(master))
-takdir.soft gaya_snul = muat_snul("gaya.snul")
+takdir.soft gaya_snul = muat_snul("brankas.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Fix passed Enki verification (butuh .anu unlocked + takdir.soft mutable mode).',
   },
@@ -2563,6 +2582,10 @@ pergi`,
       'Enki rejects my ported Tri-Mode script because I left `//` comments, `def render()`, and `print()` inside the `.unul` file. Rewrite it cleanly in pure idiomatic UNUL.',
     intro:
       'Replace `//` with `^^`, `def` with `ciptakan fungsi ... maka ... putus`, and `print()` with `ketik()` inside a valid `datang ... pergi` boundary:',
+    extraFiles: [
+      { filename: 'ops.otim', lang: 'xml', content: OTIM_OPS_MONITOR },
+      { filename: 'ops.snul', lang: 'css', content: SNUL_OPS_MONITOR },
+    ],
     unulCode: `datang
 ^^ Pure idiomatic UNUL: ^^ comments, ciptakan fungsi, and ketik()
 ciptakan fungsi render_status(mode_lbl, status_txt) maka
@@ -2570,11 +2593,12 @@ ciptakan fungsi render_status(mode_lbl, status_txt) maka
 putus
 
 takdir.soft ui = muat_otim("ops.otim")
-takdir.soft pesan = render_status("GUI", "Migrasi bersih tanpa bocoran sintaks asing")
+takdir.soft pesan = render_status("GUI", "Clean migration with zero foreign syntax leakage")
 retas_memori_dom(ui, "node_cpu", pesan)
 ketik(pesan)
-takdir.soft gaya_snul = muat_snul("gaya.snul")
+takdir.soft gaya_snul = muat_snul("ops.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Fix passed Enki verification (Zero foreign syntax leakage, pure UNUL dialect).',
   },
@@ -2588,18 +2612,25 @@ pergi`,
       'TUIからGUIへ画面遷移するUNULコードで、配列の0番参照と古いOTIMツリーの `pasrah()` 解放漏れが発生しています。正しい1始まりインデックスと解放手順に修正してください。',
     intro:
       'UNULの配列とDOMは **1始まり** であり、画面切替前に必ず `pasrah()` で旧UIツリーを解放します：',
+    extraFiles: [
+      { filename: 'papan.otim', lang: 'xml', content: OTIM_KANBAN_BOARD },
+      { filename: 'papan.snul', lang: 'css', content: SNUL_KANBAN_BOARD },
+    ],
     unulCode: `datang
 untuk array.dinamis
 ^^ 修正：1始まりインデックスと pasrah() による確実なUIメモリ解放
-takdir.soft kartu = ["Tiket-A", "Tiket-B"]
+takdir.soft kartu = ["タスク-A", "タスク-B"]
+takdir.soft gaya_snul = muat_snul("papan.snul")
 takdir.soft ui_lama = muat_otim("papan.otim")
 retas_memori_dom(ui_lama, "kol_todo", kartu[1])
-tampilkan_gui(ui_lama, gaya_snul, "UNUL GUI")
+tampilkan_gui(ui_lama, gaya_snul, "UNUL TUI")
+pasrah(ui_lama)
 
 takdir.soft ui_baru = muat_otim("papan.otim")
 retas_memori_dom(ui_baru, "kol_proses", kartu[2])
-ketik("UI baru aman tanpa leak: " + kartu[2])
+ketik("リークなしで新UIへ切替完了: " + kartu[2])
 tampilkan_gui(ui_baru, gaya_snul, "UNUL GUI")
+pasrah(ui_baru)
 pergi`,
     summary: 'Enki検証合格（1始まり配列 + pasrah()解放修正）。',
   },
@@ -2613,6 +2644,10 @@ pergi`,
       'GUI監視画面の裏で動く `utas` スレッドがゼロ除算を起こすと、メインスレッドの `tangkap(portal)` が永久にブロックしてしまいます。安全な修正例を示してください。',
     intro:
       'ワーカースレッド内を `coba ... tabu ... pasrah` で囲み、エラー時にも必ず `lempar()` でフォールバック値を送ることでデッドロックを完全に防げます：',
+    extraFiles: [
+      { filename: 'ops.otim', lang: 'xml', content: OTIM_OPS_MONITOR },
+      { filename: 'ops.snul', lang: 'css', content: SNUL_OPS_MONITOR },
+    ],
     unulCode: `datang
 untuk array.dinamis
 ^^ 修正：utas内でcoba/tabuを使い、異常時も必ずlempar()を返す
@@ -2631,9 +2666,10 @@ utas pekerja_aman(portal, 0)
 takdir.soft st = tangkap(portal)
 takdir.soft ui = muat_otim("ops.otim")
 retas_memori_dom(ui, "node_lat", st)
-ketik("GUI tetap responsif: " + st)
-takdir.soft gaya_snul = muat_snul("gaya.snul")
+ketik("GUI応答性を維持: " + st)
+takdir.soft gaya_snul = muat_snul("ops.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Enki検証合格（utasデッドロック回避とGUI応答性確保）。',
   },
@@ -2647,6 +2683,10 @@ pergi`,
       'Tri-Mode金庫アプリで `tarik_rahasia()` 実行時に金庫ロックエラー、さらにモード切替時に `Hukum Takdir Dilanggar!` が出ます。修正版UNULコードを書いてください。',
     intro:
       '`butuh .anu` プラグマを先頭に追加し、実行時に切り替えるモード変数は `takdir.soft` で宣言します：',
+    extraFiles: [
+      { filename: 'brankas.otim', lang: 'xml', content: OTIM_VAULT_GATE },
+      { filename: 'brankas.snul', lang: 'css', content: SNUL_VAULT_GATE },
+    ],
     unulCode: `datang
 butuh .anu
 ^^ 修正：butuh .anu を追加し、可変モードは takdir.soft に変更
@@ -2657,9 +2697,10 @@ takdir.soft kunci = tarik_rahasia("KEY_JP")
 
 takdir.soft ui = muat_otim("brankas.otim")
 retas_memori_dom(ui, "judul_vault", "Vault v" + VERSI + " [" + mode + "]")
-ketik("Berhasil: " + hash(kunci))
-takdir.soft gaya_snul = muat_snul("gaya.snul")
+ketik("鍵ハッシュ確認: " + hash(kunci))
+takdir.soft gaya_snul = muat_snul("brankas.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Enki検証合格（butuh .anu + takdir.soft 修正）。',
   },
@@ -2673,6 +2714,10 @@ pergi`,
       'Mi panel Tri-Modo (CLI/TUI/GUI) se congela en `tangkap(portal)` cuando falla el hilo `utas` y además acumula memoria OTIM sin `pasrah()`. Muéstrame la solución completa en UNUL.',
     intro:
       'Envuelve el hilo `utas` en `coba ... tabu ... pasrah` para garantizar una señal `lempar()` de respaldo y libera siempre el árbol OTIM con `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'ops.otim', lang: 'xml', content: OTIM_OPS_MONITOR },
+      { filename: 'ops.snul', lang: 'css', content: SNUL_OPS_MONITOR },
+    ],
     unulCode: `datang
 untuk array.dinamis
 ^^ Corrección: respaldo tabu en utas + liberación explícita pasrah(ui)
@@ -2692,8 +2737,9 @@ takdir.soft estado = tangkap(canal)
 takdir.soft ui = muat_otim("ops.otim")
 retas_memori_dom(ui, "node_lat", estado)
 ketik("Dashboard sin bloqueo: " + estado)
-takdir.soft gaya_snul = muat_snul("gaya.snul")
+takdir.soft gaya_snul = muat_snul("ops.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Corrección verificada por Enki (anti-deadlock portal + pasrah(ui)).',
   },
@@ -2707,6 +2753,9 @@ pergi`,
       'El compilador Enki rechaza mi app Tri-Modo con "Peringatan Dimensi" por `sowan "lib/tri_router.unul"` y "Sihir Array Tertidur!" en `ko()`. ¿Cómo lo corrijo?',
     intro:
       'Cambia la extensión de librería importada por `sowan` a `.unll` y declara el pragma `untuk array.dinamis` antes de invocar `ko()`:',
+    extraFiles: [
+      { filename: 'lib/tri_router.unll', lang: 'unul', content: UNLL_ROUTER_TRI },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/tri_router.unll"

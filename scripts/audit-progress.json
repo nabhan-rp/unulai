@@ -312,6 +312,105 @@
         "v5: Memperbaiki 3 pustaka .unll bermasalah (lib/dosis_obat.unll, lib/mppt_daya.unll, lib/aqi_hitung.unll: kecuali -> lain jika), memperbaiki inisialisasi array statis [2]/[3]/[4] -> [0,0]/[0,0,0]/[0,0,0,0], membungkus baca_biner() dengan ke_base64() dan tulis_biner() dengan dari_base64() (serta meluruskan penjelasan QA static-493), dan melengkapi extraFiles untuk seluruh 20 baris debugging static-466..485.",
         "v5: Menghilangkan seluruh 6 pelanggaran Safe UNUL — 3 brace_quantifier_in_string ({4}/{2} -> [0-9] eksplisit di static-418, static-449, static-464) dan 3 large_num_with_ekspor (skala < 1.000.000 di static-402, static-442, static-467)."
       ]
+    },
+    {
+      "batch": "batch-R3",
+      "versions": [
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "auditedAt": "2026-12-01",
+      "status": "completed",
+      "files": [
+        "scripts/deep-static-v2-triinterface.ts",
+        "scripts/deep-static-v3-raylib-tui-imah.ts",
+        "scripts/deep-static-v4-cli-tui-gui-imah.ts"
+      ],
+      "rowRanges": [
+        "static-241 .. static-300",
+        "static-301 .. static-340",
+        "static-341 .. static-400"
+      ],
+      "totalRows": 160,
+      "executableRows": 136,
+      "conceptualQaRows": 24,
+      "before": {
+        "v2": {
+          "totalRows": 60,
+          "enkiPassed": 40,
+          "enkiFailed": 11,
+          "totalProblematicRows": 13,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 1,
+          "safeUnulViolations": 2
+        },
+        "v3": {
+          "totalRows": 40,
+          "enkiPassed": 26,
+          "enkiFailed": 8,
+          "totalProblematicRows": 10,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 2
+        },
+        "v4": {
+          "totalRows": 60,
+          "enkiPassed": 39,
+          "enkiFailed": 12,
+          "totalProblematicRows": 15,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 3
+        }
+      },
+      "after": {
+        "v2": {
+          "totalRows": 60,
+          "enkiPassed": 51,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        },
+        "v3": {
+          "totalRows": 40,
+          "enkiPassed": 34,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        },
+        "v4": {
+          "totalRows": 60,
+          "enkiPassed": 51,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        }
+      },
+      "keyFixes": [
+        "v2: Memperbaiki Induk Array/Objek Gaib pada static-249 (ko(res_a, res_b) -> [res_a, res_b]), melengkapi extraFiles (.otim/.snul/.unll) & perbaikan muat_snul + pasrah(ui) pada 10 baris debugging (static-280..282, static-284..290) sehingga 0 gagal Enki C.",
+        "v2: Menghilangkan 2 pelanggaran Safe UNUL brace_quantifier_in_string ({2} -> [0-9][0-9] dan perbandingan numerik cocok() == 1 pada static-252 & static-264) serta melokalisasi kebocoran string Indonesia pada baris non-ID (static-285, static-286, static-287, static-288).",
+        "v3: Menyelaraskan 2 kondisi tunggal single_cond menjadi pembanding eksplisit == 1 (static-304, static-314) dan melengkapi extraFiles (.otim/.snul serta lib/rak_spasial.unll) + pasrah(ui) pada seluruh 8 baris debugging (static-327..334).",
+        "v4: Menyelaraskan 3 kondisi tunggal single_cond menjadi pembanding eksplisit == 1 (static-343, static-359, static-367) dan melengkapi extraFiles (.otim/.snul serta lib/gcode_parse.unll, lib/nutrisi_calc.unll, lib/denda_buku.unll, lib/lufs_meter.unll) + pasrah(ui) pada seluruh 12 baris debugging (static-380..391)."
+      ]
     }
   ]
 }

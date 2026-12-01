@@ -505,7 +505,7 @@ takdir.soft suhu = 215
 takdir.soft status_t = cek_suhu_cnc(suhu)
 takdir.soft antrean = ["JOB-77|" + baris_g + "|" + status_t]
 
-jika cocok(baris_g, "G01") maka
+jika cocok(baris_g, "G01") == 1 maka
     ketik("[CLI-CNC] G-Code valid -> " + baris_g)
 putus
 ketik("[TUI-SNUL CNC] NOZEL=" + suhu + "C | " + status_t + " | " + antrean[1])
@@ -1260,7 +1260,7 @@ takdir.soft temp = 208
 takdir.soft estado_t = cek_suhu_cnc(temp)
 takdir.soft trabajos = ["CNC-ES12|" + linea + "|" + estado_t]
 
-jika cocok(linea, "G01") maka
+jika cocok(linea, "G01") == 1 maka
     ketik("[CLI-CNC] Instrucción válida: " + linea)
 putus
 ketik("[TUI-SNUL CNC] " + trabajos[1])
@@ -1633,7 +1633,7 @@ takdir.hard DB_CNC = "mig_cnc_rust.imah"
 takdir.soft kode = "G01 X40 Y80 Z1"
 takdir.soft log = ["RUST-CNC|" + kode]
 
-jika cocok(kode, "G01") maka
+jika cocok(kode, "G01") == 1 maka
     ketik("[CLI-CNC] Lolos validasi regex: " + kode)
 putus
 ketik("[TUI-SNUL] " + log[1])
@@ -2166,6 +2166,10 @@ pergi`,
       'Aplikasi stasiun gempa CLI+TUI+Raylib+.imah ini memicu galat "Hukum Tabu kehilangan ujung (\'pasrah\')" karena menutup blok `coba ... tabu galat maka` memakai `putus` alih-alih `pasrah`, serta lupa `untuk array.statis` untuk `ku()`. Perbaiki.',
     intro:
       'Di Enki Engine C, penutup blok Hukum Tabu (`coba ... tabu ...`) wajib berupa kata kunci `pasrah` (bukan `putus`), dan array Arena `ku()` wajib didahului pragma `untuk array.statis`:',
+    extraFiles: [
+      { filename: 'gempa.otim', lang: 'xml', content: OTIM_GEMPA },
+      { filename: 'gempa.snul', lang: 'css', content: SNUL_GEMPA },
+    ],
     unulCode: `datang
 untuk array.statis
 untuk array.dinamis
@@ -2189,6 +2193,7 @@ takdir.soft snul = muat_snul("gempa.snul")
 retas_memori_dom(ui, "mag_aktif", "PGA: " + sensor[3] + " gal")
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Perbaikan penutup pasrah pada Hukum Tabu + pragma array.statis lulus Enki.',
   }),
@@ -2202,6 +2207,11 @@ pergi`,
       'Validator CNC CLI+TUI+Raylib+.imah ini ditolak Enki karena `sowan "lib/gcode_parse.unul"` (seharusnya `.unll`) dan mengakses `antrean[0]` saat memutasi DOM Raylib. Berikan perbaikan yang lolos audit Enki.',
     intro:
       'Ganti ekstensi `sowan` menjadi `.unll` agar lolos Radar Sowan dan ubah seluruh akses array menjadi 1-indexed (`antrean[1]`):',
+    extraFiles: [
+      { filename: 'cnc.otim', lang: 'xml', content: OTIM_CNC },
+      { filename: 'cnc.snul', lang: 'css', content: SNUL_CNC },
+      { filename: 'lib/gcode_parse.unll', lang: 'unul', content: UNLL_CNC },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/gcode_parse.unll"
@@ -2225,6 +2235,7 @@ takdir.soft tema = muat_snul("cnc.snul")
 retas_memori_dom(ui, "jalur_gcode", antrean[1])
 ketik("[RAYLIB-GUI] Sinkron (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Perbaikan sowan .unll + 1-indexed pada validator CNC lulus audit Enki.',
   }),
@@ -2238,6 +2249,10 @@ pergi`,
       'Program rantai dingin vaksin CLI+TUI+Raylib+.imah/.choe gagal karena lupa pragma `butuh .anu` dan mencoba menimpa variabel `takdir.hard status_rute`. Perbaiki sesuai hukum Enki.',
     intro:
       'Tambahkan `butuh .anu` di bagian atas dan ubah variabel state yang dapat berubah dari `takdir.hard` menjadi `takdir.soft`:',
+    extraFiles: [
+      { filename: 'dingin.otim', lang: 'xml', content: OTIM_DINGIN },
+      { filename: 'dingin.snul', lang: 'css', content: SNUL_DINGIN },
+    ],
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
@@ -2264,6 +2279,7 @@ takdir.soft tema = muat_snul("dingin.snul")
 retas_memori_dom(ui, "status_patuh", "AUDIT: " + status_rute)
 ketik("[RAYLIB-GUI] Aktif (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Perbaikan butuh .anu + takdir.soft pada audit rantai dingin lulus Enki.',
   }),
@@ -2277,6 +2293,10 @@ pergi`,
       'Our UNUL maritime AIS CLI+TUI+Raylib+.imah app fails Enki compilation with missing `pasrah` on `coba/tabu` and undefined `muat_otim()` due to omitting `sowan gui`. Fix both defects.',
     intro:
       'Import `sowan gui`, close the `coba ... tabu` block with `pasrah`, and free the Raylib UI handle via `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'pelabuhan.otim', lang: 'xml', content: OTIM_PELABUHAN },
+      { filename: 'pelabuhan.snul', lang: 'css', content: SNUL_PELABUHAN },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -2298,6 +2318,7 @@ takdir.soft snul = muat_snul("pelabuhan.snul")
 retas_memori_dom(ui, "radar_kapal", ships[1])
 ketik("[RAYLIB-GUI] Active (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Fixed missing sowan gui and coba/tabu pasrah closure in AIS port app.',
   }),
@@ -2311,6 +2332,10 @@ pergi`,
       'A UNUL DNA FASTA CLI+TUI+Raylib+.imah snippet fails Enki audit because Python `def`/`print()` leaked into the code and `ko()` was invoked without `untuk array.dinamis`. Cleanly rewrite it in pure UNUL.',
     intro:
       'Replace foreign `def`/`print()` with `ciptakan fungsi`/`pulang`/`ketik()`, declare `untuk array.dinamis`, and guard `.imah` I/O with `coba ... tabu ... pasrah`:',
+    extraFiles: [
+      { filename: 'bio.otim', lang: 'xml', content: OTIM_BIO },
+      { filename: 'bio.snul', lang: 'css', content: SNUL_BIO },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -2336,6 +2361,7 @@ takdir.soft snul = muat_snul("bio.snul")
 retas_memori_dom(ui, "pita_basa", rows[1])
 ketik("[RAYLIB-GUI] Rendered (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Fixed foreign Python syntax leakage and missing pragma in DNA FASTA app.',
   }),
@@ -2349,6 +2375,10 @@ pergi`,
       'In a UNUL railway interlocking CLI+TUI+Raylib app, a worker `utas` writes to `rail.imah` concurrently while the main thread reads it, and forgets `pasrah(ui)`. Refactor it to serialize `.imah` writes via `buka_portal()`.',
     intro:
       'Send relay events over `buka_portal()` from `utas` so the main thread is the single safe writer for `.imah` and Raylib DOM updates:',
+    extraFiles: [
+      { filename: 'kereta.otim', lang: 'xml', content: OTIM_KERETA },
+      { filename: 'kereta.snul', lang: 'css', content: SNUL_KERETA },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -2377,6 +2407,7 @@ takdir.soft tema = muat_snul("kereta.snul")
 retas_memori_dom(ui, "diagram_wesel", entries[1])
 ketik("[RAYLIB-GUI] Synced (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Fixed concurrent utas .imah race via buka_portal() and added pasrah(ui).',
   }),
@@ -2390,6 +2421,10 @@ pergi`,
       '衛星地上局CLI+TUI+Raylib+.imahアプリで、`coba/tabu` を `putus` で閉じており、さらに `jadwal[0]` をRaylib DOMに渡しているためKiamatになります。正しく修正してください。',
     intro:
       '`coba ... tabu` は必ず `pasrah` で閉じ、配列参照は1始まり（`jadwal[1]`）に修正します：',
+    extraFiles: [
+      { filename: 'satelit.otim', lang: 'xml', content: OTIM_SATELIT },
+      { filename: 'satelit.snul', lang: 'css', content: SNUL_SATELIT },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -2412,6 +2447,7 @@ takdir.soft snul = muat_snul("satelit.snul")
 retas_memori_dom(ui, "lintasan_langit", daftar_jadwal[1])
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Japanese satellite station pasrah + 1-indexed Kiamat fix verified by Enki.',
   }),
@@ -2425,6 +2461,11 @@ pergi`,
       '水耕栽培CLI+TUI+Raylib+.imahアプリが `sowan "lib/nutrisi_calc.unul"` と `untuk array.statis` 欠落でEnkiコンパイルに失敗します。修正版を提示してください。',
     intro:
       '`sowan` は `.unll` モジュール専用であり、`ku()` の前に `untuk array.statis` プラグマが必須です：',
+    extraFiles: [
+      { filename: 'hidro.otim', lang: 'xml', content: OTIM_HIDRO },
+      { filename: 'hidro.snul', lang: 'css', content: SNUL_HIDRO },
+      { filename: 'lib/nutrisi_calc.unll', lang: 'unul', content: UNLL_HIDRO },
+    ],
     unulCode: `datang
 untuk array.statis
 untuk array.dinamis
@@ -2450,6 +2491,7 @@ takdir.soft snul = muat_snul("hidro.snul")
 retas_memori_dom(ui, "panel_dosis", log[1])
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Japanese hydroponics pragma & sowan .unll fix verified by Enki.',
   }),
@@ -2463,6 +2505,11 @@ pergi`,
       '図書館RFIDキオスク（CLI+TUI+Raylib+.imah）で `takdir.hard denda` を更新しようとして Hukum Takdir Dilanggar が発生し、終了時の `pasrah(ui)` も抜けています。修正してください。',
     intro:
       '変動する延滞金は `takdir.soft` で宣言し、Raylib終了前に `pasrah(ui)` でDOMを解放します：',
+    extraFiles: [
+      { filename: 'pustaka.otim', lang: 'xml', content: OTIM_PUSTAKA },
+      { filename: 'pustaka.snul', lang: 'css', content: SNUL_PUSTAKA },
+      { filename: 'lib/denda_buku.unll', lang: 'unul', content: UNLL_PUSTAKA },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/denda_buku.unll"
@@ -2487,6 +2534,7 @@ takdir.soft tema = muat_snul("pustaka.snul")
 retas_memori_dom(ui, "denda_total", "DENDA: Rp " + denda)
 ketik("[RAYLIB-GUI] OK (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Japanese RFID kiosk takdir.soft + pasrah(ui) fix verified by Enki.',
   }),
@@ -2500,6 +2548,11 @@ pergi`,
       'El medidor LUFS CLI+TUI+Raylib+.imah falla en Enki por comentarios `//`, cierre `putus` en `coba/tabu` y falta de `untuk array.dinamis`. Corrige el programa completo.',
     intro:
       'Usamos comentarios `^^`, declaramos `untuk array.dinamis`, cerramos `coba ... tabu` con `pasrah` y liberamos la GUI con `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'lufs.otim', lang: 'xml', content: OTIM_LUFS },
+      { filename: 'lufs.snul', lang: 'css', content: SNUL_LUFS },
+      { filename: 'lib/lufs_meter.unll', lang: 'unul', content: UNLL_LUFS },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/lufs_meter.unll"
@@ -2523,6 +2576,7 @@ takdir.soft snul = muat_snul("lufs.snul")
 retas_memori_dom(ui, "status_clip", "PEAK: " + est)
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Spanish LUFS meter comment + pasrah + pragma Kiamat fix verified by Enki.',
   }),
@@ -2536,6 +2590,10 @@ pergi`,
       'Nuestra aplicación sísmica CLI+TUI+Raylib+.imah lanza Kiamat por olvidar `sowan gui` y por no cerrar las ramas `kasus` con `putus` dentro de `cocokkan`. Proporciona el código corregido.',
     intro:
       'Agregamos `sowan gui`, cerramos cada rama `kasus` y el bloque `cocokkan` con `putus`, y cerramos el bloque `.imah` con `pasrah`:',
+    extraFiles: [
+      { filename: 'gempa.otim', lang: 'xml', content: OTIM_GEMPA },
+      { filename: 'gempa.snul', lang: 'css', content: SNUL_GEMPA },
+    ],
     unulCode: `datang
 untuk array.dinamis
 
@@ -2568,6 +2626,7 @@ takdir.soft snul = muat_snul("gempa.snul")
 retas_memori_dom(ui, "jejak_seismo", ev[1])
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Spanish seismic console sowan gui + cocokkan/putus fix verified by Enki.',
   }),
@@ -2581,6 +2640,10 @@ pergi`,
       'El sistema de cadena de frío CLI+TUI+Raylib+.imah/.choe falla por omitir `butuh .anu` y pasar `lotes[0]` a `retas_memori_dom()`. Corrige ambos fallos en UNUL puro.',
     intro:
       'Declaramos `butuh .anu` en el encabezado y usamos índice 1 (`lotes[1]`) en la mutación DOM de Raylib:',
+    extraFiles: [
+      { filename: 'dingin.otim', lang: 'xml', content: OTIM_DINGIN },
+      { filename: 'dingin.snul', lang: 'css', content: SNUL_DINGIN },
+    ],
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
@@ -2605,6 +2668,7 @@ takdir.soft tema = muat_snul("dingin.snul")
 retas_memori_dom(ui, "tabel_rute", lotes[1])
 ketik("[RAYLIB-GUI] OK (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
+pasrah(ui)
 pergi`,
     summary: 'Spanish cold-chain butuh .anu + 1-indexed fix verified by Enki.',
   }),
