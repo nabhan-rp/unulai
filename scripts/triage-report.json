@@ -1,22 +1,22 @@
 {
   "summary": {
-    "generatedAt": "2026-12-01T21:45:57.514Z",
-    "durationSeconds": 19.91,
+    "generatedAt": "2026-12-01T22:17:03.639Z",
+    "durationSeconds": 16.77,
     "enkiBinary": "Native Enki Engine C (github.com/wisatamasalalu/unul)",
     "totalSourceFiles": 34,
     "totalRowsScanned": 2880,
     "totalExecutableRows": 2448,
     "totalConceptualQaRows": 432,
-    "totalEnkiPassed": 2286,
-    "totalEnkiFailed": 162,
-    "totalProblematicRows": 507,
-    "totalCleanRows": 2373,
+    "totalEnkiPassed": 2397,
+    "totalEnkiFailed": 51,
+    "totalProblematicRows": 375,
+    "totalCleanRows": 2505,
     "defects": {
-      "directAnuAccess": 12,
+      "directAnuAccess": 0,
       "variadicKoKu": 12,
       "codeBlockMismatch": 0,
-      "indonesianLeakInNonId": 313,
-      "safeUnulViolations": 63
+      "indonesianLeakInNonId": 284,
+      "safeUnulViolations": 53
     }
   },
   "byVersion": [
@@ -29,15 +29,15 @@
       ],
       "totalRows": 120,
       "executableRows": 102,
-      "enkiPassed": 36,
-      "enkiFailed": 66,
-      "totalProblematicRows": 85,
+      "enkiPassed": 102,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
       "defects": {
-        "directAnuAccess": 12,
+        "directAnuAccess": 0,
         "variadicKoKu": 0,
         "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 29,
-        "safeUnulViolations": 4
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0
       }
     },
     {
@@ -106,15 +106,15 @@
       ],
       "totalRows": 100,
       "executableRows": 85,
-      "enkiPassed": 40,
-      "enkiFailed": 45,
-      "totalProblematicRows": 47,
+      "enkiPassed": 85,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
       "defects": {
         "directAnuAccess": 0,
         "variadicKoKu": 0,
         "codeBlockMismatch": 0,
         "indonesianLeakInNonId": 0,
-        "safeUnulViolations": 6
+        "safeUnulViolations": 0
       }
     },
     {
@@ -324,57 +324,6 @@
       ]
     },
     {
-      "version": "v1",
-      "file": "scripts/deep-static-codegen.ts",
-      "totalRows": 48,
-      "executableRows": 48,
-      "conceptualQaRows": 0,
-      "enkiPassed": 12,
-      "enkiFailed": 36,
-      "totalProblematicRows": 46,
-      "defects": {
-        "directAnuAccess": 8,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 18,
-        "safeUnulViolations": 4,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 0,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 4
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-121",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "enki_fail(TIMEOUT (1500ms))"
-          ]
-        },
-        {
-          "id": "static-122",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "enki_fail(TIMEOUT (1500ms))"
-          ]
-        },
-        {
-          "id": "static-123",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 5:27] KIAMAT SINTAKSIS: Kiamat File Kosmetik)"
-          ]
-        }
-      ]
-    },
-    {
       "version": "v10",
       "file": "scripts/deep-static-v10-codegen.ts",
       "totalRows": 80,
@@ -426,58 +375,6 @@
       ]
     },
     {
-      "version": "v1",
-      "file": "scripts/deep-static-other.ts",
-      "totalRows": 72,
-      "executableRows": 54,
-      "conceptualQaRows": 18,
-      "enkiPassed": 24,
-      "enkiFailed": 30,
-      "totalProblematicRows": 39,
-      "defects": {
-        "directAnuAccess": 4,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 11,
-        "safeUnulViolations": 0,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 0,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 0,
-          "large_num_with_ekspor": 0,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-172",
-          "lang": "id",
-          "category": "translation",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 17:30] KIAMAT SINTAKSIS: Variabel 'NAMA_SISTEM' belum diciptakan di r)",
-            "anu(enki_runtime_bare_anu:NAMA_SISTEM)"
-          ]
-        },
-        {
-          "id": "static-173",
-          "lang": "id",
-          "category": "translation",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 3:1] KIAMAT SINTAKSIS: Pustaka 'lib/helper.unll' tidak ditemukan di a)"
-          ]
-        },
-        {
-          "id": "static-174",
-          "lang": "id",
-          "category": "translation",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 4:18] KIAMAT SINTAKSIS: Kiamat File Visual)"
-          ]
-        }
-      ]
-    },
-    {
       "version": "v12",
       "file": "scripts/deep-static-v12-codegen.ts",
       "totalRows": 240,
@@ -524,57 +421,6 @@
           "category": "code_gen",
           "issues": [
             "id_leak(code_output_id_leak:gagal,code_output_id_leak:gagal)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v5",
-      "file": "scripts/deep-static-v5-other.ts",
-      "totalRows": 60,
-      "executableRows": 45,
-      "conceptualQaRows": 15,
-      "enkiPassed": 16,
-      "enkiFailed": 29,
-      "totalProblematicRows": 30,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 0,
-        "safeUnulViolations": 4,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 0,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 2,
-          "large_num_with_ekspor": 2,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-444",
-          "lang": "id",
-          "category": "translation",
-          "issues": [
-            "enki_fail(🚨 [main.unul: Baris 7:10] KIAMAT SINTAKSIS: Gagal memutasi memori. Variabel belum dicipta)"
-          ]
-        },
-        {
-          "id": "static-445",
-          "lang": "id",
-          "category": "translation",
-          "issues": [
-            "enki_fail(🚨 [./lib/dosis_obat.unll: Baris 11:1] KIAMAT SINTAKSIS: Tubuh fungsi tidak memiliki ujung)"
-          ]
-        },
-        {
-          "id": "static-447",
-          "lang": "en",
-          "category": "translation",
-          "issues": [
-            "enki_fail(🚨 [./lib/mppt_daya.unll: Baris 15:1] KIAMAT SINTAKSIS: Tubuh fungsi tidak memiliki ujung )"
           ]
         }
       ]
@@ -779,57 +625,6 @@
           "category": "code_gen",
           "issues": [
             "id_leak(code_output_id_leak:gagal)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v5",
-      "file": "scripts/deep-static-v5-codegen.ts",
-      "totalRows": 40,
-      "executableRows": 40,
-      "conceptualQaRows": 0,
-      "enkiPassed": 24,
-      "enkiFailed": 16,
-      "totalProblematicRows": 17,
-      "defects": {
-        "directAnuAccess": 0,
-        "variadicKoKu": 0,
-        "codeBlockMismatch": 0,
-        "indonesianLeakInNonId": 0,
-        "safeUnulViolations": 2,
-        "safeUnulBreakdown": {
-          "op_bukan": 0,
-          "single_cond": 0,
-          "fn_ubah": 0,
-          "brace_quantifier_in_string": 1,
-          "large_num_with_ekspor": 1,
-          "ku_with_array_dinamis": 0
-        }
-      },
-      "sampleProblemIds": [
-        {
-          "id": "static-404",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "enki_fail(🚨 [<nosql_tarik>: Baris 5:1] KIAMAT SINTAKSIS: Nilai Objek Cacat!)"
-          ]
-        },
-        {
-          "id": "static-405",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "enki_fail(🚨 [./lib/dosis_obat.unll: Baris 11:1] KIAMAT SINTAKSIS: Tubuh fungsi tidak memiliki ujung)"
-          ]
-        },
-        {
-          "id": "static-406",
-          "lang": "id",
-          "category": "code_gen",
-          "issues": [
-            "enki_fail(🚨 [./lib/mppt_daya.unll: Baris 15:1] KIAMAT SINTAKSIS: Tubuh fungsi tidak memiliki ujung )"
           ]
         }
       ]
@@ -1452,6 +1247,58 @@
       ]
     },
     {
+      "version": "v1",
+      "file": "scripts/deep-static-codegen.ts",
+      "totalRows": 48,
+      "executableRows": 48,
+      "conceptualQaRows": 0,
+      "enkiPassed": 48,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v1",
+      "file": "scripts/deep-static-other.ts",
+      "totalRows": 72,
+      "executableRows": 54,
+      "conceptualQaRows": 18,
+      "enkiPassed": 54,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
       "version": "v10",
       "file": "scripts/deep-static-v10-qa.ts",
       "totalRows": 30,
@@ -1510,6 +1357,58 @@
       "executableRows": 0,
       "conceptualQaRows": 90,
       "enkiPassed": 0,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v5",
+      "file": "scripts/deep-static-v5-codegen.ts",
+      "totalRows": 40,
+      "executableRows": 40,
+      "conceptualQaRows": 0,
+      "enkiPassed": 40,
+      "enkiFailed": 0,
+      "totalProblematicRows": 0,
+      "defects": {
+        "directAnuAccess": 0,
+        "variadicKoKu": 0,
+        "codeBlockMismatch": 0,
+        "indonesianLeakInNonId": 0,
+        "safeUnulViolations": 0,
+        "safeUnulBreakdown": {
+          "op_bukan": 0,
+          "single_cond": 0,
+          "fn_ubah": 0,
+          "brace_quantifier_in_string": 0,
+          "large_num_with_ekspor": 0,
+          "ku_with_array_dinamis": 0
+        }
+      },
+      "sampleProblemIds": []
+    },
+    {
+      "version": "v5",
+      "file": "scripts/deep-static-v5-other.ts",
+      "totalRows": 60,
+      "executableRows": 45,
+      "conceptualQaRows": 15,
+      "enkiPassed": 45,
       "enkiFailed": 0,
       "totalProblematicRows": 0,
       "defects": {

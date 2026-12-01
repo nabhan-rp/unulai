@@ -95,7 +95,7 @@ pergi`,
     title: 'Translasi Python dotenv + Fernet Ledger ke UNUL butuh .anu + .choe + .imah + Raylib',
     sourceRef: 'github.com/wisatamasalalu/unul',
     userPrompt:
-      'Konversikan skrip Python buku kas berenkripsi (`os.getenv("KEY")`, `Fernet.encrypt`, `json.dump`) ke UNUL menggunakan `butuh .anu`, `enkripsi_berkas()` (.choe), `dompet.imah`, dan panel Raylib OTIM/SNUL:\n```python\nimport os, json\nkey = os.getenv("LEDGER_KEY")\nbalance = 5000000 - 2100000\njson.dump({"balance": balance}, open("wallet.json", "w"))\n```',
+      'Konversikan skrip Python buku kas berenkripsi (`os.getenv("KEY")`, `Fernet.encrypt`, `json.dump`) ke UNUL menggunakan `butuh .anu`, `enkripsi_berkas()` (.choe), `dompet.imah`, dan panel Raylib OTIM/SNUL:\n```python\nimport os, json\nkey = os.getenv("LEDGER_KEY")\nbalance = 500000 - 210000\njson.dump({"balance": balance}, open("wallet.json", "w"))\n```',
     intro:
       '`os.getenv()` di Python dipetakan ke brankas imutabel `butuh .anu` + `rahasia()`, sedangkan enkripsi berkas menggunakan `enkripsi_berkas()` yang menghasilkan ekstensi otomatis `.choe`.',
     extraFiles: [
@@ -108,8 +108,8 @@ butuh .anu
 sowan "lib/akuntansi.unll"
 
 takdir.hard KUNCI = tarik_rahasia("LEDGER_KEY")
-takdir.soft saldo = saldo_bersih(5000000, 2100000)
-takdir.soft status = status_anggaran(saldo, 1500000)
+takdir.soft saldo = saldo_bersih(500000, 210000)
+takdir.soft status = status_anggaran(saldo, 150000)
 ketik("[CLI] Saldo=" + saldo + " (" + status + ")")
 
 coba maka
@@ -203,7 +203,7 @@ pergi`,
 untuk array.statis
 sowan "lib/biner_frame.unll"
 
-takdir.soft hdr = [2]
+takdir.soft hdr = [0, 0]
 hdr[1] = 170
 hdr[2] = 204
 takdir.soft info = ringkas_frame(hdr[1], 32)
@@ -334,7 +334,7 @@ untuk array.dinamis
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
-takdir.soft volts = [3]
+takdir.soft volts = [0, 0, 0]
 volts[1] = 48
 volts[2] = 50
 volts[3] = 51
@@ -432,7 +432,7 @@ untuk array.dinamis
 sowan "lib/aqi_hitung.unll"
 
 takdir.soft stasiun = "ST-09"
-takdir.soft ok = cocok(stasiun, "^ST-[0-9]{2}$")
+takdir.soft ok = cocok(stasiun, "^ST-[0-9][0-9]$")
 takdir.soft pm = [30, 58]
 takdir.soft kelas = kelas_aqi(pm[2])
 
@@ -519,7 +519,7 @@ pergi`,
     userPrompt:
       'Convert a Python binary packet archiver (`open("pkt.bin","rb")` + `base64.b64encode` + `hex()`) into UNUL using `baca_biner()`, `ke_hex()`, `tangkap_paket.imah`, TUI, and Raylib GUI.',
     intro:
-      'UNUL combines binary file reading and Base64 encoding into a single built-in `baca_biner()`, paired cleanly with `ke_hex()` and `.imah` archival.',
+      'UNUL pairs raw binary reading (`baca_biner()`) with native Base64 encoding (`ke_base64()`), `ke_hex()`, and `.imah` archival.',
     extraFiles: [
       { filename: 'lib/biner_frame.unll', lang: 'unul', content: UNLL_PAKET },
       { filename: 'paket.otim', lang: 'xml', content: OTIM_PAKET },
@@ -530,7 +530,7 @@ sowan "lib/biner_frame.unll"
 
 takdir.soft b64 = "U0FNUExFX1BLVA=="
 coba maka
-    b64 = baca_biner("pkt.bin")
+    b64 = ke_base64(baca_biner("pkt.bin"))
 tabu melanggar galat maka
     ketik("[BINER] Using fallback payload: " + galat)
 pasrah
@@ -710,7 +710,7 @@ pergi`,
 untuk array.statis
 sowan "lib/biner_frame.unll"
 
-takdir.soft buf = [2]
+takdir.soft buf = [0, 0]
 buf[1] = 171
 buf[2] = 205
 takdir.soft out = ringkas_frame(buf[1], 64)
@@ -1019,7 +1019,7 @@ pergi`,
 untuk array.statis
 sowan "lib/biner_frame.unll"
 
-takdir.soft buf = [2]
+takdir.soft buf = [0, 0]
 buf[1] = 170
 buf[2] = 240
 takdir.soft info = ringkas_frame(buf[1], 64)
@@ -1062,7 +1062,7 @@ untuk array.dinamis
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
-takdir.soft v = [2]
+takdir.soft v = [0, 0]
 v[1] = 48
 v[2] = 52
 takdir.soft p = buka_portal()
@@ -1112,7 +1112,7 @@ untuk array.dinamis
 sowan "lib/aqi_hitung.unll"
 
 takdir.soft id_st = "AQI-07"
-takdir.soft valido = cocok(id_st, "^AQI-[0-9]{2}$")
+takdir.soft valido = cocok(id_st, "^AQI-[0-9][0-9]$")
 takdir.soft pm = [25, 68]
 takdir.soft nivel = kelas_aqi(pm[2])
 
@@ -1205,6 +1205,11 @@ pergi`,
       'Enki menolak skrip Sokoban ini dengan galat "Sihir Array Tertidur" dan bug indeks 0 pada `retas_memori_dom(ui, 0, ...)`. Perbaiki agar lolos compiler C:\n```unul\ndatang\ntakdir.soft peta = ko("#", "P", "B")\nketik(peta[0])\ntakdir.soft ui = muat_otim("labirin.otim")\ntakdir.soft gaya_snul = muat_snul("labirin.snul")\nretas_memori_dom(ui, 0, "LANTAI 1")\npergi\n```',
     intro:
       'Ada tiga galat Enki yang diperbaiki: (1) menambahkan pragma wajib `untuk array.dinamis` sebelum `ko()`, (2) mengubah akses 0-indexed `peta[0]` dan `retas_memori_dom(ui, 0, ...)` menjadi 1-indexed (`peta[1]` dan node `1`), serta (3) menambahkan `pasrah(ui)` untuk membebaskan memori Raylib.',
+    extraFiles: [
+      { filename: 'lib/peta_grid.unll', lang: 'unul', content: UNLL_LABIRIN },
+      { filename: 'labirin.otim', lang: 'xml', content: OTIM_LABIRIN },
+      { filename: 'labirin.snul', lang: 'css', content: SNUL_LABIRIN },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/peta_grid.unll"
@@ -1238,12 +1243,17 @@ pergi`,
       'Compiler Enki melaporkan "Peringatan Dimensi Kiamat" pada `sowan "lib/akuntansi.unul"` dan "Hukum Tabu kehilangan ujung (\'pasrah\')!" karena blok `coba/tabu` ditutup dengan `putus`. Perbaiki seluruh skrip buku kas ini.',
     intro:
       'Modul pustaka `sowan` wajib berekstensi `.unll` (bukan `.unul`), dan setiap blok `coba ... tabu ...` harus ditutup dengan `pasrah`, bukan `putus`.',
+    extraFiles: [
+      { filename: 'lib/akuntansi.unll', lang: 'unul', content: UNLL_KAS },
+      { filename: 'kas.otim', lang: 'xml', content: OTIM_KAS },
+      { filename: 'kas.snul', lang: 'css', content: SNUL_KAS },
+    ],
     unulCode: `datang
 butuh .anu
 sowan "lib/akuntansi.unll"
 
 takdir.hard PIN = tarik_rahasia("PIN_KAS_FIX")
-takdir.soft sisa = saldo_bersih(2500000, 900000)
+takdir.soft sisa = saldo_bersih(250000, 90000)
 
 coba maka
     ekspor({ "sisa": sisa }, "dompet.imah")
@@ -1272,11 +1282,16 @@ pergi`,
       'Skrip kontroler surya MPPT gagal karena memanggil `ku(4)` tanpa pragma `untuk array.statis` dan membagi beban dengan `jumlah_panel = 0` sehingga memicu Hukum Enlil. Perbaiki dengan pelindung yang valid.',
     intro:
       'Buffer Arena 5 MB `ku()` mewajibkan pragma `untuk array.statis` di bagian atas program, sedangkan pembagian daya wajib menjaga pembagi nol dengan pengecekan `jika` atau `coba/tabu/pasrah`.',
+    extraFiles: [
+      { filename: 'lib/mppt_daya.unll', lang: 'unul', content: UNLL_SURYA },
+      { filename: 'surya.otim', lang: 'xml', content: OTIM_SURYA },
+      { filename: 'surya.snul', lang: 'css', content: SNUL_SURYA },
+    ],
     unulCode: `datang
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
-takdir.soft v = [4]
+takdir.soft v = [0, 0, 0, 0]
 v[1] = 48
 v[2] = 49
 v[3] = 50
@@ -1313,6 +1328,11 @@ pergi`,
       'Aplikasi apotek ini gagal karena memanggil `rahasia("PIN_APOTEK")` tanpa `butuh .anu`, mencoba menimpa variabel `takdir.hard`, serta lupa akhiran `.choe` saat memanggil `dekripsi_berkas()`. Perbaiki semuanya.',
     intro:
       'Perbaikan menambahkan `butuh .anu` di baris atas, mempertahankan `takdir.hard` tetap imutabel (gunakan `takdir.soft` untuk nilai dinamis), dan menyertakan akhiran `.choe` saat dekripsi.',
+    extraFiles: [
+      { filename: 'lib/dosis_obat.unll', lang: 'unul', content: UNLL_APOTEK },
+      { filename: 'apotek.otim', lang: 'xml', content: OTIM_APOTEK },
+      { filename: 'apotek.snul', lang: 'css', content: SNUL_APOTEK },
+    ],
     unulCode: `datang
 butuh .anu
 sowan "lib/dosis_obat.unll"
@@ -1347,6 +1367,11 @@ pergi`,
       'Kode UNUL hasil generasi AI gagal kompilasi karena menyisipkan komentar `//`, fungsi `print()`, dan lupa menutup `tutup_portal(p)` setelah `terima_portal(p)` pada runner CI/CD. Perbaiki agar 100% Enki-valid.',
     intro:
       'Semua komentar gaya C `//` diganti menjadi `^^`, `print()` diganti menjadi `ketik()`, dan `tutup_portal(p)` dipanggil segera setelah pesan dari `utas` diterima.',
+    extraFiles: [
+      { filename: 'lib/pipeline_hash.unll', lang: 'unul', content: UNLL_CI },
+      { filename: 'ci.otim', lang: 'xml', content: OTIM_CI },
+      { filename: 'ci.snul', lang: 'css', content: SNUL_CI },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/pipeline_hash.unll"
@@ -1386,6 +1411,11 @@ pergi`,
       'Enki throws "Sihir Array Tertidur" and an out-of-bounds DOM fault because `ko()` is called without `untuk array.dinamis` and `retas_memori_dom(ui, 0, ...)` uses 0-based indexing. Provide the fixed UNUL program.',
     intro:
       'Declare `untuk array.dinamis` right after `datang`, switch array and DOM indices to 1-based (`1`, `2`), and release Raylib memory with `pasrah(ui)`.',
+    extraFiles: [
+      { filename: 'lib/peta_grid.unll', lang: 'unul', content: UNLL_LABIRIN },
+      { filename: 'labirin.otim', lang: 'xml', content: OTIM_LABIRIN },
+      { filename: 'labirin.snul', lang: 'css', content: SNUL_LABIRIN },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/peta_grid.unll"
@@ -1419,6 +1449,11 @@ pergi`,
       'Enki fails with "Hukum Tabu kehilangan ujung (\'pasrah\')!" on a smart-home HTTP script that closes `coba ... tabu ...` with `putus`. Fix the script and preserve `.imah` logging plus Raylib GUI.',
     intro:
       'In Enki C, `jika`, `effort`, `utas`, and `ciptakan fungsi` close with `putus`, whereas `coba ... tabu ...` (and optional `tebus`) MUST close with `pasrah`.',
+    extraFiles: [
+      { filename: 'lib/sensor_iot.unll', lang: 'unul', content: UNLL_RUMAH },
+      { filename: 'rumah.otim', lang: 'xml', content: OTIM_RUMAH },
+      { filename: 'rumah.snul', lang: 'css', content: SNUL_RUMAH },
+    ],
     unulCode: `datang
 sowan "lib/sensor_iot.unll"
 
@@ -1457,11 +1492,16 @@ pergi`,
       'A binary frame inspector crashes with missing static array pragma when calling `ku(4)` and uses `buf[0]`. Repair the UNUL code so it compiles cleanly under Enki C.',
     intro:
       'Add `untuk array.statis` directly below `datang` to unlock the 5 MB Arena allocator `ku()`, and index from `buf[1]` onward.',
+    extraFiles: [
+      { filename: 'lib/biner_frame.unll', lang: 'unul', content: UNLL_PAKET },
+      { filename: 'paket.otim', lang: 'xml', content: OTIM_PAKET },
+      { filename: 'paket.snul', lang: 'css', content: SNUL_PAKET },
+    ],
     unulCode: `datang
 untuk array.statis
 sowan "lib/biner_frame.unll"
 
-takdir.soft buf = [4]
+takdir.soft buf = [0, 0, 0, 0]
 buf[1] = 170
 buf[2] = 187
 takdir.soft summary = ringkas_frame(buf[1], 64)
@@ -1491,6 +1531,11 @@ pergi`,
       'Fix a UNUL finance vault script that omits `butuh .anu`, tries to reassign a `takdir.hard` secret, and passes `"dompet.imah"` instead of `"dompet.imah.choe"` to `dekripsi_berkas()`.',
     intro:
       'Declare `butuh .anu`, keep the secret immutable via `takdir.hard`, and pass the `.choe` filename produced by `enkripsi_berkas()` into `dekripsi_berkas()`.',
+    extraFiles: [
+      { filename: 'lib/akuntansi.unll', lang: 'unul', content: UNLL_KAS },
+      { filename: 'kas.otim', lang: 'xml', content: OTIM_KAS },
+      { filename: 'kas.snul', lang: 'css', content: SNUL_KAS },
+    ],
     unulCode: `datang
 butuh .anu
 sowan "lib/akuntansi.unll"
@@ -1525,6 +1570,11 @@ pergi`,
       'An EV charger script fails Enki validation due to `sowan "lib/beban_ev.unul"` (wrong extension) and leaks a `buka_portal()` handle. Fix it completely.',
     intro:
       'Switch the module import to `.unll` (`sowan "lib/beban_ev.unll"`) and close the channel with `tutup_portal(p)` right after `terima_portal(p)`.',
+    extraFiles: [
+      { filename: 'lib/beban_ev.unll', lang: 'unul', content: UNLL_EV },
+      { filename: 'ev.otim', lang: 'xml', content: OTIM_EV },
+      { filename: 'ev.snul', lang: 'css', content: SNUL_EV },
+    ],
     unulCode: `datang
 untuk array.dinamis
 butuh .anu
@@ -1566,6 +1616,11 @@ pergi`,
       '倉庫番UNULコードで `ko()` 呼び出し時のプラグマ欠落と `retas_memori_dom(ui, 0, ...)` の0始まりバグが発生しています。Enki C 準拠に修正してください。',
     intro:
       '`untuk array.dinamis` を先頭に宣言し、配列と `retas_memori_dom` を1始まりへ修正し、終了時に `pasrah(ui)` を呼び出します。',
+    extraFiles: [
+      { filename: 'lib/peta_grid.unll', lang: 'unul', content: UNLL_LABIRIN },
+      { filename: 'labirin.otim', lang: 'xml', content: OTIM_LABIRIN },
+      { filename: 'labirin.snul', lang: 'css', content: SNUL_LABIRIN },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/peta_grid.unll"
@@ -1598,6 +1653,11 @@ pergi`,
       'AQI監視コードで `sowan "lib/aqi_hitung.unul"` の次元エラーと、`coba/tabu` を `putus` で閉じた構文エラーが出ています。修正してください。',
     intro:
       '`sowan` の対象は `.unll` 専用であり、`coba/tabu` は必ず `pasrah` で閉じます。',
+    extraFiles: [
+      { filename: 'lib/aqi_hitung.unll', lang: 'unul', content: UNLL_UDARA },
+      { filename: 'udara.otim', lang: 'xml', content: OTIM_UDARA },
+      { filename: 'udara.snul', lang: 'css', content: SNUL_UDARA },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/aqi_hitung.unll"
@@ -1630,11 +1690,16 @@ pergi`,
       '太陽光MPPTコードで `ku(3)` のプラグマ漏れとゼロ除算エラーが発生しました。Enki C で安全に動作するよう修正してください。',
     intro:
       '`untuk array.statis` を宣言してアリーナ `ku()` を解放し、除数が0のケースを `jika` で防御します。',
+    extraFiles: [
+      { filename: 'lib/mppt_daya.unll', lang: 'unul', content: UNLL_SURYA },
+      { filename: 'surya.otim', lang: 'xml', content: OTIM_SURYA },
+      { filename: 'surya.snul', lang: 'css', content: SNUL_SURYA },
+    ],
     unulCode: `datang
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
-takdir.soft v = [3]
+takdir.soft v = [0, 0, 0]
 v[1] = 48
 v[2] = 50
 v[3] = 52
@@ -1671,6 +1736,11 @@ pergi`,
       '調剤監査スクリプトで `butuh .anu` 欠落による金庫ロックと、`dekripsi_berkas("resep.imah", ...)` の拡張子漏れエラーが発生しています。修正してください。',
     intro:
       '先頭に `butuh .anu` を置き、復号時は必ず `.choe` が付いた `"resep.imah.choe"` を指定します。',
+    extraFiles: [
+      { filename: 'lib/dosis_obat.unll', lang: 'unul', content: UNLL_APOTEK },
+      { filename: 'apotek.otim', lang: 'xml', content: OTIM_APOTEK },
+      { filename: 'apotek.snul', lang: 'css', content: SNUL_APOTEK },
+    ],
     unulCode: `datang
 butuh .anu
 sowan "lib/dosis_obat.unll"
@@ -1705,6 +1775,11 @@ pergi`,
       'CIランナーのUNULコードに `//` コメントと `print()` が混入し、`tutup_portal(p)` も抜けています。Enki C 準拠へ修正してください。',
     intro:
       '`//` を `^^` に、`print()` を `ketik()` に置換し、受信直後に `tutup_portal(p)` を呼び出します。',
+    extraFiles: [
+      { filename: 'lib/pipeline_hash.unll', lang: 'unul', content: UNLL_CI },
+      { filename: 'ci.otim', lang: 'xml', content: OTIM_CI },
+      { filename: 'ci.snul', lang: 'css', content: SNUL_CI },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/pipeline_hash.unll"
@@ -1744,6 +1819,11 @@ pergi`,
       'El secuenciador chiptune falla en Enki por llamar a `ko()` sin `untuk array.dinamis` y usar `retas_memori_dom(ui, 0, ...)`. Corrige el programa completo.',
     intro:
       'Se añade `untuk array.dinamis`, se corrige la indexación a base 1 en el arreglo y el DOM, y se libera el puntero con `pasrah(ui)`.',
+    extraFiles: [
+      { filename: 'lib/pola_nada.unll', lang: 'unul', content: UNLL_MUSIK },
+      { filename: 'musik.otim', lang: 'xml', content: OTIM_MUSIK },
+      { filename: 'musik.snul', lang: 'css', content: SNUL_MUSIK },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/pola_nada.unll"
@@ -1779,6 +1859,11 @@ pergi`,
       'Un script domótico arroja "Hukum Tabu kehilangan ujung (\'pasrah\')!" y error de dimensión en `sowan "lib/sensor_iot.unul"`. Corrígelo respetando Enki C.',
     intro:
       'Los módulos importados con `sowan` deben usar `.unll`, y todo bloque `coba ... tabu ...` debe cerrarse obligatoriamente con `pasrah`.',
+    extraFiles: [
+      { filename: 'lib/sensor_iot.unll', lang: 'unul', content: UNLL_RUMAH },
+      { filename: 'rumah.otim', lang: 'xml', content: OTIM_RUMAH },
+      { filename: 'rumah.snul', lang: 'css', content: SNUL_RUMAH },
+    ],
     unulCode: `datang
 sowan "lib/sensor_iot.unll"
 
@@ -1810,11 +1895,16 @@ pergi`,
       'Un analizador de tramas falla al invocar `ku(3)` sin `untuk array.statis` y acceder a `tramas[0]`. Corrige el código para Enki C.',
     intro:
       'Declara `untuk array.statis` antes de usar `ku()` y accede a los elementos empezando por `tramas[1]`.',
+    extraFiles: [
+      { filename: 'lib/biner_frame.unll', lang: 'unul', content: UNLL_PAKET },
+      { filename: 'paket.otim', lang: 'xml', content: OTIM_PAKET },
+      { filename: 'paket.snul', lang: 'css', content: SNUL_PAKET },
+    ],
     unulCode: `datang
 untuk array.statis
 sowan "lib/biner_frame.unll"
 
-takdir.soft tramas = [3]
+takdir.soft tramas = [0, 0, 0]
 tramas[1] = 170
 tramas[2] = 204
 takdir.soft resumen = ringkas_frame(tramas[1], 32)
@@ -1844,6 +1934,11 @@ pergi`,
       'Corrige un libro contable UNUL que olvida `butuh .anu`, sobrescribe `takdir.hard` y llama `dekripsi_berkas("dompet.imah", clave)` sin el sufijo `.choe`.',
     intro:
       'Incluye `butuh .anu`, conserva el secreto en `takdir.hard` sin reasignarlo y pasa `"dompet.imah.choe"` al descifrar.',
+    extraFiles: [
+      { filename: 'lib/akuntansi.unll', lang: 'unul', content: UNLL_KAS },
+      { filename: 'kas.otim', lang: 'xml', content: OTIM_KAS },
+      { filename: 'kas.snul', lang: 'css', content: SNUL_KAS },
+    ],
     unulCode: `datang
 butuh .anu
 sowan "lib/akuntansi.unll"
@@ -1878,6 +1973,11 @@ pergi`,
       'Un script EV en UNUL contiene comentarios `//`, `print()`, y divide por cero (`jumlah = 0`) provocando Hukum Enlil. Corrígelo con sintaxis Enki pura y `tutup_portal()`.',
     intro:
       'Elimina toda sintaxis ajena (`//`, `print`), usa `bagi_daya_ev()` para evitar división por cero y cierra el portal con `tutup_portal(p)`.',
+    extraFiles: [
+      { filename: 'lib/beban_ev.unll', lang: 'unul', content: UNLL_EV },
+      { filename: 'ev.otim', lang: 'xml', content: OTIM_EV },
+      { filename: 'ev.snul', lang: 'css', content: SNUL_EV },
+    ],
     unulCode: `datang
 untuk array.dinamis
 sowan "lib/beban_ev.unll"
@@ -2040,8 +2140,8 @@ When \`sowan\` encounters a \`.unul\` path, Radar Sowan immediately rejects it (
       'How do `baca_biner()`, `tulis_biner()`, `ke_hex()`, `ke_oktal()`, and `ke_biner()` work together in UNUL to inspect and archive raw binary payloads inside `.imah`?',
     intro: `UNUL separates raw byte serialization from structured archival cleanly:
 
-- **\`baca_biner(path)\`** reads arbitrary binary files into a portable Base64 string that can be safely stored as a field inside a \`.imah\` capsule via \`ekspor()\`.
-- **\`tulis_biner(path, b64_str)\`** reverses the transmutation, reconstructing the exact binary bytes on disk.
+- **\`baca_biner(path)\`** reads arbitrary binary files into a native \`ENKI_BLOB\`, which converts into a portable Base64 string via **\`ke_base64(blob)\`** so it can be stored safely inside a \`.imah\` capsule via \`ekspor()\`.
+- **\`dari_base64(b64_str)\`** decodes the Base64 text back into a raw \`ENKI_BLOB\`, and **\`tulis_biner(path, blob)\`** writes the exact binary bytes to disk.
 - **\`ke_hex(n)\`**, **\`ke_oktal(n)\`**, and **\`ke_biner(n)\`** format numeric opcodes or frame flags for CLI logs, TUI tables, and Raylib GUI headers.
 - Always wrap \`baca_biner\`, \`tulis_biner\`, and \`ekspor\` inside \`coba ... tabu galat maka ... pasrah\` to handle missing files or disk permission errors gracefully.`,
     summary: 'Enki C conceptual verified — Binary Base64 transmutation and .imah capsule design.',

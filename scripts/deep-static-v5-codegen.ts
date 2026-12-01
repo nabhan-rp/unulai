@@ -212,7 +212,7 @@ export const UNLL_APOTEK = `^^ lib/dosis_obat.unll — Cek stok dan kedaluwarsa 
 ciptakan fungsi cek_batch(hari_tersisa, stok) maka
     jika hari_tersisa <= 0 maka
         pulang "DITOLAK-KADALUWARSA"
-    kecuali stok <= 5 maka
+    lain jika stok <= 5 maka
         pulang "PERINGATAN-STOK-TIPIS"
     lain maka
         pulang "LAYAK-SERAH"
@@ -248,7 +248,7 @@ putus
 ciptakan fungsi mode_cas(soc_persen) maka
     jika soc_persen < 25 maka
         pulang "BULK-PRIORITAS"
-    kecuali soc_persen < 85 maka
+    lain jika soc_persen < 85 maka
         pulang "ABSORPSI-MPPT"
     lain maka
         pulang "FLOAT-AMAN"
@@ -306,7 +306,7 @@ export const UNLL_UDARA = `^^ lib/aqi_hitung.unll — Klasifikasi indeks kualita
 ciptakan fungsi kelas_aqi(pm25) maka
     jika pm25 >= 150 maka
         pulang "BERBAHAYA"
-    kecuali pm25 >= 55 maka
+    lain jika pm25 >= 55 maka
         pulang "TIDAK-SEHAT"
     lain maka
         pulang "BAIK"
@@ -450,11 +450,11 @@ sowan "lib/akuntansi.unll"
 
 ^^ 1. Kunci brankas .anu dan input frasa sandi aman
 takdir.hard PIN_KAS = tarik_rahasia("PIN_DOMPET_UTAMA")
-takdir.soft masuk = 4500000
-takdir.soft keluar = 1850000
+takdir.soft masuk = 450000
+takdir.soft keluar = 185000
 takdir.soft sisa = saldo_bersih(masuk, keluar)
-takdir.soft status = status_anggaran(sisa, 1000000)
-takdir.soft rincian = ["Gaji:+4500000", "Sewa:-1200000", "Makan:-650000"]
+takdir.soft status = status_anggaran(sisa, 100000)
+takdir.soft rincian = ["Gaji:+450000", "Sewa:-120000", "Makan:-65000"]
 
 ^^ 2. Output CLI dan TUI ringkas
 ketik("[CLI] Saldo bersih Rp " + sisa + " (" + status + ") | Item#1=" + rincian[1])
@@ -577,7 +577,7 @@ ketik("[CLI] Bedah frame#1: " + ringkas)
 ^^ 2. Transmutasi berkas biner ke Base64 dan simpan dalam kapsul .imah
 takdir.soft muatan_b64 = "QkVSVEFfQlVGRkVS"
 coba maka
-    muatan_b64 = baca_biner("contoh_frame.bin")
+    muatan_b64 = ke_base64(baca_biner("contoh_frame.bin"))
 tabu melanggar galat maka
     ketik("[BINER] Berkas sampel belum ada, pakai payload bawaan (" + galat + ")")
 pasrah
@@ -673,7 +673,7 @@ untuk array.statis
 sowan "lib/mppt_daya.unll"
 
 ^^ 1. Ring buffer statis 4 sampel tegangan PV di Arena 5 MB
-takdir.soft volt_buf = [4]
+takdir.soft volt_buf = [0, 0, 0, 0]
 volt_buf[1] = 48
 volt_buf[2] = 49
 volt_buf[3] = 50
@@ -1111,7 +1111,7 @@ untuk array.statis
 sowan "lib/biner_frame.unll"
 
 ^^ 1. Static Arena 5 MB opcode table (1-indexed)
-takdir.soft opcodes = [3]
+takdir.soft opcodes = [0, 0, 0]
 opcodes[1] = 127
 opcodes[2] = 192
 opcodes[3] = 254
@@ -1121,7 +1121,7 @@ ketik("[CLI] Decoded Opcode#2 -> " + header_str)
 ^^ 2. Persist binary payload capsule into .imah and binary mirror
 takdir.soft b64_img = "VU5VTF9GSVJNV0FSRQ=="
 coba maka
-    tulis_biner("firmware_out.bin", b64_img)
+    tulis_biner("firmware_out.bin", dari_base64(b64_img))
     takdir.soft paket = { "opcode": ke_hex(opcodes[2]), "summary": header_str, "b64": b64_img }
     ekspor(paket, "tangkap_paket.imah")
     ketik("[BINER/IMAH] Capsule written cleanly")
@@ -1209,7 +1209,7 @@ untuk array.statis
 sowan "lib/mppt_daya.unll"
 
 ^^ 1. Fixed 3-slot Arena buffer for panel currents
-takdir.soft arus = [3]
+takdir.soft arus = [0, 0, 0]
 arus[1] = 9
 arus[2] = 14
 arus[3] = 11
@@ -1319,7 +1319,7 @@ sowan "lib/aqi_hitung.unll"
 
 ^^ 1. Validate balloon callsign with regex cocok
 takdir.soft callsign = "BALON-2026-A9"
-takdir.soft valid = cocok(callsign, "^BALON-[0-9]{4}-[A-Z][0-9]$")
+takdir.soft valid = cocok(callsign, "^BALON-[0-9][0-9][0-9][0-9]-[A-Z][0-9]$")
 takdir.soft readings = [18, 37, 162]
 takdir.soft status_aqi = kelas_aqi(readings[3])
 ketik("[CLI] Callsign=" + callsign + " valid=" + valid + " | PM2.5=" + readings[3] + " (" + status_aqi + ")")
@@ -1619,7 +1619,7 @@ untuk array.statis
 sowan "lib/biner_frame.unll"
 
 ^^ 静的アリーナ5MBバッファ（1始まり）
-takdir.soft hdr = [3]
+takdir.soft hdr = [0, 0, 0]
 hdr[1] = 165
 hdr[2] = 210
 hdr[3] = 255
@@ -1708,7 +1708,7 @@ untuk array.dinamis
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
-takdir.soft v_ring = [3]
+takdir.soft v_ring = [0, 0, 0]
 v_ring[1] = 47
 v_ring[2] = 51
 v_ring[3] = 50
@@ -2088,7 +2088,7 @@ pergi`,
 untuk array.statis
 sowan "lib/biner_frame.unll"
 
-takdir.soft tramas = [3]
+takdir.soft tramas = [0, 0, 0]
 tramas[1] = 175
 tramas[2] = 200
 tramas[3] = 250
@@ -2176,7 +2176,7 @@ untuk array.dinamis
 untuk array.statis
 sowan "lib/mppt_daya.unll"
 
-takdir.soft volt = [3]
+takdir.soft volt = [0, 0, 0]
 volt[1] = 48
 volt[2] = 50
 volt[3] = 52

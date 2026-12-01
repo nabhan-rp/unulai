@@ -235,6 +235,83 @@
         "Memperbaiki TIMEOUT pada jeda(\"20ms\")/jeda(\"40ms\")/jeda(\"50ms\")/jeda(\"60ms\") menjadi milidetik numerik jeda(20/40/50/60) dan menambahkan pragma untuk array.dinamis pada skrip buka_portal()+utas agar alokasi mutex bebas galat futex.",
         "Menambahkan extraFiles lib/helper_game.unll pada dbg_04_sowan_unul_rejected (static-864/884/904/924) dan melokalisasi seluruh 105 string cetakan/prompt bahasa Indonesia di baris EN/JA/ES."
       ]
+    },
+    {
+      "batch": "batch-R2",
+      "versions": [
+        "v1",
+        "v5"
+      ],
+      "auditedAt": "2026-12-01",
+      "status": "completed",
+      "files": [
+        "scripts/deep-static-codegen.ts",
+        "scripts/deep-static-other.ts",
+        "scripts/deep-static-v5-codegen.ts",
+        "scripts/deep-static-v5-other.ts"
+      ],
+      "rowRanges": [
+        "static-121 .. static-240",
+        "static-401 .. static-500"
+      ],
+      "totalRows": 220,
+      "executableRows": 187,
+      "conceptualQaRows": 33,
+      "before": {
+        "v1": {
+          "totalRows": 120,
+          "enkiPassed": 36,
+          "enkiFailed": 66,
+          "totalProblematicRows": 85,
+          "directAnuAccess": 12,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 29,
+          "safeUnulViolations": 4
+        },
+        "v5": {
+          "totalRows": 100,
+          "enkiPassed": 40,
+          "enkiFailed": 45,
+          "totalProblematicRows": 49,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 6
+        }
+      },
+      "after": {
+        "v1": {
+          "totalRows": 120,
+          "enkiPassed": 102,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        },
+        "v5": {
+          "totalRows": 100,
+          "enkiPassed": 85,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        }
+      },
+      "keyFixes": [
+        "v1: Menghapus seluruh 12 akses bebas variabel .anu (NAMA_SISTEM) dengan deklarasi resmi takdir.hard NAMA_SISTEM = tarik_rahasia(\"NAMA_SISTEM\") pada httpPostUtasTelemetry, modularUnllApp, dan pythonPostToSetor.",
+        "v1: Memperbaiki 66 gagal Enki C — menambahkan sowan \"lib/gui.unll\", cabang keluar aman pada siklus GUI/TUI agar bebas TIMEOUT, melengkapi extraFiles (.otim/.snul/.unll), menyelaraskan mode balik objek tampilkan_tui() + jalur node teks .anak_anak[1].isi, menabur log_a.imah/log_b.imah & benih biner >= 96B sebelum potong_biner/tulis_biner.",
+        "v1: Menghapus 4 pelanggaran Safe UNUL ku_with_array_dinamis (dynamicDomainImah memakai untuk array.statis murni) dan melokalisasi seluruh 29 kebocoran teks keluaran Indonesia pada baris EN/JA/ES via localizeV1CodeGen & localizeV1Other.",
+        "v5: Memperbaiki 3 pustaka .unll bermasalah (lib/dosis_obat.unll, lib/mppt_daya.unll, lib/aqi_hitung.unll: kecuali -> lain jika), memperbaiki inisialisasi array statis [2]/[3]/[4] -> [0,0]/[0,0,0]/[0,0,0,0], membungkus baca_biner() dengan ke_base64() dan tulis_biner() dengan dari_base64() (serta meluruskan penjelasan QA static-493), dan melengkapi extraFiles untuk seluruh 20 baris debugging static-466..485.",
+        "v5: Menghilangkan seluruh 6 pelanggaran Safe UNUL — 3 brace_quantifier_in_string ({4}/{2} -> [0-9] eksplisit di static-418, static-449, static-464) dan 3 large_num_with_ekspor (skala < 1.000.000 di static-402, static-442, static-467)."
+      ]
     }
   ]
 }

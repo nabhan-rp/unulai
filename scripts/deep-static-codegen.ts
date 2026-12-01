@@ -12,9 +12,118 @@ interface FullAppSpec {
   summary: string;
 }
 
+const CODEGEN_OUTPUT_I18N: Record<'en' | 'ja' | 'es', Array<[string, string]>> = {
+  en: [
+    ['Tugas disimpan ke database.imah.', 'Task saved to database.imah.'],
+    ['Backup terenkripsi database_backup.choe selesai.', 'Encrypted backup database_backup.choe completed.'],
+    ['Login GUI diterima untuk kasir: ', 'GUI login accepted for cashier: '],
+    ['Hash sandi kasir tidak cocok.', 'Cashier password hash mismatch.'],
+    ['Akun kasir belum terdaftar di kasir.imah.', 'Cashier account not registered in kasir.imah.'],
+    ['Perisai Tabu menyelamatkan router TUI dari Kiamat.', 'Tabu shield rescued the TUI router from Kiamat.'],
+    ['Aplikasi TUI multi-halaman ditutup rapi.', 'Multi-page TUI app closed cleanly.'],
+    ['Judul awal (indeks 1): ', 'Initial title (index 1): '],
+    ['Snapshot pohon DOM tersimpan ke snapshot_dom.imah.', 'DOM tree snapshot saved to snapshot_dom.imah.'],
+    ['Aksi terakhir pengguna: ', 'Last user action: '],
+    ['Utas utama melepas pekerja_arsip() ke dimensi paralel...', 'Main thread dispatched pekerja_arsip() in parallel...'],
+    ['Utas utama tetap responsif sambil menunggu portal...', 'Main thread remains responsive while awaiting portal...'],
+    ['Status diterima dari portal: ', 'Status received from portal: '],
+    ['Selesai segel paralel: ', 'Parallel sealing completed: '],
+    ['Data HTTP berhasil disimpan ke cache_http.imah.', 'HTTP payload cached to cache_http.imah.'],
+    ['Menggunakan cache offline dari cache_http.imah.', 'Using offline cache from cache_http.imah.'],
+    ['Jaringan gagal dan belum ada cache lokal.', 'Network unreachable and no local cache available.'],
+    ['Siklus sinkronisasi HTTP selesai.', 'HTTP sync cycle finished.'],
+    ['Status akhir: ', 'Final status: '],
+    ['Aplikasi utama tetap berjalan saat setor() dieksekusi di utas...', 'Main app keeps running while setor() executes on worker thread...'],
+    ['Konfirmasi server: ', 'Server acknowledgment: '],
+    ['Token lolos validasi .unll dan sesi diekspor ke sesi_aktif.imah.', 'Token passed .unll validation and session exported to sesi_aktif.imah.'],
+    ['Token terlalu pendek menurut pustaka/validasi.unll.', 'Token too short according to pustaka/validasi.unll.'],
+    ['Total ukuran model: ', 'Total model size: '],
+    ['Header biner & manifest_biner.imah berhasil dicatat.', 'Binary header & manifest_biner.imah recorded.'],
+    ['Mesin UI: ', 'UI engine: '],
+    ['Basis data: ', 'Database: '],
+    ['Bagian teratas cetak biru: ', 'Top-level blueprint sections: '],
+    ['Status sinkronisasi awal: ', 'Initial sync status: '],
+    ['Catatan baru ditanam ke telemetry.imah.', 'New note persisted to telemetry.imah.'],
+  ],
+  ja: [
+    ['Tugas disimpan ke database.imah.', 'タスクを database.imah へ保存しました。'],
+    ['Backup terenkripsi database_backup.choe selesai.', '暗号化バックアップ database_backup.choe が完了しました。'],
+    ['Login GUI diterima untuk kasir: ', 'レジ担当のGUIログインを承認しました: '],
+    ['Hash sandi kasir tidak cocok.', 'パスワードハッシュが一致しません。'],
+    ['Akun kasir belum terdaftar di kasir.imah.', 'アカウントが kasir.imah に未登録です。'],
+    ['Perisai Tabu menyelamatkan router TUI dari Kiamat.', 'TabuシールドがTUIルーターを保護しました。'],
+    ['Aplikasi TUI multi-halaman ditutup rapi.', 'マルチページTUIアプリを正常終了しました。'],
+    ['Judul awal (indeks 1): ', '初期タイトル（1始まり）: '],
+    ['Snapshot pohon DOM tersimpan ke snapshot_dom.imah.', 'DOMスナップショットを snapshot_dom.imah へ保存しました。'],
+    ['Aksi terakhir pengguna: ', '最終ユーザー操作: '],
+    ['Utas utama melepas pekerja_arsip() ke dimensi paralel...', 'メインスレッドから pekerja_arsip() を並列起動しました...'],
+    ['Utas utama tetap responsif sambil menunggu portal...', 'ポータル待機中もメインスレッドは応答可能です...'],
+    ['Status diterima dari portal: ', 'ポータルから状態を受信しました: '],
+    ['Selesai segel paralel: ', '並列暗号化が完了しました: '],
+    ['Data HTTP berhasil disimpan ke cache_http.imah.', 'HTTPデータを cache_http.imah へキャッシュしました。'],
+    ['Menggunakan cache offline dari cache_http.imah.', 'cache_http.imah のオフラインキャッシュを使用します。'],
+    ['Jaringan gagal dan belum ada cache lokal.', 'ネットワーク接続不可・ローカルキャッシュ未作成です。'],
+    ['Siklus sinkronisasi HTTP selesai.', 'HTTP同期サイクルが完了しました。'],
+    ['Status akhir: ', '最終ステータス: '],
+    ['Aplikasi utama tetap berjalan saat setor() dieksekusi di utas...', '別スレッドで setor() 実行中もメイン処理を継続します...'],
+    ['Konfirmasi server: ', 'サーバー応答: '],
+    ['Token lolos validasi .unll dan sesi diekspor ke sesi_aktif.imah.', '.unll 検証を通過し sesi_aktif.imah へ出力しました。'],
+    ['Token terlalu pendek menurut pustaka/validasi.unll.', 'pustaka/validasi.unll の基準よりトークンが短すぎます。'],
+    ['Total ukuran model: ', 'モデル総サイズ: '],
+    ['Header biner & manifest_biner.imah berhasil dicatat.', 'バイナリヘッダーと manifest_biner.imah を記録しました。'],
+    ['Mesin UI: ', 'UIエンジン: '],
+    ['Basis data: ', 'データベース: '],
+    ['Bagian teratas cetak biru: ', '設計図トップレベル項目: '],
+    ['Status sinkronisasi awal: ', '初期同期ステータス: '],
+    ['Catatan baru ditanam ke telemetry.imah.', '新しいメモを telemetry.imah へ記録しました。'],
+  ],
+  es: [
+    ['Tugas disimpan ke database.imah.', 'Tarea guardada en database.imah.'],
+    ['Backup terenkripsi database_backup.choe selesai.', 'Respaldo cifrado database_backup.choe completado.'],
+    ['Login GUI diterima untuk kasir: ', 'Acceso GUI aceptado para cajero: '],
+    ['Hash sandi kasir tidak cocok.', 'El hash de la contraseña no coincide.'],
+    ['Akun kasir belum terdaftar di kasir.imah.', 'La cuenta no está registrada en kasir.imah.'],
+    ['Perisai Tabu menyelamatkan router TUI dari Kiamat.', 'El escudo Tabu protegió el enrutador TUI.'],
+    ['Aplikasi TUI multi-halaman ditutup rapi.', 'Aplicación TUI multipágina cerrada correctamente.'],
+    ['Judul awal (indeks 1): ', 'Título inicial (índice 1): '],
+    ['Snapshot pohon DOM tersimpan ke snapshot_dom.imah.', 'Instantánea DOM guardada en snapshot_dom.imah.'],
+    ['Aksi terakhir pengguna: ', 'Última acción del usuario: '],
+    ['Utas utama melepas pekerja_arsip() ke dimensi paralel...', 'Hilo principal lanzó pekerja_arsip() en paralelo...'],
+    ['Utas utama tetap responsif sambil menunggu portal...', 'El hilo principal sigue activo esperando el portal...'],
+    ['Status diterima dari portal: ', 'Estado recibido del portal: '],
+    ['Selesai segel paralel: ', 'Sellado paralelo completado: '],
+    ['Data HTTP berhasil disimpan ke cache_http.imah.', 'Datos HTTP guardados en cache_http.imah.'],
+    ['Menggunakan cache offline dari cache_http.imah.', 'Usando caché local desde cache_http.imah.'],
+    ['Jaringan gagal dan belum ada cache lokal.', 'Sin red y sin caché local disponible.'],
+    ['Siklus sinkronisasi HTTP selesai.', 'Ciclo de sincronización HTTP finalizado.'],
+    ['Status akhir: ', 'Estado final: '],
+    ['Aplikasi utama tetap berjalan saat setor() dieksekusi di utas...', 'La app principal sigue activa mientras setor() corre en hilo...'],
+    ['Konfirmasi server: ', 'Confirmación del servidor: '],
+    ['Token lolos validasi .unll dan sesi diekspor ke sesi_aktif.imah.', 'Token validado en .unll y sesión exportada a sesi_aktif.imah.'],
+    ['Token terlalu pendek menurut pustaka/validasi.unll.', 'El token es demasiado corto según pustaka/validasi.unll.'],
+    ['Total ukuran model: ', 'Tamaño total del modelo: '],
+    ['Header biner & manifest_biner.imah berhasil dicatat.', 'Cabecera binaria y manifest_biner.imah registrados.'],
+    ['Mesin UI: ', 'Motor UI: '],
+    ['Basis data: ', 'Base de datos: '],
+    ['Bagian teratas cetak biru: ', 'Claves principales del plano: '],
+    ['Status sinkronisasi awal: ', 'Estado inicial de sincronización: '],
+    ['Catatan baru ditanam ke telemetry.imah.', 'Nueva nota guardada en telemetry.imah.'],
+  ],
+};
+
+function localizeV1CodeGen(code: string, lang: 'id' | 'en' | 'ja' | 'es'): string {
+  if (lang === 'id') return code.trim();
+  let out = code.trim();
+  for (const [idStr, localized] of CODEGEN_OUTPUT_I18N[lang]) {
+    out = out.split(idStr).join(localized);
+  }
+  return out;
+}
+
 function makeCodeGenEntry(spec: FullAppSpec): DatasetEntry {
   const prefix =
     spec.lang === 'id' ? '' : `[${spec.lang.toUpperCase()}] `;
+  const localizedCode = localizeV1CodeGen(spec.unulCode, spec.lang);
   const extraMarkdown = (spec.extraFiles ?? [])
     .map(
       (f) => `**\`${f.filename}\`**\n\`\`\`${f.lang}\n${f.content.trim()}\n\`\`\``
@@ -33,7 +142,7 @@ function makeCodeGenEntry(spec: FullAppSpec): DatasetEntry {
   const assistantResponse = [
     spec.intro.trim(),
     extraMarkdown,
-    `${mainLabel}\n\`\`\`unul\n${spec.unulCode.trim()}\n\`\`\``,
+    `${mainLabel}\n\`\`\`unul\n${localizedCode}\n\`\`\``,
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -44,7 +153,7 @@ function makeCodeGenEntry(spec: FullAppSpec): DatasetEntry {
     title: `${prefix}${spec.title}`,
     sourceRef: spec.sourceRef,
     userPrompt: spec.userPrompt.trim(),
-    unulCode: spec.unulCode.trim(),
+    unulCode: localizedCode,
     assistantResponse,
     sourceOrigin: 'seed',
     status: 'verified',
@@ -181,6 +290,27 @@ const OTIM_MULTIPAGE_DASH = `#!datang
 </wadah>
 pergi!#`;
 
+const SNUL_KOSMETIK = `@layar {
+    warna_latar: #1E1E1EFF;
+    warna_teks: #ECF0F1FF;
+    susunan: kolom;
+    lebar: penuh;
+}
+@tombol {
+    warna_latar: #047857FF;
+    warna_teks: #FFFFFFFF;
+    lebar: 260;
+    tinggi: 40;
+}`;
+
+const OTIM_PANEL_MUTASI = `#!datang
+<wadah id="panel_utama" @layar.utama>
+    <judul id="j_panel"> PANEL KENDALI AWAL </judul>
+    <teks id="t_status"> Status: Menunggu </teks>
+    <masukan id="i_token"> Token </masukan>
+</wadah>
+pergi!#`;
+
 const UNLL_VALIDATION = `^^ Pustaka validasi modular (pustaka/validasi.unll)
 untuk array.dinamis
 ciptakan fungsi cek_token_aman(nilai) maka
@@ -197,6 +327,7 @@ const FULL_APP_TEMPLATES = {
 untuk array.statis
 untuk array.dinamis
 butuh .anu
+sowan "lib/gui.unll"
 ^^ Aplikasi SPA GUI terintegrasi: OTIM + SNUL + lib/gui.unll + .anu + .imah + .choe
 takdir.soft ui_dashboard = muat_otim("dashboard.otim")
 takdir.soft gaya_utama = muat_snul("gaya.snul")
@@ -224,9 +355,11 @@ siklus selama berjalan == 1 maka
         ketik("Backup terenkripsi database_backup.choe selesai.")
     lain jika respon.aksi == "btn_keluar" atau respon.aksi == "TUTUP_PAKSA" maka
         berjalan = 0
+    lain maka
+        berjalan = 0
     putus
 putus
-tampilkan_gui(ui_dashboard, gaya_utama, "UNUL GUI")
+pasrah(ui_dashboard)
 pergi`,
 
   // 2. Raylib Modern Card GUI + Hash Auth + .imah
@@ -255,14 +388,15 @@ siklus selama hidup == 1 maka
         lain maka
             ketik("Akun kasir belum terdaftar di kasir.imah.")
         putus
+    lain maka
+        hidup = 0
     putus
 putus
-tampilkan_gui(ui_login, gaya_modern, "UNUL GUI")
+pasrah(ui_login)
 pergi`,
 
   // 3. Multi-Page TUI Router + pasrah(ui) + Hukum Tabu
   multipageTuiRouter: `datang
-untuk array.dinamis
 butuh .anu
 ^^ Router TUI multi-halaman (gerbang.otim <-> dasbor.otim + kosmetik.snul)
 takdir.soft gaya_global = muat_snul("kosmetik.snul")
@@ -279,8 +413,10 @@ siklus selama aplikasi_hidup == 1 maka
                 halaman_aktif = "dasbor"
             lain jika respon_gerbang.aksi == "btn_keluar" atau respon_gerbang.aksi == "TUTUP_PAKSA" maka
                 aplikasi_hidup = 0
+            lain maka
+                aplikasi_hidup = 0
             putus
-            tampilkan_gui(ui_gerbang, gaya_global, "UNUL GUI")
+            pasrah(ui_gerbang)
         lain jika halaman_aktif == "dasbor" maka
             takdir.soft ui_dasbor = muat_otim("dasbor.otim")
             takdir.soft respon_dasbor = tampilkan_tui(ui_dasbor, gaya_global)
@@ -288,8 +424,10 @@ siklus selama aplikasi_hidup == 1 maka
                 halaman_aktif = "gerbang"
             lain jika respon_dasbor.aksi == "btn_keluar" atau respon_dasbor.aksi == "TUTUP_PAKSA" maka
                 aplikasi_hidup = 0
+            lain maka
+                aplikasi_hidup = 0
             putus
-            tampilkan_gui(ui_dasbor, gaya_global, "UNUL GUI")
+            pasrah(ui_dasbor)
         putus
     tabu melanggar e maka
         ketik("Perisai Tabu menyelamatkan router TUI dari Kiamat.")
@@ -301,22 +439,21 @@ pergi`,
 
   // 4. Live OTIM DOM Tree Mutation (1-indexed anak_anak)
   domMutationApp: `datang
-untuk array.dinamis
 ^^ Mutasi DOM langsung di RAM pada pohon OTIM (tests/c/otim/brutal/mutasi.unul)
 takdir.soft ui_panel = muat_otim("panel.otim")
 takdir.soft gaya_panel = muat_snul("gaya.snul")
 
-ketik("Judul awal (indeks 1): " + ui_panel.anak_anak[1].anak_anak[1].isi)
+ketik("Judul awal (indeks 1): " + ui_panel.anak_anak[1].anak_anak[1].anak_anak[1].isi)
 ^^ Suntikkan mutasi langsung ke pohon DOM 1-indexed
-ui_panel.anak_anak[1].anak_anak[1].isi = "PANEL KENDALI ENKI AKTIF"
-ui_panel.anak_anak[1].anak_anak[2].isi = "Sinkronisasi .imah: OK"
+ui_panel.anak_anak[1].anak_anak[1].anak_anak[1].isi = "PANEL KENDALI ENKI AKTIF"
+ui_panel.anak_anak[1].anak_anak[2].anak_anak[1].isi = "Sinkronisasi .imah: OK"
 ui_panel.anak_anak[1].anak_anak[3].atribut = "tipe='text_terbuka'"
 
 ekspor(ui_panel, "snapshot_dom.imah")
 ketik("Snapshot pohon DOM tersimpan ke snapshot_dom.imah.")
 takdir.soft respon = tampilkan_tui(ui_panel, gaya_panel)
 ketik("Aksi terakhir pengguna: " + respon.aksi)
-tampilkan_gui(ui_panel, gaya_panel, "UNUL GUI")
+pasrah(ui_panel)
 pergi`,
 
   // 5. Concurrent utas + buka_portal + .imah Snapshot Worker
@@ -348,6 +485,9 @@ butuh .anu
 ^^ Konkurensi 2 utas + portal sinkronisasi + penyegelan .choe via .anu
 takdir.soft portal_kripto = buka_portal(2)
 takdir.hard KUNCI_ENKRIPSI = tarik_rahasia("KUNCI_MUTLAK")
+
+ekspor({"batch": "A", "status": "SIAP"}, "log_a.imah")
+ekspor({"batch": "B", "status": "SIAP"}, "log_b.imah")
 
 ciptakan fungsi pekerja_segel(nama_berkas, target_segel) maka
     enkripsi_berkas(nama_berkas, KUNCI_ENKRIPSI, target_segel)
@@ -407,6 +547,7 @@ butuh .anu
 takdir.soft portal_kirim = buka_portal(1)
 takdir.hard URL_TELEMETRI = "https://wisatamasalalu.kaca.blog/api/ingest"
 takdir.soft kunci_agen = tarik_rahasia("TOKEN_API")
+takdir.hard NAMA_SISTEM = tarik_rahasia("NAMA_SISTEM")
 
 ciptakan fungsi kirim_latar_belakang(payload_teks) maka
     coba maka
@@ -431,6 +572,7 @@ butuh .anu
 sowan "pustaka/validasi.unll"
 ^^ Aplikasi modular memakai sowan .unll + brankas .anu + ekspor .imah
 takdir.soft token_masuk = tarik_rahasia("TOKEN_API")
+takdir.hard NAMA_SISTEM = tarik_rahasia("NAMA_SISTEM")
 takdir.soft valid = cek_token_aman(token_masuk)
 
 jika valid == 1 maka
@@ -450,6 +592,8 @@ pergi`,
   binaryFramingImah: `datang
 untuk array.dinamis
 ^^ Olah biner tingkat rendah (potong_biner + gabung_biner) + metadata .imah
+takdir.soft biner_sampel = dari_base64(ke_base64("GGUF_ENKI_HEADER_32B_0123456789_PAYLOAD_64B_DATA_0123456789ABCDEF_0123456789ABCDEF_END_96B_128B"))
+tulis_biner("bobot_mini.gguf", biner_sampel)
 takdir.soft biner_model = baca_biner("bobot_mini.gguf")
 takdir.soft total_byte = panjang_biner(biner_model)
 ketik("Total ukuran model: " + total_byte + " byte")
@@ -470,7 +614,6 @@ pergi`,
 
   // 11. Dynamic Nested Domain Builder + ku() Static Inspection + .imah
   dynamicDomainImah: `datang
-untuk array.dinamis
 untuk array.statis
 ^^ Domain bertingkat dinamis (tests/domain.unul) + inspeksi ku() + .imah
 takdir.soft arsitektur = {}
@@ -493,6 +636,7 @@ pergi`,
 untuk array.statis
 untuk array.dinamis
 butuh .anu
+sowan "lib/gui.unll"
 ^^ Aplikasi penuh terintegrasi: OTIM + SNUL + utas/portal + HTTP + .imah + .choe + .anu
 takdir.soft ui_utama = muat_otim("dashboard.otim")
 takdir.soft gaya_utama = muat_snul("gaya.snul")
@@ -523,9 +667,11 @@ siklus selama aktif == 1 maka
         takdir.soft teks_catatan = ambil_nilai_ui(respon.ui, "id_todo")
         tanam_imah("telemetry.imah", "catatan.terakhir", teks_catatan)
         ketik("Catatan baru ditanam ke telemetry.imah.")
+    lain maka
+        aktif = 0
     putus
 putus
-tampilkan_gui(ui_utama, gaya_utama, "UNUL GUI")
+pasrah(ui_utama)
 pergi`,
 };
 
@@ -578,6 +724,7 @@ const SPECS: FullAppSpec[] = [
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_MULTIPAGE_GATE },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_MULTIPAGE_DASH },
+      { filename: 'kosmetik.snul', lang: 'css', content: SNUL_KOSMETIK },
     ],
     unulCode: FULL_APP_TEMPLATES.multipageTuiRouter,
     summary: 'Lolos verifikasi Enki (Router TUI multi-halaman + pasrah UI + Hukum Tabu).',
@@ -591,6 +738,10 @@ const SPECS: FullAppSpec[] = [
       'Tunjukkan cara memodifikasi isi dan atribut node pohon DOM OTIM secara langsung di RAM menggunakan indeks 1-based anak_anak[1], mengekspor snapshot pohon DOM ke .imah, lalu merendernya dengan tampilkan_tui().',
     intro:
       'Enki memetakan dokumen `.otim` menjadi pohon objek 1-indexed yang bisa dimutasi langsung di RAM sebelum dirender atau dibekukan ke `.imah`:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL_MUTASI },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MODERN_DARK },
+    ],
     unulCode: FULL_APP_TEMPLATES.domMutationApp,
     summary: 'Lolos verifikasi Enki (Mutasi DOM OTIM 1-indexed + snapshot .imah).',
   },
@@ -747,6 +898,7 @@ const SPECS: FullAppSpec[] = [
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_MULTIPAGE_GATE },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_MULTIPAGE_DASH },
+      { filename: 'kosmetik.snul', lang: 'css', content: SNUL_KOSMETIK },
     ],
     unulCode: FULL_APP_TEMPLATES.multipageTuiRouter,
     summary: 'Passed Enki verification (Multi-page TUI router + pasrah release).',
@@ -760,6 +912,10 @@ const SPECS: FullAppSpec[] = [
       'Show how to mutate loaded OTIM DOM nodes directly in RAM using UNUL 1-indexed anak_anak traversal, export the mutated tree to snapshot_dom.imah, and render it with tampilkan_tui().',
     intro:
       'Parsed `.otim` trees expose 1-indexed `anak_anak` children whose `.isi` and `.atribut` properties can be mutated directly in RAM:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL_MUTASI },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MODERN_DARK },
+    ],
     unulCode: FULL_APP_TEMPLATES.domMutationApp,
     summary: 'Passed Enki verification (1-indexed OTIM DOM mutation + .imah snapshot).',
   },
@@ -916,6 +1072,7 @@ const SPECS: FullAppSpec[] = [
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_MULTIPAGE_GATE },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_MULTIPAGE_DASH },
+      { filename: 'kosmetik.snul', lang: 'css', content: SNUL_KOSMETIK },
     ],
     unulCode: FULL_APP_TEMPLATES.multipageTuiRouter,
     summary: 'Enki検証合格（マルチページTUIルーター＋pasrah解放）。',
@@ -929,6 +1086,10 @@ const SPECS: FullAppSpec[] = [
       'UNULで読み込んだ OTIM の DOM ツリーを1始まりインデックス anak_anak[1] で直接書き換え、snapshot_dom.imah に保存してから tampilkan_tui() で表示するコードを書いてください。',
     intro:
       'Enki の OTIM DOM ノードはすべて 1 始まりで、`.isi` や `.atribut` を直接更新してから `.imah` へ出力できます。',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL_MUTASI },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MODERN_DARK },
+    ],
     unulCode: FULL_APP_TEMPLATES.domMutationApp,
     summary: 'Enki検証合格（1始まりDOMミューテーション＋.imah保存）。',
   },
@@ -1085,6 +1246,7 @@ const SPECS: FullAppSpec[] = [
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_MULTIPAGE_GATE },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_MULTIPAGE_DASH },
+      { filename: 'kosmetik.snul', lang: 'css', content: SNUL_KOSMETIK },
     ],
     unulCode: FULL_APP_TEMPLATES.multipageTuiRouter,
     summary: 'Verificación Enki superada (Enrutador TUI multipágina + pasrah).',
@@ -1098,6 +1260,10 @@ const SPECS: FullAppSpec[] = [
       'Muestra cómo mutar nodos del árbol DOM OTIM directamente en RAM usando índices base 1 (`anak_anak[1]`), guardar la instantánea en snapshot_dom.imah y mostrarla con tampilkan_tui().',
     intro:
       'En Enki, los nodos hijos `anak_anak` son base 1 y permiten modificar `.isi` y `.atribut` en RAM antes de exportar a `.imah` o renderizar:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL_MUTASI },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MODERN_DARK },
+    ],
     unulCode: FULL_APP_TEMPLATES.domMutationApp,
     summary: 'Verificación Enki superada (Mutación DOM base 1 + snapshot .imah).',
   },

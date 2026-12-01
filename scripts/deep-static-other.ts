@@ -13,17 +13,84 @@ interface DeepOtherSpec {
   summary: string;
 }
 
+const OTHER_OUTPUT_I18N: Record<'en' | 'ja' | 'es', Array<[string, string]>> = {
+  en: [
+    ['Form GUI berhasil dikirim.', 'GUI form submitted cleanly.'],
+    ['Hasil portal: ', 'Portal result: '],
+    ['Respons API disimpan ke respon_api.imah.', 'API response saved to respon_api.imah.'],
+    ['Gagal mengambil API, beralih ke mode offline.', 'API fetch failed, switching to offline mode.'],
+    ['Permintaan HTTP selesai.', 'HTTP request completed.'],
+    ['Balasan POST: ', 'POST response: '],
+    ['Status validasi modul .unll: ', 'Module .unll validation status: '],
+    ['Aksi tombol: ', 'Button action: '],
+    ['Ukuran asli: ', 'Original size: '],
+    ['Pustaka .unll berhasil dimuat tanpa Peringatan Dimensi.', 'Library .unll loaded without dimensional warning.'],
+    ['Aksi: ', 'Action: '],
+    ['Diterima dari portal: ', 'Received from portal: '],
+    ['Status server (', 'Server status ('],
+    ['Permintaan HTTP gagal, aplikasi tetap selamat berkat Hukum Tabu.', 'HTTP request failed, app survived via Hukum Tabu.'],
+    ['Pembersihan koneksi selesai.', 'Connection cleanup finished.'],
+    ['UI OTIM & KUNCI siap dipakai: ', 'OTIM UI & key ready: '],
+  ],
+  ja: [
+    ['Form GUI berhasil dikirim.', 'GUIフォームを正常に送信しました。'],
+    ['Hasil portal: ', 'ポータル結果: '],
+    ['Respons API disimpan ke respon_api.imah.', 'API応答を respon_api.imah へ保存しました。'],
+    ['Gagal mengambil API, beralih ke mode offline.', 'API取得に失敗したためオフラインモードへ切替えます。'],
+    ['Permintaan HTTP selesai.', 'HTTPリクエストが完了しました。'],
+    ['Balasan POST: ', 'POST応答: '],
+    ['Status validasi modul .unll: ', '.unllモジュール検証結果: '],
+    ['Aksi tombol: ', 'ボタン操作: '],
+    ['Ukuran asli: ', '元のサイズ: '],
+    ['Pustaka .unll berhasil dimuat tanpa Peringatan Dimensi.', '次元警告なしで .unll ライブラリを読み込みました。'],
+    ['Aksi: ', '操作: '],
+    ['Diterima dari portal: ', 'ポータルから受信: '],
+    ['Status server (', 'サーバーステータス ('],
+    ['Permintaan HTTP gagal, aplikasi tetap selamat berkat Hukum Tabu.', 'HTTP失敗時も Hukum Tabu により安全に継続しました。'],
+    ['Pembersihan koneksi selesai.', '接続クリーンアップが完了しました。'],
+    ['UI OTIM & KUNCI siap dipakai: ', 'OTIM UIと鍵の準備完了: '],
+  ],
+  es: [
+    ['Form GUI berhasil dikirim.', 'Formulario GUI enviado correctamente.'],
+    ['Hasil portal: ', 'Resultado del portal: '],
+    ['Respons API disimpan ke respon_api.imah.', 'Respuesta API guardada en respon_api.imah.'],
+    ['Gagal mengambil API, beralih ke mode offline.', 'Fallo al consultar la API, cambiando a modo sin conexión.'],
+    ['Permintaan HTTP selesai.', 'Solicitud HTTP finalizada.'],
+    ['Balasan POST: ', 'Respuesta POST: '],
+    ['Status validasi modul .unll: ', 'Estado de validación del módulo .unll: '],
+    ['Aksi tombol: ', 'Acción del botón: '],
+    ['Ukuran asli: ', 'Tamaño original: '],
+    ['Pustaka .unll berhasil dimuat tanpa Peringatan Dimensi.', 'Librería .unll cargada sin advertencia dimensional.'],
+    ['Aksi: ', 'Acción: '],
+    ['Diterima dari portal: ', 'Recibido del portal: '],
+    ['Status server (', 'Estado del servidor ('],
+    ['Permintaan HTTP gagal, aplikasi tetap selamat berkat Hukum Tabu.', 'Error HTTP controlado gracias a Hukum Tabu.'],
+    ['Pembersihan koneksi selesai.', 'Limpieza de conexión finalizada.'],
+    ['UI OTIM & KUNCI siap dipakai: ', 'UI OTIM y clave listas: '],
+  ],
+};
+
+function localizeV1Other(code: string, lang: 'id' | 'en' | 'ja' | 'es'): string {
+  if (lang === 'id') return code.trim();
+  let out = code.trim();
+  for (const [idStr, localized] of OTHER_OUTPUT_I18N[lang]) {
+    out = out.split(idStr).join(localized);
+  }
+  return out;
+}
+
 function makeOtherEntry(spec: DeepOtherSpec): DatasetEntry {
   const prefix = spec.lang === 'id' ? '' : `[${spec.lang.toUpperCase()}] `;
+  const localizedCode = spec.unulCode ? localizeV1Other(spec.unulCode, spec.lang) : undefined;
   const extraMarkdown = (spec.extraFiles ?? [])
     .map((f) => `**\`${f.filename}\`**\n\`\`\`${f.lang}\n${f.content.trim()}\n\`\`\``)
     .join('\n\n');
 
-  const assistantResponse = spec.unulCode
+  const assistantResponse = localizedCode
     ? [
         spec.intro.trim(),
         extraMarkdown,
-        `\`\`\`unul\n${spec.unulCode.trim()}\n\`\`\``,
+        `\`\`\`unul\n${localizedCode}\n\`\`\``,
       ]
         .filter(Boolean)
         .join('\n\n')
@@ -35,7 +102,7 @@ function makeOtherEntry(spec: DeepOtherSpec): DatasetEntry {
     title: `${prefix}${spec.title}`,
     sourceRef: spec.sourceRef,
     userPrompt: spec.userPrompt.trim(),
-    unulCode: spec.unulCode ? spec.unulCode.trim() : undefined,
+    unulCode: localizedCode,
     assistantResponse,
     sourceOrigin: 'seed',
     status: spec.category === 'qa' ? 'conceptual' : 'verified',
@@ -58,9 +125,11 @@ siklus selama aktif == 1 maka
         ketik("Form GUI berhasil dikirim.")
     lain jika respon.aksi == "btn_tutup" atau respon.aksi == "TUTUP_PAKSA" maka
         aktif = 0
+    lain maka
+        aktif = 0
     putus
 putus
-tampilkan_gui(ui, gaya, "UNUL GUI")
+pasrah(ui)
 pergi`,
 
   goChannelToPortal: `datang
@@ -104,6 +173,7 @@ butuh .anu
 ^^ Translasi Python requests.post() ke UNUL setor() + utas non-blocking
 takdir.soft portal_pos = buka_portal(1)
 takdir.hard URL_POST = "https://wisatamasalalu.kaca.blog/api/event"
+takdir.hard NAMA_SISTEM = tarik_rahasia("NAMA_SISTEM")
 
 ciptakan fungsi kirim_event(body) maka
     coba maka
@@ -129,19 +199,20 @@ ketik("Status validasi modul .unll: " + hasil)
 pergi`,
 
   jsDomMutationToOtim: `datang
-untuk array.dinamis
 ^^ Translasi document.getElementById().textContent ke mutasi pohon OTIM 1-indexed
 takdir.soft ui = muat_otim("panel.otim")
 takdir.soft gaya = muat_snul("gaya.snul")
-ui.anak_anak[1].anak_anak[1].isi = "JUDUL DIPERBARUI VIA DOM UNUL"
+ui.anak_anak[1].anak_anak[1].anak_anak[1].isi = "JUDUL DIPERBARUI VIA DOM UNUL"
 takdir.soft respon = tampilkan_tui(ui, gaya)
 ketik("Aksi tombol: " + respon.aksi)
-tampilkan_gui(ui, gaya, "UNUL GUI")
+pasrah(ui)
 pergi`,
 
   cBinarySliceToUnul: `datang
 untuk array.dinamis
 ^^ Translasi C fread/memcpy slice ke baca_biner/potong_biner/gabung_biner/tulis_biner
+takdir.soft benih = dari_base64(ke_base64("PKT_HDR_16B_0123BODY_48B_DATA_0123456789ABCDEF_0123456789ABCDEF_END"))
+tulis_biner("paket.bin", benih)
 takdir.soft mentah = baca_biner("paket.bin")
 takdir.soft kepala = potong_biner(mentah, 0, 16)
 takdir.soft tubuh = potong_biner(mentah, 16, 48)
@@ -151,7 +222,6 @@ ketik("Ukuran asli: " + panjang_biner(mentah) + " byte")
 pergi`,
 
   reactRouterToMultipageTui: `datang
-untuk array.dinamis
 ^^ Translasi state router React (page === "login" / "home") ke TUI Multi-Halaman UNUL
 takdir.soft gaya = muat_snul("kosmetik.snul")
 takdir.soft aktif = 1
@@ -165,8 +235,10 @@ siklus selama aktif == 1 maka
             rute = "dasbor"
         lain jika res_g.aksi == "TUTUP_PAKSA" maka
             aktif = 0
+        lain maka
+            aktif = 0
         putus
-        tampilkan_gui(ui_g, gaya, "UNUL GUI")
+        pasrah(ui_g)
     lain maka
         takdir.soft ui_d = muat_otim("dasbor.otim")
         takdir.soft res_d = tampilkan_tui(ui_d, gaya)
@@ -174,8 +246,10 @@ siklus selama aktif == 1 maka
             rute = "gerbang"
         lain jika res_d.aksi == "TUTUP_PAKSA" maka
             aktif = 0
+        lain maka
+            aktif = 0
         putus
-        tampilkan_gui(ui_d, gaya, "UNUL GUI")
+        pasrah(ui_d)
     putus
 putus
 pergi`,
@@ -201,6 +275,48 @@ const SNUL_MINI = `@wadah_kartu {
     tinggi: 40;
 }`;
 
+const UNLL_HELPER = `^^ Pustaka helper validasi (lib/helper.unll)
+ciptakan fungsi cek_token_aman(nilai) maka
+    jika panjang(nilai) >= 8 maka
+        pulang 1
+    lain maka
+        pulang 0
+    putus
+putus`;
+
+const OTIM_PANEL = `#!datang
+<wadah id="panel_utama" @wadah_kartu>
+    <judul id="j_panel"> PANEL DOM AWAL </judul>
+    <teks id="t_info"> Status: Siap </teks>
+</wadah>
+pergi!#`;
+
+const OTIM_GERBANG = `#!datang
+<wadah id="gerbang_utama" @layar>
+    <judul id="j_gerbang"> GERBANG LOGIN TUI </judul>
+    <tombol id="btn_masuk" @tombol> MASUK </tombol>
+</wadah>
+pergi!#`;
+
+const OTIM_DASBOR = `#!datang
+<wadah id="dasbor_utama" @layar>
+    <judul id="j_dasbor"> DASBOR TUI </judul>
+    <tombol id="btn_kunci" @tombol> KUNCI </tombol>
+</wadah>
+pergi!#`;
+
+const SNUL_KOSMETIK = `@layar {
+    warna_latar: #1E1E1EFF;
+    warna_teks: #ECF0F1FF;
+    susunan: kolom;
+}
+@tombol {
+    warna_latar: #047857FF;
+    warna_teks: #FFFFFFFF;
+    lebar: 200;
+    tinggi: 40;
+}`;
+
 const DEBUG_CODE = {
   fixSowanUnul: `datang
 untuk array.dinamis
@@ -210,14 +326,13 @@ ketik("Pustaka .unll berhasil dimuat tanpa Peringatan Dimensi.")
 pergi`,
 
   fixDomZeroIndex: `datang
-untuk array.dinamis
 ^^ Perbaikan: Pohon DOM anak_anak di OTIM selalu 1-indexed, bukan [0]
 takdir.soft ui = muat_otim("panel.otim")
 takdir.soft gaya = muat_snul("gaya.snul")
-ui.anak_anak[1].anak_anak[1].isi = "JUDUL AMAN 1-INDEXED"
+ui.anak_anak[1].anak_anak[1].anak_anak[1].isi = "JUDUL AMAN 1-INDEXED"
 takdir.soft res = tampilkan_tui(ui, gaya)
 ketik("Aksi: " + res.aksi)
-tampilkan_gui(ui, gaya, "UNUL GUI")
+pasrah(ui)
 pergi`,
 
   fixGuiMissingPutus: `datang
@@ -230,9 +345,11 @@ siklus selama hidup == 1 maka
     takdir.soft respon = tampilkan_gui(ui, gaya)
     jika respon.aksi == "btn_keluar" atau respon.aksi == "TUTUP_PAKSA" maka
         hidup = 0
+    lain maka
+        hidup = 0
     putus
 putus
-tampilkan_gui(ui, gaya, "UNUL GUI")
+pasrah(ui)
 pergi`,
 
   fixPortalMissingArrayPragma: `datang
@@ -346,6 +463,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Bagaimana menerjemahkan impor modul Python `from lib.helper import cek_token_aman` ke bahasa UNUL yang mematuhi aturan ekstensi pustaka?',
     intro:
       'Di UNUL, perintah `sowan` hanya menerima berkas pustaka berekstensi `.unll` (bukan `.unul` atau `.py`):',
+    extraFiles: [
+      { filename: 'lib/helper.unll', lang: 'unul', content: UNLL_HELPER },
+    ],
     unulCode: TRANS_CODE.pythonImportToSowan,
     summary: 'Lolos verifikasi Enki (Python import -> sowan .unll).',
   },
@@ -359,6 +479,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Terjemahkan mutasi DOM JavaScript (`document.getElementById("title").textContent = "..."`) ke mutasi pohon OTIM di UNUL memakai indeks berbasis 1.',
     intro:
       'Setelah `muat_otim()`, node anak diakses dengan `anak_anak[1]` (1-indexed) lalu teksnya diubah melalui properti `.isi`:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: TRANS_CODE.jsDomMutationToOtim,
     summary: 'Lolos verifikasi Enki (JS DOM -> OTIM anak_anak 1-indexed).',
   },
@@ -385,6 +509,11 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Terjemahkan pola navigasi dua halaman React (`route === "gerbang"` vs `"dasbor"`) ke aplikasi TUI UNUL memakai `muat_otim()`, `tampilkan_tui()`, dan `pasrah()`.',
     intro:
       'Di UNUL TUI, perpindahan halaman dikendalikan oleh variabel state `rute` di dalam `siklus selama aktif == 1 maka` disertai pelepasan memori `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'gerbang.otim', lang: 'xml', content: OTIM_GERBANG },
+      { filename: 'dasbor.otim', lang: 'xml', content: OTIM_DASBOR },
+      { filename: 'kosmetik.snul', lang: 'css', content: SNUL_KOSMETIK },
+    ],
     unulCode: TRANS_CODE.reactRouterToMultipageTui,
     summary: 'Lolos verifikasi Enki (React router -> TUI multipage UNUL).',
   },
@@ -456,6 +585,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Translate `from lib.helper import cek_token_aman` in Python into UNUL module loading while respecting Enki Sowan Radar rules.',
     intro:
       'UNUL restricts `sowan` strictly to `.unll` library files (or built-in modules like `gui`, `tui`, `matematika`):',
+    extraFiles: [
+      { filename: 'lib/helper.unll', lang: 'unul', content: UNLL_HELPER },
+    ],
     unulCode: TRANS_CODE.pythonImportToSowan,
     summary: 'Passed Enki verification (Python import -> sowan .unll).',
   },
@@ -469,6 +601,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Translate `document.getElementById("title").textContent = "..."` in JavaScript into UNUL OTIM DOM tree mutation with 1-based indexing.',
     intro:
       'Mutate `.isi` on the 1-indexed `anak_anak` children of a loaded `.otim` tree and free the tree with `pasrah(ui)` when done:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: TRANS_CODE.jsDomMutationToOtim,
     summary: 'Passed Enki verification (JS DOM -> OTIM tree mutation).',
   },
@@ -495,6 +631,11 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Translate a React two-view state router (`route === "gerbang"` / `"dasbor"`) into an UNUL multi-page TUI app using `muat_otim()`, `tampilkan_tui()`, and `pasrah()`.',
     intro:
       'Drive screen transitions with a `rute` variable inside `siklus selama aktif == 1 maka` and release each view with `pasrah()`:',
+    extraFiles: [
+      { filename: 'gerbang.otim', lang: 'xml', content: OTIM_GERBANG },
+      { filename: 'dasbor.otim', lang: 'xml', content: OTIM_DASBOR },
+      { filename: 'kosmetik.snul', lang: 'css', content: SNUL_KOSMETIK },
+    ],
     unulCode: TRANS_CODE.reactRouterToMultipageTui,
     summary: 'Passed Enki verification (React state router -> UNUL TUI).',
   },
@@ -566,6 +707,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Python の `from lib.helper import cek_token_aman` を、UNUL のライブラリ読み込み規則に沿った `sowan` 構文へ変換してください。',
     intro:
       'UNUL の `sowan` は `.unll` 拡張子専用のため、`lib/helper.unll` を指定して読み込みます。',
+    extraFiles: [
+      { filename: 'lib/helper.unll', lang: 'unul', content: UNLL_HELPER },
+    ],
     unulCode: TRANS_CODE.pythonImportToSowan,
     summary: 'Enki検証合格（Python import -> sowan .unll変換）。',
   },
@@ -579,6 +723,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'JavaScript の `document.getElementById(...).textContent = "..."` に相当するDOM更新を、UNUL の OTIM ツリー（1始まり `anak_anak`）で書いてください。',
     intro:
       'OTIM ツリーの子要素配列 `anak_anak` は 1 始まりであり、`.isi` を書き換えて即座に再描画できます。',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: TRANS_CODE.jsDomMutationToOtim,
     summary: 'Enki検証合格（JS DOM -> OTIM 1始まり変更）。',
   },
@@ -663,6 +811,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Traduce `from lib.helper import cek_token_aman` de Python al sistema de librerías de UNUL respetando la extensión permitida por `sowan`.',
     intro:
       'El comando `sowan` de Enki solo admite librerías `.unll` (o módulos estándar como `gui`/`tui`/`matematika`):',
+    extraFiles: [
+      { filename: 'lib/helper.unll', lang: 'unul', content: UNLL_HELPER },
+    ],
     unulCode: TRANS_CODE.pythonImportToSowan,
     summary: 'Verificación Enki superada (Python import -> sowan .unll).',
   },
@@ -676,6 +827,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Convierte `document.getElementById("title").textContent = "..."` de JavaScript a mutación directa de nodos OTIM `anak_anak[1]` en UNUL.',
     intro:
       'Recuerda que los hijos `anak_anak` del árbol OTIM están indexados desde 1 y se liberan con `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: TRANS_CODE.jsDomMutationToOtim,
     summary: 'Verificación Enki superada (JS DOM -> OTIM base 1).',
   },
@@ -689,6 +844,11 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Traduce un enrutador React entre pantalla de acceso y panel principal a una aplicación TUI multipágina UNUL usando `muat_otim()`, `tampilkan_tui()` y `pasrah()`.',
     intro:
       'Controla la vista activa con `rute` dentro de `siklus selama aktif == 1 maka` y libera cada interfaz con `pasrah()`:',
+    extraFiles: [
+      { filename: 'gerbang.otim', lang: 'xml', content: OTIM_GERBANG },
+      { filename: 'dasbor.otim', lang: 'xml', content: OTIM_DASBOR },
+      { filename: 'kosmetik.snul', lang: 'css', content: SNUL_KOSMETIK },
+    ],
     unulCode: TRANS_CODE.reactRouterToMultipageTui,
     summary: 'Verificación Enki superada (React router -> TUI multipágina UNUL).',
   },
@@ -707,6 +867,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Aplikasi modular saya memicu "Peringatan Dimensi: Pustaka DITOLAK!" saat menulis `sowan "lib/helper.unul"`. Bagaimana perbaikannya?',
     intro:
       'Sesuai Hukum Dasar UNUL, `sowan` hanya menerima berkas pustaka berekstensi `.unll`. Ganti nama pustaka menjadi `lib/helper.unll` lalu panggil `sowan "lib/helper.unll"`:',
+    extraFiles: [
+      { filename: 'lib/helper.unll', lang: 'unul', content: UNLL_HELPER },
+    ],
     unulCode: DEBUG_CODE.fixSowanUnul,
     summary: 'Lolos verifikasi Enki (perbaikan Peringatan Dimensi sowan .unll).',
   },
@@ -720,6 +883,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Saat memutasi teks pohon OTIM dengan `ui.anak_anak[0].anak_anak[0].isi = "..."`, nilai tidak berubah dan memicu galat batas indeks. Perbaiki kode tersebut.',
     intro:
       'Seluruh array dan daftar anak pohon OTIM (`anak_anak`) di Enki Engine berbasis indeks 1 (`[1]`), bukan `[0]`:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixDomZeroIndex,
     summary: 'Lolos verifikasi Enki (perbaikan DOM OTIM 1-indexed).',
   },
@@ -733,6 +900,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Event loop Raylib GUI saya gagal di parser Enki dengan pesan "Hukum Karma kehilangan ujung (putus)!" pada blok `siklus` dan `jika`. Berikan versi yang benar.',
     intro:
       'Pastikan setiap pembuka `maka` (baik pada `jika` di dalam maupun pada `siklus` di luar) memiliki pasangan penutup `putus` yang sejajar, lalu bebaskan memori dengan `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'utama.otim', lang: 'xml', content: OTIM_MINI },
+      { filename: 'modern.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixGuiMissingPutus,
     summary: 'Lolos verifikasi Enki (perbaikan putus di event loop GUI).',
   },
@@ -772,7 +943,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Aplikasi SPA GUI saya gagal memuat `dashboard.otim` dan melempar "Brankas .anu Terkunci!". Tunjukkan struktur `.otim` yang valid dan perbaikan `main.unul`.',
     intro:
       'Setiap berkas `.otim` wajib diapit gerbang `#!datang` dan `pergi!#`, sementara `main.unul` wajib menyertakan `butuh .anu` sebelum `tarik_rahasia()`:',
-    extraFiles: [{ filename: 'dashboard.otim', lang: 'xml', content: OTIM_MINI }],
+    extraFiles: [
+      { filename: 'dashboard.otim', lang: 'xml', content: OTIM_MINI },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixOtimBoundsAndAnu,
     summary: 'Lolos verifikasi Enki (perbaikan gerbang .otim + butuh .anu).',
   },
@@ -788,6 +962,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'My modular UNUL app fails with "Pustaka DITOLAK! Peringatan Dimensi" when executing `sowan "lib/helper.unul"`. How do I fix it?',
     intro:
       'Enki Sowan Radar strictly allows `.unll` library files (never `.unul`). Rename the module to `.unll` and import it via `sowan "lib/helper.unll"`:',
+    extraFiles: [
+      { filename: 'lib/helper.unll', lang: 'unul', content: UNLL_HELPER },
+    ],
     unulCode: DEBUG_CODE.fixSowanUnul,
     summary: 'Passed Enki verification (fixed sowan .unll extension).',
   },
@@ -801,6 +978,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Updating `ui.anak_anak[0].anak_anak[0].isi` fails to mutate the first OTIM element and causes an index error in Enki. Fix the code.',
     intro:
       'All arrays and OTIM DOM child lists (`anak_anak`) in UNUL are strictly 1-indexed. Change `[0]` to `[1]`:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixDomZeroIndex,
     summary: 'Passed Enki verification (fixed 1-indexed OTIM DOM mutation).',
   },
@@ -814,6 +995,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Enki parser throws "Hukum Karma kehilangan ujung (putus)!" in my `tampilkan_gui()` event loop. Provide the fixed GUI loop.',
     intro:
       'Close both the inner `jika ... maka` branch and the outer `siklus ... maka` loop with matching `putus` keywords, then release the UI with `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'utama.otim', lang: 'xml', content: OTIM_MINI },
+      { filename: 'modern.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixGuiMissingPutus,
     summary: 'Passed Enki verification (fixed missing putus in GUI loop).',
   },
@@ -853,7 +1038,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'My GUI app fails to parse `dashboard.otim` and crashes with "Brankas .anu Terkunci!". Show the valid `.otim` delimiters and fixed `main.unul`.',
     intro:
       'Wrap `.otim` markup with `#!datang` and `pergi!#`, and declare `butuh .anu` before calling `tarik_rahasia()`:',
-    extraFiles: [{ filename: 'dashboard.otim', lang: 'xml', content: OTIM_MINI }],
+    extraFiles: [
+      { filename: 'dashboard.otim', lang: 'xml', content: OTIM_MINI },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixOtimBoundsAndAnu,
     summary: 'Passed Enki verification (fixed .otim bounds + butuh .anu).',
   },
@@ -869,6 +1057,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       '`sowan "lib/helper.unul"` を実行すると Enki の Peringatan Dimensi エラーで拒否されます。正しい修正コードを示してください。',
     intro:
       '`sowan` は `.unll` 拡張子のライブラリ専用です。ファイルを `.unll` に変更して読み込みます。',
+    extraFiles: [
+      { filename: 'lib/helper.unll', lang: 'unul', content: UNLL_HELPER },
+    ],
     unulCode: DEBUG_CODE.fixSowanUnul,
     summary: 'Enki検証合格（sowan .unll 修正）。',
   },
@@ -882,6 +1073,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'OTIM DOM の更新で `ui.anak_anak[0].anak_anak[0].isi` が機能せずエラーになります。1始まりへ修正してください。',
     intro:
       'UNUL の `anak_anak` は 1 始まりインデックスのため、`[1]` に修正し終了時に `pasrah(ui)` で解放します。',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixDomZeroIndex,
     summary: 'Enki検証合格（OTIM 1始まり修正）。',
   },
@@ -895,6 +1090,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'GUI ループで "Hukum Karma kehilangan ujung (putus)!" が発生します。`siklus` と `jika` の閉じ忘れを直してください。',
     intro:
       '`jika ... maka` と `siklus ... maka` の両方に必ず `putus` を対応させます。',
+    extraFiles: [
+      { filename: 'utama.otim', lang: 'xml', content: OTIM_MINI },
+      { filename: 'modern.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixGuiMissingPutus,
     summary: 'Enki検証合格（GUIループ putus 修正）。',
   },
@@ -934,7 +1133,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       '`dashboard.otim` のパース失敗と `Brankas .anu Terkunci!` をまとめて解決する正しい構成を示してください。',
     intro:
       '`.otim` を `#!datang` 〜 `pergi!#` で囲み、`main.unul` に `butuh .anu` を明示します。',
-    extraFiles: [{ filename: 'dashboard.otim', lang: 'xml', content: OTIM_MINI }],
+    extraFiles: [
+      { filename: 'dashboard.otim', lang: 'xml', content: OTIM_MINI },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixOtimBoundsAndAnu,
     summary: 'Enki検証合格（.otim境界＋butuh .anu 修正）。',
   },
@@ -950,6 +1152,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Mi programa UNUL lanza "Pustaka DITOLAK!" al usar `sowan "lib/helper.unul"`. ¿Cómo se corrige?',
     intro:
       '`sowan` únicamente acepta archivos de librería `.unll`. Renombra el archivo y usa `sowan "lib/helper.unll"`:',
+    extraFiles: [
+      { filename: 'lib/helper.unll', lang: 'unul', content: UNLL_HELPER },
+    ],
     unulCode: DEBUG_CODE.fixSowanUnul,
     summary: 'Verificación Enki superada (corrección de sowan .unll).',
   },
@@ -963,6 +1168,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Al mutar `ui.anak_anak[0].anak_anak[0].isi` en OTIM ocurre un error de índice. Muestra la corrección base 1.',
     intro:
       'Los hijos `anak_anak` de OTIM siempre empiezan en `[1]`, nunca en `[0]`:',
+    extraFiles: [
+      { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixDomZeroIndex,
     summary: 'Verificación Enki superada (corrección DOM base 1).',
   },
@@ -976,6 +1185,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'El parser Enki devuelve "Hukum Karma kehilangan ujung (putus)!" en mi bucle `tampilkan_gui()`. Corrígelo.',
     intro:
       'Cierra tanto `jika ... maka` como `siklus ... maka` con su correspondiente `putus` y libera la vista con `pasrah(ui)`:',
+    extraFiles: [
+      { filename: 'utama.otim', lang: 'xml', content: OTIM_MINI },
+      { filename: 'modern.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixGuiMissingPutus,
     summary: 'Verificación Enki superada (corrección de putus en bucle GUI).',
   },
@@ -1015,7 +1228,10 @@ const OTHER_SPECS: DeepOtherSpec[] = [
       'Mi SPA GUI no analiza `dashboard.otim` y falla con "Brankas .anu Terkunci!". Muestra la corrección completa.',
     intro:
       'Asegúrate de encerrar `.otim` entre `#!datang` y `pergi!#` y declarar `butuh .anu` antes de `tarik_rahasia()`:',
-    extraFiles: [{ filename: 'dashboard.otim', lang: 'xml', content: OTIM_MINI }],
+    extraFiles: [
+      { filename: 'dashboard.otim', lang: 'xml', content: OTIM_MINI },
+      { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
+    ],
     unulCode: DEBUG_CODE.fixOtimBoundsAndAnu,
     summary: 'Verificación Enki superada (límites .otim + butuh .anu).',
   },
