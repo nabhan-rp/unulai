@@ -172,7 +172,7 @@ ciptakan fungsi cek_restok(daftar_nama, daftar_qty) maka
     pulang peringatan
 putus
 
-jika cari(BERKAS_DB) == 1 maka
+jika panjang(cari(BERKAS_DB)) > 0 maka
     coba maka
         takdir.soft muatan = impor(BERKAS_DB)
         takdir.soft total_warn = cek_restok(nama, muatan)
@@ -327,7 +327,7 @@ untuk array.dinamis
 takdir.hard PPN = 11
 
 ciptakan fungsi hitung_faktur(kode, nominal) maka
-    jika cocok(kode, "^INV-[0-9]{4}$") == 0 maka
+    jika cocok(kode, "^INV-[0-9][0-9][0-9][0-9]$") == 0 maka
         pulang [0, 0, "Format kode faktur tidak valid"]
     putus
     jika nominal <= 0 maka
@@ -1008,7 +1008,7 @@ takdir.hard SECRET_SIG = "BROKER_HMAC_V10"
 takdir.hard ARSIP_JOB = "broker_jobs.imah"
 
 ciptakan fungsi saring_imah_aman(berkas_s) maka
-    jika cari(berkas_s) == 0 maka pulang 0 putus
+    jika panjang(cari(berkas_s)) == 0 maka pulang 0 putus
     takdir.soft mentah_s = baca(berkas_s)
     jika cocok(mentah_s, "(eksekusi|hapus_berkas|evaluasi)") == 1 maka
         pulang 0
@@ -1058,10 +1058,10 @@ pergi`,
       ko: '3상태 서킷 브레이커(CLOSED/OPEN/HALF_OPEN)와 .imah 데드레터 큐를 갖춘 멀티 엔드포인트 REST 동기화기',
     },
     prompt: {
-      fr: 'Implémente un synchroniseur REST UNUL ultra-complexe gérant un circuit breaker à 3 états (`CLOSED`, `OPEN`, `HALF_OPEN`), `ubah()`/`ambil()` et une file morte `.imah`.',
-      de: 'Implementiere einen ultra-komplexen UNUL-REST-Synchronizer mit 3-stufigem Circuit Breaker (`CLOSED`, `OPEN`, `HALF_OPEN`), `ubah()`/`ambil()` und `.imah`-Dead-Letter-Queue.',
-      zh: '请用 UNUL 实现极高复杂度多端点 REST 同步器：具备三态熔断器、`ubah()`/`ambil()` 调用以及 `.imah` 死信队列持久化。',
-      ko: '3상태 서킷 브레이커(`CLOSED`/`OPEN`/`HALF_OPEN`), `ubah()`/`ambil()` 호출, `.imah` 데드레터 큐를 포함한 초고급 복잡 UNUL REST 동기화기를 구현해 주세요.',
+      fr: 'Implémente un synchroniseur REST UNUL ultra-complexe gérant un circuit breaker à 3 états (`CLOSED`, `OPEN`, `HALF_OPEN`), `setor()`/`ambil()` et une file morte `.imah`.',
+      de: 'Implementiere einen ultra-komplexen UNUL-REST-Synchronizer mit 3-stufigem Circuit Breaker (`CLOSED`, `OPEN`, `HALF_OPEN`), `setor()`/`ambil()` und `.imah`-Dead-Letter-Queue.',
+      zh: '请用 UNUL 实现极高复杂度多端点 REST 同步器：具备三态熔断器、`setor()`/`ambil()` 调用以及 `.imah` 死信队列持久化。',
+      ko: '3상태 서킷 브레이커(`CLOSED`/`OPEN`/`HALF_OPEN`), `setor()`/`ambil()` 호출, `.imah` 데드레터 큐를 포함한 초고급 복잡 UNUL REST 동기화기를 구현해 주세요.',
     },
     intro: {
       fr: 'Ouvre le circuit après 2 pannes consécutives pour éviter l effet avalanche, puis redirige les payloads restants vers la file morte `.imah`.',
@@ -1086,7 +1086,7 @@ ciptakan fungsi kirim_terlindungi(endpoint_c, beban_c) maka
         pulang 0
     putus
     coba maka
-        takdir.soft resp_c = ubah(endpoint_c, beban_c)
+        takdir.soft resp_c = setor(endpoint_c, beban_c)
         gagal_urut = 0
         status_cb = "CLOSED"
         ketik("[SYNC OK] " + endpoint_c + " -> " + resp_c)
@@ -1344,6 +1344,379 @@ pergi`,
   },
 ];
 
+const V10_CODEGEN_STR_MAP: Record<string, Record<V10Lang, string>> = {
+  '[ABAIKAN] Baris rusak #': {
+    fr: '[IGNORER] Ligne corrompue #',
+    de: '[IGNORIEREN] Fehlerhafte Zeile #',
+    zh: '[忽略] 损坏行 #',
+    ko: '[무시] 손상된 행 #',
+  },
+  'Ringkas -> 2xx:': {
+    fr: 'Resume -> 2xx:',
+    de: 'Uebersicht -> 2xx:',
+    zh: '汇总 -> 2xx:',
+    ko: '요약 -> 2xx:',
+  },
+  '[RESTOK] ': {
+    fr: '[REAPPRO] ',
+    de: '[NACHBESTELLEN] ',
+    zh: '[补货] ',
+    ko: '[재입고] ',
+  },
+  ' sisa=': {
+    fr: ' reste=',
+    de: ' bestand=',
+    zh: ' 剩余=',
+    ko: ' 잔여=',
+  },
+  '[AMAN] ': {
+    fr: '[OK] ',
+    de: '[SICHER] ',
+    zh: '[正常] ',
+    ko: '[정상] ',
+  },
+  'Total item perlu restok: ': {
+    fr: 'Total articles a reapprovisionner: ',
+    de: 'Artikel unter Mindestbestand: ',
+    zh: '需补货商品总数: ',
+    ko: '재입고 필요 품목 수: ',
+  },
+  'Gagal memuat database .imah.': {
+    fr: 'Echec du chargement de la base .imah.',
+    de: 'Laden der .imah-Datenbank fehlgeschlagen.',
+    zh: '加载 .imah 数据库失败。',
+    ko: '.imah 데이터베이스 로드에 실패했습니다.',
+  },
+  'Layanan aktif di ': {
+    fr: 'Service actif sur ',
+    de: 'Dienst aktiv auf ',
+    zh: '服务已监听于 ',
+    ko: '서비스 활성 주소: ',
+  },
+  'Format kode faktur tidak valid': {
+    fr: 'Format de code facture invalide',
+    de: 'Ungueltiges Rechnungsnummernformat',
+    zh: '发票编号格式无效',
+    ko: '송장 코드 형식이 올바르지 않습니다',
+  },
+  'Nominal wajib lebih besar dari nol': {
+    fr: 'Le montant doit etre superieur a zero',
+    de: 'Betrag muss groesser als null sein',
+    zh: '金额必须大于零',
+    ko: '금액은 0보다 커야 합니다',
+  },
+  '[SAH] ': {
+    fr: '[VALIDE] ',
+    de: '[GUELTIG] ',
+    zh: '[有效] ',
+    ko: '[유효] ',
+  },
+  '[TOLAK] ': {
+    fr: '[REFUSE] ',
+    de: '[ABGELEHNT] ',
+    zh: '[拒绝] ',
+    ko: '[거부] ',
+  },
+  '[ULANG #': {
+    fr: '[ESSAI #',
+    de: '[VERSUCH #',
+    zh: '[重试 #',
+    ko: '[재시도 #',
+  },
+  '] Koneksi gagal, jeda 1 detik...': {
+    fr: '] Echec de connexion, pause de 1 seconde...',
+    de: '] Verbindung fehlgeschlagen, warte 1 Sekunde...',
+    zh: '] 连接失败，等待 1 秒...',
+    ko: '] 연결 실패, 1초 대기 중...',
+  },
+  '[OFFLINE] Disimpan ke ': {
+    fr: '[HORS-LIGNE] Enregistre dans ',
+    de: '[OFFLINE] Gespeichert in ',
+    zh: '[离线] 已保存至 ',
+    ko: '[오프라인] 저장 완료: ',
+  },
+  'Masukkan sandi operator: ': {
+    fr: 'Saisissez le mot de passe operateur: ',
+    de: 'Operator-Passwort eingeben: ',
+    zh: '请输入操作员口令: ',
+    ko: '운영자 비밀번호 입력: ',
+  },
+  '[AKSES DIBERIKAN] Sesi tersegel di sesi_aktif.txt.choe': {
+    fr: '[ACCES ACCORDE] Session scellee dans sesi_aktif.choe',
+    de: '[ZUGRIFF GEWAEHRT] Sitzung versiegelt in sesi_aktif.choe',
+    zh: '[允许访问] 会话已密封至 sesi_aktif.choe',
+    ko: '[접근 허용] 세션이 sesi_aktif.choe에 봉인되었습니다',
+  },
+  '[AKSES DITOLAK] Kredensial tidak cocok.': {
+    fr: '[ACCES REFUSE] Identifiants invalides.',
+    de: '[ZUGRIFF VERWEIGERT] Zugangsdaten stimmen nicht ueberein.',
+    zh: '[拒绝访问] 凭据不匹配。',
+    ko: '[접근 거부] 자격 증명이 일치하지 않습니다.',
+  },
+  '[TRANSISI OK] ': {
+    fr: '[TRANSITION OK] ',
+    de: '[UEBERGANG OK] ',
+    zh: '[状态切换成功] ',
+    ko: '[상태 전이 성공] ',
+  },
+  'Tidak sah: ': {
+    fr: 'Interdit: ',
+    de: 'Unzulaessig: ',
+    zh: '非法流转: ',
+    ko: '허용되지 않음: ',
+  },
+  'Status akhir: ': {
+    fr: 'Statut final: ',
+    de: 'Endstatus: ',
+    zh: '最终状态: ',
+    ko: '최종 상태: ',
+  },
+  'Tersandi: ': {
+    fr: 'Chiffre: ',
+    de: 'Verschluesselt: ',
+    zh: '密文: ',
+    ko: '암호문: ',
+  },
+  'Pulih: ': {
+    fr: 'Restaure: ',
+    de: 'Wiederhergestellt: ',
+    zh: '还原: ',
+    ko: '복원: ',
+  },
+  ' | Integritas: ': {
+    fr: ' | Integrite: ',
+    de: ' | Integritaet: ',
+    zh: ' | 完整性: ',
+    ko: ' | 무결성: ',
+  },
+  '[TERVERIFIKASI] Rantai ': {
+    fr: '[VERIFIE] Chaine de ',
+    de: '[VERIFIZIERT] Kette aus ',
+    zh: '[已验证] 哈希链共 ',
+    ko: '[검증 완료] 해시 체인 ',
+  },
+  ' blok tersegel .choe': {
+    fr: ' blocs scellee en .choe',
+    de: ' Bloecken in .choe versiegelt',
+    zh: ' 个区块已密封为 .choe',
+    ko: '개 블록 .choe 봉인 완료',
+  },
+  '[GALAT] Penyegelan arsip gagal.': {
+    fr: '[ERREUR] Echec du scellement de l archive.',
+    de: '[FEHLER] Archivversiegelung fehlgeschlagen.',
+    zh: '[错误] 归档密封失败。',
+    ko: '[오류] 아카이브 봉인에 실패했습니다.',
+  },
+  '[PROD] Kirim JOB-': {
+    fr: '[PROD] Envoi JOB-',
+    de: '[PROD] Sende JOB-',
+    zh: '[生产] 发送 JOB-',
+    ko: '[생산] 전송 JOB-',
+  },
+  '[PROD-GALAT] Pengiriman terhenti aman.': {
+    fr: '[PROD-ERREUR] Envoi arrete en securite.',
+    de: '[PROD-FEHLER] Versand sicher gestoppt.',
+    zh: '[生产错误] 发送已安全中止。',
+    ko: '[생산 오류] 전송이 안전하게 중단되었습니다.',
+  },
+  '[KONS] Proses ': {
+    fr: '[CONS] Traitement ',
+    de: '[KONS] Verarbeite ',
+    zh: '[消费] 处理 ',
+    ko: '[소비] 처리 ',
+  },
+  '[KONS-GALAT] Penerimaan terhenti aman.': {
+    fr: '[CONS-ERREUR] Reception arretee en securite.',
+    de: '[KONS-FEHLER] Empfang sicher gestoppt.',
+    zh: '[消费错误] 接收已安全中止。',
+    ko: '[소비 오류] 수신이 안전하게 중단되었습니다.',
+  },
+  'Sinkronisasi portal selesai.': {
+    fr: 'Synchronisation du portal terminee.',
+    de: 'Portal-Synchronisation abgeschlossen.',
+    zh: 'Portal 同步完成。',
+    ko: '포털 동기화가 완료되었습니다.',
+  },
+  '[OTIM/SNUL] Memuat monitor.otim + monitor.snul': {
+    fr: '[OTIM/SNUL] Chargement de monitor.otim + monitor.snul',
+    de: '[OTIM/SNUL] Lade monitor.otim + monitor.snul',
+    zh: '[OTIM/SNUL] 正在加载 monitor.otim + monitor.snul',
+    ko: '[OTIM/SNUL] monitor.otim + monitor.snul 로드 중',
+  },
+  '[CLI] Laporan ringkas klaster:': {
+    fr: '[CLI] Rapport synthetique du cluster:',
+    de: '[CLI] Cluster-Kurzbericht:',
+    zh: '[CLI] 集群简要报告:',
+    ko: '[CLI] 클러스터 요약 보고서:',
+  },
+  '[PULIH OK] Tag=': {
+    fr: '[RESTAURE OK] Tag=',
+    de: '[WIEDERHERGESTELLT] Tag=',
+    zh: '[还原成功] 标签=',
+    ko: '[복원 완료] 태그=',
+  },
+  ' | Sidik cocok.': {
+    fr: ' | Empreinte valide.',
+    de: ' | Pruefsumme stimmt.',
+    zh: ' | 摘要匹配。',
+    ko: ' | 다이제스트 일치.',
+  },
+  '[KORUP] Sidik jari biner tidak cocok!': {
+    fr: '[CORROMPU] Empreinte binaire invalide!',
+    de: '[BESCHAEDIGT] Binaer-Pruefsumme stimmt nicht ueberein!',
+    zh: '[损坏] 二进制指纹校验不匹配！',
+    ko: '[손상] 바이너리 지문이 일치하지 않습니다!',
+  },
+  '[GALAT] Operasi kapsul biner gagal.': {
+    fr: '[ERREUR] Echec de l operation sur la capsule binaire.',
+    de: '[FEHLER] Binaerkapsel-Operation fehlgeschlagen.',
+    zh: '[错误] 二进制胶囊操作失败。',
+    ko: '[오류] 바이너리 캡슐 작업에 실패했습니다.',
+  },
+  '[BLOKIR] Aturan ': {
+    fr: '[BLOQUE] Regle ',
+    de: '[BLOCKIERT] Regel ',
+    zh: '[拦截] 规则 ',
+    ko: '[차단] 규칙 ',
+  },
+  ' ditolak oleh sandbox.': {
+    fr: ' rejetee par la sandbox.',
+    de: ' von der Sandbox abgelehnt.',
+    zh: ' 已被沙箱拒绝。',
+    ko: ' 이(가) 샌드박스에서 거부되었습니다.',
+  },
+  '[HASIL] ': {
+    fr: '[RESULTAT] ',
+    de: '[ERGEBNIS] ',
+    zh: '[结果] ',
+    ko: '[결과] ',
+  },
+  '[GALAT] Evaluasi gagal pada ': {
+    fr: '[ERREUR] Echec de l evaluation sur ',
+    de: '[FEHLER] Auswertung fehlgeschlagen fuer ',
+    zh: '[错误] 规则求值失败: ',
+    ko: '[오류] 규칙 평가 실패: ',
+  },
+  '] Selesai ': {
+    fr: '] Termine ',
+    de: '] Erledigt ',
+    zh: '] 完成 ',
+    ko: '] 완료 ',
+  },
+  '] Terisolasi aman oleh Hukum Tabu.': {
+    fr: '] Isole en securite par Hukum Tabu.',
+    de: '] Sicher durch Hukum Tabu isoliert.',
+    zh: '] 已被 Hukum Tabu 安全隔离。',
+    ko: '] Hukum Tabu로 안전하게 격리되었습니다.',
+  },
+  '] Cleanup worker tuntas.': {
+    fr: '] Nettoyage worker termine.',
+    de: '] Worker-Bereinigung abgeschlossen.',
+    zh: '] 工作线程清理完成。',
+    ko: '] 워커 정리가 완료되었습니다.',
+  },
+  '[BROKER] Seluruh 4 tugas diproses aman.': {
+    fr: '[BROKER] Les 4 taches ont ete traitees en securite.',
+    de: '[BROKER] Alle 4 Aufgaben sicher verarbeitet.',
+    zh: '[代理] 全部 4 项任务已安全处理。',
+    ko: '[브로커] 4개 작업이 모두 안전하게 처리되었습니다.',
+  },
+  '[BLOKIR] Berkas .imah tidak lolos skrining keamanan.': {
+    fr: '[BLOQUE] Le fichier .imah a echoue au controle securite.',
+    de: '[BLOCKIERT] .imah-Datei hat Sicherheitspruefung nicht bestanden.',
+    zh: '[拦截] .imah 文件未通过安全筛查。',
+    ko: '[차단] .imah 파일이 보안 검사를 통과하지 못했습니다.',
+  },
+  '[CB-OPEN] Dialihkan ke dead-letter: ': {
+    fr: '[CB-OPEN] Redirige vers dead-letter: ',
+    de: '[CB-OPEN] In Dead-Letter umgeleitet: ',
+    zh: '[CB-OPEN] 已转入死信队列: ',
+    ko: '[CB-OPEN] 데드레터 큐로 우회: ',
+  },
+  '[CB-TRIP] Sirkuit dibuka setelah ': {
+    fr: '[CB-TRIP] Circuit ouvert apres ',
+    de: '[CB-TRIP] Stromkreis geoeffnet nach ',
+    zh: '[CB-TRIP] 熔断器触发，累计失败次数: ',
+    ko: '[CB-TRIP] 서킷 오픈, 누적 실패 횟수: ',
+  },
+  ' gagal.': {
+    fr: ' echecs.',
+    de: ' Fehlschlaegen.',
+    zh: ' 次。',
+    ko: '회.',
+  },
+  '[CB-HALF] Percobaan ulang terbatas aktif.': {
+    fr: '[CB-HALF] Reessai limite actif.',
+    de: '[CB-HALF] Begrenzter Neuversuch aktiv.',
+    zh: '[CB-HALF] 已启用受限半开探测。',
+    ko: '[CB-HALF] 제한 재시도 모드가 활성화되었습니다.',
+  },
+  '[DLQ] Tersimpan ': {
+    fr: '[DLQ] Enregistre ',
+    de: '[DLQ] Gespeichert: ',
+    zh: '[DLQ] 已保存 ',
+    ko: '[DLQ] 저장됨: ',
+  },
+  ' paket untuk replay.': {
+    fr: ' paquets pour relecture.',
+    de: ' Pakete fuer Replay.',
+    zh: ' 个待重放数据包。',
+    ko: '개 리플레이 패킷.',
+  },
+  'Rata jendela terakhir=': {
+    fr: 'Moyenne derniere fenetre=',
+    de: 'Durchschnitt letztes Fenster=',
+    zh: '最近窗口均值=',
+    ko: '최근 윈도우 평균=',
+  },
+  ' | Anomali=': {
+    fr: ' | Anomalies=',
+    de: ' | Anomalien=',
+    zh: ' | 异常数=',
+    ko: ' | 이상치=',
+  },
+  '[ROTASI OK] ': {
+    fr: '[ROTATION OK] ',
+    de: '[ROTATION OK] ',
+    zh: '[轮换成功] ',
+    ko: '[키 순환 완료] ',
+  },
+  '[TOLAK KEBIJAKAN] ': {
+    fr: '[POLITIQUE REFUSEE] ',
+    de: '[RICHTLINIE ABGELEHNT] ',
+    zh: '[策略拒绝] ',
+    ko: '[정책 거부] ',
+  },
+  '[TERSEGEL] ': {
+    fr: '[SCELLE] ',
+    de: '[VERSIEGELT] ',
+    zh: '[已密封] ',
+    ko: '[봉인 완료] ',
+  },
+  ' rahasia aktif & diaudit (.choe).': {
+    fr: ' secrets actifs et audites (.choe).',
+    de: ' aktive Geheimnisse geprueft (.choe).',
+    zh: ' 项有效密钥已审计并密封 (.choe)。',
+    ko: '개 활성 시크릿 감사 및 봉인 완료 (.choe).',
+  },
+  '[GALAT] Penyegelan brankas gagal.': {
+    fr: '[ERREUR] Echec du scellement du coffre.',
+    de: '[FEHLER] Tresorversiegelung fehlgeschlagen.',
+    zh: '[错误] 保险库密封失败。',
+    ko: '[오류] 금고 봉인에 실패했습니다.',
+  },
+};
+
+function localizeV10CodeGen(code: string, lang: V10Lang): string {
+  let out = code;
+  for (const [src, map] of Object.entries(V10_CODEGEN_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V10_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
   let seq = 1;
@@ -1361,7 +1734,7 @@ export const DEEP_STATIC_V10_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
           userPrompt: arch.prompt[lang],
           intro: arch.intro[lang],
           extraFiles: arch.extraFiles,
-          unulCode: arch.unulCode.trim(),
+          unulCode: localizeV10CodeGen(arch.unulCode.trim(), lang),
           sourceRef: arch.sourceRef,
           summary: `V10 Multilingual (${tierLabel}) CodeGen Enki C [${lang.toUpperCase()}].`,
         })

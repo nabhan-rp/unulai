@@ -9,6 +9,7 @@ interface V10DebugArchetype {
   brokenUnul: string;
   diagnosis: Record<V10Lang, string>;
   fixedUnul: string;
+  extraFiles?: Array<{ filename: string; lang: string; content: string }>;
   sourceRef: string;
 }
 
@@ -64,9 +65,19 @@ pergi`,
       zh: 'Enki 维度法则严格限定 `sowan` 只能加载 `.unll` 库文件而禁止 `.unul` 入口脚本，需将导入目标更正为 `"lib/helper.unll"`。',
       ko: 'Enki 차원 법칙상 `sowan`은 `.unll` 라이브러리 전용이며 `.unul` 파일은 거부됩니다. 경로를 `"lib/helper.unll"`로 수정하세요.',
     },
+    extraFiles: [
+      {
+        filename: 'lib/helper.unll',
+        lang: 'unul',
+        content: `^^ lib/helper.unll
+ciptakan fungsi hitung_total(a, b) maka
+    pulang a + b
+putus`,
+      },
+    ],
     fixedUnul: `datang
 sowan "lib/helper.unll"
-ketik("Modul lib/helper.unll berhasil dimuat.")
+ketik("Modul lib/helper.unll berhasil dimuat: " + hitung_total(100, 20))
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/v10/dbg-semi-sowan',
   },
@@ -277,7 +288,7 @@ pergi`,
     },
     fixedUnul: `datang
 ciptakan fungsi impor_tersaring(jalur) maka
-    jika cari(jalur) == 0 maka pulang "KOSONG" putus
+    jika panjang(cari(jalur)) == 0 maka pulang "KOSONG" putus
     takdir.soft mentah = baca(jalur)
     jika cocok(mentah, "(eksekusi|hapus_berkas|evaluasi|kirim)") == 1 maka
         ketik("[BLOKIR KEAMANAN] Berkas .imah mencurigakan!")
@@ -388,6 +399,85 @@ pergi`,
   },
 ];
 
+const V10_DBG_STR_MAP: Record<string, Record<V10Lang, string>> = {
+  'Modul lib/helper.unll berhasil dimuat: ': {
+    fr: 'Module lib/helper.unll charge avec succes: ',
+    de: 'Modul lib/helper.unll erfolgreich geladen: ',
+    zh: '模块 lib/helper.unll 加载成功: ',
+    ko: '모듈 lib/helper.unll 로드 완료: ',
+  },
+  'Uji #': {
+    fr: 'Test #',
+    de: 'Pruefung #',
+    zh: '测试 #',
+    ko: '테스트 #',
+  },
+  'Brankas .anu berhasil diperbarui.': {
+    fr: 'Coffre .anu mis a jour avec succes.',
+    de: '.anu-Tresor erfolgreich aktualisiert.',
+    zh: '.anu 保险库已成功更新。',
+    ko: '.anu 금고가 성공적으로 업데이트되었습니다.',
+  },
+  'Gagal menulis ke brankas .anu.': {
+    fr: 'Echec d ecriture dans le coffre .anu.',
+    de: 'Schreiben in den .anu-Tresor fehlgeschlagen.',
+    zh: '写入 .anu 保险库失败。',
+    ko: '.anu 금고 쓰기에 실패했습니다.',
+  },
+  ' | Aktif: ': {
+    fr: ' | Actif: ',
+    de: ' | Aktiv: ',
+    zh: ' | 活跃: ',
+    ko: ' | 활성: ',
+  },
+  'Konfig: ': {
+    fr: 'Config: ',
+    de: 'Konfig: ',
+    zh: '配置: ',
+    ko: '설정: ',
+  },
+  '[BLOKIR KEAMANAN] Berkas .imah mencurigakan!': {
+    fr: '[BLOCAGE SECURITE] Fichier .imah suspect!',
+    de: '[SICHERHEITSSPERRE] Verdaechtige .imah-Datei!',
+    zh: '[安全拦截] 检测到可疑 .imah 文件！',
+    ko: '[보안 차단] 의심스러운 .imah 파일이 감지되었습니다!',
+  },
+  'Hasil aman: ': {
+    fr: 'Resultat securise: ',
+    de: 'Sicheres Ergebnis: ',
+    zh: '安全结果: ',
+    ko: '안전 결과: ',
+  },
+  '[TERIMA] ': {
+    fr: '[RECU] ',
+    de: '[EMPFANGEN] ',
+    zh: '[已接收] ',
+    ko: '[수신] ',
+  },
+  '[WORKER-AMAN] Kiamat terisolasi.': {
+    fr: '[WORKER-SUR] Erreur isolee.',
+    de: '[WORKER-SICHER] Fehler isoliert.',
+    zh: '[安全线程] 异常已隔离。',
+    ko: '[안전 워커] 오류가 격리되었습니다.',
+  },
+  'Slot awal (1-indexed): ': {
+    fr: 'Premier slot (1-indexed): ',
+    de: 'Erster Slot (1-indiziert): ',
+    zh: '首个槽位 (1-indexed): ',
+    ko: '첫 슬롯 (1-인덱스): ',
+  },
+};
+
+function localizeV10Debug(code: string, lang: V10Lang): string {
+  let out = code;
+  for (const [src, map] of Object.entries(V10_DBG_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V10_DEBUGGING_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
   let seq = 1;
@@ -410,7 +500,8 @@ export const DEEP_STATIC_V10_DEBUGGING_ENTRIES: DatasetEntry[] = (() => {
           title: `[V10 · ${tierLabel}] ${arch.title[lang]}`,
           userPrompt: promptMap[lang],
           intro: arch.diagnosis[lang],
-          unulCode: arch.fixedUnul.trim(),
+          extraFiles: arch.extraFiles,
+          unulCode: localizeV10Debug(arch.fixedUnul.trim(), lang),
           sourceRef: arch.sourceRef,
           summary: `V10 Multilingual (${tierLabel}) Debugging Enki C [${lang.toUpperCase()}].`,
         })

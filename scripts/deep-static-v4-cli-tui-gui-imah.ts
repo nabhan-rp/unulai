@@ -2193,7 +2193,7 @@ takdir.soft snul = muat_snul("gempa.snul")
 retas_memori_dom(ui, "mag_aktif", "PGA: " + sensor[3] + " gal")
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Perbaikan penutup pasrah pada Hukum Tabu + pragma array.statis lulus Enki.',
   }),
@@ -2235,7 +2235,7 @@ takdir.soft tema = muat_snul("cnc.snul")
 retas_memori_dom(ui, "jalur_gcode", antrean[1])
 ketik("[RAYLIB-GUI] Sinkron (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Perbaikan sowan .unll + 1-indexed pada validator CNC lulus audit Enki.',
   }),
@@ -2279,7 +2279,7 @@ takdir.soft tema = muat_snul("dingin.snul")
 retas_memori_dom(ui, "status_patuh", "AUDIT: " + status_rute)
 ketik("[RAYLIB-GUI] Aktif (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Perbaikan butuh .anu + takdir.soft pada audit rantai dingin lulus Enki.',
   }),
@@ -2318,7 +2318,7 @@ takdir.soft snul = muat_snul("pelabuhan.snul")
 retas_memori_dom(ui, "radar_kapal", ships[1])
 ketik("[RAYLIB-GUI] Active (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Fixed missing sowan gui and coba/tabu pasrah closure in AIS port app.',
   }),
@@ -2361,7 +2361,7 @@ takdir.soft snul = muat_snul("bio.snul")
 retas_memori_dom(ui, "pita_basa", rows[1])
 ketik("[RAYLIB-GUI] Rendered (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Fixed foreign Python syntax leakage and missing pragma in DNA FASTA app.',
   }),
@@ -2407,7 +2407,7 @@ takdir.soft tema = muat_snul("kereta.snul")
 retas_memori_dom(ui, "diagram_wesel", entries[1])
 ketik("[RAYLIB-GUI] Synced (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Fixed concurrent utas .imah race via buka_portal() and added pasrah(ui).',
   }),
@@ -2447,7 +2447,7 @@ takdir.soft snul = muat_snul("satelit.snul")
 retas_memori_dom(ui, "lintasan_langit", daftar_jadwal[1])
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Japanese satellite station pasrah + 1-indexed Kiamat fix verified by Enki.',
   }),
@@ -2491,7 +2491,7 @@ takdir.soft snul = muat_snul("hidro.snul")
 retas_memori_dom(ui, "panel_dosis", log[1])
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Japanese hydroponics pragma & sowan .unll fix verified by Enki.',
   }),
@@ -2534,7 +2534,7 @@ takdir.soft tema = muat_snul("pustaka.snul")
 retas_memori_dom(ui, "denda_total", "DENDA: Rp " + denda)
 ketik("[RAYLIB-GUI] OK (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Japanese RFID kiosk takdir.soft + pasrah(ui) fix verified by Enki.',
   }),
@@ -2576,7 +2576,7 @@ takdir.soft snul = muat_snul("lufs.snul")
 retas_memori_dom(ui, "status_clip", "PEAK: " + est)
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Spanish LUFS meter comment + pasrah + pragma Kiamat fix verified by Enki.',
   }),
@@ -2626,7 +2626,7 @@ takdir.soft snul = muat_snul("gempa.snul")
 retas_memori_dom(ui, "jejak_seismo", ev[1])
 ketik("[RAYLIB-GUI] OK (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Spanish seismic console sowan gui + cocokkan/putus fix verified by Enki.',
   }),
@@ -2668,7 +2668,7 @@ takdir.soft tema = muat_snul("dingin.snul")
 retas_memori_dom(ui, "tabel_rute", lotes[1])
 ketik("[RAYLIB-GUI] OK (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Spanish cold-chain butuh .anu + 1-indexed fix verified by Enki.',
   }),

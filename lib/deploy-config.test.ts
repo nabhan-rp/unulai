@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   normalizeBasePath,
   parsePortalRoute,
@@ -47,4 +49,40 @@ test('normalizes basePath and parses portal routes accurately', () => {
   });
   assert.deepEqual(parsePortalRoute('/playground'), { view: 'playground' });
   assert.deepEqual(parsePortalRoute('/studio'), { view: 'studio' });
+});
+
+test('Cloudflare Workers wrangler.toml and open-next.config.ts keep aligned R2 Regional Cache and bindings without DO', () => {
+  const root = process.cwd();
+  const wranglerToml = fs.readFileSync(path.join(root, 'wrangler.toml'), 'utf8');
+  const openNextConfig = fs.readFileSync(path.join(root, 'open-next.config.ts'), 'utf8');
+
+  const nameMatch = wranglerToml.match(/^name\s*=\s*"([^"]+)"/m);
+  assert.equal(nameMatch?.[1], 'unulai', 'Worker name must remain unulai');
+
+  assert.match(
+    wranglerToml,
+    /\[\[services\]\][\s\S]*?binding\s*=\s*"WORKER_SELF_REFERENCE"[\s\S]*?service\s*=\s*"unulai"/,
+    'WORKER_SELF_REFERENCE must match Worker name "unulai" to prevent API error 10143'
+  );
+  assert.match(wranglerToml, /binding\s*=\s*"ASSETS"/);
+  assert.match(wranglerToml, /binding\s*=\s*"ENKI_DB"[\s\S]*?database_name\s*=\s*"enki-bugs-db"/);
+  assert.match(wranglerToml, /binding\s*=\s*"ENKI_KV"/);
+  assert.match(wranglerToml, /binding\s*=\s*"ENKI_R2"[\s\S]*?bucket_name\s*=\s*"enki-bug-artifacts"/);
+  assert.match(
+    wranglerToml,
+    /binding\s*=\s*"NEXT_INC_CACHE_R2_BUCKET"[\s\S]*?bucket_name\s*=\s*"unulai-opennext-cache"/,
+    'NEXT_INC_CACHE_R2_BUCKET must bind to unulai-opennext-cache'
+  );
+  assert.doesNotMatch(
+    wranglerToml,
+    /\[durable_objects\]|DOQueueHandler|DOShardedTagCache/,
+    'wrangler.toml must not introduce Durable Objects for unulai'
+  );
+
+  assert.match(openNextConfig, /overrides\/incremental-cache\/r2-incremental-cache/);
+  assert.match(openNextConfig, /overrides\/incremental-cache\/regional-cache/);
+  assert.match(openNextConfig, /withRegionalCache\s*\(\s*r2IncrementalCache/);
+  assert.match(openNextConfig, /mode:\s*['"]long-lived['"]/);
+  assert.match(openNextConfig, /shouldLazilyUpdateOnCacheHit:\s*true/);
+  assert.doesNotMatch(openNextConfig, /doQueue|doShardedTagCache/);
 });

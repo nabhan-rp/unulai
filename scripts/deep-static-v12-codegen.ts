@@ -1460,6 +1460,150 @@ pergi`,
   },
 ];
 
+const V12_CG_STR_MAP: Record<string, Record<Exclude<V11AllLang, 'id'>, string>> = {
+  'GAGAL #': {
+    en: 'FAILED #',
+    ja: '失敗 #',
+    es: 'FALLO #',
+    fr: 'ECHEC #',
+    de: 'FEHLER #',
+    zh: '失败 #',
+    ko: '실패 #',
+    ar: 'فشل #',
+    jv: 'WURUNG #',
+    su: 'TEU_HASIL #',
+    hi: 'विफल #',
+  },
+  'Ringkasan: diproses=': {
+    en: 'Summary: processed=',
+    ja: '集計: 処理=',
+    es: 'Resumen: procesados=',
+    fr: 'Resume: traites=',
+    de: 'Zusammenfassung: verarbeitet=',
+    zh: '汇总: 已处理=',
+    ko: '요약: 처리=',
+    ar: 'الملخص: المعالج=',
+    jv: 'Ringkesan: diolah=',
+    su: 'Ringkesan: diolah=',
+    hi: 'सारांश: संसाधित=',
+  },
+  ' sukses=': {
+    en: ' ok=',
+    ja: ' 成功=',
+    es: ' exitos=',
+    fr: ' reussis=',
+    de: ' erfolg=',
+    zh: ' 成功=',
+    ko: ' 성공=',
+    ar: ' نجاح=',
+    jv: ' kasil=',
+    su: ' suksés=',
+    hi: ' सफल=',
+  },
+  ' gagal=': {
+    en: ' failed=',
+    ja: ' 失敗=',
+    es: ' fallos=',
+    fr: ' echecs=',
+    de: ' fehler=',
+    zh: ' 失败=',
+    ko: ' 실패=',
+    ar: ' فشل=',
+    jv: ' wurung=',
+    su: ' teu_hasil=',
+    hi: ' विफल=',
+  },
+  'VERIFIKASI_KRIPTO=COCOK': {
+    en: 'CRYPTO_VERIFY=MATCH',
+    ja: '暗号検証=一致',
+    es: 'VERIF_CRIPTO=COINCIDE',
+    fr: 'VERIF_CRYPTO=VALIDE',
+    de: 'KRYPTO_PRUEFUNG=OK',
+    zh: '加密校验=匹配',
+    ko: '암호_검증=일치',
+    ar: 'تحقق_التشفير=مطابق',
+    jv: 'VERIFIKASI_KRIPTO=COCOG',
+    su: 'VÉRIFIKASI_KRIPTO=COCOG',
+    hi: 'क्रिप्टो_सत्यापन=सफल',
+  },
+  'VERIFIKASI_KRIPTO=GAGAL': {
+    en: 'CRYPTO_VERIFY=MISMATCH',
+    ja: '暗号検証=不一致',
+    es: 'VERIF_CRIPTO=ERROR',
+    fr: 'VERIF_CRYPTO=ECHEC',
+    de: 'KRYPTO_PRUEFUNG=FEHLER',
+    zh: '加密校验=失败',
+    ko: '암호_검증=불일치',
+    ar: 'تحقق_التشفير=فشل',
+    jv: 'VERIFIKASI_KRIPTO=WURUNG',
+    su: 'VÉRIFIKASI_KRIPTO=TEU_COCOG',
+    hi: 'क्रिप्टो_सत्यापन=विफल',
+  },
+  ' LOLOS sisa=': {
+    en: ' ALLOWED left=',
+    ja: ' 許可 残=',
+    es: ' PERMITIDA resto=',
+    fr: ' AUTORISEE reste=',
+    de: ' ERLAUBT rest=',
+    zh: ' 放行 剩余=',
+    ko: ' 허용 잔여=',
+    ar: ' مسموح متبقي=',
+    jv: ' LOLOS turah=',
+    su: ' LOLOS sésa=',
+    hi: ' अनुमत शेष=',
+  },
+  ' DITOLAK sisa=': {
+    en: ' THROTTLED left=',
+    ja: ' 制限 残=',
+    es: ' LIMITADA resto=',
+    fr: ' REFUSEE reste=',
+    de: ' GEDROSSELT rest=',
+    zh: ' 限流 剩余=',
+    ko: ' 차단 잔여=',
+    ar: ' مرفوض متبقي=',
+    jv: ' KATOLAK turah=',
+    su: ' DITAMPIK sésa=',
+    hi: ' अवरुद्ध शेष=',
+  },
+  'Ringkasan: lolos=': {
+    en: 'Summary: allowed=',
+    ja: '集計: 許可=',
+    es: 'Resumen: permitidas=',
+    fr: 'Resume: autorisees=',
+    de: 'Zusammenfassung: erlaubt=',
+    zh: '汇总: 放行=',
+    ko: '요약: 허용=',
+    ar: 'الملخص: المقبول=',
+    jv: 'Ringkesan: lolos=',
+    su: 'Ringkesan: lolos=',
+    hi: 'सारांश: अनुमत=',
+  },
+  ' ditolak=': {
+    en: ' throttled=',
+    ja: ' 制限=',
+    es: ' limitadas=',
+    fr: ' refusees=',
+    de: ' gedrosselt=',
+    zh: ' 限流=',
+    ko: ' 차단=',
+    ar: ' المرفوض=',
+    jv: ' katolak=',
+    su: ' ditampik=',
+    hi: ' अवरुद्ध=',
+  },
+};
+
+function localizeV12CodeGen(code: string, lang: V11AllLang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [src, map] of Object.entries(V12_CG_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V12_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
   const entries: DatasetEntry[] = [];
   let seq = 1;
@@ -1475,7 +1619,7 @@ export const DEEP_STATIC_V12_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
           userPrompt: arch.prompt[lang],
           intro: arch.intro[lang],
           extraFiles: arch.extraFiles,
-          unulCode: arch.unulCode,
+          unulCode: localizeV12CodeGen(arch.unulCode, lang),
           summary: `V12 12-Bahasa (${lang.toUpperCase()}) · ${arch.key}`,
         })
       );

@@ -538,11 +538,53 @@ pergi`,
   },
 ];
 
+const V12_DBG_STR_MAP: Record<string, Record<Exclude<V11AllLang, 'id'>, string>> = {
+  '"IZIN_DIBERIKAN"': {
+    en: '"ACCESS_GRANTED"',
+    ja: '"アクセス許可"',
+    es: '"ACCESO_PERMITIDO"',
+    fr: '"ACCES_ACCORDE"',
+    de: '"ZUGRIFF_ERLAUBT"',
+    zh: '"允许访问"',
+    ko: '"접근_허용"',
+    ar: '"مسموح_بالوصول"',
+    jv: '"IDIN_DIWENEHAKE"',
+    su: '"IDIN_DIPASIHKEUN"',
+    hi: '"प्रवेश_अनुमत"',
+  },
+  '"DITOLAK"': {
+    en: '"ACCESS_DENIED"',
+    ja: '"アクセス拒否"',
+    es: '"ACCESO_DENEGADO"',
+    fr: '"ACCES_REFUSE"',
+    de: '"ZUGRIFF_ABGELEHNT"',
+    zh: '"拒绝访问"',
+    ko: '"접근_거부"',
+    ar: '"مرفوض"',
+    jv: '"KATOLAK"',
+    su: '"DITAMPIK"',
+    hi: '"प्रवेश_अस्वीकृत"',
+  },
+};
+
+function localizeV12Debug(code: string, lang: V11AllLang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [src, map] of Object.entries(V12_DBG_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V12_DEBUGGING_ENTRIES: DatasetEntry[] = (() => {
   const entries: DatasetEntry[] = [];
   let seq = 1;
   for (const arch of V12_DEBUG_ARCHETYPES) {
     for (const lang of V12_ALL_LANGS) {
+      const brokenLocalized = localizeV12Debug(arch.brokenCode, lang);
+      const fixedLocalized = localizeV12Debug(arch.fixedCode, lang);
       entries.push(
         makeV5Entry({
           id: `static-v12-dbg-${String(seq).padStart(3, '0')}`,
@@ -550,9 +592,9 @@ export const DEEP_STATIC_V12_DEBUGGING_ENTRIES: DatasetEntry[] = (() => {
           lang,
           title: `[${V12_BADGE[lang]}] ${arch.title[lang]}`,
           sourceRef: `${arch.sourceRef}/${lang}`,
-          userPrompt: makeV12DebugPrompt(lang, arch.tag, arch.brokenCode),
+          userPrompt: makeV12DebugPrompt(lang, arch.tag, brokenLocalized),
           intro: arch.diagnosis[lang],
-          unulCode: arch.fixedCode,
+          unulCode: fixedLocalized,
           summary: `V12 12-Bahasa (${lang.toUpperCase()}) · ${arch.key}`,
         })
       );

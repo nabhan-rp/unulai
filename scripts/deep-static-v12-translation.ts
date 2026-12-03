@@ -746,6 +746,33 @@ pergi`,
   },
 ];
 
+const V12_TR_STR_MAP: Record<string, Record<Exclude<V11AllLang, 'id'>, string>> = {
+  'Diterima: ': {
+    en: 'Received: ',
+    ja: '受信: ',
+    es: 'Recibido: ',
+    fr: 'Recu: ',
+    de: 'Empfangen: ',
+    zh: '已接收: ',
+    ko: '수신됨: ',
+    ar: 'المستلم: ',
+    jv: 'Katampa: ',
+    su: 'Ditampi: ',
+    hi: 'प्राप्त: ',
+  },
+};
+
+function localizeV12Translation(code: string, lang: V11AllLang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [src, map] of Object.entries(V12_TR_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V12_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
   const entries: DatasetEntry[] = [];
   let seq = 1;
@@ -760,7 +787,7 @@ export const DEEP_STATIC_V12_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
           sourceRef: `${arch.sourceRef}/${lang}`,
           userPrompt: makeV12TransPrompt(lang, arch.sourceLabel, arch.sourceFence, arch.sourceCode),
           intro: arch.mappingNote[lang]!,
-          unulCode: arch.unulCode,
+          unulCode: localizeV12Translation(arch.unulCode, lang),
           summary: `V12 12-Bahasa (${lang.toUpperCase()}) · ${arch.key}`,
         })
       );

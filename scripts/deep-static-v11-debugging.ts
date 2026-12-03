@@ -25,6 +25,7 @@ interface V11DebugNewArchetype {
   brokenCode: string;
   diagnosis: Record<V11NewLang, string>;
   fixedCode: string;
+  extraFiles?: Array<{ filename: string; lang: string; content: string }>;
   sourceRef: string;
 }
 
@@ -347,9 +348,19 @@ pergi`,
       su: 'Paréntah `sowan` dina Enki C ngan narima modul pustaka `.unll`, lain `.unul`.',
       hi: 'Enki C में `sowan` केवल `.unll` लाइब्रेरी फ़ाइलें स्वीकार करता है, `.unul` नहीं।',
     },
+    extraFiles: [
+      {
+        filename: 'lib/rumus.unll',
+        lang: 'unul',
+        content: `^^ lib/rumus.unll
+ciptakan fungsi kali_dua(x) maka
+    pulang x * 2
+putus`,
+      },
+    ],
     fixedCode: `datang
 sowan "lib/rumus.unll"
-ketik("Modul .unll dimuat aman")
+ketik("Modul .unll dimuat aman: " + kali_dua(21))
 pergi`,
     sourceRef: 'wisatamasalalu.kaca.blog/v11/dbg-new-sowan',
   },
@@ -476,6 +487,61 @@ pergi`,
   },
 ];
 
+const V11_DBG_NEW_STR_MAP: Record<string, Record<V11NewLang, string>> = {
+  'Berhasil ekspor status.imah': {
+    ar: 'تم تصدير status.imah بنجاح',
+    jv: 'Kasil ekspor status.imah',
+    su: 'Suksés ékspor status.imah',
+    hi: 'status.imah सफलतापूर्वक निर्यात किया गया',
+  },
+  'Panjang kunci: ': {
+    ar: 'طول المفتاح: ',
+    jv: 'Dawane kunci: ',
+    su: 'Panjang konci: ',
+    hi: 'कुंजी की लंबाई: ',
+  },
+  'Modul .unll dimuat aman: ': {
+    ar: 'تم تحميل وحدة .unll بأمان: ',
+    jv: 'Modul .unll dimuat aman: ',
+    su: 'Modul .unll dimuat aman: ',
+    hi: '.unll मॉड्यूल सुरक्षित लोड हुआ: ',
+  },
+  'Balasan: ': {
+    ar: 'الرد: ',
+    jv: 'Wangsulan: ',
+    su: 'Waleran: ',
+    hi: 'प्रतिक्रिया: ',
+  },
+  '[TABU] Gagal kirim: ': {
+    ar: '[TABU] تعذر الإرسال: ',
+    jv: '[TABU] Wurung ngirim: ',
+    su: '[TABU] Teu hasil ngirim: ',
+    hi: '[TABU] भेजने में विफल: ',
+  },
+  'Kota pertama: ': {
+    ar: 'المدينة الأولى: ',
+    jv: 'Kutha kapisan: ',
+    su: 'Kota kahiji: ',
+    hi: 'पहला शहर: ',
+  },
+  'Jumlah baru: ': {
+    ar: 'القيمة الجديدة: ',
+    jv: 'Gunggung anyar: ',
+    su: 'Jumlah anyar: ',
+    hi: 'नया मान: ',
+  },
+};
+
+function localizeV11DebugNew(code: string, lang: V11NewLang): string {
+  let out = code;
+  for (const [src, map] of Object.entries(V11_DBG_NEW_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V11_DEBUGGING_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
   let seq = 1;
@@ -515,7 +581,8 @@ export const DEEP_STATIC_V11_DEBUGGING_ENTRIES: DatasetEntry[] = (() => {
           sourceRef: arch.sourceRef,
           userPrompt: makeDebugPrompt(lang, arch.tag, arch.brokenCode),
           intro: arch.diagnosis[lang],
-          unulCode: arch.fixedCode,
+          extraFiles: arch.extraFiles,
+          unulCode: localizeV11DebugNew(arch.fixedCode, lang),
           summary: `V11 4-new-language Enki C verified debugging (${lang.toUpperCase()} · ${arch.tag}).`,
         })
       );

@@ -11,6 +11,10 @@ compatibility_flags = ["nodejs_compat"]
 directory = ".open-next/assets"
 binding = "ASSETS"
 
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "unulai"
+
 [[d1_databases]]
 binding = "ENKI_DB"
 database_name = "enki-bugs-db"
@@ -24,3 +28,10 @@ id = "320d99128ac644e08de33f2a427d5cdc"
 [[r2_buckets]]
 binding = "ENKI_R2"
 bucket_name = "enki-bug-artifacts"
+
+[[r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "unulai-opennext-cache"
+
+[observability]
+enabled = true

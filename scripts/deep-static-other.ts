@@ -129,7 +129,7 @@ siklus selama aktif == 1 maka
         aktif = 0
     putus
 putus
-pasrah(ui)
+pasrah ui
 pergi`,
 
   goChannelToPortal: `datang
@@ -205,7 +205,7 @@ takdir.soft gaya = muat_snul("gaya.snul")
 ui.anak_anak[1].anak_anak[1].anak_anak[1].isi = "JUDUL DIPERBARUI VIA DOM UNUL"
 takdir.soft respon = tampilkan_tui(ui, gaya)
 ketik("Aksi tombol: " + respon.aksi)
-pasrah(ui)
+pasrah ui
 pergi`,
 
   cBinarySliceToUnul: `datang
@@ -238,7 +238,7 @@ siklus selama aktif == 1 maka
         lain maka
             aktif = 0
         putus
-        pasrah(ui_g)
+        pasrah ui_g
     lain maka
         takdir.soft ui_d = muat_otim("dasbor.otim")
         takdir.soft res_d = tampilkan_tui(ui_d, gaya)
@@ -249,7 +249,7 @@ siklus selama aktif == 1 maka
         lain maka
             aktif = 0
         putus
-        pasrah(ui_d)
+        pasrah ui_d
     putus
 putus
 pergi`,
@@ -332,7 +332,7 @@ takdir.soft gaya = muat_snul("gaya.snul")
 ui.anak_anak[1].anak_anak[1].anak_anak[1].isi = "JUDUL AMAN 1-INDEXED"
 takdir.soft res = tampilkan_tui(ui, gaya)
 ketik("Aksi: " + res.aksi)
-pasrah(ui)
+pasrah ui
 pergi`,
 
   fixGuiMissingPutus: `datang
@@ -349,7 +349,7 @@ siklus selama hidup == 1 maka
         hidup = 0
     putus
 putus
-pasrah(ui)
+pasrah ui
 pergi`,
 
   fixPortalMissingArrayPragma: `datang

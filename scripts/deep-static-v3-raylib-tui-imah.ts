@@ -1582,7 +1582,7 @@ takdir.soft tema = muat_snul("bursa.snul")
 retas_memori_dom(ui, "kanvas_lilin", baris_aktif)
 ketik("[RAYLIB-GUI] Aman dengan tema " + tema)
 tampilkan_gui(ui, tema, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Perbaikan bug indeks 0 impor() + coba/tabu + pasrah(ui) lolos audit Enki.',
   }),
@@ -1625,7 +1625,7 @@ takdir.soft snul = muat_snul("gudang.snul")
 retas_memori_dom(ui, "zona_a", "ZONA-A: " + beban_zona[1] + "%")
 ketik("[RAYLIB-GUI] Sinkron (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Perbaikan sowan .unll + pragma untuk array.statis pada aplikasi gudang lulus Enki.',
   }),
@@ -1669,7 +1669,7 @@ takdir.soft snul = muat_snul("medis.snul")
 retas_memori_dom(ui, "gelombang_ecg", rekam[1])
 ketik("[RAYLIB-GUI] Active (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Fixed missing butuh .anu & takdir.hard mutation in medical Raylib+TUI app.',
   }),
@@ -1715,7 +1715,7 @@ takdir.soft tema = muat_snul("radar.snul")
 retas_memori_dom(ui, "histogram_latensi", daftar[1])
 ketik("[RAYLIB-GUI] Rendered (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Fixed missing sowan gui and serialized utas .imah writes via buka_portal().',
   }),
@@ -1756,7 +1756,7 @@ takdir.soft tema = muat_snul("synth.snul")
 retas_memori_dom(ui, "matriks_langkah", pola[1])
 ketik("[RAYLIB-GUI] 正常描画 (" + tema + ")")
 tampilkan_gui(ui, tema, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Japanese Kiamat fix for missing pragma, putus, and pasrah(ui) verified by Enki.',
   }),
@@ -1796,7 +1796,7 @@ takdir.soft snul = muat_snul("drone.snul")
 retas_memori_dom(ui, "alt_drone", "ALT: " + wp_alt[1] + " m")
 ketik("[RAYLIB-GUI] HUD回復 (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Japanese drone HUD 1-indexed + .imah cold-start fix verified by Enki.',
   }),
@@ -1841,7 +1841,7 @@ retas_memori_dom(ui, "daya_pv", "PV: 60 kW")
 retas_memori_dom(ui, "grafik_beban", catatan[1])
 ketik("[RAYLIB-GUI] Activo (" + snul + ")")
 tampilkan_gui(ui, snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Spanish solar console foreign-syntax + pasrah(ui) Kiamat fix verified by Enki.',
   }),
@@ -1878,7 +1878,7 @@ cocokkan modo maka
         retas_memori_dom(ui, "daftar_artifak", artifak[1])
         ketik("[RAYLIB-GUI] " + snul)
         tampilkan_gui(ui, snul, "UNUL GUI")
-        pasrah(ui)
+        pasrah ui
     putus
     lain maka
         ketik(artifak[1])

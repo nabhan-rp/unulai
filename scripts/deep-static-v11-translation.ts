@@ -622,6 +622,59 @@ pergi`,
   },
 ];
 
+const V11_TR_STR_MAP: Record<string, Record<Exclude<V11AllLang, 'id'>, string>> = {
+  '[GAGAL] ': {
+    en: '[FAILED] ',
+    ja: '[失敗] ',
+    es: '[FALLO] ',
+    fr: '[ECHEC] ',
+    de: '[FEHLER] ',
+    zh: '[失败] ',
+    ko: '[실패] ',
+    ar: '[فشل] ',
+    jv: '[WURUNG] ',
+    su: '[TEU HASIL] ',
+    hi: '[विफल] ',
+  },
+  'Kode hasil: ': {
+    en: 'Result code: ',
+    ja: '結果コード: ',
+    es: 'Codigo resultado: ',
+    fr: 'Code resultat: ',
+    de: 'Ergebniscode: ',
+    zh: '返回状态码: ',
+    ko: '결과 코드: ',
+    ar: 'رمز النتيجة: ',
+    jv: 'Kode asil: ',
+    su: 'Kodeu hasil: ',
+    hi: 'परिणाम कोड: ',
+  },
+  'Tersimpan dengan panjang token: ': {
+    en: 'Saved with token length: ',
+    ja: 'トークン長で保存完了: ',
+    es: 'Guardado con longitud de token: ',
+    fr: 'Enregistre avec longueur de jeton: ',
+    de: 'Gespeichert mit Token-Laenge: ',
+    zh: '已保存，令牌长度: ',
+    ko: '저장 완료, 토큰 길이: ',
+    ar: 'تم الحفظ بطول الرمز: ',
+    jv: 'Kasimpen kanthi dawane token: ',
+    su: 'Disimpen kalawan panjang token: ',
+    hi: 'टोकन लंबाई के साथ सहेजा गया: ',
+  },
+};
+
+function localizeV11Translation(code: string, lang: V11AllLang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [src, map] of Object.entries(V11_TR_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V11_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
   let seq = 1;
@@ -640,7 +693,7 @@ export const DEEP_STATIC_V11_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
           sourceRef: arch.sourceRef,
           userPrompt: makeTransPrompt(lang, arch.sourceLabel, arch.sourceFence, arch.sourceCode),
           intro: arch.mappingNote[lang],
-          unulCode: arch.unulCode,
+          unulCode: localizeV11Translation(arch.unulCode, lang),
           summary: `V11 12-language Enki C verified translation (${lang.toUpperCase()}).`,
         })
       );
@@ -661,7 +714,7 @@ export const DEEP_STATIC_V11_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
           sourceRef: arch.sourceRef,
           userPrompt: makeTransPrompt(lang, arch.sourceLabel, arch.sourceFence, arch.sourceCode),
           intro: arch.mappingNote[lang],
-          unulCode: arch.unulCode,
+          unulCode: localizeV11Translation(arch.unulCode, lang),
           summary: `V11 4-new-language Enki C verified translation (${lang.toUpperCase()}).`,
         })
       );

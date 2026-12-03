@@ -1541,37 +1541,51 @@ pergi`,
     title: 'Deploy Statis & Ekspor Template Mintlify',
     group: 'Referensi & Deploy',
     description:
-      'Panduan lengkap men-deploy dokumentasi UNUL ke GitHub Pages, Netlify, Vercel, dan Cloudflare Pages, dilengkapi generator docs.json bergaya Mintlify dan README.md siap pakai.',
-    keywords: ['deploy', 'mintlify', 'github pages', 'netlify', 'vercel', 'cloudflare pages', 'docs.json', 'readme'],
-    readingMinutes: 5,
-    sourceFiles: ['README.MD'],
-    lead: 'Anda dapat langsung mempublikasikan portal dokumentasi ini ke penyedia hosting statis/edge favorit Anda atau mengekspor berkas docs.json & README.md siap commit ke repositori wisatamasalalu/unul.',
+      'Panduan lengkap men-deploy portal UNUL AI ke Cloudflare Workers (@opennextjs/cloudflare dengan R2 Incremental + Regional Cache), GitHub Pages, Netlify, dan Vercel, dilengkapi generator docs.json bergaya Mintlify dan README.md siap pakai.',
+    keywords: [
+      'deploy',
+      'mintlify',
+      'github pages',
+      'netlify',
+      'vercel',
+      'cloudflare workers',
+      'cloudflare pages',
+      'opennext',
+      'wrangler',
+      'r2 cache',
+      'docs.json',
+      'readme',
+    ],
+    readingMinutes: 6,
+    sourceFiles: ['wrangler.toml', 'open-next.config.ts', 'scripts/smart-build.mjs', 'README.MD'],
+    lead: 'Anda dapat langsung mempublikasikan portal UNUL AI ini ke Cloudflare Workers (dengan OpenNext R2 Incremental + Regional Cache), Vercel, Netlify, GitHub Pages, atau mengekspor paket docs.json & MDX Mintlify siap pakai.',
     showDeployExport: true,
     sections: [
       {
         id: 'auto-config-multi-platform',
         heading: 'Auto-Konfigurasi Lintas Platform via .env.example',
         paragraphs: [
-          'Portal dokumentasi UNUL kini dilengkapi detektor lingkungan otomatis di next.config.ts yang membaca variabel DEPLOY_TARGET, NEXT_PUBLIC_BASE_PATH, dan NEXT_PUBLIC_ENABLE_AI. Dengan nilai bawaan DEPLOY_TARGET=auto, satu basis kode yang sama otomatis menyesuaikan mode build untuk GitHub Pages, Vercel, Netlify, Cloudflare Pages, maupun server AI Studio.',
+          'Portal dokumentasi UNUL kini dilengkapi detektor lingkungan otomatis di next.config.ts dan scripts/smart-build.mjs yang membaca variabel DEPLOY_TARGET, WORKERS_CI, NEXT_PUBLIC_BASE_PATH, dan NEXT_PUBLIC_ENABLE_AI. Dengan nilai bawaan DEPLOY_TARGET=auto, satu basis kode yang sama otomatis menyesuaikan mode build untuk Cloudflare Workers (OpenNext), GitHub Pages, Vercel, Netlify, maupun server AI Studio.',
+          'Khusus pada Cloudflare Workers (Worker unulai), adaptor @opennextjs/cloudflare dikonfigurasi memakai r2IncrementalCache yang dibungkus withRegionalCache (mode "long-lived", shouldLazilyUpdateOnCacheHit: true) dengan binding NEXT_INC_CACHE_R2_BUCKET ke bucket unulai-opennext-cache serta WORKER_SELF_REFERENCE ke "unulai" (bebas galat API Cloudflare 10143). Seluruh 31 chunk dataset statis (.jsonl.txt) dan arsip ZIP disajikan langsung oleh binding ASSETS di edge, sementara API /api/engine/* memakai D1 (ENKI_DB), KV (ENKI_KV), dan R2 (ENKI_R2) secara dinamis sehingga tidak memerlukan Durable Objects.',
         ],
         callout: {
           variant: 'tip',
-          title: 'Navigasi Klien Bebas RSC & Kompatibel Static Export',
-          body: 'Seluruh tautan internal memakai navigasi History API sisi-klien tanpa background fetch RSC payload, sehingga aman dari galat jaringan iframe sekaligus bekerja instan di hosting statis seperti GitHub Pages.',
+          title: 'R2 Incremental + Regional Cache Tanpa Durable Objects',
+          body: 'Jika Anda men-deploy ke Worker dengan nama berbeda di akun Cloudflare Anda, pastikan nilai name dan WORKER_SELF_REFERENCE di wrangler.toml diubah identik mengikuti nama Worker tujuan, serta pastikan bucket R2 untuk NEXT_INC_CACHE_R2_BUCKET sudah tersedia di dashboard Cloudflare.',
         },
       },
       {
         id: 'perbandingan-hosting',
-        heading: 'Opsi Deployment: GitHub Pages, Netlify, Vercel & Cloudflare Pages',
+        heading: 'Opsi Deployment: Cloudflare Workers, Vercel, Netlify & GitHub Pages',
         paragraphs: [
-          'Pilih strategi deployment sesuai kebutuhan fitur: gunakan Next.js full-stack (Vercel / Cloudflare / Netlify) jika ingin tetap menjalankan Asisten AI Gemini di server, atau gunakan GitHub Pages static export / paket ZIP MDX Mintlify untuk dokumentasi statis murni.',
+          'Pilih strategi deployment sesuai kebutuhan fitur: gunakan Next.js full-stack (Cloudflare Workers OpenNext / Vercel / Netlify) jika ingin tetap menjalankan Asisten AI Gemini dan Enki Bug Tracker di server, atau gunakan GitHub Pages static export / paket ZIP MDX Mintlify untuk dokumentasi statis murni.',
         ],
         table: {
           headers: ['Platform', 'Deteksi Otomatis', 'Output Build', 'Status Fitur AI Server'],
           rows: [
+            ['Cloudflare Workers', 'WORKERS_CI=1 (OpenNext)', '.open-next/worker.js + assets', 'Aktif Penuh (Workers + R2 Regional Cache + D1/KV)'],
             ['Vercel', 'VERCEL=1 (auto)', 'standalone / Next.js', 'Aktif Penuh (Serverless / Edge)'],
             ['Netlify', 'NETLIFY=true (auto)', '@netlify/plugin-nextjs', 'Aktif Penuh (Netlify Functions)'],
-            ['Cloudflare Pages', 'CF_PAGES=1 (auto)', 'Pages Functions / Next', 'Aktif Penuh (Pages Functions)'],
             ['GitHub Pages', 'GITHUB_ACTIONS=true / DEPLOY_TARGET=github-pages', 'out/ (output: export)', 'Mode Statis (Kiamat Lab, Cari, SVG & ZIP aktif)'],
             ['Mintlify Cloud', 'Langsung dari repo GitHub', 'docs.json + *.mdx', 'Built-in Mintlify'],
           ],
@@ -2016,13 +2030,42 @@ jobs:
 }`,
   },
   cloudflare: {
-    label: 'Cloudflare Pages',
+    label: 'Cloudflare Workers (OpenNext)',
     filename: 'wrangler.toml',
     language: 'toml',
-    code: `name = "unul-docs"
-compatibility_date = "2025-05-01"
+    code: `name = "unulai"
+main = ".open-next/worker.js"
+compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".vercel/output/static"`,
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "unulai"
+
+[[d1_databases]]
+binding = "ENKI_DB"
+database_name = "enki-bugs-db"
+database_id = "<D1_DATABASE_ID>"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "ENKI_KV"
+id = "<KV_NAMESPACE_ID>"
+
+[[r2_buckets]]
+binding = "ENKI_R2"
+bucket_name = "enki-bug-artifacts"
+
+[[r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "unulai-opennext-cache"
+
+[observability]
+enabled = true`,
   },
 };
 

@@ -1221,6 +1221,201 @@ pergi`,
   },
 ];
 
+const V11_CG_ALL_STR_MAP: Record<string, Record<Exclude<V11AllLang, 'id'>, string>> = {
+  'Lewati data rusak: ': {
+    en: 'Skipping malformed reading: ',
+    ja: '破損データをスキップ: ',
+    es: 'Omitiendo lectura corrupta: ',
+    fr: 'Donnee corrompue ignoree: ',
+    de: 'Fehlerhaften Messwert uebersprungen: ',
+    zh: '跳过损坏数据: ',
+    ko: '손상된 데이터 건너뜀: ',
+    ar: 'تجاوز قراءة تالفة: ',
+    jv: 'Liwati data bubar: ',
+    su: 'Liwat data ruksak: ',
+    hi: 'खराब डेटा छोड़ा गया: ',
+  },
+  '[OK] Arsip tersegel: audit_harian.choe | sidik=': {
+    en: '[OK] Archive sealed: audit_harian.choe | digest=',
+    ja: '[OK] アーカイブ封印完了: audit_harian.choe | 要約=',
+    es: '[OK] Archivo sellado: audit_harian.choe | huella=',
+    fr: '[OK] Archive scellee: audit_harian.choe | empreinte=',
+    de: '[OK] Archiv versiegelt: audit_harian.choe | pruefsumme=',
+    zh: '[OK] 归档已密封: audit_harian.choe | 摘要=',
+    ko: '[OK] 아카이브 봉인 완료: audit_harian.choe | 다이제스트=',
+    ar: '[OK] تم ختم الأرشيف: audit_harian.choe | البصمة=',
+    jv: '[OK] Arsip kasegel: audit_harian.choe | sidik=',
+    su: '[OK] Arsip kaségel: audit_harian.choe | sidik=',
+    hi: '[OK] आर्काइव सील हुआ: audit_harian.choe | डाइजेस्ट=',
+  },
+  '[TABU] Gagal menyegel arsip: ': {
+    en: '[TABU] Failed to seal archive: ',
+    ja: '[TABU] アーカイブ封印に失敗: ',
+    es: '[TABU] Error al sellar archivo: ',
+    fr: '[TABU] Echec du scellement de l archive: ',
+    de: '[TABU] Archivversiegelung fehlgeschlagen: ',
+    zh: '[TABU] 归档密封失败: ',
+    ko: '[TABU] 아카이브 봉인 실패: ',
+    ar: '[TABU] تعذر ختم الأرشيف: ',
+    jv: '[TABU] Wurung nyegel arsip: ',
+    su: '[TABU] Teu hasil nyégel arsip: ',
+    hi: '[TABU] आर्काइव सील करने में विफल: ',
+  },
+  '[OK] Terkirim: ': {
+    en: '[OK] Sent: ',
+    ja: '[OK] 送信完了: ',
+    es: '[OK] Enviado: ',
+    fr: '[OK] Envoye: ',
+    de: '[OK] Gesendet: ',
+    zh: '[OK] 已发送: ',
+    ko: '[OK] 전송 완료: ',
+    ar: '[OK] تم الإرسال: ',
+    jv: '[OK] Kakirim: ',
+    su: '[OK] Kakirim: ',
+    hi: '[OK] भेजा गया: ',
+  },
+  '[DLQ] Tersimpan ke dead_letter.imah karena: ': {
+    en: '[DLQ] Saved to dead_letter.imah due to: ',
+    ja: '[DLQ] 失敗により dead_letter.imah に保存: ',
+    es: '[DLQ] Guardado en dead_letter.imah por: ',
+    fr: '[DLQ] Enregistre dans dead_letter.imah suite a: ',
+    de: '[DLQ] In dead_letter.imah gesichert wegen: ',
+    zh: '[DLQ] 已转存至 dead_letter.imah，原因: ',
+    ko: '[DLQ] 다음 오류로 dead_letter.imah에 저장: ',
+    ar: '[DLQ] تم الحفظ في dead_letter.imah بسبب: ',
+    jv: '[DLQ] Kasimpen ing dead_letter.imah jalaran: ',
+    su: '[DLQ] Disimpen kana dead_letter.imah sabab: ',
+    hi: '[DLQ] इस कारण dead_letter.imah में सहेजा गया: ',
+  },
+  'Status kirim=': {
+    en: 'Send status=',
+    ja: '送信状態=',
+    es: 'Estado envio=',
+    fr: 'Statut envoi=',
+    de: 'Sendestatus=',
+    zh: '发送状态=',
+    ko: '전송 상태=',
+    ar: 'حالة الإرسال=',
+    jv: 'Status kirim=',
+    su: 'Status kirim=',
+    hi: 'प्रेषण स्थिति=',
+  },
+  '=== MONITOR KONFIGURASI ENKI ===': {
+    en: '=== ENKI CONFIG MONITOR ===',
+    ja: '=== ENKI 設定モニター ===',
+    es: '=== MONITOR CONFIG ENKI ===',
+    fr: '=== MONITEUR CONFIG ENKI ===',
+    de: '=== ENKI KONFIG-MONITOR ===',
+    zh: '=== ENKI 配置监控 ===',
+    ko: '=== ENKI 설정 모니터 ===',
+    ar: '=== مراقب إعدادات ENKI ===',
+    jv: '=== MONITOR SETELAN ENKI ===',
+    su: '=== MONITOR SETÉLAN ENKI ===',
+    hi: '=== ENKI कॉन्फ़िग मॉनिटर ===',
+  },
+  'Total parameter aktif: ': {
+    en: 'Active parameters: ',
+    ja: '有効パラメータ数: ',
+    es: 'Parametros activos: ',
+    fr: 'Parametres actifs: ',
+    de: 'Aktive Parameter: ',
+    zh: '生效参数数: ',
+    ko: '활성 파라미터 수: ',
+    ar: 'عدد الإعدادات النشطة: ',
+    jv: 'Cacahe parameter urip: ',
+    su: 'Jumlah paraméter aktip: ',
+    hi: 'सक्रिय पैरामीटर: ',
+  },
+  'Daftar kunci:': {
+    en: 'Key list:',
+    ja: 'キー一覧:',
+    es: 'Lista de claves:',
+    fr: 'Liste des cles:',
+    de: 'Schluesselliste:',
+    zh: '键名列表:',
+    ko: '키 목록:',
+    ar: 'قائمة المفاتيح:',
+    jv: 'Dhaptar kunci:',
+    su: 'Daptar konci:',
+    hi: 'कुंजी सूची:',
+  },
+};
+
+const V11_CG_NEW_STR_MAP: Record<string, Record<V11NewLang, string>> = {
+  '[LOGIN OK] Selamat datang ': {
+    ar: '[LOGIN OK] أهلاً بك ',
+    jv: '[LOGIN OK] Sugeng rawuh ',
+    su: '[LOGIN OK] Wilujeng sumping ',
+    hi: '[LOGIN OK] स्वागत है ',
+  },
+  '[DITOLAK] Sandi tidak cocok': {
+    ar: '[مرفوض] كلمة المرور غير متطابقة',
+    jv: '[KATOLAK] Sandi ora cocog',
+    su: '[DITAMPIK] Sandi teu cocog',
+    hi: '[अस्वीकृत] पासवर्ड मेल नहीं खाता',
+  },
+  ' sisa_token=': {
+    ar: ' المتبقي=',
+    jv: ' turah_token=',
+    su: ' sésa_token=',
+    hi: ' शेष_टोकन=',
+  },
+  ' ditolak t=': {
+    ar: ' مرفوض t=',
+    jv: ' katolak t=',
+    su: ' ditampik t=',
+    hi: ' अवरुद्ध t=',
+  },
+  '[LAYANAN] Server aktif menerima permintaan.': {
+    ar: '[خدمة] الخادم نشط ويستقبل الطلبات.',
+    jv: '[LAYANAN] Server urip nampa panjaluk.',
+    su: '[LAYANAN] Server aktip narima paménta.',
+    hi: '[सेवा] सर्वर अनुरोध स्वीकार करने के लिए सक्रिय है।',
+  },
+  '[AKSES] Pengguna diizinkan masuk.': {
+    ar: '[وصول] يُسمح للمستخدم بالدخول.',
+    jv: '[AKSES] Pangguna oleh mlebu.',
+    su: '[AKSÉS] Pamaké diidinan asup.',
+    hi: '[प्रवेश] उपयोगकर्ता को अनुमति दी गई।',
+  },
+  '[AKSES] Akun nonaktif.': {
+    ar: '[وصول] الحساب غير نشط.',
+    jv: '[AKSES] Akun ora urip.',
+    su: '[AKSÉS] Akun teu aktip.',
+    hi: '[प्रवेश] खाता निष्क्रिय है।',
+  },
+  '[TABU] Tidak dapat membaca kernel: ': {
+    ar: '[TABU] تعذرت قراءة النواة: ',
+    jv: '[TABU] Ora bisa maca kernel: ',
+    su: '[TABU] Teu bisa maca kernel: ',
+    hi: '[TABU] कर्नेल पढ़ने में असमर्थ: ',
+  },
+  'Kernel terdeteksi: ': {
+    ar: 'النواة المكتشفة: ',
+    jv: 'Kernel kapanggih: ',
+    su: 'Kernel kapanggih: ',
+    hi: 'पहचाना गया कर्नेल: ',
+  },
+};
+
+function localizeV11CodeGen(code: string, lang: V11AllLang): string {
+  if (lang === 'id') return code;
+  let out = code;
+  for (const [src, map] of Object.entries(V11_CG_ALL_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  if (lang === 'ar' || lang === 'jv' || lang === 'su' || lang === 'hi') {
+    for (const [src, map] of Object.entries(V11_CG_NEW_STR_MAP)) {
+      if (out.includes(src)) {
+        out = out.split(src).join(map[lang]);
+      }
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V11_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
   let seq = 1;
@@ -1240,7 +1435,7 @@ export const DEEP_STATIC_V11_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
           userPrompt: arch.prompt[lang],
           intro: arch.intro[lang],
           extraFiles: arch.extraFiles,
-          unulCode: arch.unulCode,
+          unulCode: localizeV11CodeGen(arch.unulCode, lang),
           summary: `V11 12-language Enki C verified code_gen (${lang.toUpperCase()}).`,
         })
       );
@@ -1262,7 +1457,7 @@ export const DEEP_STATIC_V11_CODEGEN_ENTRIES: DatasetEntry[] = (() => {
           userPrompt: arch.prompt[lang],
           intro: arch.intro[lang],
           extraFiles: arch.extraFiles,
-          unulCode: arch.unulCode,
+          unulCode: localizeV11CodeGen(arch.unulCode, lang),
           summary: `V11 4-new-language Enki C verified code_gen (${lang.toUpperCase()}).`,
         })
       );

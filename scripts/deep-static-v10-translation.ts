@@ -319,18 +319,18 @@ print(sig, len(b64))`,
       ko: 'Python Base64 바이너리 봉인을 UNUL baca_biner() + .imah 캡슐로 번역',
     },
     mappingNote: {
-      fr: '`open(..., "rb")` + `b64encode()` se traduit directement par `baca_biner()` qui renvoie déjà une chaîne Base64 scellable par `hash()`.',
-      de: '`open(..., "rb")` + `b64encode()` entspricht direkt `baca_biner()`, dessen Base64-String sofort mit `hash()` versiegelt wird.',
-      zh: 'UNUL 内置的 `baca_biner()` 一步完成二进制读取与 Base64 编码，随后可直接配合 `hash()` 与 `ekspor()` 封装。',
-      ko: '`open("rb") + b64encode()`는 Base64 문자열을 즉시 반환하는 `baca_biner()`와 `hash()`/`ekspor()`로 번역됩니다.',
+      fr: '`open(..., "rb")` + `b64encode()` se traduit par `ke_base64(baca_biner(...))`, dont la chaîne Base64 est scellée par `hash()` puis exportée dans `.imah`.',
+      de: '`open(..., "rb")` + `b64encode()` entspricht `ke_base64(baca_biner(...))`, dessen Base64-String sofort mit `hash()` versiegelt und in `.imah` exportiert wird.',
+      zh: '通过 `ke_base64(baca_biner(...))` 完成二进制读取与 Base64 编码，随后配合 `hash()` 与 `ekspor()` 封装到 `.imah`。',
+      ko: '`open("rb") + b64encode()`는 `ke_base64(baca_biner(...))`로 Base64 문자열을 생성한 뒤 `hash()`와 `ekspor()`로 봉인합니다.',
     },
     unulCode: `datang
 untuk array.dinamis
 tulis("payload.bin", "BIN_SAMPLE_V10")
 coba maka
-    takdir.soft b64 = baca_biner("payload.bin")
+    takdir.soft b64 = ke_base64(baca_biner("payload.bin"))
     takdir.soft sig = hash(b64)
-    ekspor(ko(sig, b64), "payload_kapsul.imah")
+    ekspor([sig, b64], "payload_kapsul.imah")
     ketik("Sig=" + sig + " | Panjang=" + panjang(b64))
 tabu melanggar ralat maka
     ketik("Gagal membaca berkas biner.")
@@ -462,7 +462,7 @@ async function callApi(url: string) {
   catch { if (++failures >= 2) open = true; return "FALLBACK"; }
 }`,
     title: {
-      fr: 'Traduction d un Circuit Breaker TypeScript Async vers UNUL ubah()/ambil() + Hukum Tabu',
+      fr: 'Traduction d un Circuit Breaker TypeScript Async vers UNUL ambil() + Hukum Tabu',
       de: 'Übersetzung eines TypeScript-Circuit-Breakers nach UNUL ambil() + Hukum Tabu',
       zh: '将 TypeScript 异步熔断器翻译为 UNUL ambil() + Hukum Tabu 容错模式',
       ko: 'TypeScript 비동기 서킷 브레이커를 UNUL ambil() + Hukum Tabu 패턴으로 번역',
@@ -540,6 +540,85 @@ pergi`,
   },
 ];
 
+const V10_TR_STR_MAP: Record<string, Record<V10Lang, string>> = {
+  'Gagal percobaan #': {
+    fr: 'Echec tentative #',
+    de: 'Versuch fehlgeschlagen #',
+    zh: '第次尝试失败 #',
+    ko: '시도 실패 #',
+  },
+  'Sandi: ': {
+    fr: 'Mot de passe: ',
+    de: 'Passwort: ',
+    zh: '口令: ',
+    ko: '비밀번호: ',
+  },
+  'Status akhir: ': {
+    fr: 'Statut final: ',
+    de: 'Endstatus: ',
+    zh: '最终状态: ',
+    ko: '최종 상태: ',
+  },
+  '[GALAT] Gagal mengirim ke portal.': {
+    fr: '[ERREUR] Echec d envoi vers le portal.',
+    de: '[FEHLER] Senden an Portal fehlgeschlagen.',
+    zh: '[错误] 发送至 Portal 失败。',
+    ko: '[오류] 포털 전송에 실패했습니다.',
+  },
+  'Terima: ': {
+    fr: 'Recu: ',
+    de: 'Empfangen: ',
+    zh: '已接收: ',
+    ko: '수신: ',
+  },
+  ' | Panjang=': {
+    fr: ' | Longueur=',
+    de: ' | Laenge=',
+    zh: ' | 长度=',
+    ko: ' | 길이=',
+  },
+  'Gagal membaca berkas biner.': {
+    fr: 'Echec de lecture du fichier binaire.',
+    de: 'Lesen der Binaerdatei fehlgeschlagen.',
+    zh: '读取二进制文件失败。',
+    ko: '바이너리 파일 읽기에 실패했습니다.',
+  },
+  'Brankas tersegel ke vault_konfig.txt.choe': {
+    fr: 'Coffre scelle dans vault_konfig.choe',
+    de: 'Tresor versiegelt in vault_konfig.choe',
+    zh: '保险库已密封至 vault_konfig.choe',
+    ko: '금고가 vault_konfig.choe에 봉인되었습니다',
+  },
+  'Gagal menyegel brankas.': {
+    fr: 'Echec du scellement du coffre.',
+    de: 'Tresorversiegelung fehlgeschlagen.',
+    zh: '密封保险库失败。',
+    ko: '금고 봉인에 실패했습니다.',
+  },
+  'Tip rantai: ': {
+    fr: 'Tete de chaine: ',
+    de: 'Kettenspitze: ',
+    zh: '链尾摘要: ',
+    ko: '체인 끝 해시: ',
+  },
+  'Ring akhir: ': {
+    fr: 'Tampon final: ',
+    de: 'Endzustand Ringpuffer: ',
+    zh: '最终环形缓冲: ',
+    ko: '최종 링 버퍼: ',
+  },
+};
+
+function localizeV10Translation(code: string, lang: V10Lang): string {
+  let out = code;
+  for (const [src, map] of Object.entries(V10_TR_STR_MAP)) {
+    if (out.includes(src)) {
+      out = out.split(src).join(map[lang]);
+    }
+  }
+  return out;
+}
+
 export const DEEP_STATIC_V10_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
   const out: DatasetEntry[] = [];
   let seq = 1;
@@ -563,7 +642,7 @@ export const DEEP_STATIC_V10_TRANSLATION_ENTRIES: DatasetEntry[] = (() => {
           title: `[V10 · ${tierLabel}] ${arch.title[lang] ?? ''}`,
           userPrompt: promptMap[lang],
           intro: arch.mappingNote[lang] ?? '',
-          unulCode: arch.unulCode.trim(),
+          unulCode: localizeV10Translation(arch.unulCode.trim(), lang),
           sourceRef: arch.sourceRef,
           summary: `V10 Multilingual (${tierLabel}) Translasi Enki C [${lang.toUpperCase()}].`,
         })

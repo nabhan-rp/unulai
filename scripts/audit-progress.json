@@ -492,6 +492,113 @@
         "v9: Menghabiskan seluruh 34 pelanggaran Safe UNUL — memperluas 4 brace_quantifier_in_string ({2,}/{5}/{3}/{4} -> pola eksplisit di d1_06, d4_02, d5_06) dan menuliskan pembanding eksplisit untuk 32 single_cond (panjang(cari(...)) > 0 sesuai return string sihir_cari() Enki C serta == 1 untuk predikat/cocok()).",
         "v9: Melokalisasi seluruh 31 kebocoran teks keluaran Indonesia pada baris EN via localizeV9CodeGenEn (15 di codegen-a & codegen-b), localizeV9TrEn (9 di sourceCode & unulCode v9-translation), dan localizeV9DbgEn (7 di v9-debugging)."
       ]
+    },
+    {
+      "batch": "batch-R5",
+      "versions": [
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "auditedAt": "2026-12-01",
+      "status": "completed",
+      "files": [
+        "scripts/deep-static-v10-codegen.ts",
+        "scripts/deep-static-v10-translation.ts",
+        "scripts/deep-static-v10-debugging.ts",
+        "scripts/deep-static-v11-codegen.ts",
+        "scripts/deep-static-v11-translation.ts",
+        "scripts/deep-static-v11-debugging.ts",
+        "scripts/deep-static-v12-codegen.ts",
+        "scripts/deep-static-v12-translation.ts",
+        "scripts/deep-static-v12-debugging.ts"
+      ],
+      "skippedCleanFiles": [
+        "scripts/deep-static-v10-qa.ts",
+        "scripts/deep-static-v11-qa.ts",
+        "scripts/deep-static-v12-qa.ts"
+      ],
+      "totalRows": 1200,
+      "executableRows": 1020,
+      "conceptualQaRows": 180,
+      "before": {
+        "v10": {
+          "totalRows": 200,
+          "enkiPassed": 166,
+          "enkiFailed": 4,
+          "totalProblematicRows": 72,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 68,
+          "safeUnulViolations": 8
+        },
+        "v11": {
+          "totalRows": 400,
+          "enkiPassed": 336,
+          "enkiFailed": 4,
+          "totalProblematicRows": 94,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 90,
+          "safeUnulViolations": 0
+        },
+        "v12": {
+          "totalRows": 600,
+          "enkiPassed": 510,
+          "enkiFailed": 0,
+          "totalProblematicRows": 55,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 55,
+          "safeUnulViolations": 0
+        }
+      },
+      "after": {
+        "v10": {
+          "totalRows": 200,
+          "enkiPassed": 170,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        },
+        "v11": {
+          "totalRows": 400,
+          "enkiPassed": 340,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        },
+        "v12": {
+          "totalRows": 600,
+          "enkiPassed": 510,
+          "enkiFailed": 0,
+          "totalProblematicRows": 0,
+          "directAnuAccess": 0,
+          "variadicKoKu": 0,
+          "codeBlockMismatch": 0,
+          "indonesianLeakInNonId": 0,
+          "safeUnulViolations": 0
+        }
+      },
+      "keyFixes": [
+        "v10: Memperbaiki 4 gagal Enki C di v10-debugging dengan menambahkan extraFiles lib/helper.unll (v10_dbg_s2_sowan_unul_extension), menghabiskan 8 pelanggaran Safe UNUL di v10-codegen (4 fn_ubah ubah()->setor() pada v10_cg_u2 + selaraskan prompt/judul FR, 4 brace_quantifier {4}->[0-9][0-9][0-9][0-9] pada v10_cg_s5), serta audit semantik ekstra (panjang(cari(...)) pada s2/u1/dbg_h2, ke_base64(baca_biner(...)) dan [sig, b64] pada v10_tr_h2).",
+        "v10: Melokalisasi seluruh 68 kebocoran keluaran Indonesia ke FR/DE/ZH/KO autentik melalui localizeV10CodeGen (40), localizeV10Translation (16), dan localizeV10Debug (12).",
+        "v11: Memperbaiki 4 gagal Enki C terakhir di repo dengan menambahkan extraFiles lib/rumus.unll pada v11-debugging (v11_dbg_new_04_sowan_unul_extension), dan melokalisasi seluruh 90 kebocoran teks keluaran Indonesia ke 11 bahasa non-ID (EN/JA/ES/FR/DE/ZH/KO/AR/JV/SU/HI) tanpa fallback Inggris melalui localizeV11CodeGen (60), localizeV11Translation (22), dan localizeV11DebugNew (8).",
+        "v12: Melokalisasi seluruh 55 kebocoran teks keluaran Indonesia ke 11 bahasa non-ID melalui localizeV12CodeGen (33), localizeV12Translation (11), dan localizeV12Debug (11, selaras pada brokenCode maupun fixedCode di v12_dbg_03_bug03_or_and_precedence).",
+        "Korpus penuh 2.880 baris statis mencapai 2.448/2.448 lolos Enki Engine C asli (0 gagal), 2.880/2.880 baris bersih (0 masalah, semua 5 detektor cacat = 0).",
+        "Finalisasi distribusi 3.000 baris: menormalkan 42 baris kode pasrah(ident) -> pasrah ident (sintaksis pernyataan AST_PERINTAH_PASRAH asli Enki C) pada v1–v4 agar lolos gerbang zero_foreign_leakage build-static-datasets.ts; rebuild menghasilkan 3.000/3.000 lolos Enki Accuracy Audit, public/datasets/bundles/unul-dataset-all.zip (12.365.059 byte / 12.075,3 KB), tsc 0 galat, ESLint 0 galat, dan 47/47 unit test lolos."
+      ]
     }
   ]
 }

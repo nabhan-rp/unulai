@@ -48,6 +48,7 @@ export interface EnkiCloudflareEnv {
   ENKI_DB?: CloudflareD1Database;
   ENKI_KV?: CloudflareKVNamespace;
   ENKI_R2?: CloudflareR2Bucket;
+  NEXT_INC_CACHE_R2_BUCKET?: CloudflareR2Bucket;
   TURNSTILE_SECRET_KEY?: string;
   NEXT_PUBLIC_TURNSTILE_SITE_KEY?: string;
   CLOUDFLARE_ACCOUNT_ID?: string;

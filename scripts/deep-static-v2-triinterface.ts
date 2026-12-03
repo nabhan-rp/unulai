@@ -2433,13 +2433,13 @@ takdir.soft gaya_gui = muat_snul("kasir.snul")
 takdir.soft ui_tui = muat_otim("kasir.otim")
 retas_memori_dom(ui_tui, "stat_omzet", daftar[1])
 tampilkan_gui(ui_tui, gaya_gui, "UNUL TUI")
-pasrah(ui_tui)
+pasrah ui_tui
 
 takdir.soft ui_gui = muat_otim("kasir.otim")
 retas_memori_dom(ui_gui, "stat_omzet", daftar[2])
 ketik("Transisi TUI -> GUI aman (" + gaya_gui + ") | " + daftar[2])
 tampilkan_gui(ui_gui, gaya_gui, "UNUL GUI")
-pasrah(ui_gui)
+pasrah ui_gui
 pergi`,
     summary: 'Perbaikan lolos Enki (1-indexed array + pembebasan memori pasrah(ui) valid).',
   },
@@ -2478,7 +2478,7 @@ retas_memori_dom(ui, "node_lat", status)
 ketik("UI tidak membeku -> " + status)
 takdir.soft gaya_snul = muat_snul("ops.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Perbaikan lolos Enki (Anti-deadlock utas/portal dengan coba/tabu fallback lempar).',
   },
@@ -2568,7 +2568,7 @@ retas_memori_dom(ui, "judul_vault", APP_NAME + " (" + active_mode + ")")
 ketik("Vault unlocked safely | Digest: " + hash(master))
 takdir.soft gaya_snul = muat_snul("brankas.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Fix passed Enki verification (butuh .anu unlocked + takdir.soft mutable mode).',
   },
@@ -2598,7 +2598,7 @@ retas_memori_dom(ui, "node_cpu", pesan)
 ketik(pesan)
 takdir.soft gaya_snul = muat_snul("ops.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Fix passed Enki verification (Zero foreign syntax leakage, pure UNUL dialect).',
   },
@@ -2624,13 +2624,13 @@ takdir.soft gaya_snul = muat_snul("papan.snul")
 takdir.soft ui_lama = muat_otim("papan.otim")
 retas_memori_dom(ui_lama, "kol_todo", kartu[1])
 tampilkan_gui(ui_lama, gaya_snul, "UNUL TUI")
-pasrah(ui_lama)
+pasrah ui_lama
 
 takdir.soft ui_baru = muat_otim("papan.otim")
 retas_memori_dom(ui_baru, "kol_proses", kartu[2])
 ketik("リークなしで新UIへ切替完了: " + kartu[2])
 tampilkan_gui(ui_baru, gaya_snul, "UNUL GUI")
-pasrah(ui_baru)
+pasrah ui_baru
 pergi`,
     summary: 'Enki検証合格（1始まり配列 + pasrah()解放修正）。',
   },
@@ -2669,7 +2669,7 @@ retas_memori_dom(ui, "node_lat", st)
 ketik("GUI応答性を維持: " + st)
 takdir.soft gaya_snul = muat_snul("ops.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Enki検証合格（utasデッドロック回避とGUI応答性確保）。',
   },
@@ -2700,7 +2700,7 @@ retas_memori_dom(ui, "judul_vault", "Vault v" + VERSI + " [" + mode + "]")
 ketik("鍵ハッシュ確認: " + hash(kunci))
 takdir.soft gaya_snul = muat_snul("brankas.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Enki検証合格（butuh .anu + takdir.soft 修正）。',
   },
@@ -2739,7 +2739,7 @@ retas_memori_dom(ui, "node_lat", estado)
 ketik("Dashboard sin bloqueo: " + estado)
 takdir.soft gaya_snul = muat_snul("ops.snul")
 tampilkan_gui(ui, gaya_snul, "UNUL GUI")
-pasrah(ui)
+pasrah ui
 pergi`,
     summary: 'Corrección verificada por Enki (anti-deadlock portal + pasrah(ui)).',
   },

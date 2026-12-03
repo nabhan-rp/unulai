@@ -359,7 +359,7 @@ siklus selama berjalan == 1 maka
         berjalan = 0
     putus
 putus
-pasrah(ui_dashboard)
+pasrah ui_dashboard
 pergi`,
 
   // 2. Raylib Modern Card GUI + Hash Auth + .imah
@@ -392,7 +392,7 @@ siklus selama hidup == 1 maka
         hidup = 0
     putus
 putus
-pasrah(ui_login)
+pasrah ui_login
 pergi`,
 
   // 3. Multi-Page TUI Router + pasrah(ui) + Hukum Tabu
@@ -416,7 +416,7 @@ siklus selama aplikasi_hidup == 1 maka
             lain maka
                 aplikasi_hidup = 0
             putus
-            pasrah(ui_gerbang)
+            pasrah ui_gerbang
         lain jika halaman_aktif == "dasbor" maka
             takdir.soft ui_dasbor = muat_otim("dasbor.otim")
             takdir.soft respon_dasbor = tampilkan_tui(ui_dasbor, gaya_global)
@@ -427,7 +427,7 @@ siklus selama aplikasi_hidup == 1 maka
             lain maka
                 aplikasi_hidup = 0
             putus
-            pasrah(ui_dasbor)
+            pasrah ui_dasbor
         putus
     tabu melanggar e maka
         ketik("Perisai Tabu menyelamatkan router TUI dari Kiamat.")
@@ -453,7 +453,7 @@ ekspor(ui_panel, "snapshot_dom.imah")
 ketik("Snapshot pohon DOM tersimpan ke snapshot_dom.imah.")
 takdir.soft respon = tampilkan_tui(ui_panel, gaya_panel)
 ketik("Aksi terakhir pengguna: " + respon.aksi)
-pasrah(ui_panel)
+pasrah ui_panel
 pergi`,
 
   // 5. Concurrent utas + buka_portal + .imah Snapshot Worker
@@ -671,7 +671,7 @@ siklus selama aktif == 1 maka
         aktif = 0
     putus
 putus
-pasrah(ui_utama)
+pasrah ui_utama
 pergi`,
 };
 
