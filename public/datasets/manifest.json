@@ -1,12 +1,12 @@
 {
   "version": "2.7.0",
-  "generatedAt": "2026-11-28",
+  "generatedAt": "2026-12-07",
   "chunkSize": 100,
   "instantRowCount": 120,
   "staticRowCount": 2880,
   "totalRowCount": 3000,
   "allZipPath": "/datasets/bundles/unul-dataset-all.zip",
-  "allZipSizeBytes": 12368359,
+  "allZipSizeBytes": 10439390,
   "languages": [
     "id",
     "en",
@@ -21,6 +21,12 @@
     "su",
     "hi"
   ],
+  "systemPromptVariants": {
+    "minimal_localized": 1490,
+    "generic": 623,
+    "omitted": 282,
+    "full_ground_truth": 605
+  },
   "categories": {
     "code_gen": {
       "category": "code_gen",
@@ -29,7 +35,7 @@
       "staticRowCount": 1152,
       "totalRowCount": 1200,
       "bundlePath": "/datasets/bundles/01_generasi_kode.jsonl",
-      "bundleSizeBytes": 2890338,
+      "bundleSizeBytes": 2502202,
       "chunks": [
         {
           "id": "code_gen-p001",
@@ -37,7 +43,7 @@
           "path": "/datasets/chunks/code_gen/p001.jsonl.txt",
           "startIndex": 0,
           "rowCount": 100,
-          "sizeBytes": 358830,
+          "sizeBytes": 328847,
           "langCounts": {
             "id": 28,
             "en": 28,
@@ -59,7 +65,7 @@
           "path": "/datasets/chunks/code_gen/p002.jsonl.txt",
           "startIndex": 100,
           "rowCount": 100,
-          "sizeBytes": 393190,
+          "sizeBytes": 357943,
           "langCounts": {
             "id": 28,
             "en": 20,
@@ -81,7 +87,7 @@
           "path": "/datasets/chunks/code_gen/p003.jsonl.txt",
           "startIndex": 200,
           "rowCount": 100,
-          "sizeBytes": 413915,
+          "sizeBytes": 383831,
           "langCounts": {
             "id": 32,
             "en": 40,
@@ -103,7 +109,7 @@
           "path": "/datasets/chunks/code_gen/p004.jsonl.txt",
           "startIndex": 300,
           "rowCount": 100,
-          "sizeBytes": 287062,
+          "sizeBytes": 254165,
           "langCounts": {
             "id": 12,
             "en": 12,
@@ -125,7 +131,7 @@
           "path": "/datasets/chunks/code_gen/p005.jsonl.txt",
           "startIndex": 400,
           "rowCount": 100,
-          "sizeBytes": 205378,
+          "sizeBytes": 174666,
           "langCounts": {
             "id": 25,
             "en": 25,
@@ -147,7 +153,7 @@
           "path": "/datasets/chunks/code_gen/p006.jsonl.txt",
           "startIndex": 500,
           "rowCount": 100,
-          "sizeBytes": 211247,
+          "sizeBytes": 175489,
           "langCounts": {
             "id": 47,
             "en": 47,
@@ -169,7 +175,7 @@
           "path": "/datasets/chunks/code_gen/p007.jsonl.txt",
           "startIndex": 600,
           "rowCount": 100,
-          "sizeBytes": 222887,
+          "sizeBytes": 189518,
           "langCounts": {
             "id": 36,
             "en": 36,
@@ -191,7 +197,7 @@
           "path": "/datasets/chunks/code_gen/p008.jsonl.txt",
           "startIndex": 700,
           "rowCount": 100,
-          "sizeBytes": 256638,
+          "sizeBytes": 222292,
           "langCounts": {
             "id": 4,
             "en": 4,
@@ -213,7 +219,7 @@
           "path": "/datasets/chunks/code_gen/p009.jsonl.txt",
           "startIndex": 800,
           "rowCount": 100,
-          "sizeBytes": 186947,
+          "sizeBytes": 155464,
           "langCounts": {
             "id": 4,
             "en": 4,
@@ -235,7 +241,7 @@
           "path": "/datasets/chunks/code_gen/p010.jsonl.txt",
           "startIndex": 900,
           "rowCount": 100,
-          "sizeBytes": 215219,
+          "sizeBytes": 183989,
           "langCounts": {
             "id": 8,
             "en": 8,
@@ -257,7 +263,7 @@
           "path": "/datasets/chunks/code_gen/p011.jsonl.txt",
           "startIndex": 1000,
           "rowCount": 100,
-          "sizeBytes": 199662,
+          "sizeBytes": 168898,
           "langCounts": {
             "id": 8,
             "en": 8,
@@ -279,7 +285,7 @@
           "path": "/datasets/chunks/code_gen/p012.jsonl.txt",
           "startIndex": 1100,
           "rowCount": 52,
-          "sizeBytes": 113424,
+          "sizeBytes": 97369,
           "langCounts": {
             "id": 4,
             "en": 4,
@@ -304,7 +310,7 @@
       "staticRowCount": 720,
       "totalRowCount": 750,
       "bundlePath": "/datasets/bundles/02_translasi_c_python.jsonl",
-      "bundleSizeBytes": 1518204,
+      "bundleSizeBytes": 1277996,
       "chunks": [
         {
           "id": "translation-p001",
@@ -312,7 +318,7 @@
           "path": "/datasets/chunks/translation/p001.jsonl.txt",
           "startIndex": 0,
           "rowCount": 100,
-          "sizeBytes": 305520,
+          "sizeBytes": 273653,
           "langCounts": {
             "id": 30,
             "en": 25,
@@ -334,7 +340,7 @@
           "path": "/datasets/chunks/translation/p002.jsonl.txt",
           "startIndex": 100,
           "rowCount": 100,
-          "sizeBytes": 345171,
+          "sizeBytes": 312044,
           "langCounts": {
             "id": 22,
             "en": 26,
@@ -356,7 +362,7 @@
           "path": "/datasets/chunks/translation/p003.jsonl.txt",
           "startIndex": 200,
           "rowCount": 100,
-          "sizeBytes": 209029,
+          "sizeBytes": 178206,
           "langCounts": {
             "id": 25,
             "en": 25,
@@ -378,7 +384,7 @@
           "path": "/datasets/chunks/translation/p004.jsonl.txt",
           "startIndex": 300,
           "rowCount": 100,
-          "sizeBytes": 180915,
+          "sizeBytes": 146394,
           "langCounts": {
             "id": 45,
             "en": 45,
@@ -400,7 +406,7 @@
           "path": "/datasets/chunks/translation/p005.jsonl.txt",
           "startIndex": 400,
           "rowCount": 100,
-          "sizeBytes": 195564,
+          "sizeBytes": 163921,
           "langCounts": {
             "id": 13,
             "en": 13,
@@ -422,7 +428,7 @@
           "path": "/datasets/chunks/translation/p006.jsonl.txt",
           "startIndex": 500,
           "rowCount": 100,
-          "sizeBytes": 177021,
+          "sizeBytes": 148585,
           "langCounts": {
             "id": 5,
             "en": 5,
@@ -444,7 +450,7 @@
           "path": "/datasets/chunks/translation/p007.jsonl.txt",
           "startIndex": 600,
           "rowCount": 100,
-          "sizeBytes": 179398,
+          "sizeBytes": 144975,
           "langCounts": {
             "id": 8,
             "en": 8,
@@ -466,7 +472,7 @@
           "path": "/datasets/chunks/translation/p008.jsonl.txt",
           "startIndex": 700,
           "rowCount": 20,
-          "sizeBytes": 39539,
+          "sizeBytes": 33087,
           "langCounts": {
             "id": 2,
             "en": 2,
@@ -491,7 +497,7 @@
       "staticRowCount": 576,
       "totalRowCount": 600,
       "bundlePath": "/datasets/bundles/03_perbaikan_kiamat.jsonl",
-      "bundleSizeBytes": 1135913,
+      "bundleSizeBytes": 944561,
       "chunks": [
         {
           "id": "debugging-p001",
@@ -499,7 +505,7 @@
           "path": "/datasets/chunks/debugging/p001.jsonl.txt",
           "startIndex": 0,
           "rowCount": 100,
-          "sizeBytes": 299280,
+          "sizeBytes": 269972,
           "langCounts": {
             "id": 28,
             "en": 24,
@@ -521,7 +527,7 @@
           "path": "/datasets/chunks/debugging/p002.jsonl.txt",
           "startIndex": 100,
           "rowCount": 100,
-          "sizeBytes": 205082,
+          "sizeBytes": 174134,
           "langCounts": {
             "id": 22,
             "en": 26,
@@ -543,7 +549,7 @@
           "path": "/datasets/chunks/debugging/p003.jsonl.txt",
           "startIndex": 200,
           "rowCount": 100,
-          "sizeBytes": 215878,
+          "sizeBytes": 185033,
           "langCounts": {
             "id": 36,
             "en": 36,
@@ -565,7 +571,7 @@
           "path": "/datasets/chunks/debugging/p004.jsonl.txt",
           "startIndex": 300,
           "rowCount": 100,
-          "sizeBytes": 186079,
+          "sizeBytes": 150475,
           "langCounts": {
             "id": 20,
             "en": 20,
@@ -587,7 +593,7 @@
           "path": "/datasets/chunks/debugging/p005.jsonl.txt",
           "startIndex": 400,
           "rowCount": 100,
-          "sizeBytes": 178348,
+          "sizeBytes": 144842,
           "langCounts": {
             "id": 6,
             "en": 6,
@@ -609,7 +615,7 @@
           "path": "/datasets/chunks/debugging/p006.jsonl.txt",
           "startIndex": 500,
           "rowCount": 76,
-          "sizeBytes": 140852,
+          "sizeBytes": 117840,
           "langCounts": {
             "id": 6,
             "en": 6,
@@ -634,7 +640,7 @@
       "staticRowCount": 432,
       "totalRowCount": 450,
       "bundlePath": "/datasets/bundles/04_konsep_arsitektur.jsonl",
-      "bundleSizeBytes": 638418,
+      "bundleSizeBytes": 493101,
       "chunks": [
         {
           "id": "qa-p001",
@@ -642,7 +648,7 @@
           "path": "/datasets/chunks/qa/p001.jsonl.txt",
           "startIndex": 0,
           "rowCount": 100,
-          "sizeBytes": 182347,
+          "sizeBytes": 149237,
           "langCounts": {
             "id": 31,
             "en": 30,
@@ -664,7 +670,7 @@
           "path": "/datasets/chunks/qa/p002.jsonl.txt",
           "startIndex": 100,
           "rowCount": 100,
-          "sizeBytes": 154701,
+          "sizeBytes": 123907,
           "langCounts": {
             "id": 19,
             "en": 21,
@@ -686,7 +692,7 @@
           "path": "/datasets/chunks/qa/p003.jsonl.txt",
           "startIndex": 200,
           "rowCount": 100,
-          "sizeBytes": 163480,
+          "sizeBytes": 131852,
           "langCounts": {
             "id": 28,
             "en": 28,
@@ -708,7 +714,7 @@
           "path": "/datasets/chunks/qa/p004.jsonl.txt",
           "startIndex": 300,
           "rowCount": 100,
-          "sizeBytes": 154273,
+          "sizeBytes": 120488,
           "langCounts": {
             "id": 6,
             "en": 6,
@@ -730,7 +736,7 @@
           "path": "/datasets/chunks/qa/p005.jsonl.txt",
           "startIndex": 400,
           "rowCount": 32,
-          "sizeBytes": 50070,
+          "sizeBytes": 40439,
           "langCounts": {
             "id": 2,
             "en": 2,

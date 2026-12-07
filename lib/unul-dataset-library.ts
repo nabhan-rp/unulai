@@ -97,8 +97,194 @@ export interface JsonlPackageFile {
   entries?: DatasetEntry[];
 }
 
+export type SystemPromptVariant =
+  | 'minimal_localized'
+  | 'generic'
+  | 'omitted'
+  | 'full_ground_truth';
+
+export type SystemPromptVariantCounts = Record<SystemPromptVariant, number>;
+
+export interface ResolvedTrainingSystemPrompt {
+  variant: SystemPromptVariant;
+  content: string | null;
+}
+
+export interface ChatMlMessage {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+}
+
+export interface ChatMlDatasetRow {
+  messages: ChatMlMessage[];
+  metadata: {
+    id: string;
+    category: DatasetCategory;
+    status: DatasetEntry['status'];
+    source: DatasetEntry['sourceOrigin'];
+    source_ref: string;
+    system_prompt_variant: SystemPromptVariant;
+    title?: string;
+    compiler_summary?: string;
+    created_at?: string;
+  };
+}
+
 export const UNUL_GROUND_TRUTH_SYSTEM_PROMPT =
   'Kamu adalah UNUL-Coder, model AI ahli bahasa pemrograman UNUL (Enki Engine C). Selalu tulis kode valid dengan batas datang...pergi, komentar ^^, array literal 1-indexed [...] (ko(obj)/ku(obj) khusus inspeksi nilai/kunci objek dengan pragma untuk array.dinamis / untuk array.statis), percabangan jika...lain jika...lain maka...putus (kecuali adalah blok unless mandiri), boolean 1/0, logika dan/atau, utas nama_fungsi(), portal buka_portal/lempar/tangkap, ekspor(obj, "file.imah"), sowan khusus .unll, butuh .anu, dan Hukum Tabu (coba...tabu melanggar e maka...tebus...pasrah).';
+
+export const MINIMAL_LOCALIZED_SYSTEM_PROMPTS: Record<DatasetPromptLanguage, string> = {
+  id: 'Kamu adalah UNUL-Coder, asisten pemrograman khusus bahasa UNUL (Enki Engine C). Berikan solusi, penjelasan, dan kode UNUL yang akurat serta rapi.',
+  en: 'You are UNUL-Coder, a specialized programming assistant for the UNUL language (Enki Engine C). Provide accurate, idiomatic UNUL code and clear technical explanations.',
+  ja: 'あなたはUNUL言語（Enki Engine C）専門のプログラミングアシスタント「UNUL-Coder」です。正確で実用的なUNULコードと分かりやすい技術解説を提供してください。',
+  es: 'Eres UNUL-Coder, un asistente de programación especializado en el lenguaje UNUL (Enki Engine C). Proporciona código UNUL preciso y explicaciones técnicas claras.',
+  fr: 'Vous êtes UNUL-Coder, un assistant de programmation spécialisé dans le langage UNUL (Enki Engine C). Fournissez du code UNUL fiable et des explications techniques précises.',
+  de: 'Du bist UNUL-Coder, ein spezialisierter Programmierassistent für die Sprache UNUL (Enki Engine C). Liefere präzisen UNUL-Code und klare technische Erklärungen.',
+  zh: '你是 UNUL-Coder，专注于 UNUL 编程语言（Enki Engine C）的编程助手。请提供准确、规范的 UNUL 代码和清晰的技术说明。',
+  ko: '당신은 UNUL 프로그래밍 언어(Enki Engine C) 전문 코딩 어시스턴트 UNUL-Coder입니다. 정확하고 깔끔한 UNUL 코드와 명확한 기술 설명을 제공하세요.',
+  ar: 'أنت UNUL-Coder، مساعد برمجة متخصص في لغة UNUL (محرك Enki C). قدّم شيفرات UNUL دقيقة وشروحات تقنية واضحة.',
+  jv: 'Kowé iku UNUL-Coder, asistèn pamrograman mirunggan kanggo basa UNUL (Enki Engine C). Wènèhna kodhe UNUL sing bener, rapi, lan katrangan tèknis sing cetha.',
+  su: 'Anjeun nyaéta UNUL-Coder, asistén pamrograman husus pikeun basa UNUL (Enki Engine C). Pasihan kode UNUL anu akurat, rapih, sarta katerangan téknis anu jelas.',
+  hi: 'आप UNUL-Coder हैं, जो UNUL प्रोग्रामिंग भाषा (Enki Engine C) के विशेषज्ञ कोडिंग सहायक हैं। सटीक, स्वच्छ UNUL कोड और स्पष्ट तकनीकी व्याख्या प्रदान करें।',
+};
+
+export const GENERIC_SYSTEM_PROMPTS: Record<DatasetPromptLanguage, string> = {
+  id: 'Kamu adalah asisten pemrograman yang membantu menulis, menerjemahkan, men-debug, dan menjelaskan kode dengan jelas dan akurat.',
+  en: 'You are a helpful programming assistant that writes, translates, debugs, and explains code clearly and accurately.',
+  ja: 'あなたは、コードの作成、変換、デバッグ、解説を正確かつ分かりやすく支援するプログラミングアシスタントです。',
+  es: 'Eres un asistente de programación útil que escribe, traduce, depura y explica código con claridad y precisión.',
+  fr: 'Vous êtes un assistant de programmation utile qui écrit, traduit, débogue et explique du code avec clarté et précision.',
+  de: 'Du bist ein hilfreicher Programmierassistent, der Code klar und präzise schreibt, übersetzt, debuggt und erklärt.',
+  zh: '你是一位乐于助人的编程助手，能够清晰、准确地编写、转换、调试和解释代码。',
+  ko: '당신은 코드를 명확하고 정확하게 작성, 변환, 디버깅 및 설명하는 유능한 프로그래밍 어시스턴트입니다.',
+  ar: 'أنت مساعد برمجة مفيد يكتب الشيفرات ويترجمها ويصحح أخطاءها ويشرحها بوضوح ودقة.',
+  jv: 'Kowé iku asistèn pamrograman sing mbantu nulis, nerjemahaké, ndandani bug, lan nerangaké kodhe kanthi cetha lan bener.',
+  su: 'Anjeun nyaéta asistén pamrograman anu mantuan nulis, narjamahkeun, ngalereskeun bug, sarta ngajelaskeun kode kalayan jelas tur akurat.',
+  hi: 'आप एक सहायक प्रोग्रामिंग असिस्टेंट हैं जो कोड को स्पष्ट और सटीक रूप से लिखता, अनुवाद करता, डीबग करता और समझाता है।',
+};
+
+function normalizeLegacyUnulDomains(text: string): string {
+  return text
+    .replace(/ai\.wisatamasalalu\.kaca\.blog/gi, 'ai.unul.dev')
+    .replace(/api\.wisatamasalalu\.kaca\.blog/gi, 'api.unul.dev')
+    .replace(/wisatamasalalu\.kaca\.blog/gi, 'unul.dev');
+}
+
+/**
+ * Menormalkan metadata source_ref ke domain produksi baru (ai.unul.dev / unul.dev)
+ * sambil tetap mempertahankan rujukan repositori resmi github.com/wisatamasalalu/unul.
+ */
+export function normalizeDatasetSourceRef(rawRef?: string): string {
+  const trimmed = (rawRef ?? '').trim();
+  if (!trimmed) return 'github.com/wisatamasalalu/unul';
+  return normalizeLegacyUnulDomains(trimmed);
+}
+
+/**
+ * Hash deterministik FNV-1a 32-bit + finalizer avalanche untuk memetakan entry.id
+ * secara seragam ke bucket 0..99 tanpa bergantung pada Math.random().
+ */
+function hashDatasetEntryId(id: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) {
+    hash ^= id.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  hash ^= hash >>> 16;
+  hash = Math.imul(hash, 0x85ebca6b);
+  hash ^= hash >>> 13;
+  hash = Math.imul(hash, 0xc2b2ae35);
+  hash ^= hash >>> 16;
+  return hash >>> 0;
+}
+
+/**
+ * Memilih varian system prompt QLoRA secara deterministik berdasarkan entry.id:
+ * - 0..49  (50%): minimal_localized (1-2 kalimat alami sesuai 12 bahasa entri)
+ * - 50..69 (20%): generic (asisten pemrograman umum 12 bahasa tanpa aturan sintaks UNUL)
+ * - 70..79 (10%): omitted (tanpa role system; hanya [user, assistant])
+ * - 80..99 (20%): full_ground_truth (UNUL_GROUND_TRUTH_SYSTEM_PROMPT lengkap)
+ */
+export function resolveTrainingSystemPrompt(
+  entry: Pick<DatasetEntry, 'id' | 'title' | 'userPrompt'>
+): ResolvedTrainingSystemPrompt {
+  const bucket = hashDatasetEntryId(entry.id) % 100;
+  if (bucket < 50) {
+    const lang = detectDatasetEntryLanguage(entry);
+    return {
+      variant: 'minimal_localized',
+      content: MINIMAL_LOCALIZED_SYSTEM_PROMPTS[lang],
+    };
+  }
+  if (bucket < 70) {
+    const lang = detectDatasetEntryLanguage(entry);
+    return {
+      variant: 'generic',
+      content: GENERIC_SYSTEM_PROMPTS[lang],
+    };
+  }
+  if (bucket < 80) {
+    return {
+      variant: 'omitted',
+      content: null,
+    };
+  }
+  return {
+    variant: 'full_ground_truth',
+    content: UNUL_GROUND_TRUTH_SYSTEM_PROMPT,
+  };
+}
+
+/**
+ * Merakit objek baris ChatML JSONL terstandar dengan variasi system prompt deterministik
+ * serta normalisasi source_ref & domain warisan di titik pusat seluruh pipa ekspor/UI.
+ */
+export function buildChatMlDatasetRow(
+  entry: DatasetEntry,
+  options?: { includeExtendedMetadata?: boolean }
+): ChatMlDatasetRow {
+  const { variant, content } = resolveTrainingSystemPrompt(entry);
+  const messages: ChatMlMessage[] = [];
+  if (content !== null) {
+    messages.push({ role: 'system', content });
+  }
+  messages.push(
+    { role: 'user', content: normalizeLegacyUnulDomains(entry.userPrompt) },
+    { role: 'assistant', content: normalizeLegacyUnulDomains(entry.assistantResponse) }
+  );
+
+  const metadata: ChatMlDatasetRow['metadata'] = {
+    id: entry.id,
+    category: entry.category,
+    status: entry.status,
+    source: entry.sourceOrigin,
+    source_ref: normalizeDatasetSourceRef(entry.sourceRef),
+    system_prompt_variant: variant,
+  };
+
+  if (options?.includeExtendedMetadata) {
+    metadata.title = entry.title;
+    metadata.compiler_summary = entry.compilerSummary;
+    metadata.created_at = entry.createdAt;
+  }
+
+  return { messages, metadata };
+}
+
+export function countSystemPromptVariants(
+  entries: ReadonlyArray<Pick<DatasetEntry, 'id' | 'title' | 'userPrompt'>>
+): SystemPromptVariantCounts {
+  const counts: SystemPromptVariantCounts = {
+    minimal_localized: 0,
+    generic: 0,
+    omitted: 0,
+    full_ground_truth: 0,
+  };
+  for (const entry of entries) {
+    counts[resolveTrainingSystemPrompt(entry).variant] += 1;
+  }
+  return counts;
+}
 
 /**
  * Katalog referensi otentik dari repositori resmi github.com/wisatamasalalu/unul
@@ -2641,21 +2827,7 @@ export function auditDatasetAccuracy(input: {
 }
 
 function serializeChatMlRow(entry: DatasetEntry): string {
-  const payload = {
-    messages: [
-      { role: 'system', content: UNUL_GROUND_TRUTH_SYSTEM_PROMPT },
-      { role: 'user', content: entry.userPrompt },
-      { role: 'assistant', content: entry.assistantResponse },
-    ],
-    metadata: {
-      id: entry.id,
-      category: entry.category,
-      status: entry.status,
-      source: entry.sourceOrigin,
-      source_ref: entry.sourceRef ?? 'ai.unul.dev',
-    },
-  };
-  return JSON.stringify(payload);
+  return JSON.stringify(buildChatMlDatasetRow(entry));
 }
 
 function toJsonlText(entries: DatasetEntry[]): string {
@@ -2698,6 +2870,8 @@ export function buildJsonlDownloadPackage(
 
   const total = active.length;
   const pct = (n: number) => (total === 0 ? 0 : Math.round((n / total) * 100));
+  const pctExact = (n: number) => (total === 0 ? '0.0' : ((n / total) * 100).toFixed(1));
+  const variantCounts = countSystemPromptVariants(active);
 
   const datasetCard = `---
 license: apache-2.0
@@ -2708,6 +2882,14 @@ language:
   - en
   - ja
   - es
+  - fr
+  - de
+  - zh
+  - ko
+  - ar
+  - jv
+  - su
+  - hi
 tags:
   - unul-lang
   - code
@@ -2720,7 +2902,7 @@ pretty_name: UNUL-Coder Verified Multilingual ChatML Dataset
 
 # UNUL-Coder Verified Multilingual ChatML Dataset
 
-Korpus data latih open-source multibahasa (**Indonesia, Inggris, Jepang, Spanyol**) untuk bahasa pemrograman **UNUL (Enki Engine C)** dalam format **ChatML JSONL** siap pakai untuk **Unsloth QLoRA**, **Axolotl**, **TRL SFTTrainer**, maupun evaluasi benchmark komunitas.
+Korpus data latih open-source 12 bahasa (**ID, EN, JA, ES, FR, DE, ZH, KO, AR, JV, SU, HI**) untuk bahasa pemrograman **UNUL (Enki Engine C)** dalam format **ChatML JSONL** siap pakai untuk **Unsloth QLoRA**, **Axolotl**, **TRL SFTTrainer**, maupun evaluasi benchmark komunitas.
 
 ## Ringkasan Isi Paket ZIP (${total} Baris Aktif)
 
@@ -2733,6 +2915,17 @@ Korpus data latih open-source multibahasa (**Indonesia, Inggris, Jepang, Spanyol
 | \`${prefix}_all_dataset.jsonl\` | Gabungan Seluruh 4 Kategori | ${total} | 100% |
 | \`DATASET_CARD.md\` | Dokumentasi & Metadata Hugging Face | — | — |
 
+## Variasi System Prompt QLoRA (Deterministik per \`entry.id\`)
+
+Agar bobot model tidak overfit pada satu *system prompt* panjang saat inferensi produksi, setiap baris dipetakan secara deterministik (hash stabil FNV-1a 32-bit) ke 4 varian berikut (dicatat di \`metadata.system_prompt_variant\`):
+
+| Varian System Prompt | Target | Aktual (${total} baris) | Struktur \`messages\` |
+| --- | ---: | ---: | --- |
+| \`minimal_localized\` (1–2 kalimat alami, 12 bahasa) | 50% | ${variantCounts.minimal_localized} (${pctExact(variantCounts.minimal_localized)}%) | \`[system, user, assistant]\` |
+| \`generic\` (asisten kode umum, 12 bahasa) | 20% | ${variantCounts.generic} (${pctExact(variantCounts.generic)}%) | \`[system, user, assistant]\` |
+| \`omitted\` (tanpa pesan system) | 10% | ${variantCounts.omitted} (${pctExact(variantCounts.omitted)}%) | \`[user, assistant]\` |
+| \`full_ground_truth\` (spesifikasi Enki lengkap) | 20% | ${variantCounts.full_ground_truth} (${pctExact(variantCounts.full_ground_truth)}%) | \`[system, user, assistant]\` |
+
 ## Cara Memuat di Google Colab Pro (Unsloth)
 
 \`\`\`python
@@ -2741,6 +2934,8 @@ from datasets import load_dataset
 # Muat file gabungan lengkap atau pilih split kategori tertentu
 dataset = load_dataset("json", data_files="${prefix}_all_dataset.jsonl", split="train")
 code_only = load_dataset("json", data_files="splits/01_generasi_kode.jsonl", split="train")
+# Kompatibel penuh dengan baris 2-pesan ([user, assistant]) maupun 3-pesan ([system, user, assistant])
+# saat diformat menggunakan tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=False)
 print(f"Total: {len(dataset)} baris | Generasi Kode: {len(code_only)} baris")
 \`\`\`
 

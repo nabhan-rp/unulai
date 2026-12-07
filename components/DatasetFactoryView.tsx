@@ -25,7 +25,6 @@ import { useDocsApp } from './ThemeProvider';
 import { DatasetDownloadBox } from './DatasetDownloadBox';
 import {
   DATASET_CATEGORIES,
-  formatEntryToChatML,
   validateDatasetCandidate,
   buildTrainingKitZip,
   type DatasetCategory,
@@ -35,8 +34,10 @@ import {
 import {
   UNUL_REFERENCE_TEMPLATES,
   auditDatasetAccuracy,
+  buildChatMlDatasetRow,
   buildJsonlDownloadPackage,
   buildJsonlPackZip,
+  normalizeDatasetSourceRef,
   type AccuracyAuditReport,
 } from '@/lib/unul-dataset-library';
 import {
@@ -398,7 +399,7 @@ pergi`);
 
   const handleCopyJsonl = async (entry: DatasetEntry) => {
     try {
-      await navigator.clipboard.writeText(formatEntryToChatML(entry));
+      await navigator.clipboard.writeText(JSON.stringify(buildChatMlDatasetRow(entry)));
       setCopiedId(entry.id);
       window.setTimeout(() => setCopiedId(null), 1600);
     } catch {
@@ -1178,7 +1179,10 @@ pergi`);
                                       ·
                                     </span>
                                     <span className="font-mono text-[10px]">
-                                      {entry.sourceRef.replace(/^github\.com\/wisatamasalalu\/unul\//, '')}
+                                      {normalizeDatasetSourceRef(entry.sourceRef).replace(
+                                        /^github\.com\/wisatamasalalu\/unul\//,
+                                        ''
+                                      )}
                                     </span>
                                   </>
                                 )}
@@ -1227,7 +1231,7 @@ pergi`);
                       </h3>
                       {selectedEntry.sourceRef && (
                         <p className="mt-1 truncate font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
-                          Sumber: {selectedEntry.sourceRef}
+                          Sumber: {normalizeDatasetSourceRef(selectedEntry.sourceRef)}
                         </p>
                       )}
                     </div>
@@ -1296,11 +1300,16 @@ pergi`);
                   </div>
 
                   <div className="space-y-1 text-xs">
-                    <p className="font-semibold text-slate-700 dark:text-slate-300">
-                      Payload ChatML Siap Unsloth
-                    </p>
+                    <div className="flex flex-wrap items-baseline justify-between gap-1">
+                      <p className="font-semibold text-slate-700 dark:text-slate-300">
+                        Payload ChatML Siap Unsloth
+                      </p>
+                      <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                        50% minimal 12 bahasa · 20% generik · 10% tanpa system · 20% ground-truth lengkap
+                      </span>
+                    </div>
                     <pre className="max-h-64 overflow-auto rounded-lg bg-[#0F131A] p-3.5 font-mono text-[11px] leading-relaxed text-slate-100">
-                      {JSON.stringify(JSON.parse(formatEntryToChatML(selectedEntry)), null, 2)}
+                      {JSON.stringify(buildChatMlDatasetRow(selectedEntry), null, 2)}
                     </pre>
                   </div>
                 </div>

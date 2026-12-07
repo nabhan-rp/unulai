@@ -1,6 +1,11 @@
 import type { DatasetCategory, DatasetEntry } from './ai-pipeline';
 import { withBasePath, getClientBasePath } from './deploy-config';
-import type { DatasetPromptLanguage } from './unul-dataset-library';
+import {
+  normalizeDatasetSourceRef,
+  type DatasetPromptLanguage,
+  type SystemPromptVariant,
+  type SystemPromptVariantCounts,
+} from './unul-dataset-library';
 
 export interface StaticChunkDescriptor {
   id: string;
@@ -33,6 +38,7 @@ export interface StaticDatasetManifest {
   allZipPath: string;
   allZipSizeBytes: number;
   languages: DatasetPromptLanguage[];
+  systemPromptVariants?: SystemPromptVariantCounts;
   categories: Record<DatasetCategory, StaticCategoryManifest>;
 }
 
@@ -42,14 +48,20 @@ export interface StaticDatasetManifest {
  */
 export const STATIC_MANIFEST_FALLBACK: StaticDatasetManifest = {
   version: '2.7.0',
-  generatedAt: '2026-11-28',
+  generatedAt: '2026-12-07',
   chunkSize: 100,
   instantRowCount: 120,
   staticRowCount: 2880,
   totalRowCount: 3000,
   allZipPath: '/datasets/bundles/unul-dataset-all.zip',
-  allZipSizeBytes: 12177805,
+  allZipSizeBytes: 10439390,
   languages: ['id', 'en', 'ja', 'es', 'fr', 'de', 'zh', 'ko', 'ar', 'jv', 'su', 'hi'],
+  systemPromptVariants: {
+    minimal_localized: 1490,
+    generic: 623,
+    omitted: 282,
+    full_ground_truth: 605,
+  },
   categories: {
     code_gen: {
       category: 'code_gen',
@@ -418,12 +430,14 @@ export function parseStaticChunkJsonlText(jsonlText: string): DatasetEntry[] {
           status?: DatasetEntry['status'];
           source?: DatasetEntry['sourceOrigin'];
           source_ref?: string;
+          system_prompt_variant?: SystemPromptVariant;
           compiler_summary?: string;
           created_at?: string;
         };
       };
-      const userMsg = parsed.messages?.find((m) => m.role === 'user')?.content ?? '';
-      const assistantMsg = parsed.messages?.find((m) => m.role === 'assistant')?.content ?? '';
+      const msgs = Array.isArray(parsed.messages) ? parsed.messages : [];
+      const userMsg = msgs.find((m) => m.role === 'user')?.content ?? '';
+      const assistantMsg = msgs.find((m) => m.role === 'assistant')?.content ?? '';
       const meta = parsed.metadata ?? {};
       const category: DatasetCategory = meta.category ?? 'code_gen';
       const unulCode = category === 'qa' ? undefined : extractPrimaryUnulBlock(assistantMsg);
@@ -436,7 +450,8 @@ export function parseStaticChunkJsonlText(jsonlText: string): DatasetEntry[] {
         assistantResponse: assistantMsg,
         unulCode,
         sourceOrigin: meta.source ?? 'seed',
-        sourceRef: meta.source_ref ?? 'github.com/wisatamasalalu/unul',
+        sourceRef: normalizeDatasetSourceRef(meta.source_ref),
+        systemPromptVariant: meta.system_prompt_variant,
         status: meta.status ?? (category === 'qa' ? 'conceptual' : 'verified'),
         compilerSummary:
           meta.compiler_summary ?? 'Terverifikasi Enki Engine (Arsip Chunk Statis .jsonl.txt).',

@@ -15,14 +15,15 @@ import {
 } from 'lucide-react';
 import {
   DATASET_CATEGORIES,
-  formatEntryToChatML,
   type DatasetCategory,
   type DatasetEntry,
 } from '@/lib/ai-pipeline';
 import {
+  buildChatMlDatasetRow,
   buildJsonlDownloadPackage,
   buildJsonlPackZip,
   detectDatasetEntryLanguage,
+  normalizeDatasetSourceRef,
   type DatasetPromptLanguage,
 } from '@/lib/unul-dataset-library';
 import {
@@ -446,7 +447,7 @@ export function DatasetDownloadBox({
     : 'id';
 
   const activeRawJsonlLine = useMemo(
-    () => (activeEntry ? formatEntryToChatML(activeEntry) : ''),
+    () => (activeEntry ? JSON.stringify(buildChatMlDatasetRow(activeEntry)) : ''),
     [activeEntry]
   );
 
@@ -818,6 +819,14 @@ export function DatasetDownloadBox({
               {lang === 'id'
                 ? `Baris 1–${manifest.instantRowCount} dimuat instan dari TS; baris ${manifest.instantRowCount + 1}–${manifest.totalRowCount} disimpan di /datasets/chunks/<kategori>/p001..p00N.jsonl.txt (100 baris/chunk) dan hanya diunduh saat halaman dibuka.`
                 : `Rows 1–${manifest.instantRowCount} load instantly from TS; rows ${manifest.instantRowCount + 1}–${manifest.totalRowCount} live in /datasets/chunks/<category>/p001..p00N.jsonl.txt (100 rows/chunk) and fetch only when opened.`}
+            </p>
+            <p>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">
+                {lang === 'id' ? 'Matriks System Prompt QLoRA:' : 'QLoRA System Prompt Matrix:'}
+              </span>{' '}
+              {lang === 'id'
+                ? '50% minimal 12 bahasa · 20% generik · 10% tanpa system · 20% ground-truth lengkap (deterministik per ID).'
+                : '50% minimal 12-lang · 20% generic · 10% no system · 20% full ground-truth (deterministic by ID).'}
             </p>
             <p>
               <span className="font-semibold text-slate-700 dark:text-slate-300">
@@ -1226,7 +1235,7 @@ export function DatasetDownloadBox({
                       : 'Instan TS'}
                   </span>
                   <span className="truncate text-slate-400">
-                    {activeEntry.sourceRef ?? 'github.com/wisatamasalalu/unul'}
+                    {normalizeDatasetSourceRef(activeEntry.sourceRef)}
                   </span>
                 </div>
 

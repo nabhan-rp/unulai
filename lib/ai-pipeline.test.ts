@@ -43,17 +43,24 @@ pergi`);
   assert.match(broken.compilerSummary, /Takdir/i);
 });
 
-test('serializeDatasetToJsonl outputs valid ChatML JSON lines', () => {
-  const jsonl = serializeDatasetToJsonl(SEED_DATASET_ENTRIES.slice(0, 3));
+test('serializeDatasetToJsonl outputs valid ChatML JSON lines with deterministic system prompt variants', () => {
+  const jsonl = serializeDatasetToJsonl(SEED_DATASET_ENTRIES.slice(0, 20));
   const lines = jsonl.split('\n');
-  assert.equal(lines.length, 3);
+  assert.equal(lines.length, 20);
   for (const line of lines) {
     const parsed = JSON.parse(line);
     assert.equal(Array.isArray(parsed.messages), true);
-    assert.equal(parsed.messages.length, 3);
-    assert.equal(parsed.messages[0].role, 'system');
-    assert.equal(parsed.messages[1].role, 'user');
-    assert.equal(parsed.messages[2].role, 'assistant');
+    const variant = parsed.metadata?.system_prompt_variant;
+    assert.ok(
+      ['minimal_localized', 'generic', 'omitted', 'full_ground_truth'].includes(variant),
+      `Unexpected system_prompt_variant: ${String(variant)}`
+    );
+    const roles = parsed.messages.map((m: { role: string }) => m.role);
+    if (variant === 'omitted') {
+      assert.deepEqual(roles, ['user', 'assistant']);
+    } else {
+      assert.deepEqual(roles, ['system', 'user', 'assistant']);
+    }
   }
 });
 

@@ -3,6 +3,8 @@ import { buildZipArchive, type ZipInputFile } from './zip-builder';
 import {
   EXPANDED_SEED_DATASET_ENTRIES,
   UNUL_GROUND_TRUTH_SYSTEM_PROMPT,
+  buildChatMlDatasetRow,
+  type SystemPromptVariant,
 } from './unul-dataset-library';
 
 export type DatasetCategory = 'code_gen' | 'translation' | 'debugging' | 'qa';
@@ -18,6 +20,7 @@ export interface DatasetEntry {
   unulCode?: string;
   sourceOrigin: 'seed' | 'synthetic_gemini' | 'manual';
   sourceRef?: string;
+  systemPromptVariant?: SystemPromptVariant;
   status: ValidationStatus;
   compilerSummary: string;
   createdAt: string;
@@ -155,21 +158,7 @@ export function validateDatasetCandidate(
 }
 
 export function formatEntryToChatML(entry: DatasetEntry): string {
-  const payload = {
-    messages: [
-      { role: 'system', content: UNUL_SYSTEM_PROMPT_DATASET },
-      { role: 'user', content: entry.userPrompt },
-      { role: 'assistant', content: entry.assistantResponse },
-    ],
-    metadata: {
-      id: entry.id,
-      category: entry.category,
-      status: entry.status,
-      source: entry.sourceOrigin,
-      source_ref: entry.sourceRef ?? 'ai.unul.dev',
-    },
-  };
-  return JSON.stringify(payload);
+  return JSON.stringify(buildChatMlDatasetRow(entry));
 }
 
 export function serializeDatasetToJsonl(entries: DatasetEntry[]): string {
@@ -478,6 +467,8 @@ export function generateColabNotebookJson(config: TrainingConfig): string {
         outputs: [],
         source: [
           `# Muat dataset ChatML JSONL hasil Compiler-in-the-Loop validator\n`,
+          `# apply_chat_template otomatis menangani baris 2-pesan ([user, assistant] varian omitted)\n`,
+          `# maupun 3-pesan ([system, user, assistant]) tanpa indexing keras messages[2]\n`,
           `dataset = load_dataset("json", data_files="unul_dataset.jsonl", split="train")\n\n`,
           `def format_chatml(batch):\n`,
           `    texts = [\n`,

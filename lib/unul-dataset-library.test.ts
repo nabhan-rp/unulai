@@ -4,14 +4,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   EXPANDED_SEED_DATASET_ENTRIES,
+  GENERIC_SYSTEM_PROMPTS,
+  MINIMAL_LOCALIZED_SYSTEM_PROMPTS,
+  UNUL_GROUND_TRUTH_SYSTEM_PROMPT,
   UNUL_REFERENCE_TEMPLATES,
   auditDatasetAccuracy,
+  buildChatMlDatasetRow,
   buildJsonlDownloadPackage,
   buildJsonlPackZip,
+  countSystemPromptVariants,
   detectDatasetEntryLanguage,
   findRelevantReferences,
   getCategoryJsonlFiles,
+  normalizeDatasetSourceRef,
+  resolveTrainingSystemPrompt,
   type DatasetPromptLanguage,
+  type SystemPromptVariant,
 } from './unul-dataset-library';
 import { computeDatasetComposition, type DatasetCategory, type DatasetEntry } from './ai-pipeline';
 import { parseStaticChunkJsonlText, type StaticDatasetManifest } from './unul-static-chunks';
@@ -160,13 +168,25 @@ test('buildJsonlDownloadPackage creates 4 category JSONL splits + 1 combined JSO
 
   for (const jf of jsonlFiles) {
     assert.ok(jf.rowCount > 0, `${jf.path} should contain at least 1 row`);
+    assert.equal(/kaca\.blog/i.test(jf.content), false, `${jf.path} must not contain kaca.blog`);
     const lines = jf.content.split('\n').filter(Boolean);
     assert.equal(lines.length, jf.rowCount);
     for (const line of lines) {
       const parsed = JSON.parse(line);
       assert.equal(Array.isArray(parsed.messages), true);
-      assert.equal(parsed.messages.length, 3);
+      const variant = parsed.metadata?.system_prompt_variant as SystemPromptVariant;
+      assert.ok(
+        ['minimal_localized', 'generic', 'omitted', 'full_ground_truth'].includes(variant),
+        `Invalid variant ${String(variant)} in ${jf.path}`
+      );
+      const roles = parsed.messages.map((m: { role: string }) => m.role);
+      if (variant === 'omitted') {
+        assert.deepEqual(roles, ['user', 'assistant']);
+      } else {
+        assert.deepEqual(roles, ['system', 'user', 'assistant']);
+      }
       assert.ok(parsed.metadata.source_ref);
+      assert.equal(/kaca\.blog/i.test(parsed.metadata.source_ref), false);
     }
   }
 
@@ -174,6 +194,89 @@ test('buildJsonlDownloadPackage creates 4 category JSONL splits + 1 combined JSO
   assert.equal(zipBytes[0], 0x50); // P
   assert.equal(zipBytes[1], 0x4b); // K
   assert.ok(zipBytes.length > 5000);
+});
+
+test('normalizeDatasetSourceRef rewrites legacy kaca.blog domains while preserving github.com/wisatamasalalu/unul', () => {
+  assert.equal(
+    normalizeDatasetSourceRef('ai.wisatamasalalu.kaca.blog/engine#bug-enki-13'),
+    'ai.unul.dev/engine#bug-enki-13'
+  );
+  assert.equal(
+    normalizeDatasetSourceRef('wisatamasalalu.kaca.blog/docs/jaringan-http'),
+    'unul.dev/docs/jaringan-http'
+  );
+  assert.equal(
+    normalizeDatasetSourceRef('https://api.wisatamasalalu.kaca.blog/v1/health'),
+    'https://api.unul.dev/v1/health'
+  );
+  assert.equal(
+    normalizeDatasetSourceRef('github.com/wisatamasalalu/unul/tests/c/tes_imah.unul'),
+    'github.com/wisatamasalalu/unul/tests/c/tes_imah.unul'
+  );
+  assert.equal(normalizeDatasetSourceRef(''), 'github.com/wisatamasalalu/unul');
+  assert.equal(normalizeDatasetSourceRef(undefined), 'github.com/wisatamasalalu/unul');
+});
+
+test('resolveTrainingSystemPrompt is deterministic across all 12 languages and supports omitted 2-message roundtrip', () => {
+  const allLanguages: DatasetPromptLanguage[] = [
+    'id',
+    'en',
+    'ja',
+    'es',
+    'fr',
+    'de',
+    'zh',
+    'ko',
+    'ar',
+    'jv',
+    'su',
+    'hi',
+  ];
+
+  // Every language has distinct non-empty minimal_localized and generic prompts
+  for (const lang of allLanguages) {
+    assert.ok(MINIMAL_LOCALIZED_SYSTEM_PROMPTS[lang].length >= 25);
+    assert.ok(GENERIC_SYSTEM_PROMPTS[lang].length >= 25);
+    assert.equal(
+      /\bdatang\b|\bpergi\b|\bsowan\b|\btakdir\b/i.test(GENERIC_SYSTEM_PROMPTS[lang]),
+      false,
+      `Generic prompt for ${lang} must not leak UNUL syntax rules`
+    );
+  }
+
+  // Determinism check on repeated calls
+  for (const entry of EXPANDED_SEED_DATASET_ENTRIES.slice(0, 30)) {
+    assert.deepEqual(resolveTrainingSystemPrompt(entry), resolveTrainingSystemPrompt(entry));
+  }
+
+  // Verify omitted row builds 2 messages ([user, assistant]) and round-trips cleanly through parseStaticChunkJsonlText
+  const omittedEntry = EXPANDED_SEED_DATASET_ENTRIES.find(
+    (e) => resolveTrainingSystemPrompt(e).variant === 'omitted'
+  );
+  assert.ok(omittedEntry, 'Seed entries must include at least one omitted system prompt row');
+
+  const row = buildChatMlDatasetRow(
+    {
+      ...omittedEntry,
+      sourceRef: 'ai.wisatamasalalu.kaca.blog/datasets/test',
+    },
+    { includeExtendedMetadata: true }
+  );
+  assert.equal(row.messages.length, 2);
+  assert.deepEqual(
+    row.messages.map((m) => m.role),
+    ['user', 'assistant']
+  );
+  assert.equal(row.metadata.system_prompt_variant, 'omitted');
+  assert.equal(row.metadata.source_ref, 'ai.unul.dev/datasets/test');
+
+  const parsedRoundtrip = parseStaticChunkJsonlText(JSON.stringify(row));
+  assert.equal(parsedRoundtrip.length, 1);
+  assert.equal(parsedRoundtrip[0].id, omittedEntry.id);
+  assert.equal(parsedRoundtrip[0].userPrompt, omittedEntry.userPrompt);
+  assert.equal(parsedRoundtrip[0].assistantResponse, omittedEntry.assistantResponse);
+  assert.equal(parsedRoundtrip[0].sourceRef, 'ai.unul.dev/datasets/test');
+  assert.equal(parsedRoundtrip[0].systemPromptVariant, 'omitted');
 });
 
 test('findRelevantReferences selects exact reference or topic-matched ground truth', () => {
@@ -223,6 +326,11 @@ test('hybrid static .jsonl.txt chunks + manifest.json deliver 3000 total rows (1
       false,
       `Bundle ${catMeta.bundlePath} must not contain temporary repo links`
     );
+    assert.equal(
+      /kaca\.blog/i.test(bundleText),
+      false,
+      `Bundle ${catMeta.bundlePath} must have 0 kaca.blog occurrences`
+    );
     const bundleLines = bundleText.split('\n').filter(Boolean);
     assert.equal(bundleLines.length, expectedTotals[cat]);
 
@@ -232,6 +340,7 @@ test('hybrid static .jsonl.txt chunks + manifest.json deliver 3000 total rows (1
       assert.equal(fs.existsSync(chunkDiskPath), true, `Chunk ${chunk.path} must exist`);
       const chunkText = fs.readFileSync(chunkDiskPath, 'utf8');
       assert.equal(/tkpaduharapankitagadingan/i.test(chunkText), false);
+      assert.equal(/kaca\.blog/i.test(chunkText), false, `Chunk ${chunk.path} must have 0 kaca.blog occurrences`);
       const parsed = parseStaticChunkJsonlText(chunkText);
       assert.equal(parsed.length, chunk.rowCount);
       staticEntries.push(...parsed);
@@ -294,6 +403,38 @@ test('hybrid static .jsonl.txt chunks + manifest.json deliver 3000 total rows (1
   for (const stat of stats) {
     assert.equal(stat.actualPercent, stat.targetPercent);
   }
+
+  // Verify deterministic 4-variant system prompt distribution across all 3,000 rows (~50/20/10/20%)
+  const variantCounts = countSystemPromptVariants(combined);
+  assert.equal(
+    variantCounts.minimal_localized +
+      variantCounts.generic +
+      variantCounts.omitted +
+      variantCounts.full_ground_truth,
+    3000
+  );
+  assert.ok(
+    variantCounts.minimal_localized >= 1410 && variantCounts.minimal_localized <= 1590,
+    `Expected minimal_localized near 1500 (50%), got ${variantCounts.minimal_localized}`
+  );
+  assert.ok(
+    variantCounts.generic >= 520 && variantCounts.generic <= 680,
+    `Expected generic near 600 (20%), got ${variantCounts.generic}`
+  );
+  assert.ok(
+    variantCounts.omitted >= 240 && variantCounts.omitted <= 360,
+    `Expected omitted near 300 (10%), got ${variantCounts.omitted}`
+  );
+  assert.ok(
+    variantCounts.full_ground_truth >= 520 && variantCounts.full_ground_truth <= 680,
+    `Expected full_ground_truth near 600 (20%), got ${variantCounts.full_ground_truth}`
+  );
+  assert.deepEqual(manifest.systemPromptVariants, variantCounts);
+
+  // Spot-check that full_ground_truth resolves to exact UNUL_GROUND_TRUTH_SYSTEM_PROMPT
+  const fullEntry = combined.find((e) => resolveTrainingSystemPrompt(e).variant === 'full_ground_truth');
+  assert.ok(fullEntry);
+  assert.equal(resolveTrainingSystemPrompt(fullEntry).content, UNUL_GROUND_TRUTH_SYSTEM_PROMPT);
 
   // Verify V7 creative + V8 spectrum + V9 intermediate + V10 multilingual high-complexity (FR/DE/ZH/KO, 4 tiers)
   const corpusBlob = combined.map((e) => `${e.title}\n${e.userPrompt}\n${e.assistantResponse}`).join('\n');

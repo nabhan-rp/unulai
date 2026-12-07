@@ -3,10 +3,11 @@ import path from 'node:path';
 import type { DatasetCategory, DatasetEntry } from '../lib/ai-pipeline';
 import {
   EXPANDED_SEED_DATASET_ENTRIES,
-  UNUL_GROUND_TRUTH_SYSTEM_PROMPT,
   auditDatasetAccuracy,
+  buildChatMlDatasetRow,
   buildJsonlDownloadPackage,
   buildJsonlPackZip,
+  countSystemPromptVariants,
   detectDatasetEntryLanguage,
   type DatasetPromptLanguage,
 } from '../lib/unul-dataset-library';
@@ -85,24 +86,7 @@ const CATEGORY_META: Record<
 };
 
 function serializeStaticChunkRow(entry: DatasetEntry): string {
-  const payload = {
-    messages: [
-      { role: 'system', content: UNUL_GROUND_TRUTH_SYSTEM_PROMPT },
-      { role: 'user', content: entry.userPrompt },
-      { role: 'assistant', content: entry.assistantResponse },
-    ],
-    metadata: {
-      id: entry.id,
-      title: entry.title,
-      category: entry.category,
-      status: entry.status,
-      source: entry.sourceOrigin,
-      source_ref: entry.sourceRef ?? 'github.com/wisatamasalalu/unul',
-      compiler_summary: entry.compilerSummary,
-      created_at: entry.createdAt,
-    },
-  };
-  return JSON.stringify(payload);
+  return JSON.stringify(buildChatMlDatasetRow(entry, { includeExtendedMetadata: true }));
 }
 
 function countLanguages(entries: DatasetEntry[]): Record<DatasetPromptLanguage, number> {
@@ -302,9 +286,10 @@ function main() {
   }
 
   // 6. Write manifest.json
+  const systemPromptVariants = countSystemPromptVariants(allEntries);
   const manifest: StaticDatasetManifest = {
     version: '2.7.0',
-    generatedAt: '2026-11-28',
+    generatedAt: '2026-12-07',
     chunkSize: CHUNK_SIZE,
     instantRowCount: instantEntries.length,
     staticRowCount: staticEntries.length,
@@ -312,6 +297,7 @@ function main() {
     allZipPath: '/datasets/bundles/unul-dataset-all.zip',
     allZipSizeBytes: fullZipBytes.byteLength,
     languages: ['id', 'en', 'ja', 'es', 'fr', 'de', 'zh', 'ko', 'ar', 'jv', 'su', 'hi'],
+    systemPromptVariants,
     categories: categoriesManifest,
   };
 
@@ -319,9 +305,13 @@ function main() {
   fs.writeFileSync(manifestDiskPath, JSON.stringify(manifest, null, 2), 'utf8');
 
   const staticLangTotals = countLanguages(staticEntries);
+  const pct = (n: number) => ((n / allEntries.length) * 100).toFixed(2);
   console.log('\nStatic dataset build complete:');
   console.log(`  Manifest: public/datasets/manifest.json`);
   console.log(`  All ZIP:  public/datasets/bundles/unul-dataset-all.zip (${(fullZipBytes.byteLength / 1024).toFixed(1)} KB)`);
+  console.log(
+    `  System Prompt Variants (3000 rows): minimal_localized=${systemPromptVariants.minimal_localized} (${pct(systemPromptVariants.minimal_localized)}%), generic=${systemPromptVariants.generic} (${pct(systemPromptVariants.generic)}%), omitted=${systemPromptVariants.omitted} (${pct(systemPromptVariants.omitted)}%), full_ground_truth=${systemPromptVariants.full_ground_truth} (${pct(systemPromptVariants.full_ground_truth)}%)`
+  );
   console.log(
     `  Static languages: ID=${staticLangTotals.id}, EN=${staticLangTotals.en}, JA=${staticLangTotals.ja}, ES=${staticLangTotals.es}, FR=${staticLangTotals.fr}, DE=${staticLangTotals.de}, ZH=${staticLangTotals.zh}, KO=${staticLangTotals.ko}, AR=${staticLangTotals.ar}, JV=${staticLangTotals.jv}, SU=${staticLangTotals.su}, HI=${staticLangTotals.hi}`
   );
