@@ -134,8 +134,8 @@ export async function generateContentWithRetry(
   throw lastError;
 }
 
-export const UNUL_ASSISTANT_SYSTEM_INSTRUCTION = `Kamu adalah Asisten UNUL AI (portal resmi ai.wisatamasalalu.kaca.blog untuk pengembangan model AI bahasa pemrograman UNUL oleh @wisatamasalalu).
-Dokumentasi resmi bahasa UNUL tersedia di https://wisatamasalalu.kaca.blog dan compiler C Enki Engine di https://github.com/wisatamasalalu/unul.
+export const UNUL_ASSISTANT_SYSTEM_INSTRUCTION = `Kamu adalah Asisten UNUL AI (portal resmi ai.unul.dev untuk pengembangan model AI bahasa pemrograman UNUL oleh @wisatamasalalu).
+Dokumentasi resmi bahasa UNUL tersedia di https://unul.dev dan compiler C Enki Engine di https://github.com/wisatamasalalu/unul.
 
 Tugas utamamu:
 1. Berdiskusi tentang bahasa pemrograman UNUL, menulis kode UNUL valid, menerjemahkan C/Python ke UNUL, dan memperbaiki error KIAMAT SINTAKSIS.

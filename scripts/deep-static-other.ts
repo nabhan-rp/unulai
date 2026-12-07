@@ -506,9 +506,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
     lang: 'id',
     sourceRef: 'github.com/wisatamasalalu/unul/tests/c/otim/multipage/app_utama.unul',
     userPrompt:
-      'Terjemahkan pola navigasi dua halaman React (`route === "gerbang"` vs `"dasbor"`) ke aplikasi TUI UNUL memakai `muat_otim()`, `tampilkan_tui()`, dan `pasrah()`.',
+      'Terjemahkan pola navigasi dua halaman React (`route === "gerbang"` vs `"dasbor"`) ke aplikasi TUI UNUL memakai `muat_otim()`, `tampilkan_tui()`, dan pernyataan `pasrah`.',
     intro:
-      'Di UNUL TUI, perpindahan halaman dikendalikan oleh variabel state `rute` di dalam `siklus selama aktif == 1 maka` disertai pelepasan memori `pasrah(ui)`:',
+      'Di UNUL TUI, perpindahan halaman dikendalikan oleh variabel state `rute` di dalam `siklus selama aktif == 1 maka` disertai pelepasan memori `pasrah ui`:',
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_GERBANG },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_DASBOR },
@@ -600,7 +600,7 @@ const OTHER_SPECS: DeepOtherSpec[] = [
     userPrompt:
       'Translate `document.getElementById("title").textContent = "..."` in JavaScript into UNUL OTIM DOM tree mutation with 1-based indexing.',
     intro:
-      'Mutate `.isi` on the 1-indexed `anak_anak` children of a loaded `.otim` tree and free the tree with `pasrah(ui)` when done:',
+      'Mutate `.isi` on the 1-indexed `anak_anak` children of a loaded `.otim` tree and free the tree with `pasrah ui` when done:',
     extraFiles: [
       { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
       { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
@@ -628,9 +628,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
     lang: 'en',
     sourceRef: 'github.com/wisatamasalalu/unul/tests/c/otim/multipage/app_utama.unul',
     userPrompt:
-      'Translate a React two-view state router (`route === "gerbang"` / `"dasbor"`) into an UNUL multi-page TUI app using `muat_otim()`, `tampilkan_tui()`, and `pasrah()`.',
+      'Translate a React two-view state router (`route === "gerbang"` / `"dasbor"`) into an UNUL multi-page TUI app using `muat_otim()`, `tampilkan_tui()`, and the `pasrah` statement.',
     intro:
-      'Drive screen transitions with a `rute` variable inside `siklus selama aktif == 1 maka` and release each view with `pasrah()`:',
+      'Drive screen transitions with a `rute` variable inside `siklus selama aktif == 1 maka` and release each view with `pasrah`:',
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_GERBANG },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_DASBOR },
@@ -826,7 +826,7 @@ const OTHER_SPECS: DeepOtherSpec[] = [
     userPrompt:
       'Convierte `document.getElementById("title").textContent = "..."` de JavaScript a mutación directa de nodos OTIM `anak_anak[1]` en UNUL.',
     intro:
-      'Recuerda que los hijos `anak_anak` del árbol OTIM están indexados desde 1 y se liberan con `pasrah(ui)`:',
+      'Recuerda que los hijos `anak_anak` del árbol OTIM están indexados desde 1 y se liberan con `pasrah ui`:',
     extraFiles: [
       { filename: 'panel.otim', lang: 'xml', content: OTIM_PANEL },
       { filename: 'gaya.snul', lang: 'css', content: SNUL_MINI },
@@ -841,9 +841,9 @@ const OTHER_SPECS: DeepOtherSpec[] = [
     lang: 'es',
     sourceRef: 'github.com/wisatamasalalu/unul/tests/c/otim/multipage/app_utama.unul',
     userPrompt:
-      'Traduce un enrutador React entre pantalla de acceso y panel principal a una aplicación TUI multipágina UNUL usando `muat_otim()`, `tampilkan_tui()` y `pasrah()`.',
+      'Traduce un enrutador React entre pantalla de acceso y panel principal a una aplicación TUI multipágina UNUL usando `muat_otim()`, `tampilkan_tui()` y la sentencia `pasrah`.',
     intro:
-      'Controla la vista activa con `rute` dentro de `siklus selama aktif == 1 maka` y libera cada interfaz con `pasrah()`:',
+      'Controla la vista activa con `rute` dentro de `siklus selama aktif == 1 maka` y libera cada interfaz con `pasrah`:',
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_GERBANG },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_DASBOR },

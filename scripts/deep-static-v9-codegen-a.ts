@@ -1575,20 +1575,20 @@ pergi`,
     key: 'd3_03_http_put_cache_fallback',
     domain: 'http_auth_kripto',
     title: {
-      id: 'Pembaru Profil REST PUT ubah() dengan Fallback Cache Lokal .imah',
-      en: 'REST PUT Profile Updater via ubah() with Local .imah Fallback',
+      id: 'Pembaru Profil REST via setor() dengan Fallback Cache Lokal .imah',
+      en: 'REST Profile Updater via setor() with Local .imah Fallback',
     },
     prompt: {
-      id: 'Buatkan skrip UNUL menengah untuk memperbarui profil pengguna lewat HTTP PUT ubah(), dan bila jaringan gagal otomatis menyimpan antrean sinkronisasi ke .imah.',
-      en: 'Create an intermediate UNUL profile updater using HTTP PUT ubah() that queues unsent updates to a local .imah file on network failure.',
+      id: 'Buatkan skrip UNUL menengah untuk memperbarui profil pengguna lewat HTTP setor(), dan bila jaringan gagal otomatis menyimpan antrean sinkronisasi ke .imah.',
+      en: 'Create an intermediate UNUL profile updater using HTTP setor() that queues unsent updates to a local .imah file on network failure.',
     },
     intro: {
       id: 'Pola offline-first memastikan pembaruan profil tidak hilang ketika server down dengan menyimpannya ke `antrean_sync.imah`.',
-      en: 'An offline-first fallback writes unsynced profile updates to `antrean_sync.imah` whenever `ubah()` fails.',
+      en: 'An offline-first fallback writes unsynced profile updates to `antrean_sync.imah` whenever `setor()` fails.',
     },
     sourceRef: 'wisatamasalalu.kaca.blog/menengah/http-put-fallback',
     unulCode: `datang
-^^ Sinkronisasi profil via HTTP PUT ubah() dengan cadangan offline .imah
+^^ Sinkronisasi profil via HTTP setor() dengan cadangan offline .imah
 
 takdir.soft profil = { "nama": "Rani Pratama", "peran": "Maintainer", "tersinkron": 0 }
 coba

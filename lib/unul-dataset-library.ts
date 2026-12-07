@@ -102,7 +102,7 @@ export const UNUL_GROUND_TRUTH_SYSTEM_PROMPT =
 
 /**
  * Katalog referensi otentik dari repositori resmi github.com/wisatamasalalu/unul
- * dan situs dokumentasi produksi wisatamasalalu.kaca.blog.
+ * dan situs dokumentasi produksi unul.dev.
  * Digunakan sebagai konteks few-shot Teacher Model sekaligus template Editor Manual.
  */
 export const UNUL_REFERENCE_TEMPLATES: UnulReferenceTemplate[] = [
@@ -399,10 +399,10 @@ pergi`,
   },
   {
     id: 'ref-docs-kiamat',
-    title: 'Katalog Galat Kiamat & Perbaikan (wisatamasalalu.kaca.blog/docs/kiamat)',
+    title: 'Katalog Galat Kiamat & Perbaikan (unul.dev/docs/kiamat)',
     sourceLabel: 'Docs Produksi',
-    sourcePath: 'wisatamasalalu.kaca.blog/docs/kiamat',
-    sourceUrl: 'https://wisatamasalalu.kaca.blog/docs/kiamat',
+    sourcePath: 'unul.dev/docs/kiamat',
+    sourceUrl: 'https://unul.dev/docs/kiamat',
     category: 'debugging',
     summary: 'Contoh lengkap Kiamat Sihir Array Tertidur, Hukum Takdir, Hukum Dimensi, dan Hukum Enlil.',
     suggestedPrompt:
@@ -629,7 +629,7 @@ export function findRelevantReferences(
 /**
  * 120 entri kurasi ChatML UNUL berakurasi tinggi (tepat 40% Generasi Kode [48],
  * 25% Translasi C/Python [30], 20% Perbaikan Kiamat [24], 15% Konsep & Arsitektur [18])
- * yang diturunkan langsung dari github.com/wisatamasalalu/unul dan wisatamasalalu.kaca.blog,
+ * yang diturunkan langsung dari github.com/wisatamasalalu/unul dan unul.dev,
  * mencakup CLI/TUI/mini-game serta Database .imah, Kripto .choe, dan Brankas .anu
  * dalam 4 bahasa prompt (Indonesia, Inggris, Jepang, Spanyol).
  */
@@ -667,7 +667,7 @@ pergi
     id: 'seed-02',
     category: 'code_gen',
     title: 'Konversi Bilangan ke Heksadesimal, Oktal, dan Biner',
-    sourceRef: 'wisatamasalalu.kaca.blog/docs/standar-pustaka',
+    sourceRef: 'unul.dev/docs/standar-pustaka',
     userPrompt:
       'Tulis kode UNUL untuk mengonversi angka status 255 dan 42 ke format heksadesimal, oktal, serta biner.',
     unulCode: `datang
@@ -1133,7 +1133,7 @@ pergi
     id: 'seed-06',
     category: 'translation',
     title: 'Translasi Python Const & List ke UNUL',
-    sourceRef: 'wisatamasalalu.kaca.blog/docs/variabel',
+    sourceRef: 'unul.dev/docs/variabel',
     userPrompt:
       'Terjemahkan kode Python berikut ke UNUL:\nMODEL = "unul-coder-7b"\ntokens = ["datang", "ketik", "pergi"]\nprint(MODEL.upper())',
     unulCode: `datang
@@ -1163,7 +1163,7 @@ pergi
     id: 'seed-07',
     category: 'translation',
     title: 'Translasi C Const & Printf Aritmetika ke UNUL',
-    sourceRef: 'wisatamasalalu.kaca.blog/docs/pengantar',
+    sourceRef: 'unul.dev/docs/pengantar',
     userPrompt:
       'Terjemahkan pola C ini ke UNUL:\nconst int BATCH = 16;\nint epochs = 3;\nint steps = BATCH * epochs;\nprintf("Total steps: %d\\n", steps);',
     unulCode: `datang
@@ -1359,7 +1359,7 @@ pergi
     id: 'seed-25',
     category: 'translation',
     title: 'Translasi C switch/case ke cocokkan / kasus / lain / putus',
-    sourceRef: 'wisatamasalalu.kaca.blog/docs/alur-kendali',
+    sourceRef: 'unul.dev/docs/alur-kendali',
     userPrompt:
       'Terjemahkan blok switch-case bahasa C ini ke UNUL:\nswitch (perintah) { case "latih": ... break; case "uji": ... break; default: ... }',
     unulCode: `datang
@@ -1465,7 +1465,7 @@ pergi
     id: 'seed-26',
     category: 'debugging',
     title: 'Perbaikan Kiamat: Peringatan Dimensi pada sowan .unul',
-    sourceRef: 'wisatamasalalu.kaca.blog/docs/kiamat',
+    sourceRef: 'unul.dev/docs/kiamat',
     userPrompt:
       'Skrip saya gagal dengan "Pustaka \'alat.unul\' DITOLAK! PERINGATAN DIMENSI":\ndatang\nsowan "alat.unul"\nketik("Siap")\npergi\nBagaimana cara memperbaikinya?',
     unulCode: `datang
@@ -1581,14 +1581,14 @@ pergi
     id: 'seed-11',
     category: 'qa',
     title: 'Perbedaan Memori array.statis (Arena 5 MB) vs array.dinamis',
-    sourceRef: 'wisatamasalalu.kaca.blog/docs/memori-arena',
+    sourceRef: 'unul.dev/docs/memori-arena',
     userPrompt:
       'Kapan pengembang UNUL harus memilih pragma "untuk array.statis" dibanding "untuk array.dinamis"?',
     assistantResponse:
       'Pilih `untuk array.statis` saat membutuhkan performa deterministik dan alokasi nol-fragmentasi di dalam Arena 5 MB Enki—ideal untuk buffer game TUI/GUI, loop fisika, atau vektor numerik tetap (pragma ini juga mengaktifkan fungsi inspeksi kunci `ku(obj)`). Pilih `untuk array.dinamis` saat ukuran koleksi literal `[...]` atau objek perlu tumbuh/berubah secara dinamis di heap pada waktu eksekusi (`tambah_array()`, `ambil_array()`, hasil query `.imah`, sekaligus mengaktifkan fungsi inspeksi nilai `ko(obj)`).',
     sourceOrigin: 'seed',
     status: 'conceptual',
-    compilerSummary: 'Entri konseptual berbasis dokumentasi wisatamasalalu.kaca.blog.',
+    compilerSummary: 'Entri konseptual berbasis dokumentasi unul.dev.',
     createdAt: '2026-11-24',
   },
   {
@@ -1953,7 +1953,7 @@ pergi`,
     id: 'seed-41',
     category: 'code_gen',
     title: '[EN] Interactive CLI Menu Router with cocokkan & State Loop',
-    sourceRef: 'wisatamasalalu.kaca.blog/docs/alur-kendali',
+    sourceRef: 'unul.dev/docs/alur-kendali',
     userPrompt:
       'Create a UNUL CLI menu router that displays 3 commands (status, train, exit), dispatches the selected command using cocokkan/kasus, and updates an active state flag cleanly.',
     assistantResponse:
@@ -2265,7 +2265,7 @@ pergi`,
     id: 'seed-53',
     category: 'debugging',
     title: 'Perbaikan Kiamat: Komentar Gaya C/Python (// dan #) di Skrip Game CLI',
-    sourceRef: 'wisatamasalalu.kaca.blog/docs/pengantar',
+    sourceRef: 'unul.dev/docs/pengantar',
     userPrompt:
       'Skrip mini-game saya memicu KIAMAT SINTAKSIS karena menulis komentar dengan // dan # seperti ini:\ndatang\n// skor awal\n# nyawa pemain\ntakdir.soft nyawa = 3\nketik(nyawa)\npergi\nTolong perbaiki ke sintaks UNUL yang benar.',
     assistantResponse:
@@ -2652,7 +2652,7 @@ function serializeChatMlRow(entry: DatasetEntry): string {
       category: entry.category,
       status: entry.status,
       source: entry.sourceOrigin,
-      source_ref: entry.sourceRef ?? 'ai.wisatamasalalu.kaca.blog',
+      source_ref: entry.sourceRef ?? 'ai.unul.dev',
     },
   };
   return JSON.stringify(payload);
@@ -2746,8 +2746,8 @@ print(f"Total: {len(dataset)} baris | Generasi Kode: {len(code_only)} baris")
 
 ## Sumber Kebenaran (Ground Truth)
 - Compiler & Kode Sumber Resmi: https://github.com/wisatamasalalu/unul
-- Dokumentasi Bahasa Produksi: https://wisatamasalalu.kaca.blog
-- Pabrik Dataset & Docs AI: https://ai.wisatamasalalu.kaca.blog/datasets
+- Dokumentasi Bahasa Produksi: https://unul.dev
+- Pabrik Dataset & Docs AI: https://ai.unul.dev/datasets
 `;
 
   const files: Omit<JsonlPackageFile, 'sizeBytes'>[] = [

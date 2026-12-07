@@ -395,7 +395,7 @@ putus
 pasrah ui_login
 pergi`,
 
-  // 3. Multi-Page TUI Router + pasrah(ui) + Hukum Tabu
+  // 3. Multi-Page TUI Router + pasrah ui + Hukum Tabu
   multipageTuiRouter: `datang
 butuh .anu
 ^^ Router TUI multi-halaman (gerbang.otim <-> dasbor.otim + kosmetik.snul)
@@ -715,12 +715,12 @@ const SPECS: FullAppSpec[] = [
   {
     id: 'static-123',
     lang: 'id',
-    title: 'Router TUI Multi-Halaman (gerbang.otim <-> dasbor.otim + pasrah(ui))',
+    title: 'Router TUI Multi-Halaman (gerbang.otim <-> dasbor.otim + pasrah ui)',
     sourceRef: 'github.com/wisatamasalalu/unul/tests/c/otim/multipage/app_utama.unul',
     userPrompt:
-      'Buat aplikasi TUI multi-halaman di UNUL yang berpindah mulus antara gerbang.otim dan dasbor.otim memakai variabel halaman_aktif, membebaskan memori UI lewat pasrah(ui), dan dilindungi blok coba/tabu/pasrah.',
+      'Buat aplikasi TUI multi-halaman di UNUL yang berpindah mulus antara gerbang.otim dan dasbor.otim memakai variabel halaman_aktif, membebaskan memori UI lewat pernyataan pasrah ui, dan dilindungi blok coba/tabu/pasrah.',
     intro:
-      'Pola router halaman resmi di `tests/c/otim/multipage/` memuat tiap `.otim` sesuai state `halaman_aktif` lalu membebaskan pohon UI via `pasrah(ui)` setiap iterasi:',
+      'Pola router halaman resmi di `tests/c/otim/multipage/` memuat tiap `.otim` sesuai state `halaman_aktif` lalu membebaskan pohon UI via pernyataan `pasrah ui` setiap iterasi:',
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_MULTIPAGE_GATE },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_MULTIPAGE_DASH },
@@ -892,9 +892,9 @@ const SPECS: FullAppSpec[] = [
     title: 'Multi-Page TUI Router (gerbang.otim <-> dasbor.otim + pasrah UI release)',
     sourceRef: 'github.com/wisatamasalalu/unul/tests/c/otim/multipage/app_utama.unul',
     userPrompt:
-      'Write a multi-page UNUL TUI application that routes between gerbang.otim and dasbor.otim using a halaman_aktif state machine, frees each UI tree with pasrah(ui), and shields errors with coba/tabu/pasrah.',
+      'Write a multi-page UNUL TUI application that routes between gerbang.otim and dasbor.otim using a halaman_aktif state machine, frees each UI tree with the pasrah ui statement, and shields errors with coba/tabu/pasrah.',
     intro:
-      'Following `tests/c/otim/multipage/app_utama.unul`, load each `.otim` screen per active route and call `pasrah(ui)` after rendering to avoid UI tree leaks:',
+      'Following `tests/c/otim/multipage/app_utama.unul`, load each `.otim` screen per active route and execute `pasrah ui` after rendering to avoid UI tree leaks:',
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_MULTIPAGE_GATE },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_MULTIPAGE_DASH },
@@ -1066,9 +1066,9 @@ const SPECS: FullAppSpec[] = [
     title: 'マルチページ TUI ルーター (gerbang.otim <-> dasbor.otim + pasrah解放)',
     sourceRef: 'github.com/wisatamasalalu/unul/tests/c/otim/multipage/app_utama.unul',
     userPrompt:
-      'UNULで halaman_aktif により gerbang.otim と dasbor.otim を切り替え、毎ループ pasrah(ui) でUIメモリを解放しながら coba/tabu/pasrah で保護するマルチページTUIアプリを書いてください。',
+      'UNULで halaman_aktif により gerbang.otim と dasbor.otim を切り替え、毎ループ pasrah ui 文でUIメモリを解放しながら coba/tabu/pasrah で保護するマルチページTUIアプリを書いてください。',
     intro:
-      '`tests/c/otim/multipage/app_utama.unul` と同じく、画面遷移ごとに `pasrah(ui)` を呼んでメモリリークを防ぎます。',
+      '`tests/c/otim/multipage/app_utama.unul` と同じく、画面遷移ごとに `pasrah ui` 文でメモリリークを防ぎます。',
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_MULTIPAGE_GATE },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_MULTIPAGE_DASH },
@@ -1240,9 +1240,9 @@ const SPECS: FullAppSpec[] = [
     title: 'Enrutador TUI Multipágina (gerbang.otim <-> dasbor.otim + liberación pasrah)',
     sourceRef: 'github.com/wisatamasalalu/unul/tests/c/otim/multipage/app_utama.unul',
     userPrompt:
-      'Escribe una app TUI multipágina en UNUL que alterne entre gerbang.otim y dasbor.otim mediante halaman_aktif, libere cada árbol UI con pasrah(ui) y capture errores con coba/tabu/pasrah.',
+      'Escribe una app TUI multipágina en UNUL que alterne entre gerbang.otim y dasbor.otim mediante halaman_aktif, libere cada árbol UI con la sentencia pasrah ui y capture errores con coba/tabu/pasrah.',
     intro:
-      'Basado en `tests/c/otim/multipage/app_utama.unul`, cada ruta carga su `.otim` y ejecuta `pasrah(ui)` al finalizar la iteración para mantener limpia la memoria:',
+      'Basado en `tests/c/otim/multipage/app_utama.unul`, cada ruta carga su `.otim` y ejecuta `pasrah ui` al finalizar la iteración para mantener limpia la memoria:',
     extraFiles: [
       { filename: 'gerbang.otim', lang: 'xml', content: OTIM_MULTIPAGE_GATE },
       { filename: 'dasbor.otim', lang: 'xml', content: OTIM_MULTIPAGE_DASH },

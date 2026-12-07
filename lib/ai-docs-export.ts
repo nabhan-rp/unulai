@@ -80,8 +80,8 @@ export function buildEvalBenchmarkJson(): string {
     schema_version: '1.0.0',
     benchmark_name: 'UNUL-Coder Open-Source Evaluation Suite',
     compiler_gate: 'enki check <file.unul> (exit_code == 0)',
-    source_portal: 'https://ai.wisatamasalalu.kaca.blog/ai-docs/kontributor-pr-benchmark',
-    language_docs: 'https://wisatamasalalu.kaca.blog',
+    source_portal: 'https://ai.unul.dev/ai-docs/kontributor-pr-benchmark',
+    language_docs: 'https://unul.dev',
     compiler_repo: 'https://github.com/wisatamasalalu/unul',
     cases: AI_BENCHMARK_SUITES.map((item) => ({
       id: item.id,
@@ -108,8 +108,8 @@ Thank you for helping build **UNUL-Coder** for the UNUL programming language eco
 ## 1. Repository Topology
 
 - **Language Compiler (Ground Truth)**: \`https://github.com/wisatamasalalu/unul\`
-- **Live Language Documentation**: \`https://wisatamasalalu.kaca.blog\`
-- **AI Portal & Dataset Hub**: \`https://ai.wisatamasalalu.kaca.blog\`
+- **Live Language Documentation**: \`https://unul.dev\`
+- **AI Portal & Dataset Hub**: \`https://ai.unul.dev\`
 - **Hugging Face Community Org**: \`https://huggingface.co/wisatamasalalu\`
 
 ## 2. Dataset Pull Request Checklist (GitHub)
@@ -186,7 +186,7 @@ export function buildRepoReadmeMarkdown(scope: AiDocsExportScope): string {
 
   return `# UNUL AI Open-Source Training Documentation
 
-Paket dokumentasi Markdown/MDX siap repositori diekspor dari [ai.wisatamasalalu.kaca.blog/ai-docs](https://ai.wisatamasalalu.kaca.blog/ai-docs).
+Paket dokumentasi Markdown/MDX siap repositori diekspor dari [ai.unul.dev/ai-docs](https://ai.unul.dev/ai-docs).
 
 ## Included Files
 

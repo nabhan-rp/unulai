@@ -345,10 +345,10 @@ const V11_TRANS_NEW_ARCHETYPES: V11TransNewArchetype[] = [
 cfg["port"] = 8080
 print(cfg["host"], cfg["port"])`,
     title: {
-      ar: 'ترجمة تحديث قاموس Python إلى UNUL ubah()',
-      jv: 'Translasi Update Dictionary Python menyang UNUL ubah()',
-      su: 'Tarjamahkeun Update Dictionary Python kana UNUL ubah()',
-      hi: 'Python डिक्शनरी अपडेट का UNUL ubah() में अनुवाद',
+      ar: 'ترجمة تحديث قاموس Python إلى إعادة بناء كائن UNUL مباشرة',
+      jv: 'Translasi Update Dictionary Python menyang Pembaruan Properti Objek Langsung UNUL',
+      su: 'Tarjamahkeun Update Dictionary Python kana Pembaruan Properti Objék Langsung UNUL',
+      hi: 'Python डिक्शनरी अपडेट का UNUL प्रत्यक्ष ऑब्जेक्ट प्रॉपर्टी अपडेट में अनुवाद',
     },
     mappingNote: {
       ar: 'بسبب BUG-ENKI-26 (تجاهل `ubah()` تحديث ذاكرة `anak_anak`) يُعاد بناء الكائن صراحةً عبر `cfg = { "host": cfg.host, "port": 8080 }` لضمان ظهور القيمة الجديدة.',

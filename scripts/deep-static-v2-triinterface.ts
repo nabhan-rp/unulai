@@ -558,7 +558,7 @@ pergi`,
     userPrompt:
       'Buat manajer kata sandi zero-knowledge di UNUL dengan 3 antarmuka (CLI cepat memakai bisik(), TUI pemilih kredensial, dan GUI desktop lewat brankas.otim + brankas.snul). Kunci master berasal dari butuh .anu, data disimpan di .imah lalu disegel menjadi .choe.',
     intro:
-      'Brankas Zero-Knowledge ini memastikan tidak ada kata sandi yang tercetak polos ke terminal, mengunci kredensial dengan `bisik()` + `hash()` + `.anu` + `.choe`, serta mendukung transisi TUI/GUI dengan pembersihan `pasrah()`:',
+      'Brankas Zero-Knowledge ini memastikan tidak ada kata sandi yang tercetak polos ke terminal, mengunci kredensial dengan `bisik()` + `hash()` + `.anu` + `.choe`, serta mendukung transisi TUI/GUI dengan pembersihan pernyataan `pasrah`:',
     extraFiles: [
       { filename: 'brankas.otim', lang: 'xml', content: OTIM_VAULT_GATE },
       { filename: 'brankas.snul', lang: 'css', content: SNUL_VAULT_GATE },

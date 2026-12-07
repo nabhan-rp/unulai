@@ -10,18 +10,18 @@ const GOOGLE_FONTS_STYLESHEET =
 export const metadata: Metadata = {
   title: 'UNUL AI — Pusat Pelatihan Model & Obrolan Bahasa UNUL',
   description:
-    'Portal resmi pengembangan UNUL AI (ai.wisatamasalalu.kaca.blog): ruang obrolan bahasa UNUL, pabrik dataset ChatML tervalidasi Enki, konfigurator QLoRA Colab Pro, Hugging Face, Cloudflare Workers, dan otomasi n8n.',
+    'Portal resmi pengembangan UNUL AI (ai.unul.dev): ruang obrolan bahasa UNUL, pabrik dataset ChatML tervalidasi Enki, konfigurator QLoRA Colab Pro, Hugging Face, Cloudflare Workers, dan otomasi n8n.',
   openGraph: {
     title: 'UNUL AI — Pusat Pelatihan Model & Obrolan Bahasa UNUL',
     description:
-      'Portal resmi pengembangan UNUL AI (ai.wisatamasalalu.kaca.blog): ruang obrolan bahasa UNUL, pabrik dataset ChatML tervalidasi Enki, konfigurator QLoRA Colab Pro, Hugging Face, Cloudflare Workers, dan otomasi n8n.',
+      'Portal resmi pengembangan UNUL AI (ai.unul.dev): ruang obrolan bahasa UNUL, pabrik dataset ChatML tervalidasi Enki, konfigurator QLoRA Colab Pro, Hugging Face, Cloudflare Workers, dan otomasi n8n.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'UNUL AI — Pusat Pelatihan Model & Obrolan Bahasa UNUL',
     description:
-      'Portal pengembangan model AI khusus bahasa pemrograman UNUL di ai.wisatamasalalu.kaca.blog.',
+      'Portal pengembangan model AI khusus bahasa pemrograman UNUL di ai.unul.dev.',
   },
 };
 

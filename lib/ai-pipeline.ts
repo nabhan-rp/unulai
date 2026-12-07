@@ -166,7 +166,7 @@ export function formatEntryToChatML(entry: DatasetEntry): string {
       category: entry.category,
       status: entry.status,
       source: entry.sourceOrigin,
-      source_ref: entry.sourceRef ?? 'ai.wisatamasalalu.kaca.blog',
+      source_ref: entry.sourceRef ?? 'ai.unul.dev',
     },
   };
   return JSON.stringify(payload);
@@ -527,7 +527,7 @@ export function generateDatasetPipelineScript(): string {
 UNUL Synthetic Dataset Generator + Compiler-in-the-Loop Validator
 Sumber ground-truth:
   1. https://github.com/wisatamasalalu/unul (binary compiler & contoh kode sumber)
-  2. https://wisatamasalalu.kaca.blog (dokumentasi resmi UNUL)
+  2. https://unul.dev (dokumentasi resmi UNUL)
 """
 
 import json
@@ -652,7 +652,7 @@ ${UNUL_SYSTEM_PROMPT_DATASET}
 
 export function generateCloudflareWorkerCode(): string {
   return `// Cloudflare Workers API Gateway + RAG + Hybrid Inference Router
-// Domain target: https://ai.wisatamasalalu.kaca.blog/api/infer
+// Domain target: https://ai.unul.dev/api/infer
 export interface Env {
   UNUL_DOCS_R2: R2Bucket;
   UNUL_JOBS_KV: KVNamespace;
@@ -667,7 +667,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health") {
-      return Response.json({ ok: true, service: "unul-ai-gateway", domain: "ai.wisatamasalalu.kaca.blog" });
+      return Response.json({ ok: true, service: "unul-ai-gateway", domain: "ai.unul.dev" });
     }
 
     if (url.pathname === "/api/infer" && request.method === "POST") {
@@ -724,7 +724,7 @@ main = "worker.ts"
 compatibility_date = "2026-11-01"
 
 routes = [
-  { pattern = "ai.wisatamasalalu.kaca.blog/*", zone_name = "kaca.blog" }
+  { pattern = "ai.unul.dev/*", zone_name = "unul.dev" }
 ]
 
 [[r2_buckets]]
@@ -736,7 +736,7 @@ binding = "UNUL_JOBS_KV"
 id = "REPLACE_WITH_KV_NAMESPACE_ID"
 
 [vars]
-PUBLIC_DOCS_URL = "https://wisatamasalalu.kaca.blog"
+PUBLIC_DOCS_URL = "https://unul.dev"
 HF_MODEL_REPO = "wisatamasalalu/unul-coder-7b"
 `;
 }
@@ -769,8 +769,8 @@ Model AI khusus bahasa pemrograman **UNUL** (Enki Engine C) yang dilatih menggun
 
 ## Sumber Kebenaran (Ground Truth)
 - Compiler & Runtime C: https://github.com/wisatamasalalu/unul
-- Dokumentasi Resmi: https://wisatamasalalu.kaca.blog
-- Portal UNUL AI: https://ai.wisatamasalalu.kaca.blog
+- Dokumentasi Resmi: https://unul.dev
+- Portal UNUL AI: https://ai.unul.dev
 `;
 }
 
@@ -795,7 +795,7 @@ export const N8N_WORKFLOW_TEMPLATES: N8nWorkflowTemplate[] = [
     description:
       'Menerima permintaan pembuatan program UNUL dari Cloudflare Workers, membangkitkan kode lewat model UNUL-Coder, memverifikasinya di compiler Enki, dan mengulang otomatis jika terjadi KIAMAT SINTAKSIS.',
     steps: [
-      'Webhook Trigger (/unul-build) menerima deskripsi fitur dari ai.wisatamasalalu.kaca.blog',
+      'Webhook Trigger (/unul-build) menerima deskripsi fitur dari ai.unul.dev',
       'HTTP Request memanggil Cloudflare Workers /api/infer (UNUL-Coder GPU / Ollama)',
       'Execute Command / Sandbox API menguji blok .unul dengan binary unul ayo',
       'IF Node mengecek exit_code == 0; jika gagal, umpan balik pesan KIAMAT kembali ke UNUL AI',
@@ -821,7 +821,7 @@ export const N8N_WORKFLOW_TEMPLATES: N8nWorkflowTemplate[] = [
             position: [460, 300],
             parameters: {
               method: 'POST',
-              url: 'https://ai.wisatamasalalu.kaca.blog/api/infer',
+              url: 'https://ai.unul.dev/api/infer',
               sendBody: true,
               bodyParameters: {
                 parameters: [
@@ -894,7 +894,7 @@ export const N8N_WORKFLOW_TEMPLATES: N8nWorkflowTemplate[] = [
             type: 'n8n-nodes-base.httpRequest',
             typeVersion: 4.2,
             position: [460, 300],
-            parameters: { method: 'GET', url: 'https://ai.wisatamasalalu.kaca.blog/api/state/imah' },
+            parameters: { method: 'GET', url: 'https://ai.unul.dev/api/state/imah' },
           },
           {
             id: '3',
@@ -902,7 +902,7 @@ export const N8N_WORKFLOW_TEMPLATES: N8nWorkflowTemplate[] = [
             type: 'n8n-nodes-base.httpRequest',
             typeVersion: 4.2,
             position: [720, 300],
-            parameters: { method: 'POST', url: 'https://ai.wisatamasalalu.kaca.blog/api/infer' },
+            parameters: { method: 'POST', url: 'https://ai.unul.dev/api/infer' },
           },
           {
             id: '4',
@@ -929,7 +929,7 @@ export const N8N_WORKFLOW_TEMPLATES: N8nWorkflowTemplate[] = [
     subtitle: 'GitHub Push (wisatamasalalu/unul) -> Sintesis Gemini -> Push Hugging Face',
     triggerType: 'GitHub Push Webhook',
     description:
-      'Setiap kali sintaks atau contoh kode baru masuk ke repo wisatamasalalu/unul maupun pembaruan di wisatamasalalu.kaca.blog, n8n otomatis mengekstrak contoh baru, memvalidasinya, dan mendorong JSONL ke Hugging Face Dataset.',
+      'Setiap kali sintaks atau contoh kode baru masuk ke repo wisatamasalalu/unul maupun pembaruan di unul.dev, n8n otomatis mengekstrak contoh baru, memvalidasinya, dan mendorong JSONL ke Hugging Face Dataset.',
     steps: [
       'GitHub Trigger mendeteksi commit baru pada repositori compiler wisatamasalalu/unul',
       'Ekstraksi perubahan sintaks & contoh file .unul menjadi pembaruan unul_spec_full.txt',
@@ -1020,7 +1020,7 @@ export const INFRASTRUCTURE_STACK: InfrastructureNode[] = [
     id: 'cloudflare-workers',
     order: '04',
     layer: 'Edge Portal, Gateway & RAG',
-    platform: 'Cloudflare Workers (ai.wisatamasalalu.kaca.blog)',
+    platform: 'Cloudflare Workers (ai.unul.dev)',
     role: 'Menghadirkan antarmuka informasi & obrolan UNUL AI always-on dengan latensi milidetik serta injeksi konteks RAG dari R2/D1.',
     keyMechanism: 'Hybrid routing: Gemini Context Cache untuk dokumen besar, GPU endpoint untuk UNUL-Coder.',
     outputArtifact: 'API /api/infer + Frontend Edge',
@@ -1059,7 +1059,7 @@ export const AI_ROADMAP_STAGES: RoadmapStage[] = [
     phase: 'Tahap 01',
     title: 'Kurasi & Sintesis Dataset',
     summary:
-      'Mengubah ground truth dari repo compiler wisatamasalalu/unul dan wisatamasalalu.kaca.blog menjadi 2.000+ pasangan ChatML JSONL yang terverifikasi compiler.',
+      'Mengubah ground truth dari repo compiler wisatamasalalu/unul dan unul.dev menjadi 2.000+ pasangan ChatML JSONL yang terverifikasi compiler.',
     deliverables: [
       '40% Generasi Kode + 25% Translasi C/Python',
       '20% Perbaikan Error KIAMAT + 15% Q&A Konsep',
@@ -1088,7 +1088,7 @@ export const AI_ROADMAP_STAGES: RoadmapStage[] = [
       'Menerbitkan model komunitas ke Hugging Face Hub lalu menghubungkannya ke Cloudflare Workers, Modal/RunPod Scale-to-Zero, atau Ollama lokal.',
     deliverables: [
       'Model Card & Modelfile siap untuk Antigravity IDE',
-      'Cloudflare Worker Gateway untuk ai.wisatamasalalu.kaca.blog',
+      'Cloudflare Worker Gateway untuk ai.unul.dev',
       'Jalur migrasi asisten web docs dari Gemini ke UNUL-Coder',
     ],
     targetRoute: '/stack',

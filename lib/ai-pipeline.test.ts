@@ -130,5 +130,6 @@ test('generated scripts, n8n templates, and AI docs exclude temporary GitHub rep
   assert.equal(combinedCorpus.includes(forbiddenAccount), false);
   assert.equal(combinedCorpus.includes(forbiddenRepo), false);
   assert.equal(combinedCorpus.includes('https://github.com/wisatamasalalu/unul'), true);
-  assert.equal(combinedCorpus.includes('https://wisatamasalalu.kaca.blog'), true);
+  assert.equal(combinedCorpus.includes('https://unul.dev'), true);
+  assert.equal(combinedCorpus.includes('https://ai.unul.dev'), true);
 });

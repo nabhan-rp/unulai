@@ -599,6 +599,36 @@
         "Korpus penuh 2.880 baris statis mencapai 2.448/2.448 lolos Enki Engine C asli (0 gagal), 2.880/2.880 baris bersih (0 masalah, semua 5 detektor cacat = 0).",
         "Finalisasi distribusi 3.000 baris: menormalkan 42 baris kode pasrah(ident) -> pasrah ident (sintaksis pernyataan AST_PERINTAH_PASRAH asli Enki C) pada v1–v4 agar lolos gerbang zero_foreign_leakage build-static-datasets.ts; rebuild menghasilkan 3.000/3.000 lolos Enki Accuracy Audit, public/datasets/bundles/unul-dataset-all.zip (12.365.059 byte / 12.075,3 KB), tsc 0 galat, ESLint 0 galat, dan 47/47 unit test lolos."
       ]
+    },
+    {
+      "batch": "batch-R5-polish",
+      "versions": [
+        "v1",
+        "v2",
+        "v3",
+        "v9",
+        "v11",
+        "v12"
+      ],
+      "auditedAt": "2026-12-07",
+      "status": "completed",
+      "files": [
+        "scripts/deep-static-v12-codegen.ts",
+        "scripts/deep-static-v9-codegen-a.ts",
+        "scripts/deep-static-v9-translation.ts",
+        "scripts/deep-static-v11-translation.ts",
+        "scripts/deep-static-codegen.ts",
+        "scripts/deep-static-other.ts",
+        "scripts/deep-static-v2-triinterface.ts",
+        "scripts/deep-static-v3-raylib-tui-imah.ts"
+      ],
+      "keyFixes": [
+        "v12-codegen (v12_cg_20_diagnostic_eval_ubah_audit, 12 baris lintas 12 bahasa): Menyelaraskan seluruh title, prompt, dan intro dari ubah()/ubah(obj, kunci, nilai) menjadi mutasi properti objek langsung (aman BUG-ENKI-26) agar 1:1 sesuai unulCode aktual.",
+        "v9-codegen-a (d3_03_http_put_cache_fallback, 2 baris ID/EN) & v9-translation (tr_d3_03_py_requests_put, 2 baris ID/EN): Menyelaraskan title, prompt, intro, mappingNote, dan komentar ^^ dari ubah() menjadi setor() sesuai unulCode aktual.",
+        "v11-translation (v11_tr_new_01_py_dict_update, 4 baris AR/JV/SU/HI): Menyelaraskan title dari UNUL ubah() menjadi pembaruan/rekonstruksi properti objek langsung UNUL sesuai mappingNote & unulCode.",
+        "v1–v3 code_gen & translation (11 baris: static-123/135/147/159 di deep-static-codegen.ts, static-176/182/184/197/198 di deep-static-other.ts, static-245 di v2-triinterface.ts, static-318 di v3-raylib-tui-imah.ts): Menyelaraskan teks prompt/title/intro dari pasrah(ui)/pasrah() menjadi pernyataan resmi Enki C pasrah ui / pasrah tanpa mengubah baris debugging/qa.",
+        "Verifikasi penuh: triage 2.880/2.880 bersih & 2.448/2.448 lolos Enki C asli (0 kebocoran ID pada 12 bahasa), rebuild distribusi 3.000/3.000 lolos (unul-dataset-all.zip 12.078,5 KB), plus migrasi domain UI wisatamasalalu.kaca.blog -> unul.dev & ai.wisatamasalalu.kaca.blog -> ai.unul.dev (HTTP 200) serta catatan unul.app (Coming Soon)."
+      ]
     }
   ]
 }

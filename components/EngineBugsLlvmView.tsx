@@ -573,7 +573,7 @@ export function EngineBugsLlvmView() {
               </div>
             </div>
 
-            {/* Why This Lives on ai.wisatamasalalu.kaca.blog */}
+            {/* Why This Lives on ai.unul.dev */}
             <aside
               aria-label="Pemisahan dokumentasi pemula dan pengembang lanjutan"
               className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-6 lg:col-span-4 dark:border-slate-800 dark:bg-[#11151C]"
@@ -588,25 +588,26 @@ export function EngineBugsLlvmView() {
                 <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   Dokumentasi utama di{' '}
                   <a
-                    href="https://wisatamasalalu.kaca.blog"
+                    href="https://unul.dev"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-emerald-700 dark:text-white dark:decoration-slate-700 dark:hover:text-emerald-400"
                   >
-                    wisatamasalalu.kaca.blog
+                    unul.dev
                   </a>{' '}
                   sengaja dijaga tetap ramping, ringan, dan sederhana agar pemula bisa langsung
                   belajar bahasa UNUL tanpa terbebani detail internal C atau compiler.
                 </p>
                 <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Sementara itu, <strong className="font-semibold text-slate-900 dark:text-white">ai.wisatamasalalu.kaca.blog</strong>{' '}
+                  Sementara itu, <strong className="font-semibold text-slate-900 dark:text-white">ai.unul.dev</strong>{' '}
                   menjadi ruang kerja khusus bagi developer, kontributor inti, dan pengguna tingkat
                   lanjut untuk membedah bug Enki C, melatih model AI, serta merancang migrasi LLVM.
                 </p>
               </div>
-              <div className="mt-5 flex items-center justify-between border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                <span>Pemula: wisatamasalalu.kaca.blog</span>
-                <span>Devs: ai.wisatamasalalu.kaca.blog</span>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                <span>Pemula: unul.dev</span>
+                <span>Devs: ai.unul.dev</span>
+                <span>Apps: unul.app (Coming Soon)</span>
               </div>
             </aside>
           </div>

@@ -37,7 +37,7 @@ export function PortalShell({ initialPath }: PortalShellProps) {
     } else if (route.view === 'ai-docs' && activeAiDoc) {
       document.title = `${activeAiDoc.title.id} — UNUL AI Docs`;
     } else if (route.view === 'chat') {
-      document.title = 'Obrolan UNUL AI — ai.wisatamasalalu.kaca.blog';
+      document.title = 'Obrolan UNUL AI — ai.unul.dev';
     } else if (route.view === 'datasets') {
       document.title = 'Pabrik Dataset ChatML — UNUL AI';
     } else if (route.view === 'training') {

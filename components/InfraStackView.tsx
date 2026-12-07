@@ -100,7 +100,7 @@ export function InfraStackView() {
             </h1>
             <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-400">
               Arsitektur produksi untuk meng-host{' '}
-              <code className="font-mono text-xs">ai.wisatamasalalu.kaca.blog</code> di Cloudflare
+              <code className="font-mono text-xs">ai.unul.dev</code> di Cloudflare
               Workers, memilih backend inference paling efisien dari Hugging Face, serta
               menggerakkan program UNUL jangka panjang lewat n8n.
             </p>
@@ -170,7 +170,7 @@ export function InfraStackView() {
               02. Cloudflare Workers Edge Gateway
             </h2>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Menyajikan antarmuka <code className="font-mono text-xs">ai.wisatamasalalu.kaca.blog</code>{' '}
+              Menyajikan antarmuka <code className="font-mono text-xs">ai.unul.dev</code>{' '}
               dan endpoint <code className="font-mono text-xs">/api/infer</code> dengan latensi
               milidetik. Workers menarik spesifikasi UNUL dari Cloudflare R2 (zero egress fee) lalu
               merutekan prompt ke Modal/RunPod/VPS atau Gemini Context Cache.
@@ -182,12 +182,12 @@ export function InfraStackView() {
               <p className="mt-1.5 leading-relaxed">
                 Saat model UNUL-Coder siap di produksi, proyek dokumentasi di{' '}
                 <a
-                  href="https://wisatamasalalu.kaca.blog"
+                  href="https://unul.dev"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-emerald-700 underline underline-offset-4 dark:text-emerald-400"
                 >
-                  wisatamasalalu.kaca.blog
+                  unul.dev
                   <ExternalLink className="h-3 w-3" />
                 </a>{' '}
                 cukup mengganti target <code className="font-mono">fetch()</code> asisten AI-nya ke

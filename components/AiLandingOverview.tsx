@@ -34,7 +34,7 @@ export function AiLandingOverview() {
             <div className="flex flex-col justify-between lg:col-span-7">
               <div className="space-y-6">
                 <p className="text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400">
-                  ai.wisatamasalalu.kaca.blog
+                  ai.unul.dev
                   <span aria-hidden="true" className="mx-2 text-slate-300 dark:text-slate-700">
                     /
                   </span>
@@ -88,12 +88,12 @@ export function AiLandingOverview() {
                   ·
                 </span>
                 <a
-                  href="https://wisatamasalalu.kaca.blog"
+                  href="https://unul.dev"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-slate-800 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-emerald-400"
                 >
-                  wisatamasalalu.kaca.blog
+                  unul.dev
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
@@ -328,7 +328,7 @@ export function AiLandingOverview() {
         </div>
       </section>
 
-      {/* Section 4: Ecosystem Bridge to wisatamasalalu.kaca.blog & C-to-LLVM Engineering */}
+      {/* Section 4: Ecosystem Bridge to unul.dev & C-to-LLVM Engineering */}
       <section>
         <div className="mx-auto max-w-[1440px] px-6 py-16 lg:px-10 lg:py-20">
           <div className="grid grid-cols-1 gap-8 rounded-xl border border-slate-200 bg-white p-8 lg:grid-cols-12 lg:items-center dark:border-slate-800 dark:bg-[#11151C]">
@@ -346,21 +346,34 @@ export function AiLandingOverview() {
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Situs dokumentasi resmi di{' '}
                 <a
-                  href="https://wisatamasalalu.kaca.blog"
+                  href="https://unul.dev"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-emerald-700 underline underline-offset-4 dark:text-emerald-400"
                 >
-                  wisatamasalalu.kaca.blog
+                  unul.dev
                 </a>{' '}
                 sengaja dijaga tetap ramping dan sederhana agar pemula cepat menguasai UNUL.
-                Sebaliknya, <strong className="font-semibold text-slate-900 dark:text-white">ai.wisatamasalalu.kaca.blog</strong>{' '}
+                Sebaliknya, <strong className="font-semibold text-slate-900 dark:text-white">ai.unul.dev</strong>{' '}
                 menampung area kontributor lanjutan: pelacak 29 bug terverifikasi Engine C Enki,
                 blueprint upgrade menuju compiler mandiri LLVM, pelatihan UNUL-Coder, serta endpoint{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-900 dark:bg-slate-800 dark:text-slate-100">
                   /api/infer
                 </code>
-                .
+                . Berikutnya,{' '}
+                <strong className="font-semibold text-slate-900 dark:text-white">unul.app</strong>{' '}
+                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                  (Coming Soon)
+                </span>{' '}
+                disiapkan sebagai rumah sandbox pratinjau &amp; publikasi aplikasi UNUL Cloud IDE (
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-900 dark:bg-slate-800 dark:text-slate-100">
+                  ide.unul.dev
+                </code>{' '}
+                &amp;{' '}
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-900 dark:bg-slate-800 dark:text-slate-100">
+                  *.unul.app
+                </code>
+                ).
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">

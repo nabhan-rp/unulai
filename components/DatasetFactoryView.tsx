@@ -263,7 +263,7 @@ pergi`);
     setEditingIsSeed(entry.sourceOrigin === 'seed');
     setManualTitle(entry.sourceOrigin === 'seed' ? `${entry.title} (Revisi)` : entry.title);
     setManualCategory(entry.category);
-    setManualSourceRef(entry.sourceRef ?? 'ai.wisatamasalalu.kaca.blog');
+    setManualSourceRef(entry.sourceRef ?? 'ai.unul.dev');
     setManualPrompt(entry.userPrompt);
     const strippedExplanation = entry.unulCode
       ? entry.assistantResponse.replace(/```(?:unul)?[\s\S]*?```/i, '').trim()
@@ -373,7 +373,7 @@ pergi`);
         : `${explanationPrefix}\n\n\`\`\`unul\n${manualCode.trim()}\n\`\`\``,
       unulCode: isQa ? undefined : manualCode.trim(),
       sourceOrigin: 'manual',
-      sourceRef: manualSourceRef.trim() || 'ai.wisatamasalalu.kaca.blog',
+      sourceRef: manualSourceRef.trim() || 'ai.unul.dev',
       status: entryStatus,
       compilerSummary: isQa
         ? `Entri konseptual manual · ${audit.summary}`
@@ -479,12 +479,12 @@ pergi`);
               </a>{' '}
               dan dokumentasi{' '}
               <a
-                href="https://wisatamasalalu.kaca.blog"
+                href="https://unul.dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-emerald-700 hover:underline dark:text-emerald-400"
               >
-                wisatamasalalu.kaca.blog
+                unul.dev
               </a>
               . Jelajahi seluruh baris per halaman tanpa membebani memori WebView, atau unduh semua
               paket JSONL sekaligus.

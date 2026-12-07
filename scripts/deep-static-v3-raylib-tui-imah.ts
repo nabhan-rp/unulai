@@ -1167,7 +1167,7 @@ pergi`,
     userPrompt:
       'Migrasikan program C yang memakai `ncurses` untuk tabel terminal, `raylib.h` untuk jendela grafik bursa, `pthread` untuk tick feed, dan `sqlite3` ke dialek UNUL modern dengan `.otim`, `.snul`, `utas`, dan `.imah`.',
     intro:
-      'Boilerplate pointer C (`InitWindow`, `sqlite3_exec`, `pthread_create`, `printw`) dieliminasi sepenuhnya oleh Enki Engine melalui `sowan gui`, `utas`, `ekspor()`/`.imah`, dan pembersihan otomatis `pasrah(ui)`:',
+      'Boilerplate pointer C (`InitWindow`, `sqlite3_exec`, `pthread_create`, `printw`) dieliminasi sepenuhnya oleh Enki Engine melalui `sowan gui`, `utas`, `ekspor()`/`.imah`, dan pembersihan memori `pasrah ui`:',
     extraFiles: [
       { filename: 'bursa.otim', lang: 'xml', content: OTIM_BURSA },
       { filename: 'bursa.snul', lang: 'css', content: SNUL_BURSA },

@@ -158,8 +158,8 @@ export const AI_DOC_PAGES: AiDocPage[] = [
             en: 'New programming languages like UNUL are absent from public foundation model pretraining corpora. Without domain fine-tuning, general LLMs hallucinate Python, C, or JavaScript idioms and violate strict Enki compiler rules such as datang...pergi blocks, takdir.soft/hard contracts, |> pipe chains, and Kiamat fault handling.',
           },
           {
-            id: 'Proyek open-source UNUL AI memisahkan peran secara tegas: situs dokumentasi bahasa utama tetap hidup di wisatamasalalu.kaca.blog, kode compiler berada di github.com/wisatamasalalu/unul, sedangkan portal ai.wisatamasalalu.kaca.blog ini menjadi pusat kolaborasi dataset, skrip fine-tuning, evaluasi benchmark, dan distribusi bobot komunitas.',
-            en: 'The UNUL AI open-source initiative cleanly separates responsibilities: the core language docs stay live at wisatamasalalu.kaca.blog, the compiler lives at github.com/wisatamasalalu/unul, and this ai.wisatamasalalu.kaca.blog portal coordinates datasets, training recipes, benchmarks, and community weight releases.',
+            id: 'Proyek open-source UNUL AI memisahkan peran secara tegas: situs dokumentasi bahasa utama tetap hidup di unul.dev, kode compiler berada di github.com/wisatamasalalu/unul, sedangkan portal ai.unul.dev ini menjadi pusat kolaborasi dataset, skrip fine-tuning, evaluasi benchmark, dan distribusi bobot komunitas.',
+            en: 'The UNUL AI open-source initiative cleanly separates responsibilities: the core language docs stay live at unul.dev, the compiler lives at github.com/wisatamasalalu/unul, and this ai.unul.dev portal coordinates datasets, training recipes, benchmarks, and community weight releases.',
           },
         ],
         table: {
@@ -179,7 +179,7 @@ export const AI_DOC_PAGES: AiDocPage[] = [
             ],
             [
               { id: 'Dokumentasi Bahasa Produksi', en: 'Production Language Docs' },
-              { id: 'wisatamasalalu.kaca.blog', en: 'wisatamasalalu.kaca.blog' },
+              { id: 'unul.dev', en: 'unul.dev' },
               {
                 id: 'Referensi publik & sumber korpus RAG untuk sintaks UNUL',
                 en: 'Public reference & RAG corpus source for UNUL syntax',
@@ -195,7 +195,7 @@ export const AI_DOC_PAGES: AiDocPage[] = [
             ],
             [
               { id: 'Portal Rekayasa UNUL AI', en: 'UNUL AI Engineering Hub' },
-              { id: 'ai.wisatamasalalu.kaca.blog', en: 'ai.wisatamasalalu.kaca.blog' },
+              { id: 'ai.unul.dev', en: 'ai.unul.dev' },
               {
                 id: 'Pabrik Dataset, Notebook Colab Pro, Docs AI & Uji Obrolan',
                 en: 'Dataset Factory, Colab Pro Notebooks, AI Docs & Chat Sandbox',
@@ -988,8 +988,8 @@ curl http://127.0.0.1:8080/v1/chat/completions \\
               { id: '$0 (Scale-to-Zero)', en: '$0 (Scale-to-Zero)' },
               { id: '4 – 12 dtk', en: '4 – 12s' },
               {
-                id: 'Endpoint publik ai.wisatamasalalu.kaca.blog & migrasi docs',
-                en: 'Public ai.wisatamasalalu.kaca.blog endpoint & docs assistant',
+                id: 'Endpoint publik ai.unul.dev & migrasi docs',
+                en: 'Public ai.unul.dev endpoint & docs assistant',
               },
             ],
             [
@@ -1069,12 +1069,12 @@ curl http://127.0.0.1:8080/v1/chat/completions \\
         ],
         bullets: [
           {
-            id: 'Cloudflare Workers: menyajikan front-end ai.wisatamasalalu.kaca.blog sekaligus proxy aman /api/infer dengan rate-limit per IP.',
-            en: 'Cloudflare Workers: serves the ai.wisatamasalalu.kaca.blog frontend and a rate-limited /api/infer proxy.',
+            id: 'Cloudflare Workers: menyajikan front-end ai.unul.dev sekaligus proxy aman /api/infer dengan rate-limit per IP.',
+            en: 'Cloudflare Workers: serves the ai.unul.dev frontend and a rate-limited /api/infer proxy.',
           },
           {
-            id: 'Cloudflare Vectorize + R2: menyimpan potongan dokumentasi wisatamasalalu.kaca.blog dan arsip korpus JSONL komunitas.',
-            en: 'Cloudflare Vectorize + R2: indexes wisatamasalalu.kaca.blog documentation chunks and community JSONL archives.',
+            id: 'Cloudflare Vectorize + R2: menyimpan potongan dokumentasi unul.dev dan arsip korpus JSONL komunitas.',
+            en: 'Cloudflare Vectorize + R2: indexes unul.dev documentation chunks and community JSONL archives.',
           },
           {
             id: 'Cloudflare D1: mencatat telemetri umpan balik pengguna (kode lulus vs gagal Enki) untuk siklus pelatihan generasi berikutnya.',
@@ -1095,14 +1095,14 @@ npx wrangler vectorize create unul-docs-index --dimensions=768 --metric=cosine
 npx wrangler secret put UNUL_INFERENCE_ENDPOINT
 npx wrangler secret put UNUL_INFERENCE_API_KEY
 
-# 3. Deploy edge router ke domain ai.wisatamasalalu.kaca.blog
+# 3. Deploy edge router ke domain ai.unul.dev
 npx wrangler deploy`,
           },
           {
             label: { id: 'Indeksasi RAG Docs', en: 'RAG Docs Indexing' },
             filename: 'index_unul_docs.ts',
             language: 'typescript',
-            code: `// Contoh skrip sinkronisasi chunk MDX dari wisatamasalalu.kaca.blog ke Vectorize
+            code: `// Contoh skrip sinkronisasi chunk MDX dari unul.dev ke Vectorize
 interface DocChunk {
   id: string;
   slug: string;
@@ -1112,7 +1112,7 @@ interface DocChunk {
 
 export async function indexChunk(env: { AI: unknown; UNUL_VEC: unknown }, chunk: DocChunk) {
   // 1. Hitung embedding via Workers AI (@cf/baai/bge-base-en-v1.5)
-  // 2. Upsert vektor bersama metadata { slug, section, source: "wisatamasalalu.kaca.blog" }
+  // 2. Upsert vektor bersama metadata { slug, section, source: "unul.dev" }
   // 3. Saat prompt masuk di /api/infer, ambil top-3 chunk lalu sisipkan ke system prompt
   return { indexed: chunk.id, slug: chunk.slug };
 }`,
@@ -1348,8 +1348,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
         href: '/ai-docs/pengantar-ekosistem',
       },
       {
-        label: { id: 'Dokumentasi UNUL (kaca.blog)', en: 'UNUL Docs (kaca.blog)' },
-        href: 'https://wisatamasalalu.kaca.blog',
+        label: { id: 'Dokumentasi UNUL (unul.dev)', en: 'UNUL Docs (unul.dev)' },
+        href: 'https://unul.dev',
         external: true,
       },
       {
@@ -1400,17 +1400,17 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
       {
         id: 'pemisahan-portal-pemula-vs-devs',
         heading: {
-          id: 'Mengapa Dokumentasi Engine & LLVM Ditempatkan di ai.wisatamasalalu.kaca.blog',
-          en: 'Why Engine Internals & LLVM Docs Live on ai.wisatamasalalu.kaca.blog',
+          id: 'Mengapa Dokumentasi Engine & LLVM Ditempatkan di ai.unul.dev',
+          en: 'Why Engine Internals & LLVM Docs Live on ai.unul.dev',
         },
         paragraphs: [
           {
-            id: 'Dokumentasi utama UNUL di wisatamasalalu.kaca.blog sengaja dijaga tetap ramping, ringan, dan sederhana agar pengguna baru serta pelajar dapat langsung memahami sintaks datang...pergi, variabel takdir, dan contoh aplikasi tanpa terbebani jargon compiler tingkat rendah.',
-            en: 'The primary UNUL documentation at wisatamasalalu.kaca.blog is intentionally kept lean, fast, and approachable so beginners can learn datang...pergi, takdir variables, and everyday examples without low-level compiler internals.',
+            id: 'Dokumentasi utama UNUL di unul.dev sengaja dijaga tetap ramping, ringan, dan sederhana agar pengguna baru serta pelajar dapat langsung memahami sintaks datang...pergi, variabel takdir, dan contoh aplikasi tanpa terbebani jargon compiler tingkat rendah.',
+            en: 'The primary UNUL documentation at unul.dev is intentionally kept lean, fast, and approachable so beginners can learn datang...pergi, takdir variables, and everyday examples without low-level compiler internals.',
           },
           {
-            id: 'Sebaliknya, ai.wisatamasalalu.kaca.blog menjadi ruang kerja terbuka bagi kontributor inti, peneliti AI, dan pengguna tingkat lanjut untuk menelusuri bug internal Engine C Enki, memperkaya korpus pelatihan 1.000+ baris, sekaligus merancang evolusi backend LLVM agar UNUL memiliki compiler dan interpreter mandiri.',
-            en: 'By contrast, ai.wisatamasalalu.kaca.blog serves as the advanced engineering hub for core contributors, AI researchers, and systems programmers to audit Enki C engine bugs, curate the 1,000+ row training corpus, and design the LLVM backend migration.',
+            id: 'Sebaliknya, ai.unul.dev menjadi ruang kerja terbuka bagi kontributor inti, peneliti AI, dan pengguna tingkat lanjut untuk menelusuri bug internal Engine C Enki, memperkaya korpus pelatihan 1.000+ baris, sekaligus merancang evolusi backend LLVM agar UNUL memiliki compiler dan interpreter mandiri.',
+            en: 'By contrast, ai.unul.dev serves as the advanced engineering hub for core contributors, AI researchers, and systems programmers to audit Enki C engine bugs, curate the 1,000+ row training corpus, and design the LLVM backend migration.',
           },
         ],
         callout: {
@@ -1420,8 +1420,8 @@ huggingface-cli upload wisatamasalalu/unul-coder-7b \\
             en: 'UNUL Ecosystem Audience Split',
           },
           body: {
-            id: 'wisatamasalalu.kaca.blog = Dokumentasi bahasa & tutorial pemula yang ringan. ai.wisatamasalalu.kaca.blog = Portal AI, pelacak bug Enki C (/engine), dan cetak biru compiler LLVM.',
-            en: 'wisatamasalalu.kaca.blog = Lightweight language docs & beginner tutorials. ai.wisatamasalalu.kaca.blog = AI hub, Enki C bug tracker (/engine), and LLVM compiler blueprint.',
+            id: 'unul.dev = Dokumentasi bahasa & tutorial pemula yang ringan. ai.unul.dev = Portal AI, pelacak bug Enki C (/engine), dan cetak biru compiler LLVM.',
+            en: 'unul.dev = Lightweight language docs & beginner tutorials. ai.unul.dev = AI hub, Enki C bug tracker (/engine), and LLVM compiler blueprint.',
           },
         },
       },

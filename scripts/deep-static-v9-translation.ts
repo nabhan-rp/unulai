@@ -685,12 +685,12 @@ pergi`,
 r = requests.put("https://httpbin.org/put", data='{"status":"ready"}')
 print(len(r.text))`,
     title: {
-      id: 'Translasi Python requests.put() ke UNUL ubah()',
-      en: 'Translating Python requests.put() to UNUL ubah()',
+      id: 'Translasi Python requests.put() ke UNUL setor()',
+      en: 'Translating Python requests.put() to UNUL setor()',
     },
     mappingNote: {
-      id: 'Metode HTTP PUT pada `requests.put()` dipetakan ke fungsi resmi UNUL `ubah(url, payload)`.',
-      en: 'Python `requests.put()` maps directly to UNUL built-in `ubah(url, payload)`.',
+      id: 'Pengiriman payload HTTP pada `requests.put()` dipetakan ke fungsi resmi Enki C `setor(url, payload)` di dalam blok `coba/tabu/pasrah`.',
+      en: 'Python `requests.put()` payload transmission maps to Enki C built-in `setor(url, payload)` guarded by `coba/tabu/pasrah`.',
     },
     unulCode: `datang
 coba

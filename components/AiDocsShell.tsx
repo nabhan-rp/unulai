@@ -271,7 +271,7 @@ export function AiDocsShell({ slug }: AiDocsShellProps) {
             {lang === 'id' ? 'Workers, RAG & n8n' : 'Workers, RAG & n8n'}
           </NavLink>
           <a
-            href="https://wisatamasalalu.kaca.blog"
+            href="https://unul.dev"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-between rounded-md px-2 py-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-white"

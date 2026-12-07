@@ -100,7 +100,7 @@ const INITIAL_WELCOME_MESSAGES: ChatMessage[] = [
     id: 'welcome-1',
     role: 'model',
     mode: 'diskusi',
-    text: `Selamat datang di ruang obrolan **UNUL AI** (\`ai.wisatamasalalu.kaca.blog\`).
+    text: `Selamat datang di ruang obrolan **UNUL AI** (\`ai.unul.dev\`).
 
 Anda dapat berdiskusi tentang sintaks bahasa UNUL, meminta contoh program Enki Engine, men-debug galat \`KIAMAT SINTAKSIS\`, atau merancang pipeline fine-tuning Colab Pro dan workflow n8n. Setiap blok kode \`unul\` di bawah dapat langsung diuji melalui **Compiler-in-the-Loop Validator** dan disimpan menjadi baris dataset ChatML.
 
@@ -108,7 +108,7 @@ Anda dapat berdiskusi tentang sintaks bahasa UNUL, meminta contoh program Enki E
 datang
 untuk array.dinamis
 ^^ Contoh cepat UNUL yang siap diverifikasi compiler Enki
-takdir.hard PORTAL = "ai.wisatamasalalu.kaca.blog"
+takdir.hard PORTAL = "ai.unul.dev"
 takdir.soft pesan = "halo komunitas unul"
 takdir.soft stack = ko("Colab Pro", "Hugging Face", "Workers", "n8n")
 
@@ -266,7 +266,7 @@ export function UnulAiChatView() {
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-end dark:border-slate-800">
           <div>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              ai.wisatamasalalu.kaca.blog
+              ai.unul.dev
               <span aria-hidden="true" className="mx-2 text-slate-300 dark:text-slate-700">
                 /
               </span>

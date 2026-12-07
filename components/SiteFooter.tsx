@@ -20,18 +20,18 @@ export function SiteFooter() {
               /
             </span>
             <span className="text-sm text-slate-600 dark:text-slate-400">
-              ai.wisatamasalalu.kaca.blog
+              ai.unul.dev
             </span>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Hub pengembangan model AI bahasa pemrograman UNUL. Dokumentasi resmi tersedia di{' '}
             <a
-              href="https://wisatamasalalu.kaca.blog"
+              href="https://unul.dev"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-slate-800 underline decoration-slate-300 underline-offset-4 hover:text-emerald-700 dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-emerald-400"
             >
-              wisatamasalalu.kaca.blog
+              unul.dev
             </a>{' '}
             dan kode compiler di{' '}
             <a
@@ -42,7 +42,9 @@ export function SiteFooter() {
             >
               github.com/wisatamasalalu/unul
             </a>
-            .
+            {' · '}
+            <span className="font-medium text-slate-700 dark:text-slate-300">unul.app</span>{' '}
+            <span>(Cloud IDE &amp; App Sandbox — Coming Soon)</span>.
           </p>
         </div>
 
@@ -60,7 +62,7 @@ export function SiteFooter() {
             Referensi Lokal
           </NavLink>
           <a
-            href="https://wisatamasalalu.kaca.blog"
+            href="https://unul.dev"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white whitespace-nowrap"

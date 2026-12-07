@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
       `Hasilkan tepat ${count} pasang data latih sintetis (ChatML) berkualitas tinggi untuk melatih model UNUL-Coder.`,
       `Kategori wajib: ${category}.`,
       CATEGORY_DIRECTIVES[category],
-      'WAJIB ikuti gaya sintaks otentik dari contoh resmi repositori github.com/wisatamasalalu/unul & dokumentasi wisatamasalalu.kaca.blog berikut (JANGAN bocorkan def, print(), console.log(), #include, atau komentar //):',
+      'WAJIB ikuti gaya sintaks otentik dari contoh resmi repositori github.com/wisatamasalalu/unul & dokumentasi unul.dev berikut (JANGAN bocorkan def, print(), console.log(), #include, atau komentar //):',
       referenceContextBlock,
       topic
         ? `Fokus topik khusus dari pengembang: ${topic}.`
@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
     const nowDate = new Date().toISOString().slice(0, 10);
     const primarySourceRef = groundTruthRefs[0]?.sourcePath
       ? `github.com/wisatamasalalu/unul/${groundTruthRefs[0].sourcePath}`
-      : 'wisatamasalalu.kaca.blog';
+      : 'unul.dev';
 
     const entries: DatasetEntry[] = parsed.slice(0, count).map((item, idx) => {
       const cleanCode = (item.unulCode ?? '')
